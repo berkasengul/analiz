@@ -280,7 +280,9 @@ const arrow = () => h("span", { class: "x-arrow", "aria-hidden": "true", html: '
 const isHome = () => !!document.querySelector("main > section#acilis");
 const money = (n) => (n == null ? "" : "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)));
 const nm = (p, l = lang()) => p.name[l];
-const prodHref = (p) => `#/p/${p.slug}`;
+// one page per product: the single can lives on #/urun, everything else on #/p/<slug>
+const CANON = { "bold-istanbul-can": "#/urun" };
+const prodHref = (p) => CANON[p.slug] || `#/p/${p.slug}`;
 
 /* ------------------------------------------------------------------ bag (saved on this device) */
 const Bag = (() => {
@@ -341,7 +343,7 @@ function swapFx(stage) {
   });
 }
 function beans(stage, d) {
-  const r = stage.getBoundingClientRect(), m = Math.min(r.width, r.height), n = r.width < 500 ? 9 : 14;
+  const r = stage.getBoundingClientRect(), m = Math.min(r.width, r.height), n = r.width < 500 ? 7 : 10;
   for (let i = 0; i < n; i++) {
     const b = h("i", { class: "x-bean", "aria-hidden": "true" });
     stage.append(b);
@@ -832,6 +834,8 @@ const Stage = (() => {
   }
 
   const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  // quintic ease-in-out: a slow start and a long, soft landing
+  const ease5 = (p) => (p < 0.5 ? 16 * p ** 5 : 1 - Math.pow(-2 * p + 2, 5) / 2);
   function loop() {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, clock.getDelta());
@@ -866,15 +870,14 @@ const Stage = (() => {
         if (p >= 1) v.intro = null;
       }
       if (v.sw) {
-        // product change: one clean turn at full size; the next piece takes over when the
-        // old one is edge-on on its way round, a soft flash covers the change
-        const k = v.sw, D = 1.25;
-        if (k.t === 0) v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "start", dur: D } }));
+        // product change: one unhurried turn, always at full size and on the same spot; the
+        // next piece takes over while the old one is edge-on, so the change itself is never seen
+        const k = v.sw, D = 1.5;
+        if (k.t === 0) { v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "start", dur: D } })); k.y0 = v.drag; }
         k.t += dt;
-        const p = Math.min(1, k.t / D), e = ease(p);
+        const p = Math.min(1, k.t / D), e = ease5(p);
         v.pivot.rotation.y += e * Math.PI * 2;
-        sc *= 1 - 0.07 * Math.exp(-Math.pow((e - 0.75) / 0.12, 2));
-        lift += 0.035 * Math.sin(Math.PI * p);
+        lift = 0;
         if (!k.done && e >= 0.75) { k.go(); k.done = true; v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "mid" } })); }
         if (p >= 1) v.sw = null;
       }
@@ -1775,14 +1778,23 @@ function syncPage() {
 
 /* ------------------------------------------------------------------ navigation */
 let mega = null, megaT = 0;
+// every range stands as the same kind of 3D render on its own colour, so the menu reads as one set
+const MEGA_TONE = { iced: ["#14285a", "#2f6cc0"], coffee: ["#5a0f14", "#b8323a"], book: ["#3a0c0f", "#8a2424"], bazaar: ["#0b4f52", "#1c8a86"], art: ["#1a171e", "#4a4152"], holiday: ["#0f2a22", "#2a6a52"] };
 function buildMega() {
-  const L = T[lang()];
+  const L = T[lang()], tr = lang() === "tr";
   const m = h("div", { class: "x-mega", id: "x-mega", "aria-label": L.nav.products },
     h("div", { class: "x-mega__in" },
-      h("div", { class: "x-mega__grid" }, GROUPS.map((g) => h("a", { class: `x-mega__item x-mega__item--${g.id}`, href: g.route, style: `--tone:${g.tone}` },
-        h("span", { class: "x-mega__img" }, h("img", { src: U(g.img), alt: "", loading: "lazy" })),
-        h("span", { class: "x-mega__t" }, L.groups[g.id][0], h("small", {}, L.groups[g.id][1]))))),
-      h("a", { class: "x-link x-mega__all", href: "#/magaza" }, L.nav.all, arrow())));
+      h("div", { class: "x-mega__head" },
+        h("p", { class: "x-mega__eyebrow" }, tr ? "Koleksiyonlar" : "Collections"),
+        h("a", { class: "x-link x-mega__all", href: "#/magaza" }, L.nav.all, arrow())),
+      h("div", { class: "x-mega__grid" }, GROUPS.map((g, i) => {
+        const [a, b] = MEGA_TONE[g.id] || [g.tone, g.tone];
+        return h("a", { class: `x-mega__item x-mega__item--${g.id}`, href: g.route, style: `--a:${a};--b:${b}` },
+          h("span", { class: "x-mega__card" },
+            h("span", { class: "x-mega__n", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")),
+            h("img", { src: U(`ext/img/mega/${g.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
+          h("span", { class: "x-mega__t" }, L.groups[g.id][0], h("small", {}, L.groups[g.id][1])));
+      }))));
   m.dataset.lang = lang();
   m.addEventListener("pointerenter", () => clearTimeout(megaT));
   m.addEventListener("pointerleave", () => hideMega(180));
@@ -1805,7 +1817,7 @@ const chev = () => h("span", { class: "x-chev", "aria-hidden": "true", html: '<s
 function navLinks() {
   const L = T[lang()].nav, l = lang();
   const header = document.querySelector(".header");
-  // header: Bold Istanbul · Products ▾ · Turkish Bazaar · Hasan Kale · Story · Film · Contact
+  // header: Bold Istanbul · Products ▾ · Turkish Bazaar · Story · Film · Contact (Hasan Kale is inside Products)
   const nav = document.querySelector(".header__nav");
   if (nav && !(nav.querySelector(".x-nav--drop") && nav.dataset.xLang === l)) {
     nav.querySelectorAll(".x-nav").forEach((a) => a.remove());
@@ -1813,7 +1825,7 @@ function navLinks() {
     drop.addEventListener("pointerenter", showMega);
     drop.addEventListener("pointerleave", () => hideMega(220));
     drop.addEventListener("focus", showMega);
-    const items = [drop, h("a", { href: "#/carsi", class: "x-nav", lang: "en" }, L.bazaar), h("a", { href: "#/hasan-kale", class: "x-nav" }, L.art)];
+    const items = [drop, h("a", { href: "#/carsi", class: "x-nav", lang: "en" }, L.bazaar)];
     const after = nav.querySelectorAll("a:not(.x-nav)")[1] || null;
     items.forEach((a) => nav.insertBefore(a, after));
     nav.dataset.xLang = l;
@@ -1842,7 +1854,7 @@ function navLinks() {
   // current page marker
   const key = routeKey();
   document.querySelectorAll(".header__nav .x-nav").forEach((a) => {
-    const on = key && ((a.classList.contains("x-nav--drop") && /^(group:(all|iced|coffee|book)|p:|holiday)/.test(key) && !/^p:(galata|the-silent|still|turkish-coffee-set|mosaic|yellow|evil)/.test(key)) || (a.getAttribute("href") === "#/carsi" && key === "group:bazaar") || (a.getAttribute("href") === "#/hasan-kale" && key === "group:art"));
+    const on = key && ((a.classList.contains("x-nav--drop") && /^(group:(all|iced|coffee|book|art)|p:|holiday)/.test(key) && !/^p:(turkish-coffee-set|mosaic|yellow|evil)/.test(key)) || (a.getAttribute("href") === "#/carsi" && key === "group:bazaar"));
     a.classList.toggle("is-current", !!on);
   });
   syncBagBtn();
@@ -1873,7 +1885,7 @@ function buyWays() {
     way("x-way--can", tr ? "Tek kutu" : "Single can", "Bold Istanbul", tr ? "Buzlu Türk kahvesi · 250 ml" : "Iced Turkish coffee · 8.5 fl oz",
       can.soon ? (tr ? "Çok yakında" : "Coming soon") : money(can.price), null,
       can.soon
-        ? h("a", { class: "x-btn x-btn--ghost x-way__btn", href: "#/p/bold-istanbul-can" }, tr ? "İncele · haber ver" : "View · get notified", arrow())
+        ? h("a", { class: "x-btn x-btn--ghost x-way__btn", href: "#/iletisim" }, tr ? "Haber ver" : "Get notified", arrow())
         : h("button", { class: "x-btn x-btn--light x-way__btn", type: "button", onclick: () => { Bag.add(can.slug, can.vid, can.price); openBag(); } }, tr ? "Sepete ekle" : "Add to bag", arrow())),
     way("x-way--book", tr ? "Kitapla birlikte" : "With the book", tr ? "Yılbaşı Paketi" : "Holiday Bundle", tr ? "Hayalini Demle kitabı + 1 kutu Bold Istanbul" : "Brew Your Dream book + 1 can of Bold Istanbul",
       money(bun.price), h("span", { class: "x-badge x-badge--gold" }, T[l].page.preorder),
@@ -1933,6 +1945,16 @@ function chooser() {
   requestAnimationFrame(() => box.classList.add("is-on"));
   box.querySelector(".x-way__btn").focus();
 }
+
+const ALIAS = { "#/incele": "#/urun", "#/p/bold-istanbul-can": "#/urun", "#/urunler": "#/magaza", "#/kitap": "#/magaza/kitap", "#/magaza/hasan-kale": "#/hasan-kale" };
+function canon() {
+  const hs = location.hash.split("?")[0].replace(/\/$/, "");
+  const to = ALIAS[hs] || (/^#\/urunler\//.test(hs) ? "#/magaza" : null);
+  if (to) { location.replace(location.pathname + location.search + to); return true; }
+  return false;
+}
+addEventListener("hashchange", canon);
+canon();
 
 let raf = 0;
 function check() {
