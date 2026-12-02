@@ -486,6 +486,7 @@ const Stage = (() => {
     if (kind === "pouch") return makePouch(opt.tex);
     if (kind === "book") return makeBook();
     if (kind === "card") return makeCard();
+    if (kind === "none") { const g = new THREE.Group(); g.userData.size = { w: 0.42, h: 1 }; return g; }
     if (kind === "bundle") {
       const g = new THREE.Group();
       const b = makeBook(); b.position.x = -0.22; b.rotation.y = 0.18; g.add(b);
@@ -618,7 +619,13 @@ const Stage = (() => {
   }
   function swap(view, kind, opt) {
     const go = () => {
-      const run = () => { view.pivot.clear(); view.pivot.add(build(kind, opt)); };
+      const run = () => {
+        view.pivot.clear();
+        const obj = build(kind, opt);
+        view.pivot.add(obj);
+        const { w, h: hh } = obj.userData.size;
+        if (view.box) view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || view.box.fit };
+      };
       if (reduce) return run();
       view.sw = { t: 0, phase: "out", go: run };
     };
@@ -703,19 +710,6 @@ function secIced(L) {
   return sec;
 }
 
-function secCats(L) {
-  const l = lang();
-  return h("section", { class: "x-sec x-cats", id: "x-cats" },
-    h("header", { class: "x-cats__head" }, h("h2", {}, L.cats.title), h("p", {}, L.cats.lead)),
-    h("div", { class: "x-cats__grid" }, GROUPS.map((g, i) => {
-      const [t, sub] = L.groups[g.id];
-      return h("a", { class: `x-cat x-cat--${g.id}`, href: g.route, style: `--tone:${g.tone}` },
-        h("div", { class: "x-cat__img" }, h("img", { src: U(g.img), alt: "", loading: "lazy", decoding: "async" })),
-        h("div", { class: "x-cat__txt" }, h("h3", {}, t), h("p", {}, sub)),
-        h("span", { class: "x-cat__go", "aria-hidden": "true" }, arrow()));
-    })));
-}
-
 /* hanging nazar beads: the season's ornament, in the brand's own symbol */
 function ornaments(n = 7) {
   const wrap = h("div", { class: "x-orn", "aria-hidden": "true" });
@@ -789,6 +783,180 @@ function secDecade(L) {
     h("div", { class: "x-marq" }, h("div", { class: "x-marq__track" }, a, b)));
 }
 
+function secGround() {
+  const l = lang(), g = l === "tr"
+    ? { t: "Cezve için öğütülmüş", p: "%100 Arabica, ağır demleme için un gibi ince öğütülmüş. Her biri 250 g.", all: "Tüm Türk kahveleri" }
+    : { t: "Ground for the cezve", p: "100% Arabica, ground fine as flour for the slow brew. 8.8 oz each.", all: "All Turkish coffee" };
+  const sec = h("section", { class: "x-sec x-ground", id: "x-ground" },
+    h("header", { class: "x-ground__head" }, h("h2", {}, g.t), h("div", {}, h("p", {}, g.p), h("a", { class: "x-link", href: "#/magaza/turk-kahvesi" }, g.all, arrow()))),
+    panels(CATALOG.filter((p) => p.group === "coffee").map(itemOf)));
+  sec._3d = () => sec.querySelectorAll(".x-panel").forEach((p) => p._3d && p._3d());
+  return sec;
+}
+
+function secBazaar() {
+  const L = T[lang()], l = lang();
+  const tile = (p, cls) => h("a", { class: `x-tile ${cls || ""}`, href: prodHref(p), onclick: (e) => { e.preventDefault(); zoomTo(e.currentTarget.querySelector(".x-tile__img"), prodHref(p), p.theme[0], p.img); } },
+    h("div", { class: "x-tile__img" }, h("img", { src: U(p.img), alt: nm(p), loading: "lazy", decoding: "async" })),
+    h("div", { class: "x-tile__info" }, h("h3", {}, nm(p), cls === "x-tile--art" ? h("small", {}, p.sub[l]) : null), h("span", { class: "x-tile__price" }, money(p.price))));
+  const [bt, bl] = L.pages.bazaar, [at, al] = L.pages.art;
+  return h("section", { class: "x-sec x-bazaar", id: "x-bazaar" },
+    h("header", { class: "x-bazaar__head" }, h("h2", { lang: "en" }, bt), h("div", {}, h("p", {}, bl), h("a", { class: "x-link", href: "#/carsi" }, L.page.view, arrow()))),
+    h("div", { class: "x-bazaar__grid" }, CATALOG.filter((p) => p.group === "bazaar").map((p, i) => tile(p, i === 0 ? "x-tile--hero" : ""))),
+    h("div", { class: "x-art" },
+      h("header", { class: "x-art__head" }, h("h2", {}, at), h("div", {}, h("p", {}, al), h("a", { class: "x-link", href: "#/hasan-kale" }, L.page.view, arrow()))),
+      h("div", { class: "x-art__grid" }, CATALOG.filter((p) => p.group === "art").map((p) => tile(p, "x-tile--art")))));
+}
+
+/* ------------------------------------------------------------------ shared UI: one language for every page
+   full-bleed colour panels, a scroll-driven 3D showcase, and a large-type footer */
+const X = {
+  en: {
+    scroll: "Scroll to turn the collection", of: "of", soon: "Coming soon", view: "Explore", add: "Add to bag", pre: "Pre-order", shop: "Shop the collection",
+    cta: ["The Holiday Bundle", "The founder's book and a can of Bold Istanbul. Pre-order now; delivery after December 23, 2026."],
+    cols: { shop: "Shop", house: "The house", gifts: "Gifts" }, word: ["Good coffee.", "Good fortune."],
+    more: "More from the house",
+  },
+  tr: {
+    scroll: "Koleksiyonu çevirmek için kaydır", of: "/", soon: "Yakında", view: "İncele", add: "Sepete ekle", pre: "Ön sipariş", shop: "Koleksiyona git",
+    cta: ["Yılbaşı Paketi", "Kurucunun kitabı ve bir kutu Bold Istanbul. Şimdi ön sipariş; teslimat 23 Aralık 2026 sonrası."],
+    cols: { shop: "Mağaza", house: "Ev", gifts: "Hediyeler" }, word: ["İyi kahve.", "İyi talih."],
+    more: "Evden diğerleri",
+  },
+};
+const FIT = { can: 1.24, pouch: 1.14, bundle: 1.16, card: 1.3, book: 1.2, none: 1.2 };
+
+/* a product as a showcase / panel item */
+function itemOf(p) {
+  const l = lang(), x = X[l];
+  return {
+    key: p.slug, name: p.short || nm(p), note: p.sub[l], price: (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
+    a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { kind: p.view.kind, tex: p.view.tex } : null,
+    href: prodHref(p), cta: p.pre ? x.pre : x.view,
+    add: () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
+  };
+}
+function itemOfCan(c) {
+  const l = lang(), x = X[l];
+  return {
+    key: c.id, name: c.name, note: c.note[l], line: c.city[l], a: c.c1, b: c.c2, ink: "#fff", img: `cut/${c.id}.webp`, view: { kind: "can", id: c.id },
+    href: c.live ? "#/urun" : null, soon: !c.live, cta: c.live ? x.view : null,
+  };
+}
+
+/* full-bleed colour panels (the ground-coffee row on the home page, everywhere) */
+function panel(it, o = {}) {
+  const x = X[lang()];
+  const stage = h("div", { class: "x-panel__stage" });
+  const go = (e) => { if (!it.href) return; e && e.preventDefault(); zoomTo(stage, it.href, it.a, it.img); };
+  const el = h("article", { class: `x-panel${it.view ? "" : " x-panel--photo"}${it.soon ? " is-soon" : ""}`, style: `--c:${it.a};--c2:${it.b};--ink:${it.ink || "#fff"}`, "data-hover": "" },
+    it.href ? h("a", { class: "x-panel__hit", href: it.href, "aria-label": it.name, onclick: go }) : null,
+    stage,
+    h("div", { class: "x-panel__info" },
+      h("h3", {}, it.name),
+      h("p", {}, it.note),
+      h("div", { class: "x-panel__row" },
+        it.price ? h("span", { class: "x-panel__price" }, it.price) : null,
+        it.soon ? h("span", { class: "x-badge" }, x.soon) : null,
+        it.add ? h("button", { class: "x-btn x-btn--light x-btn--sm", type: "button", onclick: it.add }, it.pre ? x.pre : x.add, arrow())
+          : it.href && !it.soon ? h("a", { class: "x-btn x-btn--light x-btn--sm", href: it.href, onclick: go }, it.cta || x.view, arrow()) : null)));
+  if (it.view) el._3d = () => Stage.add(stage, it.view.kind, { ...it.view, fit: FIT[it.view.kind] * (o.fit || 1), fov: 22, onClick: it.href ? () => go() : null });
+  else stage.append(h("img", { src: U(it.img), alt: "", loading: "lazy", decoding: "async" }));
+  return el;
+}
+function panels(items, o = {}) {
+  return h("div", { class: `x-panels ${o.cls || ""}`, style: o.h ? `--ph:${o.h}` : null }, items.map((it) => panel(it, o)));
+}
+
+/* scroll-driven 3D showcase: the section pins, and each screen of scroll turns to the next product */
+function showcase(items, o = {}) {
+  const x = X[lang()], n = items.length;
+  const wipe = h("div", { class: "x-sc__wipe", "aria-hidden": "true" });
+  const stage = h("div", { class: "x-sc__stage", "data-hover": "" });
+  const photos = h("div", { class: "x-sc__photos" }, items.map((it) => it.view ? null : h("img", { src: U(it.img), alt: "", "data-k": it.key, loading: "lazy", decoding: "async" })));
+  const name = h("h2", { class: "x-sc__name" });
+  const note = h("p", { class: "x-sc__note" });
+  const line = h("p", { class: "x-sc__line" });
+  const price = h("p", { class: "x-sc__price" });
+  const act = h("div", { class: "x-sc__act" });
+  const count = h("p", { class: "x-sc__count" });
+  const list = h("ol", { class: "x-sc__list" }, items.map((it, i) => h("li", {}, h("button", { type: "button", onclick: () => jump(i) },
+    h("span", { class: "x-sc__dot", style: `--sw:${it.b}`, "aria-hidden": "true" }), h("span", {}, it.name), it.soon ? h("span", { class: "x-badge" }, x.soon) : null))));
+  const sec = h("section", { class: "x-sc", style: `--n:${n}` },
+    h("div", { class: "x-sc__pin" },
+      wipe, photos, stage,
+      h("div", { class: "x-sc__copy" },
+        o.head || null,
+        count,
+        h("div", { class: "x-sc__flavor", "aria-live": "polite" }, name, note, line),
+        price, act),
+      h("div", { class: "x-sc__side" }, list, h("p", { class: "x-sc__hint" }, x.scroll)),
+      h("div", { class: "x-sc__bar", "aria-hidden": "true" }, h("i"))));
+  let cur = -1, view = null, wipeT = 0;
+  function apply(i) {
+    if (i === cur) return;
+    const it = items[i], first = cur < 0;
+    cur = i;
+    if (!first && !reduce) {
+      wipe.style.background = `radial-gradient(90% 80% at 50% 45%, ${it.b}, ${it.a} 75%)`;
+      wipe.classList.remove("is-run"); void wipe.offsetWidth; wipe.classList.add("is-run");
+      clearTimeout(wipeT);
+      wipeT = setTimeout(() => { sec.style.setProperty("--a", it.a); sec.style.setProperty("--b", it.b); }, 600);
+    } else { sec.style.setProperty("--a", it.a); sec.style.setProperty("--b", it.b); }
+    sec.style.setProperty("--ink", it.ink || "#fff");
+    count.textContent = `${String(i + 1).padStart(2, "0")} ${x.of} ${String(n).padStart(2, "0")}`;
+    name.replaceChildren(...letters(it.name).flat());
+    note.textContent = it.note || "";
+    line.replaceChildren(...[it.icon ? h("img", { src: U(it.icon), alt: "" }) : null, it.line || ""].filter(Boolean));
+    price.textContent = it.price || "";
+    const go = (e) => { e.preventDefault(); zoomTo(it.view ? stage : photos, it.href, it.a, it.img); };
+    act.replaceChildren(...[
+      it.href && !it.soon ? h("a", { class: "x-btn x-btn--light", href: it.href, onclick: go }, it.cta || x.view, arrow()) : null,
+      it.add ? h("button", { class: "x-btn x-btn--ghost", type: "button", onclick: it.add }, it.pre ? x.pre : x.add) : null,
+      it.soon ? h("span", { class: "x-soon" }, x.soon) : null,
+      it.extra ? it.extra() : null,
+    ].filter(Boolean));
+    list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+    photos.querySelectorAll("img").forEach((im) => im.classList.toggle("is-on", im.dataset.k === it.key));
+    sec.classList.toggle("is-photo", !it.view);
+    sec.classList.toggle("is-long", it.name.length > 18);
+    sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
+    if (view) Stage.swap(view, it.view ? it.view.kind : "none", { ...(it.view || {}), fit: FIT[it.view ? it.view.kind : "none"] });
+  }
+  function jump(i) {
+    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+    scrollTo({ top: r.top + scrollY + ((i + 0.5) / n) * span, behavior: reduce ? "auto" : "smooth" });
+  }
+  sec._scroll = () => {
+    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.min(0.9999, Math.max(0, -r.top / span));
+    sec.style.setProperty("--p", p.toFixed(4));
+    apply(Math.floor(p * n));
+  };
+  apply(0);
+  sec._3d = () => {
+    const it = items[cur];
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), fit: FIT[it.view ? it.view.kind : "none"], fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+  };
+  return sec;
+}
+
+/* large-type footer with a call to buy; sits above the original footer line on every page */
+function xFoot() {
+  const L = T[lang()], x = X[lang()], l = lang();
+  const col = (t, links) => h("nav", { class: "x-foot__col", "aria-label": t }, h("h3", {}, t), links.map(([href, s, lg]) => h("a", { href, lang: lg || null }, s)));
+  return h("section", { class: "x-foot", id: "x-foot" },
+    h("div", { class: "x-foot__cta" },
+      h("img", { class: "x-foot__icon", src: U("ext/icons/gift-box.webp"), alt: "", loading: "lazy" }),
+      h("div", {}, h("h2", {}, x.cta[0]), h("p", {}, x.cta[1])),
+      h("a", { class: "x-btn x-btn--gold", href: "#/p/brew-your-dream" }, x.pre + " · $29.95", arrow())),
+    h("div", { class: "x-foot__cols" },
+      col(x.cols.shop, [["#/magaza/buzlu", L.groups.iced[0]], ["#/magaza/turk-kahvesi", L.groups.coffee[0]], ["#/magaza/kitap", L.groups.book[0]], ["#/carsi", L.groups.bazaar[0], "en"], ["#/hasan-kale", L.groups.art[0]]]),
+      col(x.cols.house, [["#/urun", "Bold Istanbul"], ["#/hikaye", l === "tr" ? "Hikâye" : "Story"], ["#/film", l === "tr" ? "Belgesel" : "Film"], ["#/iletisim", l === "tr" ? "İletişim" : "Contact"]]),
+      col(x.cols.gifts, [["#/yilbasi", L.groups.holiday[0]], ["#/p/brew-your-dream", nm(BY["brew-your-dream"])], ["#/p/e-gift-card", nm(BY["e-gift-card"])]])),
+    h("p", { class: "x-foot__word", "aria-hidden": "true" }, x.word[0], " ", h("em", {}, x.word[1])));
+}
+
 /* ------------------------------------------------------------------ in-site pages */
 const GROUP_ROUTE = { all: "#/magaza", iced: "#/magaza/buzlu", coffee: "#/magaza/turk-kahvesi", book: "#/magaza/kitap", bazaar: "#/carsi", art: "#/hasan-kale", holiday: "#/yilbasi" };
 
@@ -804,91 +972,61 @@ function crumbs(...parts) {
   return h("p", { class: "x-crumbs" }, h("a", { href: "#/" }, L.page.home), parts.map(([t, href]) => [h("span", { "aria-hidden": "true" }, "/"), href ? h("a", { href }, t) : h("span", {}, t)]));
 }
 
-function pageHead(key, tone, extra) {
+function groupItem(id) {
+  const L = T[lang()], [t, sub] = L.groups[id], x = X[lang()];
+  const g = GROUPS.find((q) => q.id === id);
+  const view = { iced: { kind: "can", id: "bold-istanbul" }, coffee: { kind: "pouch", tex: "ext/img/pouch-bold-istanbul.webp" }, book: { kind: "bundle" }, holiday: { kind: "card" } }[id] || null;
+  const th = { iced: ["#14285a", "#2f6cc0"], coffee: ["#5a0f14", "#b8323a"], book: ["#3a0c0f", "#8a2424"], bazaar: ["#0b4f52", "#1c8a86"], art: ["#141217", "#3a3346"], holiday: ["#0f2a22", "#2a6a52"] }[id];
+  return { key: id, name: t, note: sub, a: th[0], b: th[1], ink: id === "holiday" ? "#e2bd7f" : "#fff", img: g.img, view, href: g.route, cta: x.shop };
+}
+
+function scHead(key) {
   const L = T[lang()], [t, lead] = L.pages[key];
-  return h("header", { class: "x-ph", style: `--tone:${tone}` },
-    h("div", { class: "x-ph__in" },
-      crumbs([L.page.shop, key === "all" ? null : "#/magaza"], ...(key === "all" ? [] : [[t]])),
-      h("h1", { class: "x-ph__title" }, t),
-      h("p", { class: "x-ph__lead" }, lead),
-      extra || null,
-      subnav(key)));
+  return h("div", { class: "x-sc__head" },
+    crumbs([L.page.shop, key === "all" ? null : "#/magaza"], ...(key === "all" ? [] : [[t]])),
+    h("h1", { class: "x-sc__title" }, t),
+    h("p", { class: "x-sc__lead" }, lead));
 }
 
-function visual(p, cls) {
-  const box = h("div", { class: `x-card__vis ${cls || ""}`, style: `--a:${p.theme[0]};--b:${p.theme[1]}` });
-  if (p.view) box._3d = () => Stage.add(box, p.view.kind, { tex: p.view.tex, fit: p.view.kind === "pouch" ? 1.16 : 1.18, fov: 22 });
-  else box.append(h("img", { src: U(p.img), alt: nm(p), loading: "lazy", decoding: "async" }));
-  if (p.view) box.dataset.hover = "";
-  return box;
-}
-
-function card(p) {
-  const L = T[lang()];
-  const vis = visual(p);
-  const go = (e) => { e.preventDefault(); zoomTo(vis, prodHref(p), p.theme[0], p.img); };
-  const el = h("article", { class: "x-card", style: `--a:${p.theme[0]};--b:${p.theme[1]};--ink:${p.theme[2]}` },
-    h("a", { class: "x-card__hit", href: prodHref(p), "aria-label": nm(p), onclick: go }),
-    vis,
-    h("div", { class: "x-card__info" },
-      h("h3", {}, p.short || nm(p)),
-      h("p", {}, p.sub[lang()]),
-      h("div", { class: "x-card__row" },
-        h("span", { class: "x-card__price" }, (p.opts ? L.page.from + " " : "") + money(p.price)),
-        p.pre ? h("span", { class: "x-badge x-badge--gold" }, L.page.preorder) : null,
-        h("button", { class: "x-card__add", type: "button", "aria-label": `${L.page.add}: ${nm(p)}`, onclick: () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); } }, "+"))));
-  el._3d = vis._3d;
-  return el;
-}
-
-function icedCard(c) {
-  const L = T[lang()], l = lang();
-  const vis = h("div", { class: "x-card__vis x-card__vis--can", style: `--a:${c.c1};--b:${c.c2}`, "data-hover": "" });
-  const go = (e) => { e.preventDefault(); if (c.live) zoomTo(vis, "#/urun", c.c1, "cut/bold-istanbul.webp"); };
-  vis._3d = () => Stage.add(vis, "can", { id: c.id, fit: 1.22, fov: 22, onClick: c.live ? () => zoomTo(vis, "#/urun", c.c1, "cut/bold-istanbul.webp") : null });
-  const el = h("article", { class: `x-card x-card--iced${c.live ? "" : " is-soon"}`, style: `--a:${c.c1};--b:${c.c2};--ink:#fff` },
-    c.live ? h("a", { class: "x-card__hit", href: "#/urun", "aria-label": c.name, onclick: go }) : null,
-    vis,
-    h("div", { class: "x-card__info" },
-      h("h3", {}, c.name),
-      h("p", {}, c.note[l]),
-      h("div", { class: "x-card__row" },
-        c.live ? h("a", { class: "x-btn x-btn--light x-btn--sm", href: "#/urun", onclick: go }, L.iced.view, arrow()) : h("span", { class: "x-badge" }, L.iced.badge),
-        c.live ? h("a", { class: "x-link", href: "#/p/brew-your-dream" }, L.iced.pre) : null)));
-  el._3d = vis._3d;
-  return el;
-}
-
-function grid(items, cls) {
-  return h("div", { class: `x-grid ${cls || ""}` }, items);
+function more(except) {
+  const x = X[lang()];
+  const ids = ["iced", "coffee", "book", "bazaar", "art", "holiday"].filter((g) => g !== except).slice(0, 4);
+  return h("section", { class: "x-more" }, h("header", { class: "x-more__head" }, h("h2", {}, x.more)), panels(ids.map(groupItem), { cls: "x-panels--short" }));
 }
 
 function pageGroup(key) {
-  const tones = { all: "#1a110c", iced: "#14285a", coffee: "#5a0f14", book: "#4e1013", bazaar: "#0b4f52", art: "#141217" };
-  let body;
-  if (key === "iced") body = grid(ICED.map(icedCard), "x-grid--iced");
-  else if (key === "all") {
-    const L = T[lang()];
-    body = h("div", {}, ["iced", "coffee", "book", "bazaar", "art"].map((g) => h("section", { class: "x-shelf" },
-      h("header", { class: "x-shelf__head" }, h("h2", {}, L.groups[g][0]), h("a", { class: "x-link", href: GROUP_ROUTE[g] }, L.page.view, arrow())),
-      grid(g === "iced" ? ICED.slice(0, 1).map(icedCard).concat(CATALOG.filter((p) => p.slug === "brew-your-dream").map(card)) : CATALOG.filter((p) => p.group === g).map(card), `x-grid--${g}`))));
-  } else body = grid(CATALOG.filter((p) => p.group === key).map(card), `x-grid--${key}`);
-  return h("div", { class: `x-pg x-pg--${key}`, style: `--tone:${tones[key]}` }, pageHead(key, tones[key]), h("div", { class: "x-pg__body" }, body));
+  let items;
+  if (key === "all") items = ["iced", "coffee", "book", "bazaar", "art", "holiday"].map(groupItem);
+  else if (key === "iced") items = ICED.map(itemOfCan);
+  else items = CATALOG.filter((p) => p.group === key).map(itemOf);
+  const pg = h("div", { class: `x-pg x-pg--${key}` },
+    showcase(items, { head: scHead(key) }),
+    h("div", { class: "x-subbar" }, subnav(key)),
+    key === "all"
+      ? h("section", { class: "x-more" }, h("header", { class: "x-more__head" }, h("h2", {}, T[lang()].nav.all)), panels(CATALOG.filter((p) => p.group !== "art").map(itemOf), { cls: "x-panels--wrap" }))
+      : more(key));
+  return pg;
 }
 
 function pageHoliday() {
   const L = T[lang()], G = L.guide;
-  const rows = [
-    [G.story, ["brew-your-dream", "galata-dreams", "e-gift-card"]],
-    [G.under50, ["e-gift-card", "yellow-handmade-bowl", "bold-istanbul", "pistachio-zeugma", "brew-your-dream"]],
-    [G.table, ["turkish-coffee-set", "mosaic-table-lamp", "evil-eye-decor", "silky-mardin"]],
-    [G.collector, ["the-silent-harmony", "still-life-of-time", "galata-dreams"]],
+  const pick = (slug, label, icon) => ({ ...itemOf(BY[slug]), line: label, icon });
+  const items = [
+    pick("brew-your-dream", G.story, "ext/icons/gift-box.webp"),
+    pick("e-gift-card", G.under50, "ext/icons/ribbon.webp"),
+    pick("bold-istanbul", G.under50, "ext/icons/ribbon.webp"),
+    pick("yellow-handmade-bowl", G.under50, "ext/icons/ribbon.webp"),
+    pick("turkish-coffee-set", G.table, "ext/icons/tea-cup.webp"),
+    pick("mosaic-table-lamp", G.table, "ext/icons/tea-cup.webp"),
+    pick("evil-eye-decor", G.table, "ext/icons/tea-cup.webp"),
+    pick("galata-dreams", G.collector, "ext/icons/crown.webp"),
+    pick("the-silent-harmony", G.collector, "ext/icons/crown.webp"),
   ];
-  return h("div", { class: "x-pg x-pg--holiday", style: "--tone:#0f2a22" },
-    (() => { const head = pageHead("holiday", "#0f2a22"); head.prepend(ornaments(9)); snow(head); return head; })(),
-    h("div", { class: "x-pg__body" }, rows.map(([t, slugs]) => h("section", { class: "x-shelf" },
-      h("header", { class: "x-shelf__head" }, h("h2", {}, t)),
-      grid(slugs.map((s) => card(BY[s])))))));
+  const sc = showcase(items, { head: scHead("holiday") });
+  sc.querySelector(".x-sc__pin").prepend(ornaments(9));
+  snow(sc.querySelector(".x-sc__pin"));
+  sc.classList.add("x-sc--holiday");
+  return h("div", { class: "x-pg x-pg--holiday" }, sc, h("div", { class: "x-subbar" }, subnav("holiday")), more("holiday"));
 }
 
 /* product page: one template, each product dressed in its own colours, with its own story block */
@@ -902,7 +1040,7 @@ function pageProduct(p) {
   if (p.view) {
     vis.dataset.hover = "";
     vis.classList.add("is-3d");
-    vis._3d = () => Stage.add(vis, p.view.kind, { tex: p.view.tex, fit: p.view.kind === "pouch" ? 1.12 : 1.14, fov: 20 });
+    vis._3d = () => Stage.add(vis, p.view.kind, { tex: p.view.tex, fit: p.view.kind === "pouch" ? 1.42 : 1.36, fov: 20 });
   } else {
     const img = h("img", { src: U(p.img), alt: nm(p), decoding: "async" });
     vis.append(h("button", { class: "x-pp__zoom", type: "button", "aria-label": nm(p), onclick: () => lightbox(p.img, nm(p)) }, img));
@@ -943,7 +1081,7 @@ function pageProduct(p) {
         facts.length ? h("dl", { class: "x-pp__facts" }, facts.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))) : null,
         p.view ? h("p", { class: "x-pp__hint" }, P2.zoom.split(" · ")[0]) : null)),
     story,
-    h("section", { class: "x-pp__rel" }, h("h2", {}, P2.related), grid(related.map(card))));
+    h("section", { class: "x-pp__rel" }, h("header", { class: "x-more__head" }, h("h2", {}, P2.related)), panels(related.map(itemOf), { cls: "x-panels--short" })));
   pg._3d = vis._3d;
   return pg;
 }
@@ -1032,9 +1170,9 @@ const run3d = (root) => {
 function mount() {
   const main = document.querySelector("main");
   const L = T[lang()];
-  main.querySelectorAll(":scope > .x-sec").forEach((s) => { Stage.remove(s); s.remove(); });
-  const secs = [secIced(L), secCats(L), secHoliday(L), secDecade(L)];
-  secs.forEach((s) => s.querySelectorAll("h2, .x-cat, .x-hol__buy, .x-decade__lead").forEach((el) => el.classList.add("x-fx")));
+  main.querySelectorAll(":scope > .x-sec, :scope > .x-foot").forEach((s) => { Stage.remove(s); s.remove(); });
+  const secs = [secIced(L), secGround(), secHoliday(L), secBazaar(), secDecade(L), xFoot()];
+  secs.forEach((s) => s.querySelectorAll("h2, .x-tile, .x-hol__buy, .x-decade__lead, .x-foot__cols").forEach((el) => el.classList.add("x-fx")));
   main.append(...secs);
   secs.forEach((s) => s._3d && s._3d());
   reveal(main);
@@ -1073,7 +1211,8 @@ function syncPage() {
   main.prepend(pg);
   state.page = pg; state.pageKey = k;
   run3d(pg.firstChild);
-  pg.querySelectorAll(".x-card, .x-shelf__head h2, .x-pp__story, .x-pp__rel h2").forEach((el) => el.classList.add("x-fx"));
+  pg.querySelectorAll(".x-more__head h2, .x-pp__story").forEach((el) => el.classList.add("x-fx"));
+  scrollFx();
   reveal(pg);
   if (fresh) scrollTo({ top: 0, behavior: "auto" });
   document.title = `${pg.querySelector("h1")?.textContent || "Shop"} · Turkish Coffee Lady`;
@@ -1174,8 +1313,14 @@ new MutationObserver(queue).observe(document.documentElement, { attributes: true
 addEventListener("hashchange", () => { hideMega(0); closeBag(); queue(); });
 check();
 
+// scroll-driven showcases
+function scrollFx() { document.querySelectorAll(".x-sc").forEach((s) => s._scroll && s._scroll()); }
+let scRaf = 0;
+addEventListener("scroll", () => { if (!scRaf) scRaf = requestAnimationFrame(() => { scRaf = 0; scrollFx(); }); }, { passive: true });
+addEventListener("resize", scrollFx);
+
 // solid header over light sections and on the shop pages
-const LIGHT = ".tcl-film, .x-cats, .x-pg--light";
+const LIGHT = ".tcl-film";
 let hdrRaf = 0;
 function hdr() {
   hdrRaf = 0;
