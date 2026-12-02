@@ -322,12 +322,15 @@ function zoomTo(from, href) {
 }
 /* ------------------------------------------------------------------ 3D stage */
 const Stage = (() => {
-  let renderer, canvas, env, loader, running = false, views = [];
+  let renderer, canvas, env, loader, running = false, views = [], bufW = 0, bufH = 0;
   const clock = new THREE.Clock();
   const texCache = new Map();
   const tex = (p) => {
     if (!texCache.has(p)) {
-      const t = loader.load(U(p));
+      let done;
+      const ready = new Promise((r) => (done = r));
+      const t = loader.load(U(p), () => done(), undefined, () => done());
+      t.userData.ready = ready;
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = renderer.capabilities.getMaxAnisotropy();
       texCache.set(p, t);
@@ -335,13 +338,24 @@ const Stage = (() => {
     return texCache.get(p);
   };
   let profiles = null;
+  // resolves once every picture on a piece has arrived, so nothing is ever shown black
+  function whenReady(obj) {
+    const ps = [];
+    obj.traverse((o) => {
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach((m) => m.map && m.map.userData.ready && ps.push(m.map.userData.ready));
+    });
+    return Promise.race([Promise.all(ps), new Promise((r) => setTimeout(r, 6000))]);
+  }
 
   function init() {
     if (renderer) return;
-    canvas = h("canvas", { class: "x-stage", "aria-hidden": "true" });
-    document.body.append(canvas);
+    // one renderer draws off-screen; every view copies its picture into its own canvas,
+    // so the products travel with the page instead of chasing it
+    canvas = document.createElement("canvas");
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+    renderer.autoClear = true;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -354,16 +368,37 @@ const Stage = (() => {
       hdr.dispose();
       views.forEach((v) => (v.scene.environment = env));
     });
-    resize();
-    addEventListener("resize", resize);
     fetch(U("ext/can-profiles.json")).then((r) => r.json()).then((j) => {
       profiles = j;
       views.forEach((v) => v.pending && v.pending());
     });
     loop();
   }
-  function resize() {
-    renderer.setSize(innerWidth, innerHeight, false);
+  function ensure(w, h) {
+    if (w <= bufW && h <= bufH) return;
+    bufW = Math.max(bufW, Math.ceil(w), 64); bufH = Math.max(bufH, Math.ceil(h), 64);
+    renderer.setSize(bufW, bufH, false);
+  }
+  // a dark lacquer plinth with a gold lip: the stand the packs and cans are shown on
+  const PLINTH_KINDS = new Set(["can", "pouch", "book", "bundle", "duo"]);
+  const PLINTH_H = 0.1;
+  function makePlinth() {
+    const g = new THREE.Group();
+    const stone = new THREE.MeshPhysicalMaterial({ color: 0x1b1720, roughness: 0.3, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 1.1 });
+    const top = new THREE.MeshPhysicalMaterial({ color: 0x16131b, roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xd2ab62, metalness: 1, roughness: 0.24, emissive: 0x3a2a10, emissiveIntensity: 0.6 });
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.345, 0.07, 96), [stone, top, stone]);
+    drum.position.y = -0.035; g.add(drum);
+    const step = new THREE.Mesh(new THREE.CylinderGeometry(0.385, 0.395, 0.026, 96), stone);
+    step.position.y = -0.07 - 0.013; g.add(step);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.341, 0.0055, 10, 120), gold);
+    lip.rotation.x = Math.PI / 2; lip.position.y = -0.001; g.add(lip);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.3465, 0.3465, 0.006, 96, 1, true), gold);
+    band.position.y = -0.058; g.add(band);
+    const lip2 = new THREE.Mesh(new THREE.TorusGeometry(0.386, 0.0045, 10, 120), gold);
+    lip2.rotation.x = Math.PI / 2; lip2.position.y = -0.07; g.add(lip2);
+    const sh = shadowPlane(1.25, 0.5); sh.position.y = -PLINTH_H + 0.002; g.add(sh);
+    return g;
   }
 
   function shadowPlane(w = 1.2, o = 0.42) {
@@ -436,7 +471,7 @@ const Stage = (() => {
   const POUCH = { "bold-istanbul": 0.5714, "silky-mardin": 0.5714, "piney-aegean": 0.408, "pistachio-zeugma": 0.415 };
   const wrap = (t, rx = 1) => { t.wrapS = THREE.RepeatWrapping; t.repeat.x = rx; return t; };
   function makePouch(id) {
-    const ar = POUCH[id] || 0.57, h = 1.05, w = h * ar, d = 0.05 + 0.09 * ar;
+    const ar = POUCH[id] || 0.57, h = 1.05, w = h * ar, d = 0.075 + 0.11 * ar;
     const g = new THREE.Group();
     const sx = 48, sy = 72;
     for (const isBack of [false, true]) {
@@ -447,7 +482,9 @@ const Stage = (() => {
         const u = p.getX(i) / w + 0.5, v = p.getY(i) / h + 0.5;
         const top = v > 0.95 ? 0 : 1; // flat heat-seal at the top
         const cl = (x) => Math.min(1, Math.max(0, x));
-        const bulge = Math.pow(Math.sin(Math.PI * cl(u)), 0.42) * Math.pow(Math.sin(Math.PI * cl(v / 0.95)), 0.3) * top;
+        // a stand-up pouch: full at the gusseted base, easing to the flat seal at the top
+        const vv = cl(v / 0.95);
+        const bulge = Math.pow(Math.sin(Math.PI * cl(u)), 0.36) * (0.62 * Math.sqrt(1 - vv) + 0.42 * Math.pow(Math.sin(Math.PI * vv), 0.45)) * top / 1.0;
         p.setZ(i, d * bulge);
         p.setX(i, p.getX(i) * (1 - 0.03 * bulge));
       }
@@ -457,6 +494,19 @@ const Stage = (() => {
       if (isBack) mesh.rotation.y = Math.PI;
       mesh.position.y = h / 2;
       g.add(mesh);
+    }
+    // the gusset: an oval base that closes the bag between front and back
+    {
+      const n = 48, pts = [];
+      for (let i = 0; i <= n; i++) { const u = i / n; pts.push(new THREE.Vector2((u - 0.5) * w * (1 - 0.03 * 0.62), d * 0.62 * Math.pow(Math.sin(Math.PI * u), 0.36))); }
+      for (let i = n; i >= 0; i--) { const u = i / n; pts.push(new THREE.Vector2((u - 0.5) * w * (1 - 0.03 * 0.62), -d * 0.62 * Math.pow(Math.sin(Math.PI * u), 0.36))); }
+      const geo = new THREE.ShapeGeometry(new THREE.Shape(pts), 1);
+      const uv = geo.attributes.uv, gp = geo.attributes.position;
+      for (let i = 0; i < gp.count; i++) uv.setXY(i, gp.getX(i) / w + 0.5, 0.012);
+      const map = tex(`ext/img/3d/pouch-${id}.webp`);
+      const base = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, roughness: 0.6, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.12, side: THREE.DoubleSide }));
+      base.rotation.x = Math.PI / 2; base.position.y = 0.001;
+      g.add(base);
     }
     g.userData.size = { w, h };
     return g;
@@ -673,13 +723,21 @@ const Stage = (() => {
     const camera = new THREE.PerspectiveCamera(opt.fov || 24, 1, 0.1, 50);
     const pivot = new THREE.Group();
     scene.add(pivot);
-    const view = { el, scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10 };
+    const cv = h("canvas", { class: "x-vc", "aria-hidden": "true" });
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.prepend(cv);
+    const view = { el, cv, ctx: cv.getContext("2d"), scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10, base: 0 };
+    if (opt.plinth) { view.plinth = makePlinth(); view.plinth.visible = false; scene.add(view.plinth); }
     const ready = () => {
       const obj = build(kind, opt);
       if (opt.norm) norm(obj);
       const { w, h: hh } = obj.userData.size;
       pivot.add(obj);
-      scene.add(shadowPlane(opt.norm ? 1.1 : Math.max(w, 0.5) * 1.5));
+      pivot.visible = false;
+      whenReady(obj).then(() => { pivot.visible = true; view.intro = { t: 0 }; });
+      setPlinth(view, kind);
+      view.shadow = shadowPlane(opt.plinth ? 0.7 : opt.norm ? 1.1 : Math.max(w, 0.5) * 1.5, opt.plinth ? 0.55 : 0.42);
+      scene.add(view.shadow);
       view.box = opt.norm ? { ...BOX, fit: opt.fit || 1.2 } : { w: Math.max(w, 0.42), h: hh, fit: opt.fit || (kind === "can" ? 1.42 : 1.2) };
       view.objH = hh;
       camera.position.set(0, hh * 0.62, 3);
@@ -711,32 +769,39 @@ const Stage = (() => {
     return view;
   }
 
+  function setPlinth(view, kind) {
+    const on = !!view.plinth && PLINTH_KINDS.has(kind);
+    if (view.plinth) view.plinth.visible = on;
+    view.base = on ? PLINTH_H : 0;
+  }
   function remove(container) {
     views = views.filter((v) => {
       if (container.contains(v.el)) {
         v.scene.traverse((o) => { o.geometry && o.geometry.dispose(); });
+        v.cv.remove();
         return false;
       }
       return true;
     });
   }
 
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
   function loop() {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, clock.getDelta());
     const t = clock.elapsedTime;
     if (document.hidden || !views.length) return;
     const W = innerWidth, H = innerHeight;
-    if (canvas.clientWidth !== W) resize();
-    renderer.setScissorTest(false);
-    renderer.clear();
-    renderer.setScissorTest(true);
     const menuOpen = document.querySelector(".menu.is-open, .drawer.is-open");
     if (menuOpen) return;
-    const headerH = 78;
+    const hd = document.querySelector(".header, .site-header, header");
+    const headerH = hd ? Math.min(110, hd.getBoundingClientRect().height || 78) : 78;
+    const pr = renderer.getPixelRatio();
+    renderer.setScissorTest(true);
     for (const v of views) {
       const r = v.el.getBoundingClientRect();
-      if (r.bottom < headerH || r.top > H || r.right < 0 || r.left > W || r.width < 2 || !v.el.offsetParent) continue;
+      if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W || r.width < 2 || r.height < 2 || !v.el.offsetParent) continue;
+      const w = v.el.clientWidth || r.width, hh = v.el.clientHeight || r.height;
       // animation
       v.hover += ((v.hoverOn ? 1 : 0) - v.hover) * Math.min(1, dt * 5);
       if (!v.el.classList.contains("is-drag")) {
@@ -746,59 +811,90 @@ const Stage = (() => {
       }
       const base = v.spin ? (t + v.t0) * (0.35 + v.hover * 0.5) : Math.sin((t + v.t0) * 0.55) * 0.5 + v.hover * 0.3;
       v.pivot.rotation.y = v.yaw + base + v.drag;
-      v.pivot.position.y = Math.sin((t + v.t0) * 1.2) * 0.006;
+      v.pivot.rotation.z = 0;
+      let sc = 1, lift = Math.sin((t + v.t0) * 1.2) * 0.006;
+      if (v.intro) {
+        v.intro.t += dt;
+        const p = Math.min(1, v.intro.t / 0.7), e = 1 - Math.pow(1 - p, 3);
+        sc *= 0.9 + 0.1 * e; lift += (1 - e) * 0.05;
+        if (p >= 1) v.intro = null;
+      }
       if (v.sw) {
-        // product change: one full turn on the spot, the next product takes over when the pack is edge-on
+        // product change: the piece lifts, turns once and shrinks into the turn, the next one
+        // arrives at the narrowest moment and settles back onto the stand with a soft overshoot
         const k = v.sw;
         k.t += dt;
-        const p = Math.min(1, k.t / 1.3);
-        const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        const a = e * Math.PI * 2;
-        if (!k.done && a >= Math.PI / 2) { k.go(); k.done = true; }
-        v.pivot.rotation.y += a;
+        const p = Math.min(1, k.t / 1.5);
+        v.pivot.rotation.y += ease(p) * Math.PI * 2;
+        const dip = Math.exp(-Math.pow((p - 0.5) / 0.17, 2));
+        sc *= 1 - 0.46 * dip + 0.035 * Math.sin(Math.PI * Math.min(1, Math.max(0, (p - 0.66) / 0.34)));
+        lift += 0.08 * Math.sin(Math.PI * p);
+        v.pivot.rotation.z = 0.05 * Math.sin(2 * Math.PI * p);
+        if (!k.done && p >= 0.5) { k.go(); k.done = true; }
         if (p >= 1) v.sw = null;
       }
-      // views that sit under the fixed header frame themselves in the visible part only
-      const vt = v.opt.clipTop ? Math.max(r.top, headerH) : r.top, vh = r.bottom - vt;
+      v.pivot.scale.setScalar(sc);
+      v.pivot.position.y = lift;
+      if (v.shadow) v.shadow.scale.setScalar(0.75 + 0.25 * sc - lift * 2);
+      // views under the fixed header frame the piece below it, with a constant inset, so
+      // scrolling moves the piece with the page instead of squeezing it
+      if (v.ins === undefined && v.opt.clipTop) { if (r.top > -2) v.ins = Math.max(0, Math.min(headerH, headerH - r.top)); }
+      const ins = v.opt.clipTop ? v.ins || 0 : 0, vh = hh - ins;
       if (vh < 40) continue;
       if (v.box) {
-        const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = r.width / vh;
-        const d = Math.max((v.box.h * v.box.fit) / tn, (v.box.w * v.box.fit * 1.25) / (tn * asp));
-        // centred views aim at the piece itself, so a low, wide piece sits in the middle of its tile
-        const cy = v.opt.center && v.objH ? v.objH * 0.5 : v.box.h * 0.5;
-        v.camera.position.set(0, cy + v.box.h * 0.06, d);
+        const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = w / vh;
+        const top = v.opt.center && v.objH ? v.objH : v.box.h, bh = top + v.base;
+        const d = Math.max((bh * v.box.fit) / tn, (Math.max(v.box.w, v.base ? 0.8 : 0) * v.box.fit * 1.25) / (tn * asp));
+        const cy = (top - v.base) * 0.5;
+        v.camera.position.set(0, cy + bh * 0.06, d);
         v.camera.lookAt(0, cy, 0);
       }
-      // clip under fixed header
-      const top = Math.max(r.top, headerH);
-      const sh = r.bottom - top;
-      if (sh <= 0) continue;
-      v.camera.aspect = r.width / vh;
+      v.camera.aspect = w / vh;
       v.camera.updateProjectionMatrix();
-      renderer.setViewport(r.left, H - r.bottom, r.width, vh);
-      renderer.setScissor(r.left, H - r.bottom, r.width, sh);
+      ensure(w, vh);
+      renderer.setViewport(0, 0, w, vh);
+      renderer.setScissor(0, 0, w, vh);
       renderer.render(v.scene, v.camera);
+      const cw = Math.round(w * pr), ch = Math.round(hh * pr);
+      if (v.cv.width !== cw || v.cv.height !== ch) { v.cv.width = cw; v.cv.height = ch; }
+      const sw = Math.round(w * pr), sh = Math.round(vh * pr);
+      v.ctx.clearRect(0, 0, cw, ch);
+      v.ctx.drawImage(canvas, 0, canvas.height - sh, sw, sh, 0, Math.round(ins * pr), sw, sh);
     }
   }
   function swap(view, kind, opt) {
     const go = () => {
+      const obj = build(kind, opt);
+      if (view.opt.norm) norm(obj);
       const run = () => {
         view.pivot.clear();
-        const obj = build(kind, opt);
-        if (view.opt.norm) norm(obj);
         view.objH = obj.userData.size.h;
         view.pivot.add(obj);
+        view.pivot.visible = true;
+        setPlinth(view, kind);
         if (!view.opt.norm && view.box) { const { w, h: hh } = obj.userData.size; view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || view.box.fit }; }
       };
-      if (reduce) return run();
-      if (view.sw && !view.sw.done) view.sw.go = run;
-      else view.sw = { t: 0, done: false, go: run };
+      const tok = (view.tok = {});
+      whenReady(obj).then(() => {
+        if (view.tok !== tok) return;
+        if (reduce) return run();
+        if (view.sw && !view.sw.done) view.sw.go = run;
+        else view.sw = { t: 0, done: false, go: run };
+      });
     };
     profiles || (kind !== "can" && kind !== "bundle") ? go() : (view.pending = go);
   }
-  return { add, remove, swap };
+  // fetch the pictures of the pieces a view may switch to, so a change never waits
+  function preload(list) {
+    if (!renderer) init();
+    const run = () => list.forEach(({ kind, id }) => {
+      if (kind === "can") { if (id === "bold-istanbul") { tex("ext/img/can-bold-istanbul.webp"); tex("ext/img/can-bold-istanbul-back.webp"); } else tex(`cut/${id}.webp`); }
+      if (kind === "pouch") { tex(`ext/img/3d/pouch-${id}.webp`); tex(`ext/img/3d/pouch-${id}-back.webp`); }
+    });
+    "requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 2500 }) : setTimeout(run, 800);
+  }
+  return { add, remove, swap, preload };
 })();
-
 
 /* ------------------------------------------------------------------ home sections */
 function letters(text) {
@@ -870,7 +966,8 @@ function secIced(L) {
       p.live ? h("span", { class: "x-show__go", "aria-hidden": "true" }, arrow()) : h("span", { class: "x-badge" }, s.badge)))));
   pick(0);
   sec._3d = () => {
-    view = Stage.add(stage, "can", { id: ICED[cur].id, fit: 1.24, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
+    Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
+    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, fit: 1.24, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
   };
   return sec;
 }
@@ -1110,7 +1207,8 @@ function showcase(items, o = {}) {
   apply(0);
   sec._3d = () => {
     const it = items[cur];
-    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, clipTop: true, fit: 1.12, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+    Stage.preload(items.filter((c) => c.view).map((c) => c.view));
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, clipTop: true, plinth: true, fit: 1.12, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
   };
   return sec;
 }
@@ -1214,7 +1312,7 @@ function pageProduct(p) {
   if (p.view) {
     vis.dataset.hover = "";
     vis.classList.add("is-3d");
-    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, clipTop: true, fit: 1.16, fov: 20 });
+    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, clipTop: true, plinth: true, fit: 1.16, fov: 20 });
   } else {
     const img = h("img", { src: U(p.img), alt: nm(p), decoding: "async" });
     vis.append(h("button", { class: "x-pp__zoom", type: "button", "aria-label": nm(p), onclick: () => lightbox(p.img, nm(p)) }, img));
@@ -1332,6 +1430,198 @@ document.addEventListener("click", (e) => {
   e.preventDefault(); e.stopPropagation();
   openBag();
 }, true);
+/* ------------------------------------------------------------------ legal pages, notice */
+// The company's details in one place. Fill `entity` (registered trade name) and confirm the rest
+// before launch; every legal page reads from here.
+const LEGAL = {
+  brand: "Turkish Coffee Lady",
+  entity: "", // e.g. "… Gıda Ticaret Ltd. Şti." — registered trade name (ticaret unvanı)
+  address: "Altıntepe Mah. İstasyon Yolu Sok. No: 3/1, 34840 İstanbul, Türkiye",
+  email: "hello@turkishcoffeelady.com",
+  phone: "+1 (202) 670-4360",
+  updated: { tr: "2 Aralık 2026", en: "December 2, 2026" },
+  store: "https://turkishcoffeelady.com/policies/",
+};
+const lWho = () => LEGAL.entity || LEGAL.brand;
+const LEGAL_PAGES = ["kvkk", "gizlilik", "cerez", "kosullar", "iade"];
+const LEGAL_T = {
+  tr: { kvkk: "KVKK Aydınlatma Metni", gizlilik: "Gizlilik Politikası", cerez: "Çerez ve Depolama Politikası", kosullar: "Kullanım Koşulları", iade: "Teslimat ve İade", eyebrow: "Yasal", updated: "Son güncelleme", contact: "İletişim" },
+  en: { kvkk: "Personal Data Notice (KVKK)", gizlilik: "Privacy Policy", cerez: "Cookie & Storage Policy", kosullar: "Terms of Use", iade: "Shipping & Returns", eyebrow: "Legal", updated: "Last updated", contact: "Contact" },
+};
+const lMail = () => h("a", { href: `mailto:${LEGAL.email}` }, LEGAL.email);
+const lExt = (href, t) => h("a", { href, target: "_blank", rel: "noopener" }, t);
+const lSec = (t, ...body) => h("section", { class: "x-legal__sec" }, h("h2", {}, t), ...body);
+const lP = (...c) => h("p", {}, ...c);
+const lUl = (items) => h("ul", {}, items.map((i) => h("li", {}, ...[].concat(i))));
+
+function legalBody(id, l) {
+  const tr = l === "tr";
+  const controller = h("p", { class: "x-legal__card" },
+    h("strong", {}, lWho()), h("br"), LEGAL.address, h("br"), lMail());
+  if (id === "kvkk") return tr ? [
+    lP(`6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, veri sorumlusu sıfatıyla ${lWho()} olarak, bu internet sitesini ziyaret ettiğinizde ve bizimle iletişime geçtiğinizde kişisel verilerinizi nasıl işlediğimizi aşağıda açıklıyoruz.`),
+    lSec("1. Veri sorumlusu", controller),
+    lSec("2. İşlenen kişisel veriler",
+      lUl([
+        [h("strong", {}, "Kimlik ve iletişim: "), "ad soyad, e-posta adresi ve mesajınızın içeriği (yalnızca bize e-posta yazdığınızda)."],
+        [h("strong", {}, "Müşteri işlem: "), "sipariş, fatura ve teslimat bilgileri. Siparişler Shopify ödeme sayfasında tamamlanır; kart bilgileriniz bize ulaşmaz."],
+        [h("strong", {}, "İşlem güvenliği: "), "IP adresi, tarayıcı ve cihaz bilgisi, erişim zamanı (barındırma sağlayıcısının sunucu kayıtları)."],
+        [h("strong", {}, "Tercihler: "), "sepet içeriği ve dil seçimi. Bunlar yalnızca kendi tarayıcınızda saklanır, bize gönderilmez."],
+      ])),
+    lSec("3. İşleme amaçları",
+      lUl(["Sitenin çalışması, güvenliği ve hataların giderilmesi;", "sipariş, ödeme, teslimat ve iade süreçlerinin yürütülmesi;", "sorularınızın ve taleplerinizin yanıtlanması;", "hukuki yükümlülüklerin yerine getirilmesi ve olası uyuşmazlıklarda hakların korunması;", "açık rızanız olması hâlinde kampanya ve yeniliklerden haberdar edilmeniz."])),
+    lSec("4. Hukuki sebepler",
+      lP("Kişisel verileriniz KVKK m. 5/2 uyarınca; bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (c), veri sorumlusunun hukuki yükümlülüğü (ç), bir hakkın tesisi, kullanılması veya korunması (e) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz (f) sebeplerine dayanılarak işlenir. Ticari elektronik ileti gönderimi yalnızca açık rızanızla (m. 5/1) yapılır.")),
+    lSec("5. Aktarım",
+      lP("Verileriniz yalnızca yukarıdaki amaçlarla sınırlı olarak; çevrimiçi mağaza ve ödeme altyapısı sağlayıcısı Shopify, site barındırma sağlayıcısı, kargo şirketleri ve talep hâlinde yetkili kamu kurum ve kuruluşları ile paylaşılabilir. Shopify ve barındırma sağlayıcısının sunucuları yurt dışında (AB, Kanada, ABD) bulunduğundan, bu aktarımlar KVKK m. 9’da öngörülen şartlara uygun olarak gerçekleştirilir.")),
+    lSec("6. Toplama yöntemi",
+      lP("Veriler; internet sitesi, e-posta, Shopify ödeme sayfası ve sunucu kayıtları aracılığıyla, kısmen otomatik yollarla elektronik ortamda toplanır.")),
+    lSec("7. Haklarınız (KVKK m. 11)",
+      lUl(["Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme;", "işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme;", "yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme;", "eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini ya da yok edilmesini isteme ve bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme;", "münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme;", "kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme."])),
+    lSec("8. Başvuru",
+      lP("Taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’e uygun olarak yukarıdaki adrese yazılı olarak ya da kayıtlı e-posta adresinizden ", lMail(), " adresine iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi hâlinde Kurul’ca belirlenen tarife uygulanabilir.")),
+  ] : [
+    lP(`Under Turkey’s Personal Data Protection Law No. 6698 (“KVKK”), ${lWho()}, as data controller, explains below how personal data is processed when you visit this website or contact us.`),
+    lSec("1. Data controller", controller),
+    lSec("2. Data we process",
+      lUl([
+        [h("strong", {}, "Identity and contact: "), "name, e-mail address and the content of your message (only when you write to us)."],
+        [h("strong", {}, "Orders: "), "order, billing and delivery details. Orders are completed on Shopify’s checkout; we never receive your card details."],
+        [h("strong", {}, "Security: "), "IP address, browser and device information, time of access (the hosting provider’s server logs)."],
+        [h("strong", {}, "Preferences: "), "your bag and language choice, kept only in your own browser and never sent to us."],
+      ])),
+    lSec("3. Purposes",
+      lUl(["Running and securing the website and fixing faults;", "processing orders, payments, deliveries and returns;", "answering your questions and requests;", "meeting legal obligations and protecting our rights in disputes;", "with your explicit consent, telling you about news and offers."])),
+    lSec("4. Legal grounds",
+      lP("Data is processed under KVKK Art. 5/2: performance of a contract (c), legal obligation (ç), establishing, exercising or defending a right (e) and our legitimate interest, provided it does not harm your fundamental rights (f). Marketing messages are sent only with your explicit consent (Art. 5/1).")),
+    lSec("5. Transfers",
+      lP("Data may be shared, only for the purposes above, with Shopify (online store and checkout), the website’s hosting provider, couriers and, on request, competent authorities. Because Shopify’s and the hosting provider’s servers are abroad (EU, Canada, USA), such transfers are made under the conditions of KVKK Art. 9.")),
+    lSec("6. How data is collected",
+      lP("Through the website, e-mail, Shopify’s checkout and server logs, partly by automated means, electronically.")),
+    lSec("7. Your rights (KVKK Art. 11)",
+      lUl(["To learn whether your data is processed and to request information about it;", "to learn the purpose of processing and whether it is used accordingly;", "to know the third parties it is transferred to in Turkey or abroad;", "to request correction, deletion or destruction, and that third parties be notified of this;", "to object to a result against you arising solely from automated analysis;", "to claim compensation for damage caused by unlawful processing."])),
+    lSec("8. Requests",
+      lP("Send requests in writing to the address above, or from a registered e-mail address to ", lMail(), ". Requests are answered free of charge within 30 days at the latest.")),
+  ];
+
+  if (id === "gizlilik") return tr ? [
+    lP(`Bu politika, ${lWho()} tarafından işletilen bu internet sitesi için geçerlidir. Kişisel verilerinizi yalnızca gerektiği kadar, açıkça belirttiğimiz amaçlarla işleriz ve satmayız.`),
+    lSec("Sitede ne topluyoruz?", lP("Bu site üyelik, form ile veri gönderimi, analiz veya reklam takibi içermez. İletişim formu bilgilerinizi bir sunucuya göndermez; yalnızca kendi e-posta uygulamanızda bir taslak açar. Sepetiniz ve dil tercihiniz tarayıcınızın yerel depolamasında tutulur. Yazı tipleri ve videolar sitenin kendi sunucusundan yüklenir; ziyaretiniz üçüncü taraf yazı tipi veya video servislerine bildirilmez.")),
+    lSec("Sipariş ve ödeme", lP("“Ödemeye geç” dediğinizde Shopify’ın güvenli ödeme sayfasına yönlendirilirsiniz. Sipariş, ödeme ve teslimat bilgileriniz orada Shopify tarafından işlenir ve mağazanın gizlilik politikasına tabidir: ", lExt(LEGAL.store + "privacy-policy", "mağaza gizlilik politikası"), ".")),
+    lSec("Sunucu kayıtları", lP("Barındırma sağlayıcımız, güvenlik ve hizmetin sürekliliği için IP adresi, tarayıcı türü ve erişim zamanı gibi teknik kayıtları sınırlı bir süre tutar.")),
+    lSec("Saklama süresi", lP("Verilerinizi işleme amacının gerektirdiği süre ve yasal saklama süreleri boyunca saklar, sonrasında siler, yok eder veya anonim hâle getiririz.")),
+    lSec("Haklarınız", lP("KVKK ve uygulanabildiği ölçüde GDPR kapsamındaki haklarınız için ", h("a", { href: "#/yasal/kvkk" }, "KVKK Aydınlatma Metni"), "’ne bakın veya ", lMail(), " adresine yazın.")),
+    lSec("Değişiklikler", lP("Bu politikayı güncelleyebiliriz; geçerli sürüm her zaman bu sayfadadır.")),
+  ] : [
+    lP(`This policy covers this website, operated by ${lWho()}. We process personal data only as far as needed, for the purposes stated, and we do not sell it.`),
+    lSec("What the site collects", lP("This site has no accounts, no form that sends data to a server, and no analytics or advertising trackers. The contact form sends nothing: it only opens a draft in your own e-mail app. Your bag and language are kept in your browser’s local storage. Fonts and videos are served from the site itself, so third-party font or video services are not told about your visit.")),
+    lSec("Orders and payment", lP("When you check out you are taken to Shopify’s secure checkout. Order, payment and delivery details are processed there by Shopify under the store’s privacy policy: ", lExt(LEGAL.store + "privacy-policy", "store privacy policy"), ".")),
+    lSec("Server logs", lP("Our hosting provider keeps technical logs such as IP address, browser type and time of access for a limited period, for security and to keep the service running.")),
+    lSec("Retention", lP("We keep data only as long as its purpose and legal retention periods require, then delete, destroy or anonymise it.")),
+    lSec("Your rights", lP("For your rights under KVKK and, where it applies, the GDPR, see the ", h("a", { href: "#/yasal/kvkk" }, "Personal Data Notice"), " or write to ", lMail(), ".")),
+    lSec("Changes", lP("We may update this policy; the current version is always on this page.")),
+  ];
+
+  if (id === "cerez") {
+    const rows = tr
+      ? [["tcl-x-bag", "Yerel depolama", "Sepetinizdeki ürünler", "Siz silene kadar"], ["tcl-x-notice", "Yerel depolama", "Bu bildirimi kapattığınızın kaydı", "Siz silene kadar"], ["Dil ve oynatıcı tercihleri", "Yerel depolama", "Seçtiğiniz dil, video ayarları", "Siz silene kadar"]]
+      : [["tcl-x-bag", "Local storage", "The items in your bag", "Until you clear it"], ["tcl-x-notice", "Local storage", "That you closed this notice", "Until you clear it"], ["Language and player settings", "Local storage", "Your language and video settings", "Until you clear it"]];
+    const table = h("div", { class: "x-legal__table" }, h("table", {},
+      h("thead", {}, h("tr", {}, (tr ? ["Ad", "Tür", "Amaç", "Süre"] : ["Name", "Type", "Purpose", "Duration"]).map((t) => h("th", {}, t)))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, c)))))));
+    return tr ? [
+      lP("Bu site çerez kullanmaz. Yalnızca sitenin çalışması için zorunlu olan birkaç bilgiyi tarayıcınızın yerel depolamasında tutar; bu bilgiler bize veya üçüncü taraflara gönderilmez. Analiz, reklam veya sosyal medya takibi yoktur.", ),
+      lSec("Kullandığımız depolama", table),
+      lSec("Ödeme sayfası", lP("Ödeme adımında Shopify’ın alan adına geçersiniz; orada Shopify’ın kendi zorunlu ve analiz çerezleri geçerlidir: ", lExt("https://www.shopify.com/legal/cookies", "Shopify çerez politikası"), ".")),
+      lSec("Nasıl silerim?", lP("Tarayıcınızın ayarlarından “site verilerini temizle” seçeneğiyle bu bilgileri istediğiniz an silebilirsiniz. Silerseniz sepetiniz boşalır; site çalışmaya devam eder.")),
+    ] : [
+      lP("This site does not use cookies. It keeps only a few items your visit needs in your browser’s local storage; they are never sent to us or to third parties. There is no analytics, advertising or social-media tracking."),
+      lSec("Storage we use", table),
+      lSec("Checkout", lP("At checkout you move to Shopify’s domain, where Shopify’s own necessary and analytics cookies apply: ", lExt("https://www.shopify.com/legal/cookies", "Shopify cookie policy"), ".")),
+      lSec("How to clear it", lP("Use “clear site data” in your browser settings at any time. Your bag will empty; the site keeps working.")),
+    ];
+  }
+
+  if (id === "kosullar") return tr ? [
+    lP(`Bu siteyi kullanarak aşağıdaki koşulları kabul etmiş olursunuz. Site ${lWho()} tarafından işletilir.`),
+    lSec("Ürünler ve fiyatlar", lP("Fiyatlar ABD doları cinsindendir ve önceden haber verilmeksizin değişebilir. Görseller ürünü tanıtmak içindir; renk ve ambalajda küçük farklar olabilir. “Çok yakında” ve “ön sipariş” olarak işaretlenen ürünlerin teslim tarihleri ürün sayfasında belirtilir.")),
+    lSec("Sipariş", lP("Siparişler Shopify ödeme sayfasında tamamlanır ve mağazanın satış koşullarına tabidir: ", lExt(LEGAL.store + "terms-of-service", "mağaza hizmet koşulları"), ". Sepetinizdeki ürünler, ödeme tamamlanana kadar size ayrılmış sayılmaz.")),
+    lSec("Fikrî mülkiyet", lP("Turkish Coffee Lady ve Bold Istanbul adları, logolar, ambalaj tasarımları, Hasan Kale’ye ait eserler, fotoğraflar, videolar ve site içeriği ilgili hak sahiplerine aittir; izinsiz kopyalanamaz, çoğaltılamaz veya ticari amaçla kullanılamaz.")),
+    lSec("Sorumluluk", lP("Siteyi kesintisiz ve hatasız tutmak için özen gösteririz ancak bunu garanti edemeyiz. Dış bağlantılı sitelerin içeriğinden sorumlu değiliz. Yasaların izin verdiği ölçüde, sitenin kullanımından doğan dolaylı zararlardan sorumluluk kabul edilmez.")),
+    lSec("Uygulanacak hukuk", lP("Bu koşullar Türkiye Cumhuriyeti hukukuna tabidir. Tüketici işlemlerinde tüketici mevzuatından doğan haklarınız saklıdır.")),
+  ] : [
+    lP(`By using this site you accept the terms below. The site is operated by ${lWho()}.`),
+    lSec("Products and prices", lP("Prices are in US dollars and may change without notice. Images present the product; colour and packaging may differ slightly. Items marked “coming soon” or “pre-order” show their delivery dates on the product page.")),
+    lSec("Orders", lP("Orders are completed on Shopify’s checkout and are subject to the store’s terms of sale: ", lExt(LEGAL.store + "terms-of-service", "store terms of service"), ". Items in your bag are not reserved until payment is complete.")),
+    lSec("Intellectual property", lP("The Turkish Coffee Lady and Bold Istanbul names, logos, packaging designs, Hasan Kale’s works, photographs, videos and site content belong to their respective owners and may not be copied, reproduced or used commercially without permission.")),
+    lSec("Liability", lP("We take care to keep the site available and accurate but cannot guarantee it. We are not responsible for the content of linked sites. To the extent the law allows, we are not liable for indirect loss arising from use of the site.")),
+    lSec("Governing law", lP("These terms are governed by the laws of the Republic of Türkiye. Your statutory consumer rights are not affected.")),
+  ];
+
+  if (id === "iade") return tr ? [
+    lP("Siparişleriniz mağazanın teslimat ve iade politikalarına tabidir. Özet aşağıdadır; bağlayıcı metinler bağlantılardadır."),
+    lSec("İade", lUl(["Çoğu ürün, satın alma tarihinden itibaren 14 gün içinde iade veya değişim için gönderilebilir.", "Ürün kullanılmamış, orijinal durumunda ve tüm ambalajıyla olmalıdır.", "Son satış ürünleri, hediye kartları ve bozulabilir ürünler iade edilemez.", "Onaylanan iadeler, ürün tarafımıza ulaştıktan sonra 7–10 iş günü içinde ödeme yönteminize yapılır."]),
+      lP(lExt(LEGAL.store + "refund-policy", "İade politikasının tamamı"))),
+    lSec("Teslimat", lP("Kargo süreleri, bölgeler ve ücretler için: ", lExt(LEGAL.store + "shipping-policy", "teslimat politikası"), ". Ön siparişteki Yılbaşı Paketi’nin teslimatı 23 Aralık 2026’dan sonra başlar.")),
+    lSec("Yardım", lP("Siparişinizle ilgili her soru için sipariş numaranızla birlikte ", lMail(), " adresine yazın.")),
+  ] : [
+    lP("Orders are subject to the store’s shipping and refund policies. A summary is below; the binding texts are linked."),
+    lSec("Returns", lUl(["Most items can be returned for a refund or exchange within 14 days of the purchase date.", "Items must be unused, in their original condition, with all packaging.", "Final-sale items, gift cards and perishable products cannot be returned.", "Approved refunds go back to your payment method within 7–10 business days after we receive the item."]),
+      lP(lExt(LEGAL.store + "refund-policy", "Full refund policy"))),
+    lSec("Shipping", lP("For delivery times, regions and costs see the ", lExt(LEGAL.store + "shipping-policy", "shipping policy"), ". The Holiday Bundle on pre-order ships after December 23, 2026.")),
+    lSec("Help", lP("For any question about an order, write to ", lMail(), " with your order number.")),
+  ];
+  return [];
+}
+
+function pageLegal(id) {
+  const l = lang(), t = LEGAL_T[l];
+  return h("div", { class: "x-pg x-legal" },
+    h("div", { class: "x-legal__wrap" },
+      h("nav", { class: "x-legal__nav", "aria-label": t.eyebrow }, LEGAL_PAGES.map((k) => h("a", { href: `#/yasal/${k}`, "aria-current": k === id ? "page" : null }, t[k]))),
+      h("article", { class: "x-legal__doc" },
+        h("p", { class: "x-legal__eyebrow" }, t.eyebrow),
+        h("h1", {}, t[id]),
+        h("p", { class: "x-legal__date" }, `${t.updated}: ${LEGAL.updated[l]}`),
+        ...legalBody(id, l))));
+}
+
+// the legal links, used in the footers
+function legalLinks() {
+  const t = LEGAL_T[lang()];
+  return h("nav", { class: "x-legal-links", "aria-label": t.eyebrow }, LEGAL_PAGES.map((k) => h("a", { href: `#/yasal/${k}` }, t[k])));
+}
+
+// a quiet, one-time notice: the site sets no cookies; it says so and links the policy
+function notice() {
+  try { if (localStorage.getItem("tcl-x-notice")) return; } catch { return; }
+  const old = document.querySelector(".x-notice");
+  if (old && old.dataset.lang === lang()) return;
+  const tr = lang() === "tr";
+  const el = h("div", { class: "x-notice" + (old ? " is-in" : ""), "data-lang": lang(), role: "region", "aria-label": tr ? "Çerez bildirimi" : "Cookie notice" },
+    h("p", {}, tr ? "Bu site çerez kullanmaz. Sepetiniz ve dil tercihiniz yalnızca tarayıcınızda saklanır. " : "This site uses no cookies. Your bag and language are kept only in your browser. ",
+      h("a", { href: "#/yasal/cerez" }, tr ? "Ayrıntılar" : "Details")),
+    h("button", { type: "button", class: "x-btn x-btn--light", onclick: () => { try { localStorage.setItem("tcl-x-notice", "1"); } catch {} el.classList.add("is-out"); setTimeout(() => el.remove(), 400); } }, tr ? "Tamam" : "OK"));
+  if (old) { old.replaceWith(el); return; }
+  document.body.append(el);
+  setTimeout(() => el.classList.add("is-in"), 1800);
+}
+
+// the contact form only opens an e-mail draft; say so beside it, with the notice link
+function formNote() {
+  document.querySelectorAll("form.tcl-form").forEach((f) => {
+    const l = lang();
+    const prev = f.querySelector(".x-formnote");
+    if (prev && prev.dataset.lang === l) return;
+    prev && prev.remove();
+    const btn = f.querySelector("button[type=submit]");
+    const n = h("p", { class: "x-formnote", "data-lang": l },
+      l === "tr" ? "Bilgileriniz bir sunucuya gönderilmez; e-posta uygulamanızda bir taslak açılır. Kişisel verileriniz " : "Nothing is sent to a server: a draft opens in your e-mail app. Your personal data is handled as described in the ",
+      h("a", { href: "#/yasal/kvkk" }, l === "tr" ? "KVKK Aydınlatma Metni" : "Personal Data Notice"),
+      l === "tr" ? " kapsamında işlenir." : ".");
+    btn ? btn.before(n) : f.append(n);
+  });
+}
 
 /* ------------------------------------------------------------------ mount */
 const state = { lang: null, mounted: null, page: null, pageKey: null };
@@ -1360,6 +1650,8 @@ function mount() {
 
 /* ------------------------------------------------------------------ router: our pages live inside the site */
 function routeKey(hash = location.hash) {
+  const lg = hash.match(/^#\/yasal\/([a-z]+)\/?$/);
+  if (lg) return `legal:${LEGAL_PAGES.includes(lg[1]) ? lg[1] : "kvkk"}`;
   const m = hash.match(/^#\/(magaza(?:\/(buzlu|turk-kahvesi|kitap))?|carsi|hasan-kale|yilbasi|kitap|p\/([\w-]+))\/?$/);
   if (!m) return null;
   if (m[3]) return BY[m[3]] ? `p:${m[3]}` : "group:all";
@@ -1371,6 +1663,7 @@ function routeKey(hash = location.hash) {
 }
 function renderPage(key) {
   if (key.startsWith("p:")) return pageProduct(BY[key.slice(2)]);
+  if (key.startsWith("legal:")) return pageLegal(key.slice(6));
   if (key === "holiday") return pageHoliday();
   return pageGroup(key.slice(6));
 }
@@ -1475,6 +1768,17 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#menu a.x-nav") && document.querySelector(".menu.is-open")) document.querySelector(".menu-btn, .header__menu, [aria-controls='menu']")?.click();
 });
 
+// the legal links under the site's own footer line
+function footLegal() {
+  const fb = document.querySelector(".tcl-footer__bottom");
+  if (!fb) return;
+  const cur = fb.querySelector(".x-legal-links");
+  if (cur && cur.dataset.lang === lang()) return;
+  cur && cur.remove();
+  const n = legalLinks(); n.dataset.lang = lang();
+  fb.append(n);
+}
+
 /* Bold Istanbul is sold two ways: the single can, and with the founder's book in the Holiday Bundle */
 function buyWays() {
   const l = lang(), can = BY["bold-istanbul-can"], bun = BY["brew-your-dream"], tr = l === "tr";
@@ -1515,7 +1819,7 @@ function urunVis() {
   hero.prepend(uv);
   // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
   (hero.querySelector(".pp-grid") || hero).prepend(stage);
-  Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, fit: 1.2, fov: 20 });
+  Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, fit: 1.3, fov: 20 });
 }
 
 /* the opening's last frame: a Buy button beside "Explore in 3D", with both ways to buy */
@@ -1556,6 +1860,9 @@ function check() {
   navLinks();
   urunBuy();
   openBuy();
+  formNote();
+  footLegal();
+  notice();
   setTimeout(hdr, 60);
 }
 const queue = () => { if (!raf) raf = requestAnimationFrame(check); };
