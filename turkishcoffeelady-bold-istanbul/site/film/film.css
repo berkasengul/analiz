@@ -2028,3 +2028,22 @@ a.tcl-btn {
   top: 29.5%;
   width: 5.6%;
 }
+
+/* Opening films share one edge-to-edge 16:9 frame, with no padding or size changes. */
+.tcl-open__world,
+.tcl-open__world.is-narrow {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.tcl-open__inspect,
+.tcl-open__world .tcl-open__inspect {
+  left: 51%;
+  top: 49.4%;
+  width: 11.7%;
+  height: 50.6%;
+}
+.tcl-open__new {
+  left: 47.2%;
+  top: 45.7%;
+  width: 6.8%;
+}

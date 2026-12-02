@@ -1,0 +1,59 @@
+/* Shared visual language: ivory, muted brass and ink. */
+:root { --site-ink:#080c15; --site-paper:#f2efe9; --site-gold:#e8c79a; --site-muted:#b8b6b2; --site-line:rgba(232,199,154,.23); }
+.pp,.tcl-main,.tcl-footer { background:var(--site-ink)!important; color:var(--site-paper); }
+.pp { --pp-ivory:var(--site-paper);--pp-muted:var(--site-muted);--pp-line:var(--site-line); }
+.pp-hero { position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#20212b80,transparent 55%),var(--site-ink);padding-top:110px;padding-bottom:42px; }
+.pp-hero:before,.pp-viewer.is-expanded:before { content:'';position:absolute;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 73% 35%,#bd915922,transparent 40%),radial-gradient(ellipse at 35% 75%,#1f325b28,transparent 45%);animation:studio-breathe 20s ease-in-out infinite alternate; }
+@keyframes studio-breathe { to { transform:translate3d(-3%,2%,0) scale(1.07);opacity:.65; } }
+.pp-container { width:min(1600px,89%); }
+.pp-breadcrumb { margin-bottom:12px; }
+.pp-grid { grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px; }
+.pp-copy { padding-block:30px; }
+.pp h1 { font-size:clamp(64px,6.2vw,112px);font-weight:500;letter-spacing:.015em;text-transform:uppercase;line-height:.96; }
+.pp-eyebrow { color:var(--site-gold);letter-spacing:.2em; }
+.pp-tagline { font-size:clamp(25px,2vw,34px);color:var(--site-gold); }
+.pp-intro { max-width:440px;font-size:16px; }
+.pp-facts { margin-top:24px;padding:18px 0; }
+.pp-facts dd { margin-left:0;font-size:23px; }
+.pp-canvas-wrap { height:clamp(440px,64vh,720px); }
+.pp-viewer-top { padding-inline:0; }
+.pp-controls { background:#090d18dc;border-color:var(--site-line);border-radius:40px;padding:7px;gap:7px;box-shadow:0 12px 32px #0004; }
+.pp-views button { border-radius:30px;min-height:42px;padding:10px 19px;letter-spacing:.08em;text-transform:uppercase; }
+.pp-views button[aria-pressed=true] { background:var(--site-gold);color:#161510; }
+.pp-icon { border-radius:50%;border-color:var(--site-line);min-height:38px; }
+.pp-viewer-hint { color:#b8b6b2; }
+.pp-viewer.is-expanded { background:radial-gradient(ellipse at 60% 35%,#25232c,transparent 60%),var(--site-ink); }
+.pp-viewer.is-expanded .pp-canvas-wrap { height:auto; }
+.pp-hero:has(.is-expanded) { z-index:10001;overflow:visible; }
+.pp-canvas-wrap { mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 85%,transparent); }
+.tcl-main>.tcl,.tcl-main>div>.tcl { padding-inline:5.5vw; }
+.tcl-player { scroll-margin-top:95px; }
+html:has(.pp-viewer.is-expanded) .header { visibility:hidden; }
+.pp-button,.tcl-btn { border-radius:0;min-height:52px;padding:15px 25px;font-family:'Jost',Arial,sans-serif;font-size:12px;letter-spacing:.13em;font-weight:500;text-transform:uppercase;border-color:var(--site-line);box-shadow:none;transition:background .2s,color .2s,border-color .2s; }
+.pp-button-primary,.tcl-btn--gold { background:var(--site-gold);color:#15140f;border-color:var(--site-gold); }
+.pp-button-primary:hover,.tcl-btn--gold:hover { background:#f2d8b3;color:#15140f;transform:none;box-shadow:none; }
+.pp-button-secondary { background:transparent; }
+.pp-button-secondary:hover { transform:none;background:#e8c79a12; }
+.pp-details { padding-block:65px 85px; }
+.pp-macro { background:radial-gradient(ellipse at 60% 50%,#30323b,#111622); }
+.pp-macro img { width:70%;top:50%;left:15%;transform:translateY(-45%) rotate(-12deg); }
+.pp-macro-1 img { top:50%;transform:translateY(-65%) rotate(8deg); }
+.pp-macro-2 img { width:auto;height:94%;top:3%;left:50%;transform:translateX(-50%); }
+.tcl-main .tcl-journey,.tcl-main .tcl-film,.tcl-contact { background:radial-gradient(ellipse at 85% 8%,#b18c5714,transparent 50%),var(--site-ink); }
+.tcl-main .tcl-journey,.tcl-main .tcl-film,.tcl-contact { padding-top:140px; }
+.tcl-faq,.tcl-home { background:var(--site-ink); }
+.tcl-page-title,.tcl-film__title,.tcl-journey__title { font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.015em;line-height:1.02;font-size:clamp(48px,6.2vw,104px);text-wrap:balance; }
+.tcl-page-lead { color:var(--site-muted);line-height:1.5; }
+.tcl-contact__grid { max-width:1440px; }
+.tcl-form { background:#11162290;border-color:var(--site-line);padding:32px; }
+.tcl-form input,.tcl-form textarea { font-size:16px;line-height:1.6;padding:12px 0; }
+.tcl-form .tcl-btn { width:100%; }
+.tcl-info dd { margin:0;overflow-wrap:anywhere; }
+.tcl-footer { border-top:1px solid var(--site-line); }
+.tcl-footer__bottom { line-height:1.6; }
+.pp a:focus-visible,.pp button:focus-visible,.tcl a:focus-visible,.tcl button:focus-visible,.tcl input:focus-visible,.tcl textarea:focus-visible { outline:2px solid var(--site-gold);outline-offset:5px; }
+html[data-tcl-page=incele] .header__nav>a[href='#/urun'] { color:var(--site-gold); }
+@media (max-width:1100px) { .pp h1 { font-size:clamp(57px,6.5vw,80px); }.pp-grid { gap:16px; }.pp-controls { gap:4px; }.pp-views button { padding:9px 12px; }.pp-actions { gap:10px; }.pp-button { padding:14px 17px;letter-spacing:.06em; } }
+@media (max-width:760px) { .pp-hero { padding-top:95px; }.pp-grid { display:flex;flex-direction:column;gap:12px; }.pp-copy { width:100%;padding-block:10px; }.pp h1 { font-size:clamp(48px,10vw,76px);margin:16px 0; }.pp h1 br { display:none; }.pp h1 br:after { content:' '; }.pp-tagline { font-size:25px; }.pp-intro { margin-top:12px; }.pp-facts { margin-top:18px; }.pp-viewer { width:100%; }.pp-canvas-wrap { height:490px; }.pp-actions { margin-top:18px; }.pp-viewer-top { margin-top:20px; }.pp-controls { gap:4px; }.pp-views button { min-width:40px;padding:9px; }.pp-details { padding-block:40px 55px; }.tcl-main .tcl-journey,.tcl-main .tcl-film,.tcl-contact { padding-top:110px; }.tcl-form { padding:23px; }.tcl-info>div { grid-template-columns:90px minmax(0,1fr);gap:12px; } }
+@media (max-width:380px) { .pp-icon { width:30px;min-width:30px;min-height:34px; }.pp-controls { gap:3px; }.pp-views button { min-width:34px;padding:8px; }.pp-tabs { gap:17px; } }
+@media (prefers-reduced-motion:reduce) { .pp-hero:before,.pp-viewer:before { animation:none!important; } }
