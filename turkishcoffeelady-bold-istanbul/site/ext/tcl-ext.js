@@ -320,6 +320,42 @@ function zoomTo(from, href) {
   location.hash = href;
   toTop();
 }
+
+/* product change effects, after the reference: light rays sweep behind the turning piece,
+   a soft flash covers the hand-over, and coffee beans scatter out and fade */
+function swapFx(stage) {
+  if (stage._fx) return;
+  stage._fx = true;
+  const rays = h("div", { class: "x-fx-rays", "aria-hidden": "true" });
+  const flare = h("div", { class: "x-fx-flare", "aria-hidden": "true" });
+  stage.append(rays, flare);
+  stage.addEventListener("x-swap", (e) => {
+    if (reduce) return;
+    if (e.detail.phase === "start") {
+      const d = e.detail.dur * 1000;
+      rays.animate([{ opacity: 0, transform: "scale(.75) rotate(0deg)" }, { opacity: 1, offset: 0.6, transform: "scale(1.04) rotate(32deg)" }, { opacity: 0, transform: "scale(1.12) rotate(52deg)" }], { duration: d + 600, easing: "cubic-bezier(.3,.6,.3,1)" });
+      beans(stage, d);
+    } else {
+      flare.animate([{ opacity: 0 }, { opacity: 0.9, offset: 0.3 }, { opacity: 0 }], { duration: 560, easing: "ease-out" });
+    }
+  });
+}
+function beans(stage, d) {
+  const r = stage.getBoundingClientRect(), m = Math.min(r.width, r.height), n = r.width < 500 ? 9 : 14;
+  for (let i = 0; i < n; i++) {
+    const b = h("i", { class: "x-bean", "aria-hidden": "true" });
+    stage.append(b);
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.45, dist = (0.3 + Math.random() * 0.22) * m;
+    const x = Math.cos(a) * dist, y = Math.sin(a) * dist * 0.78, rot = (Math.random() - 0.5) * 540, s = 0.55 + Math.random() * 0.65;
+    const an = b.animate([
+      { transform: `translate(-50%,-50%) rotate(0deg) scale(${s * 0.2})`, opacity: 0 },
+      { opacity: 1, offset: 0.18 },
+      { opacity: 0.9, offset: 0.65 },
+      { transform: `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) rotate(${rot.toFixed(0)}deg) scale(${s.toFixed(2)})`, opacity: 0 },
+    ], { duration: d * 0.9 + Math.random() * 700, delay: d * 0.35 + Math.random() * 180, easing: "cubic-bezier(.12,.75,.3,1)", fill: "both" });
+    an.onfinish = () => b.remove();
+  }
+}
 /* ------------------------------------------------------------------ 3D stage */
 const Stage = (() => {
   let renderer, canvas, env, loader, running = false, views = [], bufW = 0, bufH = 0;
@@ -329,7 +365,7 @@ const Stage = (() => {
     if (!texCache.has(p)) {
       let done;
       const ready = new Promise((r) => (done = r));
-      const t = loader.load(U(p), () => done(), undefined, () => done());
+      const t = loader.load(U(p) + "?v=8", () => done(), undefined, () => done());
       t.userData.ready = ready;
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -380,27 +416,36 @@ const Stage = (() => {
     renderer.setSize(bufW, bufH, false);
   }
   // a dark lacquer plinth with a gold lip: the stand the packs and cans are shown on
-  const PLINTH_KINDS = new Set(["can", "pouch", "book", "bundle", "duo"]);
-  const PLINTH_H = 0.1;
+  const PLINTH_KINDS = new Set(["can"]);
+  const PLINTH_H = 0.09;
+  let stoneTex = null;
+  function travertine() {
+    if (stoneTex) return stoneTex;
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 256;
+    const g = c.getContext("2d");
+    g.fillStyle = "#ece2d0"; g.fillRect(0, 0, 1024, 256);
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${150 + rnd() * 60},${120 + rnd() * 50},${90 + rnd() * 40},${0.05 + rnd() * 0.08})`; g.fillRect(rnd() * 1024, rnd() * 256, 2 + rnd() * 30, 1 + rnd() * 2); }
+    for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(170,140,100,${0.12 + rnd() * 0.12})`; g.lineWidth = 0.6 + rnd() * 1.4; g.beginPath(); let y = rnd() * 256; g.moveTo(0, y); for (let x = 0; x <= 1024; x += 32) { y += (rnd() - 0.5) * 10; g.lineTo(x, y); } g.stroke(); }
+    stoneTex = new THREE.CanvasTexture(c); stoneTex.colorSpace = THREE.SRGBColorSpace; stoneTex.wrapS = THREE.RepeatWrapping;
+    return stoneTex;
+  }
   function makePlinth() {
-    const g = new THREE.Group();
-    const stone = new THREE.MeshPhysicalMaterial({ color: 0x1b1720, roughness: 0.3, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 1.1 });
-    const top = new THREE.MeshPhysicalMaterial({ color: 0x16131b, roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xd2ab62, metalness: 1, roughness: 0.24, emissive: 0x3a2a10, emissiveIntensity: 0.6 });
-    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.345, 0.07, 96), [stone, top, stone]);
-    drum.position.y = -0.035; g.add(drum);
-    const step = new THREE.Mesh(new THREE.CylinderGeometry(0.385, 0.395, 0.026, 96), stone);
-    step.position.y = -0.07 - 0.013; g.add(step);
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.341, 0.0055, 10, 120), gold);
-    lip.rotation.x = Math.PI / 2; lip.position.y = -0.001; g.add(lip);
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.3465, 0.3465, 0.006, 96, 1, true), gold);
-    band.position.y = -0.058; g.add(band);
-    const lip2 = new THREE.Mesh(new THREE.TorusGeometry(0.386, 0.0045, 10, 120), gold);
-    lip2.rotation.x = Math.PI / 2; lip2.position.y = -0.07; g.add(lip2);
-    const sh = shadowPlane(1.25, 0.5); sh.position.y = -PLINTH_H + 0.002; g.add(sh);
+    const g = new THREE.Group(), t = travertine();
+    const stone = new THREE.MeshPhysicalMaterial({ map: t, color: 0xffffff, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, envMapIntensity: 0.8 });
+    const top = new THREE.MeshPhysicalMaterial({ map: t, color: 0xfff8ee, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.12 });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc8a062, metalness: 1, roughness: 0.28, emissive: 0x3a2a12, emissiveIntensity: 0.5 });
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 120), [stone, top, stone]);
+    drum.position.y = -0.03; g.add(drum);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.0045, 10, 140), brass);
+    lip.rotation.x = Math.PI / 2; g.add(lip);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.334, 0.334, 0.008, 120), brass);
+    band.position.y = -0.064; g.add(band);
+    const step = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.34, 0.022, 120), stone);
+    step.position.y = -0.079; g.add(step);
+    const sh = shadowPlane(1.0, 0.42); sh.position.y = -PLINTH_H + 0.002; g.add(sh);
     return g;
   }
-
   function shadowPlane(w = 1.2, o = 0.42) {
     const c = document.createElement("canvas");
     c.width = c.height = 128;
@@ -416,11 +461,10 @@ const Stage = (() => {
     m.position.y = 0.002;
     return m;
   }
-
   function makeCan(id) {
     const g = new THREE.Group();
-    const bold = id === "bold-istanbul";
-    const front = profiles[id], back = bold ? profiles["bold-istanbul-arka"] : front;
+    // every flavour shares the Bold Istanbul can: same slim profile, same print layout
+    const front = profiles["bold-istanbul"], back = profiles["bold-istanbul-arka"];
     const H = 1, k = H / (front.rows[front.rows.length - 1][0] - front.rows[0][0]);
     const y0 = front.rows[0][0];
     const seg = 64;
@@ -450,7 +494,7 @@ const Stage = (() => {
       geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
       geo.setIndex(idx);
       geo.computeVertexNormals();
-      const map = tex(bold ? (isBack ? "ext/img/can-bold-istanbul-back.webp" : "ext/img/can-bold-istanbul.webp") : `cut/${id}.webp`);
+      const map = tex(`ext/img/can-${id}${isBack ? "-back" : ""}.webp`);
       const m = new THREE.MeshStandardMaterial({ map, roughness: 0.32, metalness: 0.25, envMapIntensity: 0.9, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.22 });
       g.add(new THREE.Mesh(geo, m));
     }
@@ -711,6 +755,8 @@ const Stage = (() => {
   }
   function add(el, kind, opt = {}) {
     init();
+    const prev = views.find((v) => v.el === el);
+    if (prev) return prev;
     const scene = new THREE.Scene();
     if (env) scene.environment = env;
     scene.add(new THREE.HemisphereLight(0xfff6e8, 0xb8a58a, 1.1));
@@ -820,17 +866,16 @@ const Stage = (() => {
         if (p >= 1) v.intro = null;
       }
       if (v.sw) {
-        // product change: the piece lifts, turns once and shrinks into the turn, the next one
-        // arrives at the narrowest moment and settles back onto the stand with a soft overshoot
-        const k = v.sw;
+        // product change: one clean turn at full size; the next piece takes over when the
+        // old one is edge-on on its way round, a soft flash covers the change
+        const k = v.sw, D = 1.25;
+        if (k.t === 0) v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "start", dur: D } }));
         k.t += dt;
-        const p = Math.min(1, k.t / 1.5);
-        v.pivot.rotation.y += ease(p) * Math.PI * 2;
-        const dip = Math.exp(-Math.pow((p - 0.5) / 0.17, 2));
-        sc *= 1 - 0.46 * dip + 0.035 * Math.sin(Math.PI * Math.min(1, Math.max(0, (p - 0.66) / 0.34)));
-        lift += 0.08 * Math.sin(Math.PI * p);
-        v.pivot.rotation.z = 0.05 * Math.sin(2 * Math.PI * p);
-        if (!k.done && p >= 0.5) { k.go(); k.done = true; }
+        const p = Math.min(1, k.t / D), e = ease(p);
+        v.pivot.rotation.y += e * Math.PI * 2;
+        sc *= 1 - 0.07 * Math.exp(-Math.pow((e - 0.75) / 0.12, 2));
+        lift += 0.035 * Math.sin(Math.PI * p);
+        if (!k.done && e >= 0.75) { k.go(); k.done = true; v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "mid" } })); }
         if (p >= 1) v.sw = null;
       }
       v.pivot.scale.setScalar(sc);
@@ -851,13 +896,15 @@ const Stage = (() => {
       }
       v.camera.aspect = w / vh;
       v.camera.updateProjectionMatrix();
-      ensure(w, vh);
+      ensure(w + 4, vh + 4);
+      renderer.setScissor(0, 0, w + 4, vh + 4);
+      renderer.clear();
       renderer.setViewport(0, 0, w, vh);
       renderer.setScissor(0, 0, w, vh);
       renderer.render(v.scene, v.camera);
       const cw = Math.round(w * pr), ch = Math.round(hh * pr);
       if (v.cv.width !== cw || v.cv.height !== ch) { v.cv.width = cw; v.cv.height = ch; }
-      const sw = Math.round(w * pr), sh = Math.round(vh * pr);
+      const sw = Math.min(cw, Math.floor(w * pr)), sh = Math.min(ch, Math.floor(vh * pr));
       v.ctx.clearRect(0, 0, cw, ch);
       v.ctx.drawImage(canvas, 0, canvas.height - sh, sw, sh, 0, Math.round(ins * pr), sw, sh);
     }
@@ -888,7 +935,7 @@ const Stage = (() => {
   function preload(list) {
     if (!renderer) init();
     const run = () => list.forEach(({ kind, id }) => {
-      if (kind === "can") { if (id === "bold-istanbul") { tex("ext/img/can-bold-istanbul.webp"); tex("ext/img/can-bold-istanbul-back.webp"); } else tex(`cut/${id}.webp`); }
+      if (kind === "can") { tex(`ext/img/can-${id}.webp`); tex(`ext/img/can-${id}-back.webp`); }
       if (kind === "pouch") { tex(`ext/img/3d/pouch-${id}.webp`); tex(`ext/img/3d/pouch-${id}-back.webp`); }
     });
     "requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 2500 }) : setTimeout(run, 800);
@@ -967,6 +1014,7 @@ function secIced(L) {
   pick(0);
   sec._3d = () => {
     Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
+    swapFx(stage);
     view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, fit: 1.24, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
   };
   return sec;
@@ -1208,7 +1256,8 @@ function showcase(items, o = {}) {
   sec._3d = () => {
     const it = items[cur];
     Stage.preload(items.filter((c) => c.view).map((c) => c.view));
-    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, clipTop: true, plinth: true, fit: 1.12, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+    swapFx(stage);
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, center: true, clipTop: true, plinth: true, fit: 1.12, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
   };
   return sec;
 }
@@ -1312,7 +1361,7 @@ function pageProduct(p) {
   if (p.view) {
     vis.dataset.hover = "";
     vis.classList.add("is-3d");
-    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, clipTop: true, plinth: true, fit: 1.16, fov: 20 });
+    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, center: true, clipTop: true, plinth: true, fit: 1.16, fov: 20 });
   } else {
     const img = h("img", { src: U(p.img), alt: nm(p), decoding: "async" });
     vis.append(h("button", { class: "x-pp__zoom", type: "button", "aria-label": nm(p), onclick: () => lightbox(p.img, nm(p)) }, img));
@@ -1507,6 +1556,7 @@ function legalBody(id, l) {
   if (id === "gizlilik") return tr ? [
     lP(`Bu politika, ${lWho()} tarafından işletilen bu internet sitesi için geçerlidir. Kişisel verilerinizi yalnızca gerektiği kadar, açıkça belirttiğimiz amaçlarla işleriz ve satmayız.`),
     lSec("Sitede ne topluyoruz?", lP("Bu site üyelik, form ile veri gönderimi, analiz veya reklam takibi içermez. İletişim formu bilgilerinizi bir sunucuya göndermez; yalnızca kendi e-posta uygulamanızda bir taslak açar. Sepetiniz ve dil tercihiniz tarayıcınızın yerel depolamasında tutulur. Yazı tipleri ve videolar sitenin kendi sunucusundan yüklenir; ziyaretiniz üçüncü taraf yazı tipi veya video servislerine bildirilmez.")),
+    lSec("Harita", lP("İletişim sayfasındaki Google Haritalar, siz “Haritayı göster” düğmesine basana kadar yüklenmez. Bastığınızda harita Google’ın sunucularından yüklenir ve Google, IP adresiniz gibi teknik bilgileri kendi gizlilik politikasına göre işler: ", lExt("https://policies.google.com/privacy", "Google Gizlilik Politikası"), ".")),
     lSec("Sipariş ve ödeme", lP("“Ödemeye geç” dediğinizde Shopify’ın güvenli ödeme sayfasına yönlendirilirsiniz. Sipariş, ödeme ve teslimat bilgileriniz orada Shopify tarafından işlenir ve mağazanın gizlilik politikasına tabidir: ", lExt(LEGAL.store + "privacy-policy", "mağaza gizlilik politikası"), ".")),
     lSec("Sunucu kayıtları", lP("Barındırma sağlayıcımız, güvenlik ve hizmetin sürekliliği için IP adresi, tarayıcı türü ve erişim zamanı gibi teknik kayıtları sınırlı bir süre tutar.")),
     lSec("Saklama süresi", lP("Verilerinizi işleme amacının gerektirdiği süre ve yasal saklama süreleri boyunca saklar, sonrasında siler, yok eder veya anonim hâle getiririz.")),
@@ -1515,6 +1565,7 @@ function legalBody(id, l) {
   ] : [
     lP(`This policy covers this website, operated by ${lWho()}. We process personal data only as far as needed, for the purposes stated, and we do not sell it.`),
     lSec("What the site collects", lP("This site has no accounts, no form that sends data to a server, and no analytics or advertising trackers. The contact form sends nothing: it only opens a draft in your own e-mail app. Your bag and language are kept in your browser’s local storage. Fonts and videos are served from the site itself, so third-party font or video services are not told about your visit.")),
+    lSec("Map", lP("The Google map on the contact page does not load until you press “Show map”. When you do, it loads from Google’s servers and Google processes technical data such as your IP address under its own privacy policy: ", lExt("https://policies.google.com/privacy", "Google Privacy Policy"), ".")),
     lSec("Orders and payment", lP("When you check out you are taken to Shopify’s secure checkout. Order, payment and delivery details are processed there by Shopify under the store’s privacy policy: ", lExt(LEGAL.store + "privacy-policy", "store privacy policy"), ".")),
     lSec("Server logs", lP("Our hosting provider keeps technical logs such as IP address, browser type and time of access for a limited period, for security and to keep the service running.")),
     lSec("Retention", lP("We keep data only as long as its purpose and legal retention periods require, then delete, destroy or anonymise it.")),
@@ -1530,14 +1581,16 @@ function legalBody(id, l) {
       h("thead", {}, h("tr", {}, (tr ? ["Ad", "Tür", "Amaç", "Süre"] : ["Name", "Type", "Purpose", "Duration"]).map((t) => h("th", {}, t)))),
       h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, c)))))));
     return tr ? [
-      lP("Bu site çerez kullanmaz. Yalnızca sitenin çalışması için zorunlu olan birkaç bilgiyi tarayıcınızın yerel depolamasında tutar; bu bilgiler bize veya üçüncü taraflara gönderilmez. Analiz, reklam veya sosyal medya takibi yoktur.", ),
+      lP("Bu site çerez kullanmaz. Yalnızca sitenin çalışması için zorunlu olan birkaç bilgiyi tarayıcınızın yerel depolamasında tutar; bu bilgiler bize veya üçüncü taraflara gönderilmez. Analiz, reklam veya sosyal medya takibi yoktur."),
       lSec("Kullandığımız depolama", table),
       lSec("Ödeme sayfası", lP("Ödeme adımında Shopify’ın alan adına geçersiniz; orada Shopify’ın kendi zorunlu ve analiz çerezleri geçerlidir: ", lExt("https://www.shopify.com/legal/cookies", "Shopify çerez politikası"), ".")),
+      lSec("Harita", lP("İletişim sayfasındaki Google Haritalar yalnızca siz “Haritayı göster” dediğinizde yüklenir; o andan itibaren Google’ın kendi çerezleri ve politikası geçerlidir: ", lExt("https://policies.google.com/technologies/cookies", "Google çerez politikası"), ".")),
       lSec("Nasıl silerim?", lP("Tarayıcınızın ayarlarından “site verilerini temizle” seçeneğiyle bu bilgileri istediğiniz an silebilirsiniz. Silerseniz sepetiniz boşalır; site çalışmaya devam eder.")),
     ] : [
       lP("This site does not use cookies. It keeps only a few items your visit needs in your browser’s local storage; they are never sent to us or to third parties. There is no analytics, advertising or social-media tracking."),
       lSec("Storage we use", table),
       lSec("Checkout", lP("At checkout you move to Shopify’s domain, where Shopify’s own necessary and analytics cookies apply: ", lExt("https://www.shopify.com/legal/cookies", "Shopify cookie policy"), ".")),
+      lSec("Map", lP("The Google map on the contact page loads only when you choose “Show map”; from then on Google’s own cookies and policy apply: ", lExt("https://policies.google.com/technologies/cookies", "Google cookie policy"), ".")),
       lSec("How to clear it", lP("Use “clear site data” in your browser settings at any time. Your bag will empty; the site keeps working.")),
     ];
   }
@@ -1621,6 +1674,37 @@ function formNote() {
       l === "tr" ? " kapsamında işlenir." : ".");
     btn ? btn.before(n) : f.append(n);
   });
+}
+
+// contact: where to find us, and a Google map that loads only when asked
+const MAP_SRC = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3109.1690367737624!2d-77.05296102459923!3d38.8056799521118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b64ae8bb84aa33%3A0xe32d07c6cec170df!2sTurkish%20Coffee%20Lady!5e0!3m2!1str!2str!4v1796217040502!5m2!1str!2str";
+const MAP_DIR = "https://www.google.com/maps/dir/?api=1&destination=Turkish+Coffee+Lady%2C+1001+King+St%2C+Alexandria%2C+VA+22314";
+function contactMap() {
+  const sec = document.querySelector("section.tcl-contact");
+  if (!sec) return;
+  const l = lang();
+  const prev = document.querySelector(".x-visit");
+  if (prev && prev.dataset.lang === l && prev.isConnected) return;
+  prev && prev.remove();
+  const tr = l === "tr";
+  const frame = h("div", { class: "x-visit__map" },
+    h("div", { class: "x-visit__gate" },
+      h("p", {}, tr ? "Harita Google’dan yüklenir. Göstermek için dokunun." : "The map loads from Google. Tap to show it."),
+      h("button", { type: "button", class: "x-btn x-btn--light", onclick: (e) => {
+        const f = h("iframe", { src: MAP_SRC, title: tr ? "Turkish Coffee Lady haritada" : "Turkish Coffee Lady on the map", loading: "lazy", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
+        e.currentTarget.closest(".x-visit__gate").replaceWith(f);
+      } }, tr ? "Haritayı göster" : "Show map"),
+      h("a", { href: "#/yasal/gizlilik", class: "x-visit__why" }, tr ? "Gizlilik" : "Privacy")));
+  const el = h("section", { class: "tcl x-visit", "data-lang": l },
+    h("div", { class: "x-visit__grid" },
+      h("div", { class: "x-visit__info" },
+        h("p", { class: "mono section__eyebrow" }, tr ? "Bizi ziyaret edin" : "Visit us"),
+        h("h2", { class: "x-visit__title" }, "Turkish Coffee Lady"),
+        h("address", { class: "x-visit__addr" }, "1001 King Street", h("br"), "Alexandria, VA 22314", h("br"), tr ? "Amerika Birleşik Devletleri" : "United States"),
+        h("p", { class: "x-visit__note" }, tr ? "Old Town Alexandria’da, King Street ile N Patrick Street’in köşesinde." : "In Old Town Alexandria, on the corner of King Street and N Patrick Street."),
+        h("a", { class: "x-btn x-btn--ghost", href: MAP_DIR, target: "_blank", rel: "noopener" }, tr ? "Yol tarifi al" : "Get directions", arrow())),
+      frame));
+  sec.after(el);
 }
 
 /* ------------------------------------------------------------------ mount */
@@ -1861,6 +1945,7 @@ function check() {
   urunBuy();
   openBuy();
   formNote();
+  contactMap();
   footLegal();
   notice();
   setTimeout(hdr, 60);
