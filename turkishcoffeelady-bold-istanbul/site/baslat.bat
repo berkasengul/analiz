@@ -5,6 +5,6 @@ if not exist index.html (
   pause
   exit /b
 )
-start "" http://localhost:8000
-python -m http.server 8000
+python sunucu.py
+if errorlevel 1 py sunucu.py
 pause
