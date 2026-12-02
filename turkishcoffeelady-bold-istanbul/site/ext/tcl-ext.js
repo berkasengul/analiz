@@ -1993,3 +1993,12 @@ function hdr() {
   document.documentElement.classList.toggle("x-hdr-light", !!(el && el.closest(LIGHT)));
 }
 addEventListener("scroll", () => { if (!hdrRaf) hdrRaf = requestAnimationFrame(hdr); }, { passive: true });
+
+// a home link pressed on the home page goes back to the top instead of doing nothing
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href="#/"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if ((location.hash || "#/").split("?")[0].replace(/\/$/, "") !== "#") return;
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
