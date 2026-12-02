@@ -181,9 +181,9 @@ const CATALOG = [
     facts: { en: [["Amounts", "$10 to $200"], ["Delivery", "Instant, by email"]], tr: [["Tutarlar", "$10 ile $200 arası"], ["Teslimat", "Anında, e-postayla"]] },
   }),
   ...[
-    ["bold-istanbul", 44245124677872, "Bold Istanbul", { en: "Traditional · strong & rich", tr: "Geleneksel · sert ve yoğun" }, ["#5a0f14", "#b8323a", "#ffd9c9"],
+    ["bold-istanbul", 44245124677872, "Bold Istanbul", { en: "Dark & rich", tr: "Koyu ve yoğun" }, ["#5a0f14", "#b8323a", "#ffd9c9"],
       { en: ["The rich, aromatic flavour of an ancient blend. Made from finely handpicked coffee beans, it takes you through the vibrant streets of Türkiye's busiest city."], tr: ["Kadim bir harmanın zengin, aromatik lezzeti. Özenle elde toplanmış çekirdeklerden yapılır ve seni Türkiye'nin en hareketli şehrinin sokaklarında dolaştırır."] }, null],
-    ["silky-mardin", 44245126054128, "Silky Mardin", { en: "Light & milky", tr: "Hafif ve sütlü" }, ["#6b2a0c", "#df7a2c", "#ffe2c4"],
+    ["silky-mardin", 44245126054128, "Silky Mardin", { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, ["#6b2a0c", "#df7a2c", "#ffe2c4"],
       { en: ["A refined, velvety blend that carries you to the landscapes of Mardin. Crafted for the most discerning coffee lovers."], tr: ["Seni Mardin'in manzaralarına götüren rafine, kadifemsi bir harman. En seçici kahve severler için hazırlandı."] },
       { en: [["Allergens", "Contains milk"], ["Ingredients", "Coffee whitener (with milk protein), roasted ground coffee (28%), terebinth, cocoa, carob powder, cardamom, flavourings (salep, mastic, vanilla)"]], tr: [["Alerjen", "Süt içerir"], ["İçindekiler", "Kahve kreması (süt proteinli), kavrulmuş öğütülmüş kahve (%28), menengiç, kakao, keçiboynuzu tozu, kakule, aroma (salep, damla sakızı, vanilya)"]] }],
     ["piney-aegean", 44245128511728, "Piney Aegean", { en: "Mastic gum · slightly sweet", tr: "Damla sakızı · hafif tatlı" }, ["#0f2a63", "#3a62b8", "#dbe6ff"],
@@ -192,7 +192,7 @@ const CATALOG = [
       { en: ["A journey through Mediterranean heritage. The centuries-old tradition of pistachio, in a decaffeinated cup."], tr: ["Akdeniz mirasında bir yolculuk. Asırlık fıstık geleneği, kafeinsiz bir fincanda."] }, null],
   ].map(([slug, vid, name, sub, theme, desc, extra]) => P({
     slug, group: "coffee", vid, price: 21.99, name: { en: `${name} Turkish Coffee`, tr: `${name} Türk Kahvesi` }, short: name, sub,
-    view: { kind: "pouch", tex: `ext/img/pouch-${slug === "piney-aegean" ? "sweet-aegean" : slug}.webp` }, img: `ext/img/pouch-${slug === "piney-aegean" ? "sweet-aegean" : slug}.webp`,
+    view: { kind: "pouch", id: slug }, img: slug === "bold-istanbul" || slug === "silky-mardin" ? `ext/img/pouch2-${slug}.webp` : `ext/img/pouch-${slug === "piney-aegean" ? "sweet-aegean" : slug}.webp`,
     theme, desc,
     facts: {
       en: [["Beans", "100% Arabica"], ["Grind", "Extra fine, for the cezve"], ["Net weight", "8.8 oz · 250 g"], ...(extra ? extra.en : [])],
@@ -200,24 +200,37 @@ const CATALOG = [
     },
     brew: true,
   })),
-  P({ slug: "turkish-coffee-set", group: "bazaar", vid: 43670175940848, price: 120, img: "ext/img/authentic-turkish-coffee-set-with-colorful-tray.webp", name: { en: "Turkish Coffee Set with Colorful Tray", tr: "Renkli Tepsili Türk Kahvesi Takımı" }, sub: { en: "Authentic, chosen in Türkiye", tr: "Otantik, Türkiye'de seçildi" }, theme: ["#0b4f52", "#1c8a86", "#d8f3ee"], desc: { en: ["An authentic Turkish coffee set, served on a colourful tray. The way coffee is offered to a guest in Türkiye."], tr: ["Renkli bir tepside sunulan otantik Türk kahvesi takımı. Türkiye'de misafire kahvenin ikram edildiği gibi."] } }),
-  P({ slug: "mosaic-table-lamp", group: "bazaar", vid: 43712954237168, price: 150, img: "ext/img/ceramic-mosaic-table-lamp-1.webp", name: { en: "Ceramic Mosaic Table Lamp", tr: "Seramik Mozaik Masa Lambası" }, sub: { en: "The Grand Bazaar glow", tr: "Kapalıçarşı ışıltısı" }, theme: ["#2a1240", "#7b3d8f", "#f1dcff"], desc: { en: ["A ceramic table lamp with a mosaic shade, the warm patterned light of the Grand Bazaar at home."], tr: ["Mozaik başlıklı seramik masa lambası; Kapalıçarşı'nın sıcak, desenli ışığı evinde."] } }),
-  P({ slug: "yellow-handmade-bowl", group: "bazaar", vid: 43678623727856, price: 45, img: "ext/img/yellow-handmade-bowl.webp", name: { en: "Yellow Handmade Bowl", tr: "Sarı El Yapımı Kase" }, sub: { en: "Hand-painted in Cappadocia", tr: "Kapadokya'da el boyaması" }, theme: ["#6a4a06", "#d2a32e", "#fff1c9"], desc: { en: ["A handmade bowl, hand-painted in Cappadocia, Türkiye."], tr: ["Kapadokya'da elde boyanmış, el yapımı bir kase."] } }),
-  P({ slug: "evil-eye-decor", group: "bazaar", vid: 43712980779248, price: 65, img: "ext/img/evil-eye-decor.webp", name: { en: "Evil Eye Decor", tr: "Nazar Boncuğu Süsü" }, sub: { en: "For good fortune", tr: "Bereket ve şans için" }, theme: ["#0d2f6e", "#2f6cc0", "#dbe8ff"], desc: { en: ["The nazar, Türkiye's blue eye, hung at the door to keep the good fortune in. The same eye that sits on every Turkish Coffee Lady can."], tr: ["Türkiye'nin mavi gözü nazar; bereket içeride kalsın diye kapıya asılır. Her Turkish Coffee Lady kutusundaki göz."] } }),
   P({
-    slug: "galata-dreams", group: "art", vid: 48273277681904, price: 650, img: "ext/img/galata-dreams-miniature-framed-artwork-by-hasan-kale.webp",
+    slug: "duo-gift-set", group: "coffee", vid: 51259729248496, price: 39, short: "Duo Gift Set",
+    name: { en: "Duo Gift Set: Bold Istanbul & Silky Mardin", tr: "İkili Hediye Seti: Bold Istanbul ve Silky Mardin" },
+    sub: { en: "Two blends, one gift", tr: "İki harman, tek hediye" },
+    view: { kind: "duo" }, img: "ext/img/duo-gift-set.webp",
+    theme: ["#142a5c", "#3d8fd6", "#dcecff"],
+    desc: {
+      en: ["Two distinct Turkish coffee experiences in one gift set, from a bold, deep classic to a smooth, creamy indulgence.", "Bold Istanbul (8.8 oz / 250 g): dark and rich, 100% Arabica. Silky Mardin (8.8 oz / 250 g): milky and creamy, an authentic dibek-style Turkish coffee with notes of pistachio, cacao, vanilla, cardamom and mastic gum."],
+      tr: ["Tek hediye setinde iki ayrı Türk kahvesi deneyimi: sert ve derin bir klasikten yumuşak, kremsi bir keyfe.", "Bold Istanbul (250 g): koyu ve yoğun, %100 Arabica. Silky Mardin (250 g): sütlü ve kremsi, fıstık, kakao, vanilya, kakule ve damla sakızı notalarıyla otantik dibek usulü Türk kahvesi."],
+    },
+    facts: { en: [["In the set", "Bold Istanbul 250 g + Silky Mardin 250 g"], ["Perfect for", "Coffee lovers, hostess and housewarming gifts, holidays"]], tr: [["Sette", "Bold Istanbul 250 g + Silky Mardin 250 g"], ["Kimler için", "Kahve severler, ev ziyareti hediyeleri, yılbaşı"]] },
+    brew: true,
+  }),
+  P({ slug: "turkish-coffee-set", view: { kind: "coffeeset" }, group: "bazaar", vid: 43670175940848, price: 120, img: "ext/img/authentic-turkish-coffee-set-with-colorful-tray.webp", name: { en: "Turkish Coffee Set with Colorful Tray", tr: "Renkli Tepsili Türk Kahvesi Takımı" }, sub: { en: "Authentic, chosen in Türkiye", tr: "Otantik, Türkiye'de seçildi" }, theme: ["#0b4f52", "#1c8a86", "#d8f3ee"], desc: { en: ["An authentic Turkish coffee set, served on a colourful tray. The way coffee is offered to a guest in Türkiye."], tr: ["Renkli bir tepside sunulan otantik Türk kahvesi takımı. Türkiye'de misafire kahvenin ikram edildiği gibi."] } }),
+  P({ slug: "mosaic-table-lamp", view: { kind: "lamp" }, group: "bazaar", vid: 43712954237168, price: 150, img: "ext/img/ceramic-mosaic-table-lamp-1.webp", name: { en: "Ceramic Mosaic Table Lamp", tr: "Seramik Mozaik Masa Lambası" }, sub: { en: "The Grand Bazaar glow", tr: "Kapalıçarşı ışıltısı" }, theme: ["#2a1240", "#7b3d8f", "#f1dcff"], desc: { en: ["A ceramic table lamp with a mosaic shade, the warm patterned light of the Grand Bazaar at home."], tr: ["Mozaik başlıklı seramik masa lambası; Kapalıçarşı'nın sıcak, desenli ışığı evinde."] } }),
+  P({ slug: "yellow-handmade-bowl", view: { kind: "bowl" }, group: "bazaar", vid: 43678623727856, price: 45, img: "ext/img/yellow-handmade-bowl.webp", name: { en: "Yellow Handmade Bowl", tr: "Sarı El Yapımı Kase" }, sub: { en: "Hand-painted in Cappadocia", tr: "Kapadokya'da el boyaması" }, theme: ["#6a4a06", "#d2a32e", "#fff1c9"], desc: { en: ["A handmade bowl, hand-painted in Cappadocia, Türkiye."], tr: ["Kapadokya'da elde boyanmış, el yapımı bir kase."] } }),
+  P({ slug: "evil-eye-decor", view: { kind: "eye" }, group: "bazaar", vid: 43712980779248, price: 65, img: "ext/img/evil-eye-decor.webp", name: { en: "Evil Eye Decor", tr: "Nazar Boncuğu Süsü" }, sub: { en: "For good fortune", tr: "Bereket ve şans için" }, theme: ["#0d2f6e", "#2f6cc0", "#dbe8ff"], desc: { en: ["The nazar, Türkiye's blue eye, hung at the door to keep the good fortune in. The same eye that sits on every Turkish Coffee Lady can."], tr: ["Türkiye'nin mavi gözü nazar; bereket içeride kalsın diye kapıya asılır. Her Turkish Coffee Lady kutusundaki göz."] } }),
+  P({
+    slug: "galata-dreams", view: { kind: "frame", id: "galata" }, group: "art", vid: 48273277681904, price: 650, img: "ext/img/galata-dreams-miniature-framed-artwork-by-hasan-kale.webp",
     name: { en: "Galata Dreams", tr: "Galata Düşleri" }, sub: { en: "Hasan Kale · signed miniature, framed", tr: "Hasan Kale · imzalı minyatür, çerçeveli" }, theme: ["#2a0d0a", "#8a2d1c", "#ffd8b8"],
     desc: { en: ["Istanbul's skyline through the eyes of Hasan Kale, the micro-artist who turns the smallest surfaces into grand works. The Galata Tower, mosques and Bosphorus boats in the glow of a crimson sunset, every detail painted by hand.", "Limited edition; only a few pieces available."], tr: ["İstanbul siluetine en küçük yüzeyleri büyük eserlere dönüştüren mikro sanatçı Hasan Kale'nin gözünden bakış. Kızıl bir gün batımında Galata Kulesi, camiler ve Boğaz tekneleri; her ayrıntı elde boyandı.", "Sınırlı sayıda; yalnızca birkaç parça mevcut."] },
     facts: { en: [["Medium", "Hand-painted miniature on natural material"], ["Frame", "6 × 8 in · 15 × 20 cm"], ["Includes", "Certificate of authenticity"]], tr: [["Teknik", "Doğal malzeme üzerine elde boyanmış minyatür"], ["Çerçeve", "15 × 20 cm"], ["Dahil", "Orijinallik sertifikası"]] },
   }),
   P({
-    slug: "the-silent-harmony", group: "art", vid: 48273271324912, price: 1750, img: "ext/img/the-silent-harmony-original-oil-painting-by-hasan-kale.webp",
+    slug: "the-silent-harmony", view: { kind: "frame", id: "silent" }, group: "art", vid: 48273271324912, price: 1750, img: "ext/img/the-silent-harmony-original-oil-painting-by-hasan-kale.webp",
     name: { en: "The Silent Harmony", tr: "Sessiz Ahenk" }, sub: { en: "Hasan Kale · original oil on canvas", tr: "Hasan Kale · tuval üzerine orijinal yağlı boya" }, theme: ["#0e0d12", "#3a3346", "#efe6ff"],
     desc: { en: ["A porcelain vase on a marble pedestal, surrounded by grapes and pomegranates, symbols of abundance and wisdom. The deep black ground lets every colour and texture speak.", "Only one original, worldwide."], tr: ["Mermer bir kaide üzerinde, bereket ve bilgeliğin simgesi üzüm ve narlarla çevrili porselen bir vazo. Derin siyah zemin her rengi ve dokuyu konuşturuyor.", "Dünyada tek orijinal."] },
     facts: { en: [["Medium", "Oil on canvas"], ["Size", "100 × 70 cm · 39 × 27 in"], ["Year", "2024"], ["Ships", "Museum-grade art crate, with certificate"]], tr: [["Teknik", "Tuval üzerine yağlı boya"], ["Ölçü", "100 × 70 cm"], ["Yıl", "2024"], ["Gönderim", "Müze standardında sandık, sertifikalı"]] },
   }),
   P({
-    slug: "still-life-of-time", group: "art", vid: 48273202184432, price: 2750, img: "ext/img/hand-painted-turkish-coffee-cup-istanbul-nights-by-hasan-kale.webp",
+    slug: "still-life-of-time", view: { kind: "frame", id: "still" }, group: "art", vid: 48273202184432, price: 2750, img: "ext/img/hand-painted-turkish-coffee-cup-istanbul-nights-by-hasan-kale.webp",
     name: { en: "Still Life of Time", tr: "Zamanın Natürmortu" }, sub: { en: "Hasan Kale · original oil on canvas", tr: "Hasan Kale · tuval üzerine orijinal yağlı boya" }, theme: ["#1a1208", "#6b4a1c", "#ffe9c4"],
     desc: { en: ["Ottoman motifs, pomegranates and ancient armour meet handcrafted porcelain in a poetic still life about heritage, knowledge and the passage of time.", "Only one original."], tr: ["Osmanlı motifleri, narlar ve kadim zırh, el yapımı porselenle buluşuyor: miras, bilgi ve zamanın akışı üzerine şiirsel bir natürmort.", "Tek orijinal."] },
     facts: { en: [["Medium", "Oil on canvas"], ["Size", "120 × 120 cm · 47 × 47 in"], ["Year", "2024"], ["Ships", "Custom protective art crate, with certificate"]], tr: [["Teknik", "Tuval üzerine yağlı boya"], ["Ölçü", "120 × 120 cm"], ["Yıl", "2024"], ["Gönderim", "Özel koruyucu sandık, sertifikalı"]] },
@@ -227,7 +240,7 @@ const BY = Object.fromEntries(CATALOG.map((p) => [p.slug, p]));
 
 const GROUPS = [
   { id: "iced", route: "#/magaza/buzlu", img: "cut/bold-istanbul.webp", tone: "#14285a" },
-  { id: "coffee", route: "#/magaza/turk-kahvesi", img: "ext/img/pouch-bold-istanbul.webp", tone: "#5a0f14" },
+  { id: "coffee", route: "#/magaza/turk-kahvesi", img: "ext/img/pouch2-bold-istanbul.webp", tone: "#5a0f14" },
   { id: "book", route: "#/magaza/kitap", img: "ext/img/book-bundle.webp", tone: "#4e1013" },
   { id: "bazaar", route: "#/carsi", img: "ext/img/authentic-turkish-coffee-set-with-colorful-tray.webp", tone: "#0b4f52" },
   { id: "art", route: "#/hasan-kale", img: "ext/img/galata-dreams-miniature-framed-artwork-by-hasan-kale.webp", tone: "#1c1a20" },
@@ -279,20 +292,11 @@ const Bag = (() => {
 })();
 
 /* ------------------------------------------------------------------ zoom into a product, then route */
-function zoomTo(from, href, color, img) {
-  if (reduce || !from) { location.hash = href; return; }
-  const r = from.getBoundingClientRect();
-  const fx = h("div", { class: "x-zoom", style: `--zc:${color || "#14285a"}` }, img ? h("img", { src: U(img), alt: "" }) : null);
-  fx.style.clipPath = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 18px)`;
-  document.body.append(fx);
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    fx.classList.add("is-on");
-    fx.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
-  }));
-  setTimeout(() => {
-    location.hash = href;
-    setTimeout(() => { fx.classList.add("is-out"); setTimeout(() => fx.remove(), 700); }, href === "#/urun" ? 900 : 380);
-  }, 620);
+function zoomTo(from, href) {
+  // straight to the page: no in-between animation
+  if (location.hash === href) return;
+  location.hash = href;
+  scrollTo({ top: 0, behavior: "auto" });
 }
 /* ------------------------------------------------------------------ 3D stage */
 const Stage = (() => {
@@ -303,7 +307,7 @@ const Stage = (() => {
     if (!texCache.has(p)) {
       const t = loader.load(U(p));
       t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 8;
+      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
       texCache.set(p, t);
     }
     return texCache.get(p);
@@ -406,31 +410,154 @@ const Stage = (() => {
     return g;
   }
 
-  function makePouch(path, w = 0.62, h = 1.05, d = 0.11) {
+  // stand-up pouches: crisp front and a printed back, with the bag's real proportions
+  const POUCH = { "bold-istanbul": 0.5714, "silky-mardin": 0.5714, "piney-aegean": 0.408, "pistachio-zeugma": 0.415 };
+  const wrap = (t, rx = 1) => { t.wrapS = THREE.RepeatWrapping; t.repeat.x = rx; return t; };
+  function makePouch(id) {
+    const ar = POUCH[id] || 0.57, h = 1.05, w = h * ar, d = 0.05 + 0.09 * ar;
     const g = new THREE.Group();
-    const map = tex(path);
-    const sx = 40, sy = 60;
+    const sx = 48, sy = 72;
     for (const isBack of [false, true]) {
+      const map = tex(`ext/img/3d/pouch-${id}${isBack ? "-back" : ""}.webp`);
       const geo = new THREE.PlaneGeometry(w, h, sx, sy);
       const p = geo.attributes.position;
       for (let i = 0; i < p.count; i++) {
         const u = p.getX(i) / w + 0.5, v = p.getY(i) / h + 0.5;
-        const top = v > 0.955 ? 0 : 1; // flat heat-seal
+        const top = v > 0.95 ? 0 : 1; // flat heat-seal at the top
         const cl = (x) => Math.min(1, Math.max(0, x));
-        const bulge = Math.pow(Math.sin(Math.PI * cl(u)), 0.45) * Math.pow(Math.sin(Math.PI * cl(v / 0.955)), 0.35) * top;
+        const bulge = Math.pow(Math.sin(Math.PI * cl(u)), 0.42) * Math.pow(Math.sin(Math.PI * cl(v / 0.95)), 0.3) * top;
         p.setZ(i, d * bulge);
-        p.setX(i, p.getX(i) * (1 - 0.035 * bulge));
+        p.setX(i, p.getX(i) * (1 - 0.03 * bulge));
       }
       geo.computeVertexNormals();
-      const m = isBack
-        ? new THREE.MeshStandardMaterial({ color: 0xf1efea, roughness: 0.5, metalness: 0.05 })
-        : new THREE.MeshStandardMaterial({ map, roughness: 0.42, metalness: 0.06, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.18 });
+      const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.46, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.32, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.17 });
       const mesh = new THREE.Mesh(geo, m);
       if (isBack) mesh.rotation.y = Math.PI;
       mesh.position.y = h / 2;
       g.add(mesh);
     }
     g.userData.size = { w, h };
+    return g;
+  }
+  function makeDuo() {
+    const g = new THREE.Group();
+    const a = makePouch("bold-istanbul"); a.position.set(-0.33, 0, -0.02); a.rotation.y = 0.16; g.add(a);
+    const b = makePouch("silky-mardin"); b.position.set(0.33, 0, 0.02); b.rotation.y = -0.16; g.add(b);
+    g.userData.size = { w: 1.32, h: 1.05 };
+    return g;
+  }
+
+  // Turkish Bazaar pieces, modelled on their product photographs
+  const metal = (o = {}) => new THREE.MeshStandardMaterial({ color: 0x6b5a48, metalness: 0.85, roughness: 0.36, ...o });
+  const lathe = (pts, mat, seg = 72, ps = 0, pl = Math.PI * 2) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg, ps, pl), mat);
+  function makeLamp() {
+    const g = new THREE.Group();
+    const base = lathe([[0, 0], [0.2, 0], [0.215, 0.018], [0.2, 0.04], [0.16, 0.06], [0.12, 0.085], [0.075, 0.105], [0.06, 0.125], [0, 0.125]], metal({ map: wrap(tex("ext/img/3d/lamp-base.webp"), 3), color: 0xffffff, metalness: 0.7, roughness: 0.42 }));
+    g.add(base);
+    const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.058, 0.3, 40, 1, true), metal({ map: wrap(tex("ext/img/3d/lamp-socket.webp"), 3), color: 0xffffff, metalness: 0.7, roughness: 0.4 }));
+    sock.position.y = 0.125 + 0.15; g.add(sock);
+    const cap = lathe([[0, 0], [0.05, 0], [0.04, 0.03], [0.012, 0.05], [0, 0.05]], metal()); cap.position.y = 0.425; g.add(cap);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.3, 16), metal()); stem.position.set(0, 0.6, 0); stem.rotation.z = 0.06; g.add(stem);
+    // the mosaic shade: a rounded tube lying left to right, the photographed face on the front
+    const L = 0.66, ry = 0.15, rz = 0.13, nx = 24, nt = 96;
+    const pos = [], uv = [], idx = [];
+    for (let j = 0; j <= nx; j++) {
+      const x = -L / 2 + (j / nx) * L;
+      for (let i = 0; i <= nt; i++) {
+        const th = -Math.PI + (i / nt) * Math.PI * 2;
+        const c = Math.cos(th), s = Math.sin(th);
+        const y = ry * Math.sign(s) * Math.pow(Math.abs(s), 0.62), z = rz * Math.sign(c) * Math.pow(Math.abs(c), 0.62);
+        pos.push(x, y, z);
+        const vv = (Math.abs(th) <= Math.PI / 2 ? th : Math.sign(th) * Math.PI - th) / Math.PI + 0.5; // front half, mirrored on the back
+        uv.push(j / nx, vv);
+      }
+    }
+    for (let j = 0; j < nx; j++) for (let i = 0; i < nt; i++) { const a = j * (nt + 1) + i, b = a + 1, c = a + nt + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); sg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); sg.setIndex(idx); sg.computeVertexNormals();
+    const shadeMap = tex("ext/img/3d/lamp-shade.webp");
+    const shade = new THREE.Mesh(sg, new THREE.MeshPhysicalMaterial({ map: shadeMap, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.12, emissiveMap: shadeMap, emissive: 0xffffff, emissiveIntensity: 0.38, side: THREE.DoubleSide }));
+    shade.position.y = 0.88; g.add(shade);
+    for (const sx of [-1, 1]) {
+      const capE = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.05, 20), metal()); capE.rotation.z = Math.PI / 2; capE.position.set(sx * (L / 2 + 0.025), 0.88, 0); g.add(capE);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), metal()); knob.position.set(sx * (L / 2 + 0.06), 0.88, 0); g.add(knob);
+    }
+    g.userData.size = { w: 0.82, h: 1.04 };
+    return g;
+  }
+  function makeBowl() {
+    const g = new THREE.Group(), b = new THREE.Group();
+    const glaze = new THREE.MeshPhysicalMaterial({ color: 0xd9962a, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.1 });
+    const outer = lathe([[0, 0.012], [0.16, 0.012], [0.17, 0], [0.19, 0], [0.2, 0.02], [0.3, 0.07], [0.4, 0.14], [0.465, 0.21], [0.5, 0.27]], glaze, 96);
+    b.add(outer);
+    const R = 0.49;
+    const inner = new THREE.LatheGeometry([[0, 0.045], [0.14, 0.05], [0.26, 0.085], [0.36, 0.14], [0.44, 0.205], [R, 0.27]].map(([x, y]) => new THREE.Vector2(x, y)), 96);
+    const ip = inner.attributes.position, iu = inner.attributes.uv;
+    for (let i = 0; i < ip.count; i++) iu.setXY(i, ip.getX(i) / (2 * R) + 0.5, 0.5 - ip.getZ(i) / (2 * R));
+    const inMap = tex("ext/img/3d/bowl-in.webp");
+    b.add(new THREE.Mesh(inner, new THREE.MeshPhysicalMaterial({ map: inMap, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, emissiveMap: inMap, emissive: 0xffffff, emissiveIntensity: 0.22, side: THREE.BackSide })));
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.495, 0.009, 10, 96), new THREE.MeshPhysicalMaterial({ color: 0x3a1f08, roughness: 0.3, clearcoat: 1 }));
+    rim.rotation.x = Math.PI / 2; rim.position.y = 0.27; b.add(rim);
+    b.rotation.x = 0.62; b.position.set(0, 0.2, -0.08);
+    g.add(b);
+    g.userData.size = { w: 1.02, h: 0.62 };
+    return g;
+  }
+  function makeCoffeeSet() {
+    const g = new THREE.Group();
+    const velvetMap = wrap(tex("ext/img/3d/pouf.webp"), 4);
+    const pouf = new THREE.LatheGeometry([[0, 0], [0.3, 0], [0.4, 0.025], [0.455, 0.08], [0.47, 0.14], [0.455, 0.2], [0.41, 0.25], [0.34, 0.28], [0.22, 0.29], [0, 0.29]].map(([x, y]) => new THREE.Vector2(x, y)), 144);
+    const pp = pouf.attributes.position;
+    for (let i = 0; i < pp.count; i++) {
+      const x = pp.getX(i), z = pp.getZ(i), r = Math.hypot(x, z);
+      if (r < 0.2) continue;
+      const k = 1 + 0.03 * Math.cos(Math.atan2(z, x) * 26) * Math.min(1, (r - 0.2) / 0.15);
+      pp.setX(i, x * k); pp.setZ(i, z * k);
+    }
+    pouf.computeVertexNormals();
+    g.add(new THREE.Mesh(pouf, new THREE.MeshPhysicalMaterial({ map: velvetMap, color: 0xffffff, roughness: 0.82, sheen: 1, sheenColor: new THREE.Color(0xff7fc0), sheenRoughness: 0.35 })));
+    const silver = new THREE.MeshStandardMaterial({ color: 0xeeeef2, metalness: 0.9, roughness: 0.3, side: THREE.DoubleSide, envMapIntensity: 1.4, emissive: 0x6a6a70, emissiveIntensity: 0.45 });
+    const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.014, 72), metal({ color: 0xc9c9cc, roughness: 0.22, metalness: 1 })); tray.position.y = 0.297; g.add(tray);
+    // the open dome: the back half of an onion dome, so the cup shows inside
+    const dome = lathe([[0.27, 0], [0.28, 0.05], [0.272, 0.15], [0.235, 0.27], [0.17, 0.37], [0.09, 0.44], [0.035, 0.49], [0.012, 0.53], [0, 0.54]], silver, 72, Math.PI / 2 + 0.25, Math.PI - 0.5);
+    dome.position.y = 0.304; g.add(dome);
+    const cupMap = tex("ext/img/3d/cup.webp");
+    const cup = lathe([[0, 0], [0.055, 0], [0.065, 0.02], [0.07, 0.13], [0.074, 0.15], [0.07, 0.17], [0.05, 0.2], [0.025, 0.215], [0.012, 0.235], [0, 0.24]], new THREE.MeshStandardMaterial({ map: cupMap, metalness: 0.55, roughness: 0.28, emissiveMap: cupMap, emissive: 0xffffff, emissiveIntensity: 0.4 }), 48);
+    cup.scale.setScalar(1.25); cup.position.set(0, 0.304, 0.04); g.add(cup);
+    const fin = tex("ext/img/3d/finial.webp");
+    const fm = new THREE.MeshStandardMaterial({ map: fin, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, metalness: 0.5, roughness: 0.35, emissiveMap: fin, emissive: 0xffffff, emissiveIntensity: 0.3 });
+    for (const r of [0, Math.PI / 2]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.22), fm); f.position.y = 0.84 + 0.11; f.rotation.y = r; g.add(f); }
+    g.userData.size = { w: 0.96, h: 1.06 };
+    return g;
+  }
+  function makeEye() {
+    const g = new THREE.Group();
+    const map = tex("ext/img/3d/eye.webp");
+    const w = 0.74, h = w * 960 / 700;
+    const geo = new THREE.PlaneGeometry(w, h, 24, 2);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, -0.05 * Math.pow(p.getX(i) / (w / 2), 2));
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.25 }));
+    m.position.y = h / 2; g.add(m);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, w * 0.78, 16), new THREE.MeshStandardMaterial({ color: 0xc8a978, roughness: 0.6 }));
+    rod.rotation.z = Math.PI / 2; rod.position.set(0, h * 0.79, 0.005); g.add(rod);
+    g.userData.size = { w, h };
+    return g;
+  }
+  const FRAMES = {
+    galata: { t: "ext/img/3d/art-galata.webp", w: 1, h: 0.79, d: 0.07, edge: 0xe6ddd0 },
+    silent: { t: "ext/img/3d/art-silent.webp", w: 0.76, h: 1, d: 0.04, edge: 0x141414 },
+    still: { t: "ext/img/3d/art-still.webp", w: 1, h: 1, d: 0.045, edge: 0x5d5d86 },
+  };
+  function makeFrame(id) {
+    const f = FRAMES[id] || FRAMES.galata, map = tex(f.t);
+    const front = new THREE.MeshStandardMaterial({ map, roughness: 0.55, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.2 });
+    const edge = new THREE.MeshStandardMaterial({ color: f.edge, roughness: 0.7 });
+    const back = new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.9 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(f.w, f.h, f.d), [edge, edge, edge, edge, front, back]);
+    m.position.y = f.h / 2;
+    const g = new THREE.Group(); g.add(m); g.userData.size = { w: f.w, h: f.h };
     return g;
   }
 
@@ -483,7 +610,13 @@ const Stage = (() => {
 
   function build(kind, opt) {
     if (kind === "can") return makeCan(opt.id);
-    if (kind === "pouch") return makePouch(opt.tex);
+    if (kind === "pouch") return makePouch(opt.id);
+    if (kind === "duo") return makeDuo();
+    if (kind === "lamp") return makeLamp();
+    if (kind === "bowl") return makeBowl();
+    if (kind === "coffeeset") return makeCoffeeSet();
+    if (kind === "eye") return makeEye();
+    if (kind === "frame") return makeFrame(opt.id);
     if (kind === "book") return makeBook();
     if (kind === "card") return makeCard();
     if (kind === "none") { const g = new THREE.Group(); g.userData.size = { w: 0.42, h: 1 }; return g; }
@@ -496,6 +629,14 @@ const Stage = (() => {
     }
   }
 
+  // every product fills the same box, so nothing grows or shrinks between products
+  const BOX = { w: 0.84, h: 1 };
+  function norm(obj) {
+    const { w, h } = obj.userData.size, k = Math.min(BOX.h / h, BOX.w / w);
+    obj.scale.setScalar(k);
+    obj.userData.size = { w: w * k, h: h * k };
+    return obj;
+  }
   function add(el, kind, opt = {}) {
     init();
     const scene = new THREE.Scene();
@@ -513,10 +654,11 @@ const Stage = (() => {
     const view = { el, scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10 };
     const ready = () => {
       const obj = build(kind, opt);
+      if (opt.norm) norm(obj);
       const { w, h: hh } = obj.userData.size;
       pivot.add(obj);
-      scene.add(shadowPlane(Math.max(w, 0.5) * 1.5));
-      view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || (kind === "can" ? 1.42 : 1.2) };
+      scene.add(shadowPlane(opt.norm ? 1.1 : Math.max(w, 0.5) * 1.5));
+      view.box = opt.norm ? { ...BOX, fit: opt.fit || 1.2 } : { w: Math.max(w, 0.42), h: hh, fit: opt.fit || (kind === "can" ? 1.42 : 1.2) };
       camera.position.set(0, hh * 0.62, 3);
       view.dist = 3;
       view.pending = null;
@@ -582,23 +724,15 @@ const Stage = (() => {
       v.pivot.rotation.y = v.yaw + base + v.drag;
       v.pivot.position.y = Math.sin((t + v.t0) * 1.2) * 0.006;
       if (v.sw) {
-        // swap choreography: the old object sinks and turns away, the new one rises and settles
-        v.sw.t += dt;
+        // product change: one full turn on the spot, the next product takes over when the pack is edge-on
         const k = v.sw;
-        if (k.phase === "out") {
-          const p = Math.min(1, k.t / 0.34), e = p * p * p;
-          v.pivot.scale.setScalar(1 - 0.38 * e);
-          v.pivot.position.y -= 0.16 * e;
-          v.pivot.rotation.y += 2.2 * e;
-          if (p >= 1) { k.go(); k.phase = "in"; k.t = 0; }
-        } else {
-          const p = Math.min(1, k.t / 0.9), e = 1 - Math.pow(1 - p, 4);
-          const over = Math.sin(p * Math.PI) * 0.035;
-          v.pivot.scale.setScalar(0.62 + 0.38 * e + over);
-          v.pivot.position.y -= 0.16 * (1 - e);
-          v.pivot.rotation.y -= 2.2 * (1 - e);
-          if (p >= 1) { v.pivot.scale.setScalar(1); v.sw = null; }
-        }
+        k.t += dt;
+        const p = Math.min(1, k.t / 1.3);
+        const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const a = e * Math.PI * 2;
+        if (!k.done && a >= Math.PI / 2) { k.go(); k.done = true; }
+        v.pivot.rotation.y += a;
+        if (p >= 1) v.sw = null;
       }
       if (v.box) {
         const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = r.width / r.height;
@@ -622,12 +756,13 @@ const Stage = (() => {
       const run = () => {
         view.pivot.clear();
         const obj = build(kind, opt);
+        if (view.opt.norm) norm(obj);
         view.pivot.add(obj);
-        const { w, h: hh } = obj.userData.size;
-        if (view.box) view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || view.box.fit };
+        if (!view.opt.norm && view.box) { const { w, h: hh } = obj.userData.size; view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || view.box.fit }; }
       };
       if (reduce) return run();
-      view.sw = { t: 0, phase: "out", go: run };
+      if (view.sw && !view.sw.done) view.sw.go = run;
+      else view.sw = { t: 0, done: false, go: run };
     };
     profiles || (kind !== "can" && kind !== "bundle") ? go() : (view.pending = go);
   }
@@ -831,7 +966,7 @@ function itemOf(p) {
   const l = lang(), x = X[l];
   return {
     key: p.slug, name: p.short || nm(p), note: p.sub[l], price: (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
-    a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { kind: p.view.kind, tex: p.view.tex } : null,
+    a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { ...p.view } : null,
     href: prodHref(p), cta: p.pre ? x.pre : x.view,
     add: () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
   };
@@ -860,7 +995,7 @@ function panel(it, o = {}) {
         it.soon ? h("span", { class: "x-badge" }, x.soon) : null,
         it.add ? h("button", { class: "x-btn x-btn--light x-btn--sm", type: "button", onclick: it.add }, it.pre ? x.pre : x.add, arrow())
           : it.href && !it.soon ? h("a", { class: "x-btn x-btn--light x-btn--sm", href: it.href, onclick: go }, it.cta || x.view, arrow()) : null)));
-  if (it.view) el._3d = () => Stage.add(stage, it.view.kind, { ...it.view, fit: FIT[it.view.kind] * (o.fit || 1), fov: 22, onClick: it.href ? () => go() : null });
+  if (it.view) el._3d = () => Stage.add(stage, it.view.kind, { ...it.view, norm: true, fit: 1.08 * (o.fit || 1), fov: 22, onClick: it.href ? () => go() : null });
   else stage.append(h("img", { src: U(it.img), alt: "", loading: "lazy", decoding: "async" }));
   return el;
 }
@@ -884,7 +1019,7 @@ function showcase(items, o = {}) {
     h("span", { class: "x-sc__dot", style: `--sw:${it.b}`, "aria-hidden": "true" }), h("span", {}, it.name), it.soon ? h("span", { class: "x-badge" }, x.soon) : null))));
   const sec = h("section", { class: "x-sc", style: `--n:${n}` },
     h("div", { class: "x-sc__pin" },
-      wipe, photos, stage,
+      wipe, h("div", { class: "x-city", "aria-hidden": "true" }), photos, stage,
       h("div", { class: "x-sc__copy" },
         o.head || null,
         count,
@@ -921,7 +1056,7 @@ function showcase(items, o = {}) {
     sec.classList.toggle("is-photo", !it.view);
     sec.classList.toggle("is-long", it.name.length > 18);
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
-    if (view) Stage.swap(view, it.view ? it.view.kind : "none", { ...(it.view || {}), fit: FIT[it.view ? it.view.kind : "none"] });
+    if (view) Stage.swap(view, it.view ? it.view.kind : "none", { ...(it.view || {}) });
   }
   function jump(i) {
     const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
@@ -936,7 +1071,7 @@ function showcase(items, o = {}) {
   apply(0);
   sec._3d = () => {
     const it = items[cur];
-    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), fit: FIT[it.view ? it.view.kind : "none"], fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, fit: 0.98, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
   };
   return sec;
 }
@@ -975,7 +1110,7 @@ function crumbs(...parts) {
 function groupItem(id) {
   const L = T[lang()], [t, sub] = L.groups[id], x = X[lang()];
   const g = GROUPS.find((q) => q.id === id);
-  const view = { iced: { kind: "can", id: "bold-istanbul" }, coffee: { kind: "pouch", tex: "ext/img/pouch-bold-istanbul.webp" }, book: { kind: "bundle" }, holiday: { kind: "card" } }[id] || null;
+  const view = { iced: { kind: "can", id: "bold-istanbul" }, coffee: { kind: "pouch", id: "bold-istanbul" }, book: { kind: "bundle" }, bazaar: { kind: "coffeeset" }, art: { kind: "frame", id: "galata" }, holiday: { kind: "card" } }[id] || null;
   const th = { iced: ["#14285a", "#2f6cc0"], coffee: ["#5a0f14", "#b8323a"], book: ["#3a0c0f", "#8a2424"], bazaar: ["#0b4f52", "#1c8a86"], art: ["#141217", "#3a3346"], holiday: ["#0f2a22", "#2a6a52"] }[id];
   return { key: id, name: t, note: sub, a: th[0], b: th[1], ink: id === "holiday" ? "#e2bd7f" : "#fff", img: g.img, view, href: g.route, cta: x.shop };
 }
@@ -1036,11 +1171,11 @@ function pageProduct(p) {
   const price = h("strong", { class: "x-pp__price" }, money(p.opts ? p.opts[0][0] : p.price));
   const qn = h("output", { class: "x-qty__n" }, "1");
   const setQ = (n) => { qty = Math.max(1, Math.min(20, n)); qn.textContent = qty; };
-  const vis = h("div", { class: "x-pp__vis", style: `--a:${p.theme[0]};--b:${p.theme[1]}` });
+  const vis = h("div", { class: "x-pp__vis", style: `--a:${p.theme[0]};--b:${p.theme[1]}` }, h("div", { class: "x-city", "aria-hidden": "true" }));
   if (p.view) {
     vis.dataset.hover = "";
     vis.classList.add("is-3d");
-    vis._3d = () => Stage.add(vis, p.view.kind, { tex: p.view.tex, fit: p.view.kind === "pouch" ? 1.42 : 1.36, fov: 20 });
+    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, fit: 1.12, fov: 20 });
   } else {
     const img = h("img", { src: U(p.img), alt: nm(p), decoding: "async" });
     vis.append(h("button", { class: "x-pp__zoom", type: "button", "aria-label": nm(p), onclick: () => lightbox(p.img, nm(p)) }, img));
@@ -1297,6 +1432,26 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#menu a.x-nav") && document.querySelector(".menu.is-open")) document.querySelector(".menu-btn, .header__menu, [aria-controls='menu']")?.click();
 });
 
+/* the Bold Istanbul page (#/urun): a buy button beside the can */
+function urunBuy() {
+  if (location.hash !== "#/urun") return;
+  const acts = document.querySelector(".pp-copy .pp-actions");
+  if (!acts) return;
+  const l = lang(), prev = acts.previousElementSibling;
+  if (prev && prev.classList.contains("x-ubuy") && prev.dataset.lang === l) return;
+  document.querySelectorAll(".x-ubuy").forEach((e) => e.remove());
+  const p = BY["brew-your-dream"];
+  const el = h("div", { class: "x-ubuy", "data-lang": l },
+    h("div", { class: "x-ubuy__row" }, h("strong", { class: "x-ubuy__price" }, money(p.price)), h("span", { class: "x-badge x-badge--gold" }, T[l].page.preorder)),
+    h("p", { class: "x-ubuy__note" }, l === "tr"
+      ? "Bold Istanbul kutusu, kurucunun kitabı Hayalini Demle ile birlikte Yılbaşı Paketi'nde. Teslimat 23 Aralık 2026 sonrası."
+      : "The Bold Istanbul can comes in the Holiday Bundle with the founder's book, Brew Your Dream. Delivery after December 23, 2026."),
+    h("div", { class: "x-ubuy__btns" },
+      h("button", { class: "x-btn x-btn--gold x-ubuy__add", type: "button", onclick: () => { Bag.add(p.slug, p.vid, p.price); openBag(); } }, l === "tr" ? "Satın al · Ön sipariş" : "Buy now · Pre-order", arrow()),
+      h("a", { class: "x-link", href: "#/p/brew-your-dream" }, l === "tr" ? "Paketi incele" : "See the bundle", arrow())));
+  acts.parentNode.insertBefore(el, acts);
+}
+
 let raf = 0;
 function check() {
   raf = 0;
@@ -1305,6 +1460,7 @@ function check() {
   if (isHome() && (state.mounted !== main || !main.querySelector(":scope > #x-shop") || state.lang !== lang())) mount();
   syncPage();
   navLinks();
+  urunBuy();
   setTimeout(hdr, 60);
 }
 const queue = () => { if (!raf) raf = requestAnimationFrame(check); };
