@@ -154,7 +154,22 @@ const ICED = [
    Prices and variant ids come from the live Turkish Coffee Lady store, so the bag hands
    over to the store's own secure checkout at the last step. */
 const P = (o) => o;
+// Bold Istanbul on its own. The store does not list the single can yet; once it does, put its
+// variant id and price here and every "single can" button on the site adds it to the bag.
+const CAN1 = { vid: null, price: null };
 const CATALOG = [
+  P({
+    slug: "bold-istanbul-can", group: "iced", vid: CAN1.vid, price: CAN1.price, soon: !CAN1.vid, short: "Bold Istanbul",
+    name: { en: "Bold Istanbul Iced Turkish Coffee", tr: "Bold Istanbul Buzlu Türk Kahvesi" },
+    sub: { en: "Single can · 8.5 fl oz", tr: "Tek kutu · 250 ml" },
+    view: { kind: "can", id: "bold-istanbul" }, img: "cut/bold-istanbul.webp",
+    theme: ["#14285a", "#2f6cc0", "#dbe8ff"],
+    desc: {
+      en: ["The dark, rich character of Turkish coffee, reimagined cold. 100% natural, zero sugar, low calories.", "Hasan Kale's Istanbul wraps the can: Galata, the Maiden's Tower and the Bosphorus. Shake well, drink cold."],
+      tr: ["Türk kahvesinin koyu ve yoğun karakteri, soğuk bir yorumla. %100 doğal, sıfır şeker, düşük kalori.", "Kutunun üstünde Hasan Kale'nin İstanbul'u var: Galata, Kız Kulesi ve Boğaz. Çalkala, soğuk iç."],
+    },
+    facts: { en: [["Volume", "8.5 fl oz · 250 ml"], ["Sugar", "Zero"], ["Serve", "Cold"], ["Artwork", "Hasan Kale"]], tr: [["Hacim", "250 ml"], ["Şeker", "Sıfır"], ["Servis", "Soğuk"], ["Çizim", "Hasan Kale"]] },
+  }),
   P({
     slug: "brew-your-dream", group: "book", vid: 51180079972592, price: 29.95, pre: true,
     name: { en: "Brew Your Dream Holiday Bundle", tr: "Hayalini Demle Yılbaşı Paketi" },
@@ -263,7 +278,7 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 const arrow = () => h("span", { class: "x-arrow", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>' });
 const isHome = () => !!document.querySelector("main > section#acilis");
-const money = (n) => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2));
+const money = (n) => (n == null ? "" : "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)));
 const nm = (p, l = lang()) => p.name[l];
 const prodHref = (p) => `#/p/${p.slug}`;
 
@@ -292,11 +307,18 @@ const Bag = (() => {
 })();
 
 /* ------------------------------------------------------------------ zoom into a product, then route */
+// the site's smooth scroller keeps easing toward its old target after a page change, which would
+// carry the new page down to its bottom; a middle-button pointerdown makes it drop that target.
+function toTop() {
+  try { window.dispatchEvent(new PointerEvent("pointerdown", { button: 1 })); } catch {}
+  scrollTo({ top: 0, behavior: "auto" });
+}
 function zoomTo(from, href) {
   // straight to the page: no in-between animation
   if (location.hash === href) return;
+  toTop();
   location.hash = href;
-  scrollTo({ top: 0, behavior: "auto" });
+  toTop();
 }
 /* ------------------------------------------------------------------ 3D stage */
 const Stage = (() => {
@@ -659,6 +681,7 @@ const Stage = (() => {
       pivot.add(obj);
       scene.add(shadowPlane(opt.norm ? 1.1 : Math.max(w, 0.5) * 1.5));
       view.box = opt.norm ? { ...BOX, fit: opt.fit || 1.2 } : { w: Math.max(w, 0.42), h: hh, fit: opt.fit || (kind === "can" ? 1.42 : 1.2) };
+      view.objH = hh;
       camera.position.set(0, hh * 0.62, 3);
       view.dist = 3;
       view.pending = null;
@@ -675,6 +698,7 @@ const Stage = (() => {
       view.drag = nd;
     });
     const up = (e) => {
+      if (down && (Math.abs(e.clientX - down.x) > 6 || Math.abs(e.clientY - down.y) > 6)) el._dragAt = performance.now();
       if (down && opt.onClick && e.type === "pointerup" && Math.abs(e.clientX - down.x) < 6 && Math.abs(e.clientY - down.y) < 6 && performance.now() - down.t < 450) opt.onClick(e);
       down = null; el.classList.remove("is-drag");
     };
@@ -734,19 +758,24 @@ const Stage = (() => {
         v.pivot.rotation.y += a;
         if (p >= 1) v.sw = null;
       }
+      // views that sit under the fixed header frame themselves in the visible part only
+      const vt = v.opt.clipTop ? Math.max(r.top, headerH) : r.top, vh = r.bottom - vt;
+      if (vh < 40) continue;
       if (v.box) {
-        const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = r.width / r.height;
+        const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = r.width / vh;
         const d = Math.max((v.box.h * v.box.fit) / tn, (v.box.w * v.box.fit * 1.25) / (tn * asp));
-        v.camera.position.set(0, v.box.h * 0.56, d);
-        v.camera.lookAt(0, v.box.h * 0.5, 0);
+        // centred views aim at the piece itself, so a low, wide piece sits in the middle of its tile
+        const cy = v.opt.center && v.objH ? v.objH * 0.5 : v.box.h * 0.5;
+        v.camera.position.set(0, cy + v.box.h * 0.06, d);
+        v.camera.lookAt(0, cy, 0);
       }
       // clip under fixed header
       const top = Math.max(r.top, headerH);
       const sh = r.bottom - top;
       if (sh <= 0) continue;
-      v.camera.aspect = r.width / r.height;
+      v.camera.aspect = r.width / vh;
       v.camera.updateProjectionMatrix();
-      renderer.setViewport(r.left, H - r.bottom, r.width, r.height);
+      renderer.setViewport(r.left, H - r.bottom, r.width, vh);
       renderer.setScissor(r.left, H - r.bottom, r.width, sh);
       renderer.render(v.scene, v.camera);
     }
@@ -757,6 +786,7 @@ const Stage = (() => {
         view.pivot.clear();
         const obj = build(kind, opt);
         if (view.opt.norm) norm(obj);
+        view.objH = obj.userData.size.h;
         view.pivot.add(obj);
         if (!view.opt.norm && view.box) { const { w, h: hh } = obj.userData.size; view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || view.box.fit }; }
       };
@@ -924,23 +954,32 @@ function secGround() {
     : { t: "Ground for the cezve", p: "100% Arabica, ground fine as flour for the slow brew. 8.8 oz each.", all: "All Turkish coffee" };
   const sec = h("section", { class: "x-sec x-ground", id: "x-ground" },
     h("header", { class: "x-ground__head" }, h("h2", {}, g.t), h("div", {}, h("p", {}, g.p), h("a", { class: "x-link", href: "#/magaza/turk-kahvesi" }, g.all, arrow()))),
-    panels(CATALOG.filter((p) => p.group === "coffee").map(itemOf)));
+    panels(CATALOG.filter((p) => p.group === "coffee" && p.slug !== "duo-gift-set").map(itemOf)));
   sec._3d = () => sec.querySelectorAll(".x-panel").forEach((p) => p._3d && p._3d());
   return sec;
 }
 
 function secBazaar() {
   const L = T[lang()], l = lang();
-  const tile = (p, cls) => h("a", { class: `x-tile ${cls || ""}`, href: prodHref(p), onclick: (e) => { e.preventDefault(); zoomTo(e.currentTarget.querySelector(".x-tile__img"), prodHref(p), p.theme[0], p.img); } },
-    h("div", { class: "x-tile__img" }, h("img", { src: U(p.img), alt: nm(p), loading: "lazy", decoding: "async" })),
-    h("div", { class: "x-tile__info" }, h("h3", {}, nm(p), cls === "x-tile--art" ? h("small", {}, p.sub[l]) : null), h("span", { class: "x-tile__price" }, money(p.price))));
+  // every piece stands in 3D on its own colour, fitted inside its tile
+  const tile = (p, cls) => {
+    const st = h("div", { class: "x-tile__stage", role: "img", "aria-label": nm(p) });
+    const el = h("a", { class: `x-tile x-tile--3d ${cls || ""}`, href: prodHref(p), "data-hover": "", style: `--a:${p.theme[0]};--b:${p.theme[1]}`,
+      onclick: (e) => { e.preventDefault(); if (performance.now() - (st._dragAt || 0) < 400) return; zoomTo(st, prodHref(p)); } },
+      h("div", { class: "x-tile__img" }, st),
+      h("div", { class: "x-tile__info" }, h("h3", {}, nm(p), cls === "x-tile--art" ? h("small", {}, p.sub[l]) : null), h("span", { class: "x-tile__price" }, money(p.price))));
+    el._3d = () => Stage.add(st, p.view.kind, { ...p.view, norm: true, center: true, fit: cls === "x-tile--hero" ? 1.02 : 1.16, fov: 22 });
+    return el;
+  };
   const [bt, bl] = L.pages.bazaar, [at, al] = L.pages.art;
-  return h("section", { class: "x-sec x-bazaar", id: "x-bazaar" },
+  const sec = h("section", { class: "x-sec x-bazaar", id: "x-bazaar" },
     h("header", { class: "x-bazaar__head" }, h("h2", { lang: "en" }, bt), h("div", {}, h("p", {}, bl), h("a", { class: "x-link", href: "#/carsi" }, L.page.view, arrow()))),
     h("div", { class: "x-bazaar__grid" }, CATALOG.filter((p) => p.group === "bazaar").map((p, i) => tile(p, i === 0 ? "x-tile--hero" : ""))),
     h("div", { class: "x-art" },
       h("header", { class: "x-art__head" }, h("h2", {}, at), h("div", {}, h("p", {}, al), h("a", { class: "x-link", href: "#/hasan-kale" }, L.page.view, arrow()))),
       h("div", { class: "x-art__grid" }, CATALOG.filter((p) => p.group === "art").map((p) => tile(p, "x-tile--art")))));
+  sec._3d = () => sec.querySelectorAll(".x-tile").forEach((t) => t._3d && t._3d());
+  return sec;
 }
 
 /* ------------------------------------------------------------------ shared UI: one language for every page
@@ -965,10 +1004,10 @@ const FIT = { can: 1.24, pouch: 1.14, bundle: 1.16, card: 1.3, book: 1.2, none: 
 function itemOf(p) {
   const l = lang(), x = X[l];
   return {
-    key: p.slug, name: p.short || nm(p), note: p.sub[l], price: (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
+    key: p.slug, name: p.short || nm(p), note: p.sub[l], price: p.price == null ? null : (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
     a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { ...p.view } : null,
-    href: prodHref(p), cta: p.pre ? x.pre : x.view,
-    add: () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
+    href: prodHref(p), cta: p.pre ? x.pre : x.view, soon: !!p.soon,
+    add: p.soon ? null : () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
   };
 }
 function itemOfCan(c) {
@@ -1071,7 +1110,7 @@ function showcase(items, o = {}) {
   apply(0);
   sec._3d = () => {
     const it = items[cur];
-    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, fit: 0.98, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, clipTop: true, fit: 1.12, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
   };
   return sec;
 }
@@ -1168,14 +1207,14 @@ function pageHoliday() {
 function pageProduct(p) {
   const L = T[lang()], l = lang(), P2 = L.page;
   let opt = p.opts ? 0 : -1, qty = 1;
-  const price = h("strong", { class: "x-pp__price" }, money(p.opts ? p.opts[0][0] : p.price));
+  const price = h("strong", { class: "x-pp__price" }, p.soon ? (l === "tr" ? "Çok yakında" : "Coming soon") : money(p.opts ? p.opts[0][0] : p.price));
   const qn = h("output", { class: "x-qty__n" }, "1");
   const setQ = (n) => { qty = Math.max(1, Math.min(20, n)); qn.textContent = qty; };
   const vis = h("div", { class: "x-pp__vis", style: `--a:${p.theme[0]};--b:${p.theme[1]}` }, h("div", { class: "x-city", "aria-hidden": "true" }));
   if (p.view) {
     vis.dataset.hover = "";
     vis.classList.add("is-3d");
-    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, fit: 1.12, fov: 20 });
+    vis._3d = () => Stage.add(vis, p.view.kind, { ...p.view, norm: true, clipTop: true, fit: 1.16, fov: 20 });
   } else {
     const img = h("img", { src: U(p.img), alt: nm(p), decoding: "async" });
     vis.append(h("button", { class: "x-pp__zoom", type: "button", "aria-label": nm(p), onclick: () => lightbox(p.img, nm(p)) }, img));
@@ -1207,6 +1246,10 @@ function pageProduct(p) {
           opt = i; price.textContent = money(v);
           e.currentTarget.parentNode.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-checked", j === i));
         } }, money(v)))) : null,
+        p.soon ? h("div", { class: "x-pp__buy x-pp__buy--soon" },
+          h("p", { class: "x-pp__soon" }, l === "tr" ? "Tek kutu satışı çok yakında. Şimdilik Bold Istanbul, kurucunun kitabıyla birlikte Yılbaşı Paketi'nde." : "The single can is coming soon. For now Bold Istanbul comes in the Holiday Bundle with the founder's book."),
+          h("a", { class: "x-btn x-btn--gold", href: "#/p/brew-your-dream" }, (l === "tr" ? "Kitapla birlikte al · " : "Buy with the book · ") + money(BY["brew-your-dream"].price), arrow()),
+          h("a", { class: "x-btn x-btn--ghost", href: "#/iletisim" }, l === "tr" ? "Tek kutu için haber ver" : "Notify me for the single can")) :
         h("div", { class: "x-pp__buy" },
           h("div", { class: "x-qty", role: "group", "aria-label": P2.qty },
             h("button", { type: "button", "aria-label": "−", onclick: () => setQ(qty - 1) }, "−"), qn,
@@ -1349,7 +1392,7 @@ function syncPage() {
   pg.querySelectorAll(".x-more__head h2, .x-pp__story").forEach((el) => el.classList.add("x-fx"));
   scrollFx();
   reveal(pg);
-  if (fresh) scrollTo({ top: 0, behavior: "auto" });
+  if (fresh) { toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 120); }
   document.title = `${pg.querySelector("h1")?.textContent || "Shop"} · Turkish Coffee Lady`;
 }
 
@@ -1432,24 +1475,75 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#menu a.x-nav") && document.querySelector(".menu.is-open")) document.querySelector(".menu-btn, .header__menu, [aria-controls='menu']")?.click();
 });
 
-/* the Bold Istanbul page (#/urun): a buy button beside the can */
+/* Bold Istanbul is sold two ways: the single can, and with the founder's book in the Holiday Bundle */
+function buyWays() {
+  const l = lang(), can = BY["bold-istanbul-can"], bun = BY["brew-your-dream"], tr = l === "tr";
+  const way = (cls, k, t, sub, price, badge, btn) => h("div", { class: `x-way ${cls}` },
+    h("p", { class: "x-way__k" }, k), h("h3", { class: "x-way__t" }, t), h("p", { class: "x-way__sub" }, sub),
+    h("div", { class: "x-way__row" }, h("strong", { class: "x-way__price" }, price), badge), btn);
+  return h("div", { class: "x-ways" },
+    way("x-way--can", tr ? "Tek kutu" : "Single can", "Bold Istanbul", tr ? "Buzlu Türk kahvesi · 250 ml" : "Iced Turkish coffee · 8.5 fl oz",
+      can.soon ? (tr ? "Çok yakında" : "Coming soon") : money(can.price), null,
+      can.soon
+        ? h("a", { class: "x-btn x-btn--ghost x-way__btn", href: "#/p/bold-istanbul-can" }, tr ? "İncele · haber ver" : "View · get notified", arrow())
+        : h("button", { class: "x-btn x-btn--light x-way__btn", type: "button", onclick: () => { Bag.add(can.slug, can.vid, can.price); openBag(); } }, tr ? "Sepete ekle" : "Add to bag", arrow())),
+    way("x-way--book", tr ? "Kitapla birlikte" : "With the book", tr ? "Yılbaşı Paketi" : "Holiday Bundle", tr ? "Hayalini Demle kitabı + 1 kutu Bold Istanbul" : "Brew Your Dream book + 1 can of Bold Istanbul",
+      money(bun.price), h("span", { class: "x-badge x-badge--gold" }, T[l].page.preorder),
+      h("button", { class: "x-btn x-btn--gold x-way__btn", type: "button", onclick: () => { Bag.add(bun.slug, bun.vid, bun.price); openBag(); } }, tr ? "Satın al" : "Buy now", arrow())));
+}
+
+/* the Bold Istanbul page (#/urun): the two ways to buy beside the can, and the can itself
+   in front of a real Istanbul evening instead of the low-poly city */
 function urunBuy() {
   if (location.hash !== "#/urun") return;
   const acts = document.querySelector(".pp-copy .pp-actions");
   if (!acts) return;
   const l = lang(), prev = acts.previousElementSibling;
+  urunVis();
   if (prev && prev.classList.contains("x-ubuy") && prev.dataset.lang === l) return;
   document.querySelectorAll(".x-ubuy").forEach((e) => e.remove());
-  const p = BY["brew-your-dream"];
-  const el = h("div", { class: "x-ubuy", "data-lang": l },
-    h("div", { class: "x-ubuy__row" }, h("strong", { class: "x-ubuy__price" }, money(p.price)), h("span", { class: "x-badge x-badge--gold" }, T[l].page.preorder)),
-    h("p", { class: "x-ubuy__note" }, l === "tr"
-      ? "Bold Istanbul kutusu, kurucunun kitabı Hayalini Demle ile birlikte Yılbaşı Paketi'nde. Teslimat 23 Aralık 2026 sonrası."
-      : "The Bold Istanbul can comes in the Holiday Bundle with the founder's book, Brew Your Dream. Delivery after December 23, 2026."),
-    h("div", { class: "x-ubuy__btns" },
-      h("button", { class: "x-btn x-btn--gold x-ubuy__add", type: "button", onclick: () => { Bag.add(p.slug, p.vid, p.price); openBag(); } }, l === "tr" ? "Satın al · Ön sipariş" : "Buy now · Pre-order", arrow()),
-      h("a", { class: "x-link", href: "#/p/brew-your-dream" }, l === "tr" ? "Paketi incele" : "See the bundle", arrow())));
+  const el = h("div", { class: "x-ubuy", "data-lang": l }, buyWays(),
+    h("p", { class: "x-ubuy__note" }, l === "tr" ? "Yılbaşı Paketi ön siparişte; teslimat 23 Aralık 2026 sonrası." : "The Holiday Bundle is on pre-order; delivery after December 23, 2026."));
   acts.parentNode.insertBefore(el, acts);
+}
+function urunVis() {
+  const hero = document.querySelector(".pp-hero");
+  if (!hero || hero.querySelector(":scope > .x-uv")) return;
+  hero.classList.add("x-urun");
+  const stage = h("div", { class: "x-uv__stage", "data-hover": "", title: lang() === "tr" ? "Sürükleyerek çevirin" : "Drag to turn" });
+  const uv = h("div", { class: "x-uv", "aria-hidden": "true" }, h("div", { class: "x-uv__bg" }), h("div", { class: "x-uv__glow" }));
+  hero.prepend(uv);
+  // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
+  (hero.querySelector(".pp-grid") || hero).prepend(stage);
+  Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, fit: 1.2, fov: 20 });
+}
+
+/* the opening's last frame: a Buy button beside "Explore in 3D", with both ways to buy */
+function openBuy() {
+  const cta = document.querySelector(".tcl-open__cta");
+  if (!cta || cta.querySelector(".x-obuy")) return;
+  const l = lang();
+  const btn = h("button", { class: "tcl-btn tcl-btn--gold x-obuy", type: "button", "aria-haspopup": "dialog", onclick: () => chooser() }, l === "tr" ? "Satın al" : "Buy now");
+  cta.prepend(btn);
+}
+function chooser() {
+  document.querySelector(".x-choose")?.remove();
+  const l = lang();
+  const close = () => { box.classList.remove("is-on"); setTimeout(() => box.remove(), 350); removeEventListener("keydown", esc); };
+  const esc = (e) => e.key === "Escape" && close();
+  const box = h("div", { class: "x-choose", role: "dialog", "aria-label": l === "tr" ? "Bold Istanbul satın al" : "Buy Bold Istanbul" },
+    h("button", { class: "x-choose__scrim", type: "button", tabindex: "-1", "aria-label": T[l].page.close, onclick: close }),
+    h("div", { class: "x-choose__panel" },
+      h("header", { class: "x-choose__head" },
+        h("h2", {}, l === "tr" ? "Bold Istanbul'u nasıl istersiniz?" : "How would you like Bold Istanbul?"),
+        h("button", { class: "x-choose__x", type: "button", "aria-label": T[l].page.close, onclick: close }, "×")),
+      buyWays(),
+      h("a", { class: "x-link", href: "#/urun" }, l === "tr" ? "Ürün sayfası" : "Product page", arrow())));
+  box.addEventListener("click", (e) => { if (e.target.closest(".x-way__btn, .x-link")) close(); });
+  addEventListener("keydown", esc);
+  document.body.append(box);
+  requestAnimationFrame(() => box.classList.add("is-on"));
+  box.querySelector(".x-way__btn").focus();
 }
 
 let raf = 0;
@@ -1461,6 +1555,7 @@ function check() {
   syncPage();
   navLinks();
   urunBuy();
+  openBuy();
   setTimeout(hdr, 60);
 }
 const queue = () => { if (!raf) raf = requestAnimationFrame(check); };

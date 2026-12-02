@@ -542,3 +542,81 @@ html.x-hdr-light .header:before { bottom: 0; background: rgba(15, 22, 40, 0.9); 
   .x-pp__add { min-width: 0; flex: 1; }
   .x-orn__b:nth-child(n + 6) { display: none; }
 }
+
+/* ================================================================== v6 */
+/* home: the bazaar and Hasan Kale pieces stand in 3D on their own colour, inside the tile */
+.x-tile--3d .x-tile__img { position: relative; background: radial-gradient(85% 75% at 50% 42%, var(--b), var(--a) 78%); cursor: pointer; }
+.x-tile--3d .x-tile__img:before { content: ""; position: absolute; left: 50%; bottom: 8%; width: 56%; aspect-ratio: 3.4; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.22), transparent); pointer-events: none; }
+.x-tile__stage { position: absolute; inset: 4% 6% 3%; touch-action: pan-y; }
+.x-tile--3d { background: #fbf8f2; }
+.x-tile--3d.x-tile--art { background: transparent; }
+.x-tile--3d.x-tile--art .x-tile__img { aspect-ratio: 4 / 5; background: radial-gradient(80% 70% at 50% 40%, #4a4152, #1a171e 80%); }
+
+/* opening: the "new" mark is an ink stamp, struck once when the can settles */
+html .tcl-open .tcl-open__new {
+  left: 44.4%; top: 40.6%; width: 10.2%;
+  border-radius: 0; box-shadow: none;
+  background: url("img/stamp-yeni.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.15cqw 0.25cqw rgba(60, 8, 12, 0.35));
+  opacity: 0; transform: scale(2.6) rotate(6deg);
+  transition: opacity 0.12s linear, transform 0.42s cubic-bezier(0.25, 1.55, 0.4, 1);
+}
+html[lang="en"] .tcl-open .tcl-open__new { background-image: url("img/stamp-new.webp"); }
+html .tcl-open .tcl-open__new:before { display: none; }
+html .tcl-open .tcl-open__new b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html .tcl-open.is-final .tcl-open__new { opacity: 0.96; transform: scale(1) rotate(-13deg); transition-delay: 0.35s; }
+@media (prefers-reduced-motion: reduce) { html .tcl-open .tcl-open__new { transition: opacity 0.3s; transform: rotate(-13deg); } }
+
+/* opening: Buy now leads, Explore in 3D follows */
+.tcl-open__cta:has(.x-obuy) > a.tcl-btn--gold { background: rgba(10, 12, 24, 0.28); color: #f2efe9; border-color: rgba(242, 239, 233, 0.5); box-shadow: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.x-obuy { cursor: pointer; }
+
+/* two ways to buy Bold Istanbul: the single can, and with the book */
+.x-ubuy { padding: 18px 0 20px; }
+.x-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: var(--sans); color: var(--x-bone); }
+.x-way { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; border: 1px solid rgba(245, 239, 228, 0.16); border-radius: 10px; background: rgba(10, 12, 26, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: left; }
+.x-way--book { border-color: rgba(226, 189, 127, 0.5); background: linear-gradient(160deg, rgba(226, 189, 127, 0.16), rgba(10, 12, 26, 0.55)); }
+.x-way__k { font: 600 0.66rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--x-gold); }
+.x-way__t { font: 500 1.35rem/1.1 var(--wide); margin-top: 4px; }
+.x-way__sub { font-size: 0.82rem; line-height: 1.45; color: rgba(245, 239, 228, 0.72); min-height: 2.9em; }
+.x-way__row { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; min-height: 2rem; }
+.x-way__price { font: 500 1.6rem/1 var(--wide); font-variant-numeric: tabular-nums; }
+.x-way--can .x-way__price { font-size: 1.1rem; font-family: var(--sans); letter-spacing: 0.04em; color: rgba(245, 239, 228, 0.85); }
+.x-way__btn { justify-content: center; min-height: 46px; margin-top: auto; }
+
+.x-choose { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; opacity: 0; transition: opacity 0.3s; }
+.x-choose.is-on { opacity: 1; }
+.x-choose__scrim { position: absolute; inset: 0; border: 0; background: rgba(5, 6, 14, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: default; }
+.x-choose__panel { position: relative; width: min(660px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 26px; border-radius: 14px; background: linear-gradient(170deg, #161b38, #0c0f1f); color: var(--x-bone); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; gap: 18px; transform: translateY(14px); transition: transform 0.45s var(--x-ease-out); font-family: var(--sans); }
+.x-choose.is-on .x-choose__panel { transform: none; }
+.x-choose__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.x-choose__head h2 { font: 500 1.6rem/1.15 var(--wide); }
+.x-choose__x { border: 0; background: none; color: inherit; font-size: 1.9rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+.x-choose .x-link { color: var(--x-gold); align-self: flex-start; }
+.x-pp__buy--soon { flex-direction: column; align-items: flex-start; gap: 12px; }
+.x-pp__soon { font-size: 0.95rem; line-height: 1.6; max-width: 46ch; opacity: 0.85; }
+
+/* #/urun: the can in front of a real Istanbul evening, always inside the first screen */
+.pp-hero.x-urun { min-height: 100vh; min-height: 100svh; isolation: isolate; background: #0b1020; }
+.x-urun .pp-canvas-wrap { display: none; }
+.x-urun .pp-viewer { pointer-events: none; }
+.x-urun .pp-viewer-hint, .x-urun .pp-controls, .x-urun .pp-fullscreen, .x-urun .pp-actions .pp-button-primary { display: none !important; }
+.x-urun .pp-copy { z-index: 3; }
+.x-uv { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.x-uv__bg { position: absolute; inset: 0; background: url("../fon/istanbul-gunbatimi.webp") 50% 42% / cover no-repeat; animation: x-uv-drift 40s ease-in-out infinite alternate; }
+.x-uv:after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(8, 10, 22, 0.94) 0%, rgba(8, 10, 22, 0.82) 30%, rgba(8, 10, 22, 0.3) 52%, rgba(8, 10, 22, 0.06) 72%),
+  linear-gradient(180deg, rgba(8, 10, 22, 0.6) 0%, transparent 20%, transparent 62%, #0b1020 98%); }
+.x-uv__glow { position: absolute; z-index: 1; right: 13%; top: calc(100vh - 21vh); width: 34%; aspect-ratio: 3.2; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 150, 0.3), transparent); }
+.x-uv__stage { position: absolute; z-index: 2; top: 0; right: 6%; width: 42%; height: 100vh; height: 100svh; cursor: grab; touch-action: pan-y; }
+.x-uv__stage.is-drag { cursor: grabbing; }
+@keyframes x-uv-drift { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.08) translateX(-1.2%); } }
+@media (prefers-reduced-motion: reduce) { .x-uv__bg { animation: none; } }
+@media (max-width: 900px) {
+  .x-ways { grid-template-columns: 1fr; }
+  .x-urun .pp-viewer { display: none; }
+  .x-uv__stage { position: relative; display: block; top: auto; right: auto; width: 100%; height: 58vh; height: 58svh; order: -1; flex: none; margin: -10px 0 8px; }
+  .x-uv__bg { bottom: auto; height: 78vh; background-image: url("../fon/istanbul-gunbatimi-1280.webp"); background-position: 30% 50%; animation: none; -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 68%, transparent 100%); }
+  .x-uv:after { bottom: auto; height: 78vh; background: linear-gradient(180deg, rgba(11, 16, 32, 0.55) 0%, rgba(11, 16, 32, 0.08) 24%, rgba(11, 16, 32, 0.3) 62%, #0b1020 100%); }
+  .x-uv__glow { display: none; }
+}
