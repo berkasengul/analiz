@@ -7,138 +7,130 @@ const BASE = new URL("../", import.meta.url).href;
 const U = (p) => new URL(p, BASE).href;
 const SHOP = "https://turkishcoffeelady.com/products/";
 
+
 /* ------------------------------------------------------------------ content */
 const T = {
   en: {
     nav: { shop: "Shop", book: "The Book", bazaar: "Bazaar" },
-    ten: {
-      eyebrow: "Anniversary edition",
-      title: ["Ten years", "of good coffee,", "good fortune."],
-      lead: "A decade ago a single cezve and a hand-drawn truck set out to prove that America would fall in love with Turkish coffee. Ten years later the same courage is poured into the world's first iced Turkish coffee can.",
-      stats: [["10", "years of Turkish Coffee Lady"], ["4", "signature ground blends"], ["5", "iced flavors, one can"], ["Dec 5", "World Turkish Coffee Day"]],
+    decade: {
+      title: ["A decade", "of courage"],
+      lead: "Ten years ago the Turkish Coffee Lady set out with one cezve, a hand-drawn food truck and a sentence she refused to believe: nobody in America drinks Turkish coffee.",
       cta: "Shop the anniversary collection",
+      end: "Ten years on, the same courage fits in a can.",
     },
-    shop: {
-      eyebrow: "The collection",
-      title: "Brewed in Istanbul. Poured for America.",
-      lead: "Every blend is named after a corner of Türkiye. Turn each one in your hand: drag to rotate.",
-      tabs: { iced: "Iced Turkish Coffee", ground: "Turkish Coffee", gift: "Gift Sets" },
-      sub: {
-        iced: "Ready to drink · 8.5 fl oz (250 ml) · zero sugar",
-        ground: "100% Arabica · finely ground · 8.8 oz (250 g)",
-        gift: "Limited holiday edition · signed by the author",
-      },
-      buy: "Shop now",
-      pre: "Pre-order",
-      notify: "Notify me",
+    iced: {
+      title: "Iced Turkish coffee",
+      lead: "The world's first, in a can. Five cities of Türkiye, cold and with zero sugar.",
+      size: "8.5 fl oz · 250 ml · zero sugar",
+      bundle: "Available now in the Holiday Bundle",
       soon: "Coming soon",
-      bundle: "In the Holiday Bundle",
-      drag: "Drag to rotate",
+      pre: "Pre-order",
+      notify: "Get notified",
+      hint: "Drag to turn the can",
+    },
+    ground: {
+      title: "Ground for the cezve",
+      lead: "100% Arabica, ground fine as flour for the slow brew. 8.8 oz each.",
+      buy: "Add to bag",
     },
     book: {
-      eyebrow: "New book · Pre-order",
       title: "Brew Your Dream",
       sub: "It all started with a cup of courage.",
-      by: "by Gizem Şalcıgil White, the Turkish Coffee Lady",
-      lead: "The 17-year story behind the brand: a young woman, a cezve, and a sentence she refused to accept. Brew Your Dream follows the road from a hand-drawn food truck to the White House lawn and the world's first iced Turkish coffee can.",
-      points: ["Signed first edition", "Paired with a can of Bold Istanbul", "Published with Elma Yayınevi", "Also in Turkish: Hayalini Demle"],
+      by: "Gizem Şalcıgil White · signed first edition",
+      lead: "The 17-year story behind the brand: a young woman, a cezve, and a sentence she refused to accept. From a hand-drawn food truck to Times Square and the world's first iced Turkish coffee can.",
+      with: "Paired with a can of Bold Istanbul. Published with Elma Yayınevi; in Turkish as Hayalini Demle.",
       price: "$29.95",
-      priceNote: "Holiday Bundle · book + iced coffee",
+      note: "Holiday Bundle · book + iced coffee",
       cta: "Pre-order the bundle",
-      more: "Read the story",
+      gift: "Or send an e-gift card",
     },
     bazaar: {
-      eyebrow: "Turkish Bazaar",
-      title: "Gifts from the Grand Bazaar.",
-      lead: "Hand-painted ceramics, mosaic lamps and coffee sets chosen in Türkiye: the table around the cup.",
-      art: "Art collection",
-      artTitle: "Hasan Kale originals",
-      artLead: "Original works by the micro-artist who painted the Bold Istanbul can.",
-      view: "View",
+      title: "The Turkish Bazaar",
+      lead: "The table around the cup: hand-painted ceramics, mosaic lamps and coffee sets chosen in Türkiye.",
+      art: "Hasan Kale originals",
+      artLead: "Original works by the micro-artist whose Istanbul is painted on every Bold Istanbul can.",
     },
   },
   tr: {
     nav: { shop: "Mağaza", book: "Kitap", bazaar: "Çarşı" },
-    ten: {
-      eyebrow: "Yıl dönümü özel",
-      title: ["On yıl", "iyi kahve,", "iyi fal."],
-      lead: "On yıl önce bir cezve ve elle çizilmiş bir kamyon, Amerika'nın Türk kahvesini seveceğini kanıtlamak için yola çıktı. On yıl sonra aynı cesaret, dünyanın ilk buzlu Türk kahvesi kutusunda.",
-      stats: [["10", "yıllık Turkish Coffee Lady"], ["4", "imza öğütülmüş harman"], ["5", "buzlu lezzet, tek kutu"], ["5 Aralık", "Dünya Türk Kahvesi Günü"]],
+    decade: {
+      title: ["Cesaretle", "geçen on yıl"],
+      lead: "On yıl önce Turkish Coffee Lady bir cezve, elle çizilmiş bir kahve kamyonu ve inanmadığı bir cümleyle yola çıktı: Amerika'da kimse Türk kahvesi içmez.",
       cta: "Yıl dönümü koleksiyonu",
+      end: "On yıl sonra aynı cesaret bir kutuya sığıyor.",
     },
-    shop: {
-      eyebrow: "Koleksiyon",
-      title: "İstanbul'da demlendi. Amerika için dolduruldu.",
-      lead: "Her harman Türkiye'nin bir köşesinin adını taşıyor. Sürükleyerek her birini elinde çevir.",
-      tabs: { iced: "Buzlu Türk Kahvesi", ground: "Türk Kahvesi", gift: "Hediye Setleri" },
-      sub: {
-        iced: "İçime hazır · 250 ml · sıfır şeker",
-        ground: "%100 Arabica · ince öğütülmüş · 250 g",
-        gift: "Sınırlı yılbaşı serisi · yazar imzalı",
-      },
-      buy: "Satın al",
+    iced: {
+      title: "Buzlu Türk kahvesi",
+      lead: "Dünyanın ilki, kutuda. Türkiye'den beş şehir; soğuk ve sıfır şeker.",
+      size: "250 ml · sıfır şeker",
+      bundle: "Şimdi yılbaşı paketinde",
+      soon: "Yakında",
       pre: "Ön sipariş",
       notify: "Haber ver",
-      soon: "Yakında",
-      bundle: "Yılbaşı paketinde",
-      drag: "Çevirmek için sürükle",
+      hint: "Kutuyu çevirmek için sürükle",
+    },
+    ground: {
+      title: "Cezve için öğütülmüş",
+      lead: "%100 Arabica, ağır demleme için un gibi ince öğütülmüş. Her biri 250 g.",
+      buy: "Sepete ekle",
     },
     book: {
-      eyebrow: "Yeni kitap · Ön sipariş",
       title: "Hayalini Demle",
       sub: "Her şey bir fincan cesaretle başladı.",
-      by: "Gizem Şalcıgil White, Turkish Coffee Lady",
-      lead: "Markanın ardındaki 17 yıllık hikâye: bir genç kadın, bir cezve ve kabul etmediği bir cümle. Elle çizilmiş bir kahve kamyonundan Beyaz Saray bahçesine ve dünyanın ilk buzlu Türk kahvesi kutusuna uzanan yol.",
-      points: ["İmzalı ilk baskı", "Yanında bir kutu Bold Istanbul", "Elma Yayınevi iş birliğiyle", "İngilizcesi: Brew Your Dream"],
+      by: "Gizem Şalcıgil White · imzalı ilk baskı",
+      lead: "Markanın ardındaki 17 yıllık hikâye: bir genç kadın, bir cezve ve kabul etmediği bir cümle. Elle çizilmiş bir kahve kamyonundan Times Meydanı'na ve dünyanın ilk buzlu Türk kahvesi kutusuna.",
+      with: "Yanında bir kutu Bold Istanbul. Elma Yayınevi iş birliğiyle; İngilizcesi Brew Your Dream.",
       price: "$29.95",
-      priceNote: "Yılbaşı paketi · kitap + buzlu kahve",
+      note: "Yılbaşı paketi · kitap + buzlu kahve",
       cta: "Paketi ön sipariş et",
-      more: "Hikâyeyi oku",
+      gift: "Ya da e-hediye kartı gönder",
     },
     bazaar: {
-      eyebrow: "Turkish Bazaar",
-      title: "Kapalıçarşı'dan hediyeler.",
-      lead: "El boyaması seramikler, mozaik lambalar ve kahve takımları: fincanın etrafındaki sofra.",
-      art: "Sanat koleksiyonu",
-      artTitle: "Hasan Kale orijinalleri",
-      artLead: "Bold Istanbul kutusunu çizen minyatür sanatçısının orijinal eserleri.",
-      view: "İncele",
+      title: "Turkish Bazaar",
+      lead: "Fincanın etrafındaki sofra: el boyaması seramikler, mozaik lambalar ve Türkiye'de seçilmiş kahve takımları.",
+      art: "Hasan Kale orijinalleri",
+      artLead: "İstanbul'u her Bold Istanbul kutusunun üzerinde olan minyatür sanatçısının orijinal eserleri.",
     },
   },
 };
 
-const PRODUCTS = {
-  iced: [
-    { id: "bold-istanbul", kind: "can", name: "Bold Istanbul", note: { en: "Dark & rich", tr: "Koyu ve yoğun" }, place: { en: "Galata · Maiden's Tower · Bosphorus", tr: "Galata · Kız Kulesi · Boğaz" }, cta: "bundle", accent: "#2a5fae" },
-    { id: "silky-mardin", kind: "can", name: "Silky Mardin", note: { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, place: { en: "Mardin's stone arches", tr: "Mardin'in taş kemerleri" }, cta: "soon", accent: "#3e8fb8" },
-    { id: "piney-aegean", kind: "can", name: "Piney Aegean", note: { en: "Mastic gum & herbs", tr: "Damla sakızı ve otlar" }, place: { en: "İzmir Clock Tower", tr: "İzmir Saat Kulesi" }, cta: "soon", accent: "#c95f86" },
-    { id: "minty-cappadocia", kind: "can", name: "Minty Cappadocia", note: { en: "Mint & cardamom", tr: "Nane ve kakule" }, place: { en: "Cappadocia's fairy chimneys", tr: "Kapadokya peribacaları" }, cta: "soon", accent: "#c79a2c" },
-    { id: "pistachio-zeugma", kind: "can", name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, place: { en: "Zeugma mosaics", tr: "Zeugma mozaikleri" }, cta: "soon", accent: "#7a9a3a" },
-  ],
-  ground: [
-    { id: "pouch-bold-istanbul", kind: "pouch", tex: "ext/img/pouch-bold-istanbul.webp", name: "Bold Istanbul", note: { en: "Traditional · strong & rich", tr: "Geleneksel · sert ve yoğun" }, price: "$21.99", handle: "bold-istanbul", accent: "#b0262f" },
-    { id: "pouch-silky-mardin", kind: "pouch", tex: "ext/img/pouch-silky-mardin.webp", name: "Silky Mardin", note: { en: "Mixed · light & milky", tr: "Karışık · hafif ve sütlü" }, price: "$21.99", handle: "silky-mardin", accent: "#d46a1e" },
-    { id: "pouch-sweet-aegean", kind: "pouch", tex: "ext/img/pouch-sweet-aegean.webp", name: "Piney Aegean", note: { en: "Mastic gum · slightly sweet", tr: "Damla sakızı · hafif tatlı" }, price: "$21.99", handle: "sweet-aegean", accent: "#2c4f9e" },
-    { id: "pouch-pistachio-zeugma", kind: "pouch", tex: "ext/img/pouch-pistachio-zeugma.webp", name: "Pistachio Zeugma", note: { en: "Pistachio · decaffeinated", tr: "Fıstıklı · kafeinsiz" }, price: "$21.99", handle: "pistachio-zeugma", accent: "#3f8a3a" },
-  ],
-  gift: [
-    { id: "gift-bundle", kind: "bundle", name: "Brew Your Dream + Bold Istanbul", note: { en: "Signed book · iced Turkish coffee", tr: "İmzalı kitap · buzlu Türk kahvesi" }, price: "$29.95", handle: "pre-order-the-brew-your-dream", cta: "pre", accent: "#b23a2a" },
-    { id: "gift-card", kind: "card", name: "Turkish Coffee Lady E-Gift Card", note: { en: "From $10 · delivered by email", tr: "$10'dan başlayan · e-postayla" }, price: "$10+", handle: "turkish-coffee-lady-e-gift-card", accent: "#7fb6dc" },
-  ],
-};
+const DECADE = [
+  { img: "film/img/truck.webp", k: { en: "The truck", tr: "Kamyon" }, d: { en: "Washington, DC · April 2012", tr: "Washington DC · Nisan 2012" } },
+  { img: "film/img/record.webp", k: { en: "On the record", tr: "Kayda geçti" }, d: { en: "U.S. Congressional Record", tr: "ABD Kongre Kayıtları" } },
+  { img: "film/img/nato.webp", k: { en: "Across the ocean", tr: "Okyanusun öte yakası" }, d: { en: "Amsterdam · May 2013", tr: "Amsterdam · Mayıs 2013" } },
+  { img: "film/img/embassy.webp", k: { en: "Among friends", tr: "Dostlar arasında" }, d: { en: "Embassy of Türkiye", tr: "Türkiye Büyükelçiliği" } },
+  { img: "film/img/times.webp", k: { en: "Times Square", tr: "Times Meydanı" }, d: { en: "World Turkish Coffee Day", tr: "Dünya Türk Kahvesi Günü" } },
+  { img: "film/img/house.webp", k: { en: "A house of its own", tr: "Kendi evi" }, d: { en: "The Turkish Coffee Lady café", tr: "Turkish Coffee Lady kafe" } },
+  { img: "film/img/togg.webp", k: { en: "Home again", tr: "Yeniden evde" }, d: { en: "Türkiye", tr: "Türkiye" } },
+];
+
+const ICED = [
+  { id: "bold-istanbul", name: "Bold Istanbul", note: { en: "Dark & rich", tr: "Koyu ve yoğun" }, city: { en: "Galata, the Maiden's Tower and the Bosphorus", tr: "Galata, Kız Kulesi ve Boğaz" }, wall: "fon/bold-istanbul-duvar.webp", c1: "#14285a", c2: "#2f6cc0", live: true },
+  { id: "silky-mardin", name: "Silky Mardin", note: { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, city: { en: "The stone arches of Mardin", tr: "Mardin'in taş kemerleri" }, wall: "fon/silky-mardin-duvar.webp", c1: "#0f4a63", c2: "#2f95bd" },
+  { id: "piney-aegean", name: "Piney Aegean", note: { en: "Mastic gum & Aegean herbs", tr: "Damla sakızı ve Ege otları" }, city: { en: "İzmir's Clock Tower", tr: "İzmir Saat Kulesi" }, wall: "fon/piney-aegean-duvar.webp", c1: "#6a1f40", c2: "#d0628c" },
+  { id: "minty-cappadocia", name: "Minty Cappadocia", note: { en: "Mint & cardamom", tr: "Nane ve kakule" }, city: { en: "The fairy chimneys of Cappadocia", tr: "Kapadokya peribacaları" }, wall: "fon/minty-cappadocia-duvar.webp", c1: "#5a430c", c2: "#d2a32e" },
+  { id: "pistachio-zeugma", name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, city: { en: "The mosaics of Zeugma", tr: "Zeugma mozaikleri" }, wall: "fon/pistachio-zeugma-duvar.webp", c1: "#33461a", c2: "#86a83c" },
+];
+
+const GROUND = [
+  { tex: "ext/img/pouch-bold-istanbul.webp", name: "Bold Istanbul", note: { en: "Traditional · strong & rich", tr: "Geleneksel · sert ve yoğun" }, price: "$21.99", handle: "bold-istanbul", c: "#8f1c22", c2: "#c2343b" },
+  { tex: "ext/img/pouch-silky-mardin.webp", name: "Silky Mardin", note: { en: "Light & milky", tr: "Hafif ve sütlü" }, price: "$21.99", handle: "silky-mardin", c: "#a8461a", c2: "#df7a2c" },
+  { tex: "ext/img/pouch-sweet-aegean.webp", name: "Piney Aegean", note: { en: "Mastic gum · slightly sweet", tr: "Damla sakızı · hafif tatlı" }, price: "$21.99", handle: "sweet-aegean", c: "#1d3a7c", c2: "#3a62b8" },
+  { tex: "ext/img/pouch-pistachio-zeugma.webp", name: "Pistachio Zeugma", note: { en: "Pistachio · decaf", tr: "Fıstıklı · kafeinsiz" }, price: "$21.99", handle: "pistachio-zeugma", c: "#2f5f24", c2: "#5a9a3a" },
+];
 
 const BAZAAR = [
-  { img: "authentic-turkish-coffee-set-with-colorful-tray", name: { en: "Turkish Coffee Set with Colorful Tray", tr: "Renkli Tepsili Türk Kahvesi Takımı" }, price: "$120" },
-  { img: "ceramic-mosaic-table-lamp-1", name: { en: "Ceramic Mosaic Table Lamp", tr: "Seramik Mozaik Masa Lambası" }, price: "$150" },
-  { img: "yellow-handmade-bowl", name: { en: "Yellow Handmade Bowl", tr: "Sarı El Yapımı Kase" }, sub: { en: "Hand-painted in Cappadocia", tr: "Kapadokya'da el boyaması" }, price: "$45" },
-  { img: "evil-eye-decor", name: { en: "Evil Eye Decor", tr: "Nazar Boncuğu Süs" }, price: "$65" },
+  { img: "authentic-turkish-coffee-set-with-colorful-tray", name: { en: "Turkish coffee set with colorful tray", tr: "Renkli tepsili Türk kahvesi takımı" }, price: "$120" },
+  { img: "ceramic-mosaic-table-lamp-1", name: { en: "Ceramic mosaic table lamp", tr: "Seramik mozaik masa lambası" }, price: "$150" },
+  { img: "yellow-handmade-bowl", name: { en: "Yellow bowl, hand-painted in Cappadocia", tr: "Kapadokya'da el boyaması sarı kase" }, price: "$45" },
+  { img: "evil-eye-decor", name: { en: "Evil eye wall hanging", tr: "Nazar boncuklu duvar süsü" }, price: "$65" },
+  { img: "turkish-coffee-lady-e-gift-card", name: { en: "E-gift card", tr: "E-hediye kartı" }, price: "$10+" },
 ];
 const ART = [
-  { img: "galata-dreams-miniature-framed-artwork-by-hasan-kale", name: { en: "“Galata Dreams”", tr: "“Galata Düşleri”" }, sub: { en: "Miniature framed artwork", tr: "Çerçeveli minyatür eser" }, price: "$650" },
-  { img: "the-silent-harmony-original-oil-painting-by-hasan-kale", name: { en: "“The Silent Harmony”", tr: "“Sessiz Ahenk”" }, sub: { en: "Original oil painting", tr: "Orijinal yağlı boya" }, price: "$1,750" },
-  { img: "hand-painted-turkish-coffee-cup-istanbul-nights-by-hasan-kale", name: { en: "“Still Life of Time”", tr: "“Zamanın Natürmortu”" }, sub: { en: "Original oil painting", tr: "Orijinal yağlı boya" }, price: "$2,750" },
+  { img: "galata-dreams-miniature-framed-artwork-by-hasan-kale", name: { en: "Galata Dreams", tr: "Galata Düşleri" }, sub: { en: "Miniature, framed", tr: "Çerçeveli minyatür" }, price: "$650" },
+  { img: "the-silent-harmony-original-oil-painting-by-hasan-kale", name: { en: "The Silent Harmony", tr: "Sessiz Ahenk" }, sub: { en: "Oil on canvas", tr: "Tuval üzerine yağlı boya" }, price: "$1,750" },
+  { img: "hand-painted-turkish-coffee-cup-istanbul-nights-by-hasan-kale", name: { en: "Still Life of Time", tr: "Zamanın Natürmortu" }, sub: { en: "Oil on canvas", tr: "Tuval üzerine yağlı boya" }, price: "$2,750" },
 ];
-
 /* ------------------------------------------------------------------ helpers */
 const lang = () => (document.documentElement.lang === "tr" ? "tr" : "en");
 const h = (tag, attrs = {}, ...kids) => {
@@ -377,10 +369,9 @@ const Stage = (() => {
       const { w, h: hh } = obj.userData.size;
       pivot.add(obj);
       scene.add(shadowPlane(Math.max(w, 0.5) * 1.5));
-      const dist = (Math.max(hh, w * 1.2) * (opt.fit || (kind === "can" ? 1.42 : 1.2))) / (2 * Math.tan((camera.fov * Math.PI) / 360));
-      camera.position.set(0, hh * 0.62, dist);
-      camera.lookAt(0, hh * 0.48, 0);
-      view.dist = dist;
+      view.box = { w: Math.max(w, 0.42), h: hh, fit: opt.fit || (kind === "can" ? 1.42 : 1.2) };
+      camera.position.set(0, hh * 0.62, 3);
+      view.dist = 3;
       view.pending = null;
     };
     if (kind === "can" || kind === "bundle") profiles ? ready() : (view.pending = ready);
@@ -397,7 +388,7 @@ const Stage = (() => {
     const up = () => { down = null; el.classList.remove("is-drag"); };
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
-    const card = el.closest(".x-card, .x-book__stage") || el;
+    const card = el.closest("[data-hover]") || el;
     card.addEventListener("pointerenter", () => (view.hoverOn = true));
     card.addEventListener("pointerleave", () => (view.hoverOn = false));
     views.push(view);
@@ -440,7 +431,12 @@ const Stage = (() => {
       const base = v.spin ? (t + v.t0) * (0.35 + v.hover * 0.5) : Math.sin((t + v.t0) * 0.55) * 0.5 + v.hover * 0.3;
       v.pivot.rotation.y = v.yaw + base + v.drag;
       v.pivot.position.y = Math.sin((t + v.t0) * 1.2) * 0.008 + v.hover * 0.02;
-      if (v.dist) v.camera.position.z = v.dist * (1 - v.hover * 0.06);
+      if (v.box) {
+        const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = r.width / r.height;
+        const d = Math.max((v.box.h * v.box.fit) / tn, (v.box.w * v.box.fit * 1.25) / (tn * asp));
+        v.camera.position.set(0, v.box.h * 0.6, d * (1 - v.hover * 0.05));
+        v.camera.lookAt(0, v.box.h * 0.5, 0);
+      }
       // clip under fixed header
       const top = Math.max(r.top, headerH);
       const sh = r.bottom - top;
@@ -452,131 +448,164 @@ const Stage = (() => {
       renderer.render(v.scene, v.camera);
     }
   }
-  return { add, remove };
+  function swap(view, kind, opt) {
+    const go = () => {
+      view.pivot.clear();
+      view.pivot.add(build(kind, opt));
+      view.vel = -0.26;
+    };
+    profiles || (kind !== "can" && kind !== "bundle") ? go() : (view.pending = go);
+  }
+  return { add, remove, swap };
 })();
 
+
 /* ------------------------------------------------------------------ sections */
-function secTen(L) {
-  const t = L.ten;
-  return h("section", { class: "x-sec x-ten", id: "x-ten" },
-    h("div", { class: "x-ten__glow", "aria-hidden": "true" }),
-    h("div", { class: "x-ten__inner" },
-      h("div", { class: "x-ten__badge x-fx", "aria-hidden": "true" },
-        h("span", { class: "x-ten__num" }, "10"),
-        h("span", { class: "x-ten__ring", html: `<svg viewBox="0 0 200 200"><defs><path id="xr" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#xr">${lang() === "tr" ? "TURKISH COFFEE LADY · ON YIL · İYİ KAHVE · İYİ FAL · " : "TURKISH COFFEE LADY · TEN YEARS · GOOD COFFEE · GOOD FORTUNE · "}</textPath></text></svg>` })),
-      h("div", { class: "x-ten__copy" },
-        h("p", { class: "x-eyebrow x-fx" }, t.eyebrow),
-        h("h2", { class: "x-ten__title x-fx" }, t.title[0], h("br"), h("em", {}, t.title[1]), h("br"), t.title[2]),
-        h("p", { class: "x-lead x-fx" }, t.lead),
-        h("a", { class: "x-btn x-btn--gold x-fx", href: "#/magaza", "data-x-go": "x-shop" }, t.cta, arrow()))),
-    h("ul", { class: "x-ten__stats" }, t.stats.map(([n, l]) => h("li", { class: "x-fx" }, h("strong", {}, n), h("span", {}, l)))));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function secDecade(L) {
+  const d = L.decade, l = lang();
+  const track = h("div", { class: "x-decade__track" },
+    h("div", { class: "x-decade__intro" },
+      h("p", { class: "x-decade__ten", "aria-hidden": "true" }, "10"),
+      h("h2", { class: "x-decade__title" }, d.title[0], h("br"), h("em", {}, d.title[1])),
+      h("p", { class: "x-decade__lead" }, d.lead)),
+    DECADE.map((it, i) => h("figure", { class: `x-frame x-frame--${i % 3}` },
+      h("div", { class: "x-frame__img" }, h("img", { src: U(it.img), alt: `${it.k[l]}, ${it.d[l]}`, loading: "lazy", decoding: "async" })),
+      h("figcaption", {}, h("strong", {}, it.k[l]), h("span", {}, it.d[l])))),
+    h("div", { class: "x-decade__end" },
+      h("p", {}, d.end),
+      h("a", { class: "x-btn x-btn--light", href: "#/magaza", "data-x-go": "x-shop" }, d.cta, arrow())));
+  const pin = h("div", { class: "x-decade__pin" }, track, h("div", { class: "x-decade__bar", "aria-hidden": "true" }, h("i")));
+  const sec = h("section", { class: "x-sec x-decade", id: "x-ten" }, pin);
+  sec._layout = () => {
+    if (reduce) return;
+    const over = Math.max(0, track.scrollWidth - innerWidth);
+    sec.style.height = `${innerHeight + over}px`;
+    sec._over = over;
+  };
+  sec._scroll = () => {
+    if (reduce || !sec._over) return;
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    track.style.transform = `translate3d(${-p * sec._over}px,0,0)`;
+    pin.style.setProperty("--p", p.toFixed(4));
+  };
+  return sec;
 }
 
-function productCard(p, L, i) {
-  const l = lang();
-  const s = L.shop;
-  let action;
-  if (p.handle) action = h("a", { class: "x-btn x-btn--ink", ...ext(p.handle) }, p.cta === "pre" ? s.pre : s.buy, arrow());
-  else if (p.cta === "bundle") action = h("a", { class: "x-btn x-btn--ink", ...ext("pre-order-the-brew-your-dream") }, s.pre, arrow());
-  else action = h("a", { class: "x-btn x-btn--line", href: "#/iletisim" }, s.notify);
-  const tag = p.cta === "bundle" ? s.bundle : p.cta === "soon" ? s.soon : null;
-  const stage = h("div", { class: "x-card__stage", title: s.drag });
-  const card = h("article", { class: "x-card x-fx", style: `--acc:${p.accent};--i:${i}` },
-    h("div", { class: "x-card__halo", "aria-hidden": "true" }),
-    tag ? h("span", { class: "x-card__tag" }, tag) : null,
-    stage,
-    h("div", { class: "x-card__info" },
-      h("h3", { class: "x-card__name" }, p.name),
-      h("p", { class: "x-card__note" }, p.note[l]),
-      p.place ? h("p", { class: "x-card__place" }, p.place[l]) : null,
-      h("div", { class: "x-card__row" }, p.price ? h("span", { class: "x-card__price" }, p.price) : h("span", { class: "x-card__price x-card__price--soft" }, "8.5 fl oz"), action)));
-  card._3d = () => Stage.add(stage, p.kind, { id: p.id, tex: p.tex, spin: false });
-  return card;
-}
-
-function secShop(L, tab) {
-  const s = L.shop;
-  const tabs = Object.keys(PRODUCTS);
-  const grid = h("div", { class: "x-shop__grid" });
-  const sub = h("p", { class: "x-shop__sub" });
-  const sec = h("section", { class: "x-sec x-shop", id: "x-shop" },
-    h("header", { class: "x-head" },
-      h("p", { class: "x-eyebrow x-fx" }, s.eyebrow),
-      h("h2", { class: "x-title x-fx" }, s.title),
-      h("p", { class: "x-lead x-fx" }, s.lead)),
-    h("nav", { class: "x-tabs x-fx", role: "tablist" }, tabs.map((k) => h("button", { class: "x-tab", role: "tab", "data-tab": k, onclick: () => show(k) }, s.tabs[k]))),
-    sub, grid);
-  function show(k) {
-    sec.dataset.tab = k;
-    sec.querySelectorAll(".x-tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === k));
-    Stage.remove(grid);
-    grid.replaceChildren(...PRODUCTS[k].map((p, i) => productCard(p, L, i)));
-    grid.dataset.n = PRODUCTS[k].length;
-    sub.textContent = s.sub[k];
-    requestAnimationFrame(() => grid.querySelectorAll(".x-card").forEach((c) => { c._3d(); c.classList.add("is-on"); }));
-    state.tab = k;
+function secIced(L) {
+  const s = L.iced, l = lang();
+  const stage = h("div", { class: "x-show__stage", title: s.hint, "data-hover": "" });
+  const wallA = h("div", { class: "x-show__wall" }), wallB = h("div", { class: "x-show__wall" });
+  const name = h("h3", { class: "x-show__name" });
+  const note = h("p", { class: "x-show__note" });
+  const city = h("p", { class: "x-show__city" });
+  const status = h("p", { class: "x-show__status" });
+  const act = h("div", { class: "x-show__act" });
+  const list = h("ul", { class: "x-show__list", role: "list" });
+  const sec = h("section", { class: "x-sec x-show", id: "x-shop" },
+    wallA, wallB,
+    h("div", { class: "x-show__grid" },
+      h("div", { class: "x-show__copy" },
+        h("h2", { class: "x-show__title" }, s.title),
+        h("p", { class: "x-show__lead" }, s.lead),
+        h("div", { class: "x-show__flavor", "aria-live": "polite" }, name, note, city),
+        status, act),
+      stage,
+      h("div", { class: "x-show__side" }, list, h("p", { class: "x-show__size" }, s.size))));
+  let cur = -1, front = wallA, view = null;
+  function pick(i) {
+    if (i === cur) return;
+    const p = ICED[i];
+    cur = i;
+    sec.style.setProperty("--c1", p.c1);
+    sec.style.setProperty("--c2", p.c2);
+    const back = front === wallA ? wallB : wallA;
+    back.style.backgroundImage = `url("${U(p.wall)}")`;
+    back.classList.add("is-on");
+    front.classList.remove("is-on");
+    front = back;
+    name.textContent = p.name;
+    note.textContent = p.note[l];
+    city.textContent = p.city[l];
+    status.textContent = p.live ? s.bundle : s.soon;
+    act.replaceChildren(p.live
+      ? h("a", { class: "x-btn x-btn--light", ...ext("pre-order-the-brew-your-dream") }, s.pre, arrow())
+      : h("a", { class: "x-btn x-btn--ghost", href: "#/iletisim" }, s.notify));
+    list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
+    if (view) Stage.swap(view, "can", { id: p.id });
   }
-  show(tab || "iced");
+  ICED.forEach((p, i) => list.append(h("li", {}, h("button", { type: "button", style: `--sw:${p.c2}`, onclick: () => pick(i) }, h("span", { class: "x-show__dot", "aria-hidden": "true" }), p.name))));
+  pick(0);
+  sec._3d = () => { view = Stage.add(stage, "can", { id: ICED[cur].id, fit: 1.12, fov: 22 }); };
+  return sec;
+}
+
+function secGround(L) {
+  const g = L.ground, l = lang();
+  const panels = GROUND.map((p) => {
+    const stage = h("div", { class: "x-panel__stage" });
+    const el = h("article", { class: "x-panel", style: `--c:${p.c};--c2:${p.c2}`, "data-hover": "" },
+      stage,
+      h("div", { class: "x-panel__info" },
+        h("h3", {}, p.name),
+        h("p", {}, p.note[l]),
+        h("div", { class: "x-panel__row" },
+          h("span", { class: "x-panel__price" }, p.price),
+          h("a", { class: "x-btn x-btn--light x-btn--sm", ...ext(p.handle) }, g.buy, arrow()))));
+    el._3d = () => Stage.add(stage, "pouch", { tex: p.tex, fit: 1.08 });
+    return el;
+  });
+  const sec = h("section", { class: "x-sec x-ground", id: "x-ground" },
+    h("header", { class: "x-ground__head" },
+      h("h2", {}, g.title),
+      h("p", {}, g.lead)),
+    h("div", { class: "x-ground__row" }, panels));
+  sec._3d = () => panels.forEach((p) => p._3d());
   return sec;
 }
 
 function secBook(L) {
   const b = L.book;
-  const stage = h("div", { class: "x-book__stage" }, h("div", { class: "x-book__3d" }));
+  const stage = h("div", { class: "x-book__stage", "data-hover": "" });
   const sec = h("section", { class: "x-sec x-book", id: "x-book" },
     h("div", { class: "x-book__inner" },
       stage,
       h("div", { class: "x-book__copy" },
-        h("p", { class: "x-eyebrow x-fx" }, b.eyebrow),
-        h("h2", { class: "x-book__title x-fx" }, b.title),
-        h("p", { class: "x-book__sub x-fx" }, b.sub),
-        h("p", { class: "x-book__by x-fx" }, b.by),
-        h("p", { class: "x-lead x-fx" }, b.lead),
-        h("ul", { class: "x-book__points x-fx" }, b.points.map((p) => h("li", {}, p))),
-        h("div", { class: "x-book__buy x-fx" },
-          h("div", {}, h("strong", { class: "x-book__price" }, b.price), h("span", { class: "x-book__note" }, b.priceNote)),
-          h("a", { class: "x-btn x-btn--gold", ...ext("pre-order-the-brew-your-dream") }, b.cta, arrow())),
-        h("a", { class: "x-link x-fx", href: "#/hikaye" }, b.more, arrow()))));
-  sec._3d = () => Stage.add(stage.firstChild, "bundle", { fov: 22 });
+        h("h2", { class: "x-book__title" }, b.title),
+        h("p", { class: "x-book__sub" }, b.sub),
+        h("p", { class: "x-book__by" }, b.by),
+        h("p", { class: "x-book__lead" }, b.lead),
+        h("p", { class: "x-book__with" }, b.with),
+        h("div", { class: "x-book__buy" },
+          h("strong", { class: "x-book__price" }, b.price, h("small", {}, b.note)),
+          h("a", { class: "x-btn x-btn--light", ...ext("pre-order-the-brew-your-dream") }, b.cta, arrow())),
+        h("a", { class: "x-link", ...ext("turkish-coffee-lady-e-gift-card") }, b.gift, arrow()))));
+  sec._3d = () => Stage.add(stage, "bundle", { fov: 22, fit: 1.08 });
   return sec;
 }
 
-function tile(it, l, L, cls) {
-  const img = h("img", { src: U(`ext/img/${it.img}.webp`), alt: it.name[l], loading: "lazy", decoding: "async" });
-  const el = h("a", { class: `x-tile ${cls || ""} x-fx`, ...ext(it.img) },
-    h("div", { class: "x-tile__img" }, img, h("span", { class: "x-tile__shine", "aria-hidden": "true" })),
+function tile(it, l, cls) {
+  return h("a", { class: `x-tile ${cls || ""}`, ...ext(it.img) },
+    h("div", { class: "x-tile__img" }, h("img", { src: U(`ext/img/${it.img}.webp`), alt: it.name[l], loading: "lazy", decoding: "async" })),
     h("div", { class: "x-tile__info" },
-      h("div", {}, h("h3", {}, it.name[l]), it.sub ? h("p", {}, it.sub[l]) : null),
+      h("h3", {}, it.name[l], it.sub ? h("small", {}, it.sub[l]) : null),
       h("span", { class: "x-tile__price" }, it.price)));
-  el.addEventListener("pointermove", (e) => {
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--rx", `${-y * 8}deg`);
-    el.style.setProperty("--ry", `${x * 10}deg`);
-    el.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
-    el.style.setProperty("--my", `${(y + 0.5) * 100}%`);
-  });
-  el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
-  return el;
 }
 
 function secBazaar(L) {
   const z = L.bazaar, l = lang();
   return h("section", { class: "x-sec x-bazaar", id: "x-bazaar" },
-    h("div", { class: "x-bazaar__pattern", "aria-hidden": "true" }),
-    h("header", { class: "x-head" },
-      h("p", { class: "x-eyebrow x-fx" }, z.eyebrow),
-      h("h2", { class: "x-title x-fx" }, z.title),
-      h("p", { class: "x-lead x-fx" }, z.lead)),
-    h("div", { class: "x-bazaar__grid" }, BAZAAR.map((it) => tile(it, l, L))),
+    h("header", { class: "x-bazaar__head" },
+      h("h2", {}, z.title),
+      h("p", {}, z.lead)),
+    h("div", { class: "x-bazaar__grid" }, BAZAAR.map((it, i) => tile(it, l, i === 0 ? "x-tile--hero" : ""))),
     h("div", { class: "x-art" },
-      h("header", { class: "x-art__head" },
-        h("p", { class: "x-eyebrow x-fx" }, z.art),
-        h("h3", { class: "x-art__title x-fx" }, z.artTitle),
-        h("p", { class: "x-lead x-fx" }, z.artLead)),
-      h("div", { class: "x-art__grid" }, ART.map((it) => tile(it, l, L, "x-tile--art")))));
+      h("header", { class: "x-art__head" }, h("h2", {}, z.art), h("p", {}, z.artLead)),
+      h("div", { class: "x-art__grid" }, ART.map((it) => tile(it, l, "x-tile--art")))));
 }
-
 /* ------------------------------------------------------------------ mount */
 const state = { tab: "iced", lang: null, mounted: null };
 let io;
@@ -585,19 +614,28 @@ function reveal(root) {
   root.querySelectorAll(".x-fx").forEach((el) => io.observe(el));
 }
 
+let secsLive = [];
 function mount() {
   const main = document.querySelector("main");
   const L = T[lang()];
-  const old = main.querySelectorAll(":scope > .x-sec");
-  old.forEach((s) => { Stage.remove(s); s.remove(); });
-  const secs = [secTen(L), secShop(L, state.tab), secBook(L), secBazaar(L)];
+  main.querySelectorAll(":scope > .x-sec").forEach((s) => { Stage.remove(s); s.remove(); });
+  const secs = [secDecade(L), secIced(L), secGround(L), secBook(L), secBazaar(L)];
+  secs.forEach((s) => s.querySelectorAll("h2, .x-tile, .x-panel, figure, .x-book__buy").forEach((el) => el.classList.add("x-fx")));
   main.append(...secs);
   secs.forEach((s) => s._3d && s._3d());
+  secsLive = secs;
+  layout();
   reveal(main);
   state.lang = lang();
   state.mounted = main;
-  document.documentElement.classList.add("x-ready");
 }
+function layout() { secsLive.forEach((s) => s._layout && s._layout()); onScroll(); }
+function onScroll() { secsLive.forEach((s) => s._scroll && s._scroll()); }
+addEventListener("resize", () => requestAnimationFrame(layout));
+addEventListener("load", () => setTimeout(layout, 200));
+document.addEventListener("load", (e) => { if (e.target.tagName === "IMG" && e.target.closest(".x-decade")) requestAnimationFrame(layout); }, true);
+let scRaf = 0;
+addEventListener("scroll", () => { if (!scRaf) scRaf = requestAnimationFrame(() => { scRaf = 0; onScroll(); }); }, { passive: true });
 
 function navLinks() {
   const L = T[lang()].nav;
@@ -662,7 +700,7 @@ function check() {
   if (!document.querySelector("main")) return;
   if (isHome()) {
     const main = document.querySelector("main");
-    if (state.mounted !== main || !main.querySelector(":scope > .x-shop") || state.lang !== lang()) mount();
+    if (state.mounted !== main || !main.querySelector(":scope > #x-shop") || state.lang !== lang()) mount();
   }
   navLinks();
   if (typeof hdr === "function") setTimeout(hdr, 60);
@@ -675,7 +713,7 @@ if (ROUTES[location.hash]) settle(ROUTES[location.hash]);
 addEventListener("hashchange", () => ROUTES[location.hash] && setTimeout(() => goTo(ROUTES[location.hash]), 250));
 
 // solid header over the light sections
-const LIGHT = ".x-shop, .x-book, .x-bazaar, .tcl-film";
+const LIGHT = ".tcl-film";
 let hdrRaf = 0;
 function hdr() {
   hdrRaf = 0;
