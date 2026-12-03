@@ -1,0 +1,16 @@
+# turkishcoffeelady.com DNS yedegi - 2026-12-03 09:54 UTC
+# Kaynak: herkese acik DNS sorgusu (dns.google). GoDaddy panelinin ekran goruntusunu da alin;
+# panelde burada gorunmeyen kayitlar olabilir.
+
+turkishcoffeelady.com                         A      TTL   3600 23.227.38.32
+turkishcoffeelady.com                         MX     TTL    600 0 turkishcoffeelady-com.mail.protection.outlook.com.
+turkishcoffeelady.com                         TXT    TTL    600 NETORGFT3260452.onmicrosoft.com
+turkishcoffeelady.com                         TXT    TTL    600 google-site-verification=tbaBWyGsmx5vQ_Na768htZg9J5xBmtJ-3l21oTIP1k0
+turkishcoffeelady.com                         TXT    TTL    600 v=spf1 include:spf.protection.outlook.com -all
+turkishcoffeelady.com                         NS     TTL   3600 ns44.domaincontrol.com.
+turkishcoffeelady.com                         NS     TTL   3600 ns43.domaincontrol.com.
+www.turkishcoffeelady.com                     CNAME  TTL   3600 tclus.myshopify.com.
+autodiscover.turkishcoffeelady.com            CNAME  TTL    600 autodiscover.outlook.com.
+lyncdiscover.turkishcoffeelady.com            CNAME  TTL    600 webdir.online.lync.com.
+sip.turkishcoffeelady.com                     CNAME  TTL    600 sipdir.online.lync.com.
+mail.turkishcoffeelady.com                    CNAME  TTL   3600 pop.secureserver.net.
