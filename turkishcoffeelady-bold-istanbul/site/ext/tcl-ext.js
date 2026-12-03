@@ -1082,18 +1082,22 @@ function secHoliday(L) {
 
 function secDecade(L) {
   const d = L.decade, l = lang();
-  const frames = () => DECADE.map((it, i) => h("figure", { class: `x-frame x-frame--${i % 3}` },
-    h("div", { class: "x-frame__img" }, h("img", { src: U(it.img), alt: `${it.k[l]}, ${it.d[l]}`, loading: "lazy", decoding: "async" })),
+  // a strip of film: every still keeps its own cinema frame (2.39:1), the strip runs on its own
+  const frames = () => DECADE.map((it, i) => h("figure", { class: "x-reel__frame" },
+    h("span", { class: "x-reel__edge", "aria-hidden": "true" }, `TCL ${String(i + 1).padStart(2, "0")}`),
+    h("div", { class: "x-reel__pic", style: `--bg:url("${U(it.img)}")` }, h("img", { src: U(it.img), alt: `${it.k[l]}, ${it.d[l]}`, loading: "lazy", decoding: "async" })),
     h("figcaption", {}, h("strong", {}, it.k[l]), h("span", {}, it.d[l]))));
-  const a = h("div", { class: "x-marq__set" }, frames());
-  const b = h("div", { class: "x-marq__set", "aria-hidden": "true" }, frames());
+  const a = h("div", { class: "x-reel__set" }, frames());
+  const b = h("div", { class: "x-reel__set", "aria-hidden": "true" }, frames());
   return h("section", { class: "x-sec x-decade", id: "x-ten" },
     h("header", { class: "x-decade__head" },
       h("p", { class: "x-decade__ten", "aria-hidden": "true" }, "10"),
       h("h2", { class: "x-decade__title" }, d.title[0], " ", h("em", {}, d.title[1])),
       h("p", { class: "x-decade__lead" }, d.lead),
-      h("a", { class: "x-btn x-btn--ghost", href: "#/hikaye" }, d.cta, arrow())),
-    h("div", { class: "x-marq" }, h("div", { class: "x-marq__track" }, a, b)));
+      h("div", { class: "x-decade__ctas" },
+        h("a", { class: "x-btn x-btn--ghost", href: "#/hikaye" }, d.cta, arrow()),
+        h("a", { class: "x-btn x-btn--gold", href: "#/film" }, l === "tr" ? "Filmi izle" : "Watch the film", arrow()))),
+    h("div", { class: "x-reel" }, h("div", { class: "x-reel__track" }, a, b)));
 }
 
 function secGround() {
