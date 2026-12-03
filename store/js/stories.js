@@ -3,122 +3,122 @@
 // line: vitrinde ürün ekrana gelince görünen iki satırlık masal cümlesi
 // hero: masalın kahramanı · title: masal adı · text: paragraflar · ask: uyumadan önce çocuğa sorulacak soru
 export const STORIES = {
-  'MK-18': {
-    line: ['Kareler birer pencere:', 'rüyalara açılıyor.'],
-    hero: 'Mavi', emoji: '🪟', title: 'Mavi’nin Kare Pencereleri',
+  '3020': {
+    line: ['Noel Baba yolda,', 'kurabiyeler fırında.'],
+    hero: 'Can', emoji: '🎅', title: 'Can ve Kayıp Kurabiye',
     text: [
-      'Mavi’nin pijamasındaki her kare, aslında minicik bir pencereydi. Gündüz kimse fark etmezdi; ama ışıklar sönünce pencereler tek tek aydınlanırdı.',
-      'Birinden deniz görünürdü, birinden karlı bir dağ, birinden de bulutların üstündeki şeker evler. Mavi her gece bir pencere seçer, gözlerini kapatır ve içinden geçerdi. Sabah olunca da pencereler usulca kapanır, Mavi sıcacık yatağında gülümseyerek uyanırdı.',
+      'Yılbaşı gecesi Can, Noel Baba için bir tabak zencefilli kurabiye hazırladı. Ama sabah bir baktı ki kurabiyelerden biri eksik! Ayak izleri çam ağacının altına, hediye paketlerinin arasına gidiyordu.',
+      'Can izleri takip etti ve paketlerin arkasında küçük bir kurabiye adam buldu: “Ben de Noel Baba’yı görmek istedim” dedi. Can gülümsedi, onu pencerenin önüne oturttu. İkisi birlikte karların yağışını izlediler. Sonra Can yatağına girdi; çünkü Noel Baba yalnızca uyuyan çocukların evine uğrardı.',
     ],
-    ask: 'Bu gece hangi pencereden geçmek istersin?',
+    ask: 'Noel Baba’dan bu yıl ne dilerdin?',
   },
-  'KK-01': {
-    line: ['Kalbi sevgiyle dolu,', 'Pamuk’la tatlı rüyalar.'],
-    hero: 'Pamuk', emoji: '🐱', title: 'Pamuk ve Kalp Cebi',
+  '4013': {
+    line: ['Kar taneleri dans eder,', 'Elif’in kurdelesi parlar.'],
+    hero: 'Elif', emoji: '🎄', title: 'Elif’in Çam Ağacı',
     text: [
-      'Pamuk, kasabanın en yumuşak tüylü kedisiydi. Göğsünde küçük bir kalp cebi vardı ve gün boyu o cebe sevgi biriktirirdi: bir kelebeğe gülümseyince bir kalp, düşen bir yaprağı yerine koyunca bir kalp daha.',
-      'Akşam olunca Pamuk çatılara tırmanır, cebindeki kalpleri tek tek gökyüzüne üflerdi. Kalpler uçar uçar, uyumakta olan çocukların yastıklarına konardı. Sonra Pamuk da kıvrılır, mırıl mırıl uykuya dalardı. Çünkü kalpler, ancak herkes uyuyunca tatlı rüyalara dönüşürdü.',
+      'Elif, yılbaşı ağacının en tepesine yıldızı takmak için parmak uçlarında yükseldi. Tam o anda ağaçtaki küçük zencefilli kurabiye göz kırptı: “Bu gece süsler canlanacak, sakın uyumayı unutma” dedi.',
+      'Elif yorganına sarıldı ve gözlerini kapadı. Rüyasında süsler ağacın dallarında dans etti, hediye paketleri birbirine fiyonk takarak selam verdi, Noel Baba da pencereden el salladı. Sabah olunca ağacın altında, kırmızı kurdeleli küçük bir kutu onu bekliyordu.',
     ],
-    ask: 'Bugün kalp cebine hangi güzel şeyi koydun?',
+    ask: 'Ağacına hangi süsü takmak istersin?',
   },
-  'RK-07': {
-    line: ['Rengârenk bir çete,', 'rengârenk rüyalar.'],
-    hero: 'Tarçın', emoji: '🌈', title: 'Rengârenk Kedi Çetesi',
+  '3010': {
+    line: ['Oyun bitti mi?', 'Rüyada yeni bölüm başlıyor.'],
+    hero: 'Ege', emoji: '🎮', title: 'Ege ve Son Bölüm',
     text: [
-      'Turuncu Tarçın, mahallenin en meraklı kedi çetesinin başıydı. Çetede her renkten bir kedi vardı: mavi Bulut, yeşil Fesleğen, mor Erik, sarı Limon. Gün boyu bahçe bahçe dolaşır, kayıp topları bulur, kuşlara selam verirlerdi.',
-      'Ay doğunca Tarçın bir ıslık çalardı. Kediler kuyruk kuyruğa verip yan yana dizilir, gökyüzüne kocaman bir gökkuşağı köprüsü kurarlardı. O köprüden geçen her çocuk rengârenk bir rüyaya varırdı. Köprünün kapısı tek bir sözle açılırdı: “İyi geceler, çete!”',
+      'Ege’nin en sevdiği oyunda bir bölüm vardı ki bir türlü geçilmiyordu. Her denemede ekranda “TRY AGAIN” yazıyordu. Ege oyun kolunu bırakmadı; bir daha, bir daha denedi.',
+      'Akşam olunca annesi “Uyku vakti” dedi. Ege biraz üzüldü ama yatağına girdi. Rüyasında oyunun içine girdi; yeşil, mavi, sarı oyun kolları ona yol gösterdi ve son kapının önüne geldi. Kapıda kocaman harflerle “START” yazıyordu. Ege öğrendi ki dinlenmiş bir kahraman her bölümü geçer.',
     ],
-    ask: 'Senin çetende hangi renk sen olurdun?',
+    ask: 'Kendi oyununu yapsan kahramanın kim olurdu?',
   },
-  'DM-08': {
-    line: ['Kepçe Kaptan iş başında:', 'rüya yolu hazır!'],
-    hero: 'Kepçe Kaptan Kemal', emoji: '🚜', title: 'Rüya Yolunu Yapan Kepçe',
+  '4014': {
+    line: ['Ormanın en minik dostu,', 'Ceylan’la uykuya.'],
+    hero: 'Lina', emoji: '🦌', title: 'Lina ve Yavru Ceylan',
     text: [
-      'Kepçe Kaptan Kemal, şantiyenin en çalışkan iş makinesiydi. Sabahları kamyon Kamil ile kum taşır, silindir Selim ile yolları dümdüz ederdi. Dama desenli şantiye bayrağı rüzgârda dalgalandıkça herkes bilirdi: Kemal iş başında!',
-      'Ama Kemal’in en önemli işi gece başlardı. Herkes yatağına girdiğinde kepçesini usulca kaldırır, yıldızların arasına yumuşacık bir rüya yolu döşerdi. Yol bitince farlarını söndürür, “Yol hazır, uyku vakti!” derdi. Çocuklar da o yoldan rüyalarına doğru yola çıkardı.',
+      'Lina, bahçenin sonundaki ormanda yolunu kaybetmiş bir yavru ceylan buldu. Ceylan titriyordu; Lina onu kollarına aldı, saçındaki çiçeklerden birini kulağının arkasına taktı.',
+      'Birlikte bulutların gölgesinde, mantarların ve çiçeklerin arasından yürüdüler. Sonunda ceylanın annesini bir ağacın altında buldular. Anne ceylan teşekkür etmek için başını eğdi. Lina eve döndüğünde hava kararmıştı; yatağına uzandı ve yavru ceylanın da şimdi annesinin yanında uyuduğunu düşünerek gözlerini kapadı.',
     ],
-    ask: 'Bu gece rüya yolun seni nereye götürsün?',
+    ask: 'Ormanda hangi hayvanla arkadaş olmak isterdin?',
   },
-  'AE-09': {
-    line: ['Ekose yorgan altında,', 'sıcacık bir uyku.'],
-    hero: 'Ayı Bulut', emoji: '🧸', title: 'Ayı Bulut’un Ekose Yorganı',
+  '3025': {
+    line: ['Son düdük çaldı,', 'kaptan dinlenmeye.'],
+    hero: 'Arda', emoji: '⚽', title: 'Arda’nın Altın Golü',
     text: [
-      'Minik Ayı Bulut, ormanın en usta terzisiydi. Her gün bir kare kumaş dikerdi: sabah güneşinden beyaz bir kare, akşam gölgesinden siyah bir kare. Kenarlarına da sevdiği kırmızı ipliği geçirirdi.',
-      'Kareler birleştikçe kocaman, sıcacık bir ekose yorgan oldu. Bulut, yorganını kış uykusuna yatan bütün dostlarıyla paylaştı. Tavşan, sincap, kirpi ve kendisi aynı yorganın altında öyle güzel uyudular ki, orman o gece hiç üşümedi.',
+      'Mahallenin final maçı bugündü. Arda topu ayağına aldı, iki rakibi geçti ve kaleye doğru vurdu: “GOL!” Bütün takım sevinçle onun etrafına toplandı, kupa Arda’nın elindeydi.',
+      'Eve dönünce Arda kupayı yatağının yanına koydu. Babası “İyi futbolcular iyi uyur” dedi. Arda gözlerini kapadı; rüyasında stadyum ışıkları yavaş yavaş söndü, tribünler sessizleşti, top da kalenin ağlarında usulca uykuya daldı. Yarın yeni bir antrenman vardı.',
     ],
-    ask: 'Yorganını bu gece kiminle paylaşmak isterdin?',
+    ask: 'Bir gol atsan sevincini nasıl kutlardın?',
   },
-  'RC-10': {
-    line: ['Çileklerin sırrı:', 'rengârenk rüyalar.'],
-    hero: 'Tomurcuk', emoji: '🍓', title: 'Çilek Bahçesinin Sırrı',
+  '4002': {
+    line: ['Kırmızı, turuncu, mor:', 'rüyada çilek bahçesi.'],
+    hero: 'Ada', emoji: '🍓', title: 'Ada’nın Renkli Çilekleri',
     text: [
-      'Tomurcuk, çilek bahçesinin en küçük çileğiydi. Ablaları gün boyu güneşten renk toplardı: biri pembe, biri sarı, biri mor. Tomurcuk ise hep merak ederdi: “Bu renkler nereye gidiyor?”',
-      'Bir akşam ablalarının peşine takıldı ve sırrı öğrendi. Çilekler renklerini usulca yastıklara bırakıyordu! O gece Tomurcuk da ilk rengini bir çocuğun yastığına koydu. O çocuk, hayatının en rengârenk rüyasını gördü. Tomurcuk da gülümseyip yaprağının altında uykuya daldı.',
+      'Ada’nın büyükannesinin bahçesinde çok tuhaf çilekler yetişirdi: kırmızılar, turuncular ve hatta morlar! Her renk başka bir tat saklardı; kırmızı tatlı, turuncu güneşli, mor ise gizemli.',
+      'Ada akşamları her renkten birer çilek toplar, sepetine koyardı. Büyükannesi “Mor çileği yastığının altına koy, sana güzel bir rüya getirir” derdi. Ada öyle yaptı; o gece rüyasında çilek tarlasında koştu, kelebeklerle oynadı ve sabaha kadar tatlı tatlı uyudu.',
     ],
-    ask: 'Bu gece rüyan hangi renkte olsun?',
+    ask: 'Bir çilek olsan hangi renk olmak isterdin?',
   },
-  'PA-11': {
-    line: ['Tüm birimlerin dikkatine:', 'uyku vakti!'],
-    hero: 'Komiser Bıdık', emoji: '🚓', title: 'Komiser Bıdık’ın Son Devriyesi',
+  '3024': {
+    line: ['Dinozorlar esnedi,', 'orman uykuya daldı.'],
+    hero: 'Deniz', emoji: '🦕', title: 'Uzun Boyunlu Dostum',
     text: [
-      'Şehrin en küçük polis arabası Komiser Bıdık, her akşam son devriyesine çıkardı. Parkta unutulan oyuncak ayıyı sahibine götürür, yolunu kaybeden ateş böceğini evine bırakırdı.',
-      'Tam o sırada telsizden bir anons gelirdi: “Tüm birimlerin dikkatine, uyku vakti!” Bıdık sirenini kapatır, farlarını kısar ve garajına süzülürdü. Şehir de onunla birlikte, güvende ve mışıl mışıl uykuya dalardı.',
+      'Deniz’in rüyalarında hep aynı dost vardı: palmiyelerden bile uzun boyunlu, turuncu bir dinozor. Adı Boncuk’tu. Deniz onun sırtına biner, yanardağların ve kocaman yaprakların arasında gezerdi.',
+      'Bir gün Boncuk esnedi: “Dinozorlar da uyur, biliyor musun?” Güneş batarken bütün dinozorlar palmiyelerin altına kıvrıldı. Deniz de Boncuk’un yanına uzandı, yıldızları saydı ve on ikiye gelmeden uyuyakaldı.',
     ],
-    ask: 'Bugün kime yardım ettin, minik komiser?',
+    ask: 'Bir dinozorun olsa adını ne koyardın?',
   },
-  'BE-12': {
-    line: ['Yıldızları say,', 'Fındık’la uykuya dal.'],
-    hero: 'Fındık', emoji: '🍯', title: 'Fındık’ın Yıldız Pikniği',
+  '4010': {
+    line: ['Mırr mırr…', 'kedicikler uykuda.'],
+    hero: 'Zeynep', emoji: '🐱', title: 'Uykucu Kedicikler',
     text: [
-      'Bal rengi tüyleriyle Fındık, ormanın en tatlı ayısıydı. Her akşamüstü bej ekose örtüsünü çimenlere serer, arkadaşlarını pikniğe çağırırdı: bal kurabiyesi, ılık süt ve bol bol kahkaha.',
-      'Güneş batınca piknik bitmezdi, yalnızca değişirdi. Fındık ve dostları örtünün üstüne sırt üstü uzanır, gökyüzündeki yıldızları sayarlardı. Bir, iki, üç… Kimse on’a kadar sayamazdı, çünkü herkes yıldızların altında çoktan uyumuş olurdu.',
+      'Zeynep’in evinde üç yavru kedi vardı: turuncu Tarçın, pembe Pamuk ve gri Duman. Gün boyu kelebek kovalar, yün yumağıyla oynar, Zeynep’in peşinden ayrılmazlardı.',
+      'Akşam olunca üçü de Zeynep’in yatağının ayak ucuna kıvrılırdı. Önce Tarçın esnerdi, sonra Pamuk, en son da Duman. Zeynep de onlarla birlikte esner, “mırr mırr” diye mırıldanırdı. Odayı tatlı bir sessizlik kaplar, dördü birden rüyalara yelken açardı.',
     ],
-    ask: 'Gözlerini kapatıp benimle yıldız sayar mısın?',
+    ask: 'Bir kedin olsa en çok hangi oyunu oynardınız?',
   },
-  'SD-13': {
-    line: ['Ay’a fısılda:', 'iyi geceler.'],
-    hero: 'Zürafa Zeren', emoji: '🦒', title: 'Ay’a İyi Geceler Diyen Zürafa',
+  'D-1003': {
+    line: ['Göz bandını tak,', 'yıldızlar seni beklesin.'],
+    hero: 'Kerem', emoji: '🌙', title: 'Kerem’in Gece Bandı',
     text: [
-      'Safarinin en uzun boylusu Zürafa Zeren’di. En yakın arkadaşı Fil Fıstık ise en kısa boylulardandı. İkisi her gün palmiyelerin altında saklambaç oynardı. Zeren hep kazanırdı, çünkü yukarıdan her yeri görürdü.',
-      'Ama Zeren’in en sevdiği şey, akşam boynunu uzatıp Ay’a iyi geceler demekti. Bir gece Fıstık “Ben de demek istiyorum!” dedi. Zeren eğildi, Fıstık’ı sırtına aldı. Birlikte uzandılar ve Ay’a aynı anda fısıldadılar: “İyi geceler.” Ay da gülümsedi ve bütün safariye uyku serpti.',
+      'Kerem’in kırmızı ekose pijamasıyla birlikte küçük bir göz bandı gelmişti. Üzerinde ay ve yıldızlar vardı. Annesi “Bu sihirli bir band, takınca rüyalar daha hızlı gelir” dedi.',
+      'Kerem önce inanmadı. Ama bandı taktığı anda karanlıkta minik yıldızlar parlamaya başladı. Ay ona göz kırptı: “Hadi, bu gece bulutların üstünde dolaşacağız.” Kerem gülümsedi, yorganını çekti ve bulutların arasında uçarken mışıl mışıl uyudu.',
     ],
-    ask: 'Ay’a fısıldamak istediğin bir şey var mı?',
+    ask: 'Rüyanda nereye uçmak isterdin?',
   },
-  'GZ-14': {
-    line: ['Bu gece rota', 'yıldızlara!'],
-    hero: 'Kaşif Kuzey', emoji: '🪐', title: 'Uzay Kaşifi Kuzey',
+  '4012': {
+    line: ['Her madalyonda bir çiçek,', 'her çiçekte bir rüya.'],
+    hero: 'Selin', emoji: '🌸', title: 'Selin’in Çiçek Madalyonu',
     text: [
-      'Kuzey’in pijamasındaki yıldızlar, ışıklar kapanınca parlamaya başlardı. Çünkü Kuzey her gece uzaya giden bir kaşifti. Yastığı roketiydi, yorganı da uzay giysisi.',
-      'Bir gece Satürn’ün halkasında kaydı, bir gece Mars’ın kırmızı tozunda ayak izi bıraktı, bir gece de Ay’da zıp zıp zıpladı. Ama her yolculuğun sonunda roketini hep aynı yere indirirdi: Dünya’daki sıcacık yatağına. Çünkü bütün evrenin en güzel yeri orasıydı.',
+      'Selin’in büyükannesi ona içinde minik çiçekler saklı bir madalyon hediye etti. “Her gece bir çiçek açar ve sana bir rüya getirir” dedi.',
+      'O gece madalyondaki pembe çiçek açtı; Selin rüyasında papatyaların, lalelerin ve menekşelerin arasında yürüdü. Ertesi gece mavi çiçek açtı ve bir göl kenarına götürdü onu. Selin artık her akşam erkenden yatağa giriyor, bu gece hangi çiçeğin açacağını merak ediyordu.',
     ],
-    ask: 'Bu gece hangi gezegene uçmak istersin?',
+    ask: 'Bu gece hangi renk çiçeğin açmasını isterdin?',
   },
-  'KE-15': {
-    line: ['Kamp ateşi yandı,', 'ninni başladı.'],
-    hero: 'Kamp Kaptanı Kerem', emoji: '🏕️', title: 'Kamp Ateşinin Ninnisi',
+  '3022': {
+    line: ['Top ağlarda,', 'yıldızlar tribünde.'],
+    hero: 'Emir', emoji: '🥅', title: 'Emir’in Gece Maçı',
     text: [
-      'Kerem, ormanın kenarındaki küçük kampın kaptanıydı. Kırmızı ekose gömleğini giyer, arkadaşlarıyla çadır kurar, dere kenarında taş sektirirdi. Baykuş Bilge de her akşam ağacın dalından onları izlerdi.',
-      'Hava kararınca kamp ateşi yanardı. Çıtır çıtır sesler bir ninniye dönüşür, kıvılcımlar yıldızlara karışırdı. Bilge Baykuş “Hu-hu, uyku vakti” deyince Kerem son bir kez gökyüzüne bakar, çadırına girer ve sıcacık tulumunda mışıl mışıl uyurdu.',
+      'Emir, kaleci eldivenlerini hiç çıkarmak istemezdi. Bütün gün bahçede topları tutar, kupalar kazandığını hayal ederdi.',
+      'Bir gece rüyasında gökyüzünde kocaman bir saha belirdi. Yıldızlar tribünlere oturmuş, ay da hakemlik yapıyordu. Emir son penaltıyı kurtardı, yıldızlar alkışladı. Ay düdüğünü çaldı: “Maç bitti, uyku vakti!” Emir eldivenlerini yastığının yanına koydu ve gülümseyerek uyudu.',
     ],
-    ask: 'Kamp ateşinin başında hangi şarkıyı söylerdin?',
+    ask: 'Kaleci mi olmak isterdin, golcü mü?',
   },
-  'MC-16': {
-    line: ['Dalgalar sallar,', 'Kaptan Deniz uyur.'],
-    hero: 'Kaptan Deniz', emoji: '⛵', title: 'Kaptan Deniz ve Dalga Beşiği',
+  '3015': {
+    line: ['Çamur, taş, tepe…', 'şimdi garaja dönüş.'],
+    hero: 'Mert', emoji: '🚙', title: 'Mert ve Arazi Aracı',
     text: [
-      'Kaptan Deniz’in mavi-beyaz çizgili küçük bir teknesi vardı. Martı Maviş ile birlikte her gün koy koy dolaşır, balıklara günaydın, deniz kabuklarına merhaba derlerdi.',
-      'Akşam güneşi denizi turuncuya boyayınca Deniz demir atardı. Dalgalar tekneyi bir beşik gibi usul usul sallar, Maviş de direğin tepesinde başını kanadının altına sokardı. Deniz yıldızlarla yönünü bulur, dalgaların ninnisiyle gözlerini kapatırdı. “Sabah yeni maceralar bizi bekliyor” diye fısıldardı.',
+      'Mert’in hayali bir arazi aracıydı. Kocaman tekerlekleriyle çamurlu yollardan, taşlı tepelerden geçen, hiçbir yokuştan korkmayan bir araç.',
+      'Bir gece rüyasında direksiyon onun elindeydi. Ormanı geçti, dereden atladı, tepenin en üstüne çıktı ve aşağıdaki ışıkları seyretti. Sonra yavaşça garaja döndü, motoru kapattı. “Yarın yeni bir macera” dedi ve aracının farlarıyla birlikte kendi gözlerini de kapattı.',
     ],
-    ask: 'Yarın teknenle nereye gitmek istersin?',
+    ask: 'Aracınla ilk nereye giderdin?',
   },
-  'KC-17': {
-    line: ['Çilek reçeli kokusu,', 'büyükanne ninnisi.'],
-    hero: 'Tavşan Lale', emoji: '🐰', title: 'Çilek Reçeli Ninnisi',
+  '3019': {
+    line: ['Gece mavisi orman,', 'minik dinozor uykuda.'],
+    hero: 'Efe', emoji: '🦖', title: 'Efe ve Gece Ormanı',
     text: [
-      'Tavşan Lale’nin büyükannesi, ormanın en güzel çilek reçelini yapardı. Lale her sabah sepetini alır, krem rengi tarlalardan en kırmızı, en sarı, en pembe çilekleri toplardı.',
-      'Akşam olunca büyükanne reçeli kaynatır, mutfağa tatlı bir koku yayılırdı. Lale tezgâhın başında beklerken büyükanne bir ninni mırıldanırdı: “Çilek kırmızı, gece mavi, uyusun benim minik tavşanım…” Lale reçeli ancak sabah tadabildi, çünkü ninni bitmeden çoktan uyumuştu.',
+      'Efe’nin pijamasındaki orman gece olunca canlanırdı. Turuncu dinozor ağaçların arasından çıkar, küçük yeşil dinozor da yanardağın arkasından el sallardı.',
+      'Bir gece en küçük dinozor uyuyamadı. Efe ona bir ninni söyledi; palmiyeler hışırdadı, bulutlar yumuşacık bir yorgan gibi indi. Minik dinozor esnedi ve uyudu. Efe de ninninin son kelimesini söyleyemeden kendi yatağında uykuya daldı.',
     ],
-    ask: 'Sabah kahvaltıda ne yemek istersin?',
+    ask: 'Uyumayan bir dinozora hangi ninniyi söylerdin?',
   },
 };
 

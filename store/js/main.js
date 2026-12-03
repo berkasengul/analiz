@@ -1,4 +1,4 @@
-import { PRODUCTS, HERO_COUNT, byId, formatPrice, sizeLabel } from './products.js';
+import { PRODUCTS, HERO_COUNT, byId, formatPrice, sizeLabel, stockOf } from './products.js';
 import { renderModel, modelThumb, loadProductImage } from './garments.js';
 import { createStory } from './story.js';
 import { createLineup, createIcons, createFinale, createViewer } from './scenes.js';
@@ -186,10 +186,11 @@ const state = { id: null, view: '3d', size: null, lastFocus: null };
 
 async function drawDetail() {
   const p = byId(state.id);
-  const has3d = !!(p.spin || p.model3d || p.views);
+  const has3d = !!(p.spin || p.model3d || p.views || p.photo);
   const v = getViewer();
   const view = v && has3d ? state.view : 'photo';
   detail.dataset.view = view;
+  $('.face-ctl').style.display = p.photo && !p.spin && !p.model3d ? 'none' : ''; // arka görünüş yok
   $('.seg').hidden = true;
   if (view === '3d') { v.show(p); v.start(); return; }
   if (viewer) viewer.stop();
@@ -220,10 +221,15 @@ function fillDetail() {
     `Renk: ${p.colorName}`,
     `Beden aralığı: ${ageRange(p)}`,
     'Manşetli paçalar, rahat kalıp',
-    ...(p.pattern ? [p.line === 'interlok' ? 'İnterlok kumaş, ribanalı yaka ve paçalar' : 'Yakalı, düğmeli üst, biyeli detaylar'] : []),
+    p.line === 'interlok' ? 'İnterlok kumaş, ribanalı yaka ve paçalar' : 'Yakalı, düğmeli gömlek üst',
     ...(p.gift ? ['Uyku göz bandı hediye'] : []),
   ].map((t) => `<li>${t}</li>`).join('');
-  $('.sizes').innerHTML = p.sizes.map((s) => `<button data-size="${s}" class="${s === state.size ? 'is-active' : ''}" aria-pressed="${s === state.size}">${s}</button>`).join('');
+  // Katalogdaki tüm yaşlar; stoğu bitenler "Tükendi", az kalanlar "Son n" ile
+  $('.sizes').innerHTML = (p.allSizes || p.sizes).map((s) => {
+    const n = stockOf(p, s);
+    const note = n <= 0 ? '<small>Tükendi</small>' : '';
+    return `<button data-size="${s}" class="${s === state.size ? 'is-active' : ''}${n <= 0 ? ' is-out' : ''}" aria-pressed="${s === state.size}"${n <= 0 ? ' disabled aria-disabled="true"' : ''}>${s}${note}</button>`;
+  }).join('');
   $$('.seg button').forEach((b) => b.classList.toggle('is-active', b.dataset.view === state.view));
   drawDetail();
 }
@@ -267,9 +273,9 @@ $$('.seg button').forEach((b) => b.addEventListener('click', () => {
 }));
 $('.sizes').addEventListener('click', (e) => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (!b || b.disabled) return;
   state.size = b.dataset.size;
-  $('.size-note').textContent = sizeLabel(state.size);
+  { const n = stockOf(byId(state.id), state.size); $('.size-note').textContent = `${sizeLabel(state.size)} · ${n <= 2 ? `son ${n} adet` : 'stokta'}`; }
   $$('.sizes button').forEach((x) => {
     x.classList.toggle('is-active', x === b);
     x.setAttribute('aria-pressed', x === b);
@@ -290,7 +296,7 @@ function bumpBadge() {
 }
 // "Çantaya at": tutamacı aşağı kaydırınca model çantaya düşer ve ürün sepete eklenir
 const bag = createBag($('.detail-media'), $('.detail-3d'), {
-  canStart: () => !!state.size,
+  canStart: () => !!state.size && cart.room(state.id, state.size),
   onNeedSize: needSize,
   onComplete: () => {
     const p = byId(state.id);
@@ -308,6 +314,7 @@ const bag = createBag($('.detail-media'), $('.detail-3d'), {
 });
 $('.add').addEventListener('click', () => {
   if (!state.size) { needSize(); return; }
+  if (!cart.room(state.id, state.size)) return;
   if (detail.dataset.view === '3d') { bag.play(); return; }
   cart.add(state.id, state.size);
   flyToCart(dCanvas, byId(state.id));
@@ -369,15 +376,29 @@ const cartEl = $('.cart');
 const scrim = $('.scrim');
 
 const cart = {
-  items: store.get('sesa-cart', []).filter((it) => byId(it.id)),
+  items: store.get('sesa-cart', []).filter((it) => byId(it.id) && stockOf(byId(it.id), it.size) > 0),
   save() { store.set('sesa-cart', this.items); this.render(); },
-  add(id, size) {
+  // Stoktan fazlası sepete girmez
+  room(id, size) {
+    const max = stockOf(byId(id), size);
     const f = this.items.find((x) => x.id === id && x.size === size);
+    if ((f ? f.qty : 0) < max) return true;
+    toast(max ? `Bu yaşta stokta ${max} adet var, hepsi sepetinizde.` : 'Bu yaş tükendi.');
+    return false;
+  },
+  add(id, size) {
+    const max = stockOf(byId(id), size);
+    const f = this.items.find((x) => x.id === id && x.size === size);
+    if ((f ? f.qty : 0) >= max) { toast(max ? `Bu yaşta stokta ${max} adet var.` : 'Bu yaş tükendi.'); return false; }
     if (f) f.qty += 1; else this.items.push({ id, size, qty: 1 });
     this.save();
+    return true;
   },
   setQty(i, q) {
-    if (q <= 0) this.items.splice(i, 1); else this.items[i].qty = Math.min(q, 99);
+    const x = this.items[i];
+    const max = stockOf(byId(x.id), x.size);
+    if (q > max) toast(`Bu yaşta stokta ${max} adet var.`);
+    if (q <= 0) this.items.splice(i, 1); else x.qty = Math.min(q, max);
     this.save();
   },
   clear() { this.items = []; this.save(); },

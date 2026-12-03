@@ -12,13 +12,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 // Sorudaki kelimelerin ürünlerdeki karşılıkları (eş anlamlılar)
 const SYN = {
-  kedi: ['kedi', 'kedili', 'pisi'], cilek: ['çilek', 'çilekli'], ayi: ['ayı', 'ayıcık', 'ayıcıklı'],
-  ekose: ['ekose', 'kareli', 'karo'], gezegen: ['gezegen', 'uzay', 'yıldız', 'roket', 'astronot'],
-  polis: ['polis', 'araba', 'arabalı', 'oto'], safari: ['safari', 'fil', 'zürafa', 'orman', 'hayvan', 'palmiye'],
-  dama: ['dama', 'iş makinesi', 'iş makineleri', 'kepçe', 'kamyon', 'inşaat'], cizgili: ['çizgili', 'klasik'],
-  kalp: ['kalp', 'kalpli'], dugmeli: ['düğmeli', 'yakalı', 'gömlek'],
-  pembe: ['pembe'], mavi: ['mavi', 'açık mavi'], lacivert: ['lacivert', 'koyu mavi'], kirmizi: ['kırmızı'],
-  krem: ['krem', 'ekru', 'beyaz'], bej: ['bej', 'kahve'], gri: ['gri'], renkli: ['renkli', 'rengarenk', 'renkler'],
+  kedi: ['kedi', 'kedili', 'pisi', 'kedicik', 'kedicikler'], cilek: ['çilek', 'çilekli'],
+  ekose: ['ekose', 'kareli', 'karo'], dinozor: ['dinozor', 'dinazor', 'dino', 'dinozorlu'],
+  yilbasi: ['yılbaşı', 'noel', 'noel baba', 'yeni yıl', 'çam', 'kurabiye'], futbol: ['futbol', 'top', 'gol', 'maç', 'kale'],
+  oyun: ['oyun', 'oyun kolu', 'gamer', 'konsol', 'joystick'], araba: ['araba', 'araç', 'arazi', 'jip', 'cip', 'jeep'],
+  ceylan: ['ceylan', 'geyik', 'orman', 'hayvan'], cicek: ['çiçek', 'çiçekli', 'madalyon'], cizgili: ['çizgili'],
+  dugmeli: ['düğmeli', 'yakalı', 'gömlek', 'göz bandı', 'hediyeli'],
+  pembe: ['pembe'], mavi: ['mavi', 'saks', 'açık mavi'], lacivert: ['lacivert', 'koyu mavi'], kirmizi: ['kırmızı'],
+  krem: ['krem', 'ekru', 'beyaz'], yesil: ['yeşil', 'mint', 'turkuaz'], gri: ['gri', 'antrasit', 'füme'], renkli: ['renkli', 'rengarenk', 'renkler'],
 };
 
 export function createChat(api) {
@@ -214,7 +215,7 @@ export function createChat(api) {
       quick(state.more.length ? ['Daha fazla göster', 'Sepetim'] : ['Sepetim', 'Sipariş ver']);
       return;
     }
-    await say('Bunu tam anlayamadım. Desen (kedi, çilek, ayıcık, gezegen, safari…), renk, yaş ya da kız/erkek yazarak arayabilirsiniz.');
+    await say('Bunu tam anlayamadım. Desen (dinozor, yılbaşı, futbol, kedi, çilek…), renk, yaş ya da kız/erkek yazarak arayabilirsiniz.');
     quick(['Kız çocuk pijamaları', 'Erkek çocuk pijamaları', 'Çilekli', 'Gezegenler', 'Sepetim']);
   }
 
@@ -250,7 +251,7 @@ export function createChat(api) {
     if (!sizeFor) return;
     const p = sizeFor;
     sizeFor = null;
-    cart.add(p.id, size);
+    if (cart.add(p.id, size) === false) { await say(`Bu yaşta stoktaki tüm ürünler sepetinizde.`); return; }
     bubble(`${sizeLabel(size)}`, 'me');
     await say(`<b>${esc(p.name)}</b> (${sizeLabel(size)}) sepete eklendi. Sepetinizde ${cart.count()} ürün, toplam <b>${formatPrice(cart.total())}</b>.${cart.total() >= SITE.freeShippingOver ? ' Kargo ücretsiz!' : ` ${formatPrice(SITE.freeShippingOver - cart.total())} daha ekleyin, kargo ücretsiz olsun.`}`);
     quick(['Sipariş ver', 'Başka ürün göster', 'Sepetim']);

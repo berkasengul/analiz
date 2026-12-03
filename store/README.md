@@ -50,26 +50,19 @@ numaralı sahneler, kızılötesi mod, detay noktaları, renk seçici).
 
 ## Ürünler
 
-`js/products.js` içinde 360° 3D modelli 12 takım var. Modeller Tripo turntable videolarından üretilir
-(`assets/spin/<ad>/`, `js/spins.js`). **Fiyatlar ve bedenler örnektir.**
+`js/products.js` içinde 13 takım var (SESA Tekstil kodlarıyla: 3010, 3015, 3019, 3020, 3022, 3024, 3025,
+4002, 4010, 4012, 4013, 4014, D-1003). Görseller katalog çekimlerinden arka planı silinerek alındı
+(`assets/urun/<kod>.webp`) ve 3D sahnede kaideye konur (`photo`).
 
-Yeni model eklemek: Tripo dönüş videosunu karelere ayırıp
-`spin_build.py <ad> <kare-klasörü> <kırpma>` ile işleyin (arka plan temizleme,
-Real-ESRGAN netleştirme, renk eşitleme, eksen ortalama), sonra ürüne
-`spin: '<ad>'` ekleyin. GLB dosyası için `model3d: 'assets/models/x.glb'`.
-Koyu desenli kumaşlarda (lacivert, siyah ekose) `KEEP_DARK=1` ile çalıştırın; yoksa
-koyu çizgiler arka plan sanılıp silinir.
+**Stok:** depo listesindeki yaş grupları (1-5, 5-9, 9-13) seridir; her seri gruptaki her yaştan eşit adet
+içerir. Ürünün `groups` satırına grup başına adet yazılır (ör. `{ '1-5': 4, '5-9': 4 }`), yaş başına stok
+otomatik hesaplanır. Stoğu biten yaş "Tükendi" görünür, sepete stoktan fazlası eklenemez.
 
-Ardından ayakların kaideye oturması için zemin hizasını ölçün:
+**Fiyat:** henüz geçici (`FIYAT`); gerçek fiyatlar ürünlere yazılmalı.
 
-    python3 tools/spin_ground.py <ad> --write
-
-Araç her ayağı tüm kareler boyunca ayrı ayrı izler; ayağın gövdedeki yerini, Tripo
-kamerasının eğimini ve dönüş ekseninin zemine değdiği satırı bulur, `spins.js` içine
-`ground` olarak yazar. Figür bu satırı kaidenin üst yüzeyine koyar (her model için
-kendi değeri; sabit bir ofset kullanılmaz), kaideyi kameranın eğimine uydurur ve her
-ayağın altına temas gölgesi çizer. Çıktıdaki `rms` 0,007'den büyükse ayak takibi
-güvenilmezdir (genelde kesimde ayak kaybolmuştur); kareleri kontrol edin.
+**360° model eklemek:** turntable videosunu karelere ayırıp `assets/spin/<ad>/` altına koyun, `js/spins.js`
+içine ekleyin ve ürüne `spin: '<ad>'` yazın; zemin hizası için `python3 tools/spin_ground.py <ad> --write`.
+GLB için `model3d: 'assets/models/x.glb'`.
 
 ## Çalıştırma
 

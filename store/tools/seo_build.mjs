@@ -24,12 +24,12 @@ const PRICE_VALID = `${new Date().getFullYear() + 1}-12-31`;
 /* ---------- SSS (sayfada görünür + FAQPage verisi) ---------- */
 const sizeRows = SITE.sizeGuide.map(([s, h]) => `${s} yaş: ${h}`).join(', ');
 const FAQ = [
-  { id: 'beden', q: 'Çocuk pijama bedeni nasıl seçilir?', a: `Bedenleri yaşa göre 2-3 yaştan 11-12 yaşa kadar sunuyoruz. Boy ölçüsüne göre: ${sizeRows}. İki beden arasında kalırsanız büyük olanı seçin; manşetli paçalar boyu toparlar.` },
+  { id: 'beden', q: 'Çocuk pijama bedeni nasıl seçilir?', a: `Bedenleri yaşa göre 1-2 yaştan 13-14 yaşa kadar sunuyoruz. Boy ölçüsüne göre: ${sizeRows}. İki beden arasında kalırsanız büyük olanı seçin; manşetli paçalar boyu toparlar.` },
   { id: 'kumas', q: 'SESA KIDS pijamaları hangi kumaştan?', a: SITE.fabric },
   { id: 'kargo', q: 'Kargo ne zaman gelir, ücreti ne kadar?', a: SITE.shipping },
   { id: 'iade', q: 'İade ve değişim yapabilir miyim?', a: SITE.returns },
   { id: 'odeme', q: 'Nasıl sipariş verir ve öderim?', a: `Ürün sayfasında beden seçip “Sepete Ekle”ye basın ya da sağ alttaki SESA Asistan ile sohbet ederek sipariş verin. ${SITE.payment}` },
-  { id: 'yas', q: 'Hangi yaşlar için çocuk pijama takımı var?', a: `Kız ve erkek çocuklar için 2–12 yaş arası ${PRODUCTS.length} farklı desende pijama takımı var: kedili, çilekli, ayıcıklı ekose, gezegenli, safari, polis arabalı, iş makineli ve çizgili modeller.` },
+  { id: 'yas', q: 'Hangi yaşlar için çocuk pijama takımı var?', a: `Kız ve erkek çocuklar için 1–14 yaş arası ${PRODUCTS.length} farklı desende pijama takımı var: kedili, çilekli, ayıcıklı ekose, gezegenli, safari, polis arabalı, iş makineli ve çizgili modeller.` },
 ];
 
 /* ---------- Ortak parçalar ---------- */
@@ -72,7 +72,7 @@ ${extra}`;
 
 /* ---------- Ana sayfa ---------- */
 const HOME_TITLE = 'Çocuk Pijama Takımları | Kız ve Erkek Çocuk Pijama – SESA KIDS';
-const HOME_DESC = `SESA KIDS çocuk pijama takımları: 2–12 yaş kız ve erkek çocuklar için pamuklu, yumuşacık, manşetli pijama modelleri. Kedili, çilekli, ekose, gezegenli ${PRODUCTS.length} desen; 360° 3D inceleyin, kolayca sipariş verin.`;
+const HOME_DESC = `SESA KIDS çocuk pijama takımları: 1–14 yaş kız ve erkek çocuklar için pamuklu, yumuşacık, manşetli pijama modelleri. Yılbaşı, dinozorlu, futbollu, kedili, çilekli ${PRODUCTS.length} desen; 3D vitrinde inceleyin, kolayca sipariş verin.`;
 const homeLd = ld({ '@graph': [
   org,
   { '@type': 'WebSite', '@id': `${BASE}/#site`, url: `${BASE}/`, name: SITE.name, inLanguage: 'tr-TR', publisher: { '@id': `${BASE}/#org` } },
@@ -83,7 +83,7 @@ const faqHtml = `    <section class="faq" id="sss" aria-labelledby="sss-h">
       <div class="faq-inner">
         <div class="faq-head">
           <h2 id="sss-h">Çocuk pijaması hakkında <em>sık sorulanlar</em></h2>
-          <p>SESA KIDS kız ve erkek çocuk pijama takımları; 2–12 yaş, %100 pamuk, manşetli ve yumuşacık. Aradığınızı bulamazsanız sağ alttaki SESA Asistan'a sorun.</p>
+          <p>SESA KIDS kız ve erkek çocuk pijama takımları; 1–14 yaş, %100 pamuk, manşetli ve yumuşacık. Aradığınızı bulamazsanız sağ alttaki SESA Asistan'a sorun.</p>
           <p class="faq-links"><a href="kiz-cocuk-pijama/">Kız çocuk pijama takımları</a><a href="erkek-cocuk-pijama/">Erkek çocuk pijama takımları</a></p>
         </div>
         <div class="faq-list">
@@ -135,7 +135,7 @@ for (const p of PRODUCTS) {
   const depth = '../../';
   const g = genderTxt(p.gender);
   const title = `${p.name} – ${p.gender === 'erkek' ? 'Erkek Çocuk' : 'Kız Çocuk'} Pijama Takımı | SESA KIDS`;
-  const desc = `${p.name}: ${p.desc} ${p.gender === 'erkek' ? 'Erkek' : 'Kız'} çocuklar için ${ages(p)}, pamuklu, manşetli pijama takımı. ${tl(p.price)}. 360° 3D inceleyin, beden seçip sipariş verin.`;
+  const desc = `${p.name}: ${p.desc} ${p.gender === 'erkek' ? 'Erkek' : 'Kız'} çocuklar için ${ages(p)}, pamuklu, manşetli pijama takımı. ${tl(p.price)}. 3D vitrinde inceleyin, beden seçip sipariş verin.`;
   const others = PRODUCTS.filter((x) => x.id !== p.id && x.gender === p.gender).slice(0, 4);
   const catPath = p.gender === 'erkek' ? 'erkek-cocuk-pijama/' : 'kiz-cocuk-pijama/';
   const body = `  <main class="s-main">
@@ -148,7 +148,7 @@ for (const p of PRODUCTS) {
         <p class="s-price">${tl(p.price)}</p>
         <p>${esc(p.desc)}</p>
         <ul><li>Renk: ${esc(p.colorName)}</li><li>Yaş / beden: ${p.sizes.map((s) => `${s}`).join(', ')} yaş</li><li>%100 pamuk, manşetli bilek ve paçalar</li>${SPOTS.map((s) => `<li>${esc(s.label)}: ${esc(s.text)}</li>`).join('')}</ul>
-        <a class="s-btn" href="${depth}#urun=${p.id}">360° 3D incele ve sipariş ver</a>
+        <a class="s-btn" href="${depth}#urun=${p.id}">3D incele ve sipariş ver</a>
         <p class="s-note">${esc(SITE.shipping)}</p>
       </div>
     </article>
@@ -250,12 +250,12 @@ for (const p of taleProducts) {
 }
 
 const CATS = [
-  { path: 'kiz-cocuk-pijama/', h1: 'Kız çocuk pijama takımları', g: 'kiz', title: 'Kız Çocuk Pijama Takımları 2–12 Yaş | SESA KIDS',
-    intro: 'Kız çocuklar için pamuklu, yumuşacık ve rengârenk pijama takımları. Kalpli kedi, çilekli, ayıcıklı ekose ve safari desenleri; 2–12 yaş bedenler, manşetli paçalar.' },
-  { path: 'erkek-cocuk-pijama/', h1: 'Erkek çocuk pijama takımları', g: 'erkek', title: 'Erkek Çocuk Pijama Takımları 2–12 Yaş | SESA KIDS',
-    intro: 'Erkek çocuklar için pamuklu, rahat pijama takımları. Gezegenler, iş makineleri, polis arabaları, renkli kediler, ekose ve çizgili modeller; 2–12 yaş bedenler.' },
+  { path: 'kiz-cocuk-pijama/', h1: 'Kız çocuk pijama takımları', g: 'kiz', title: 'Kız Çocuk Pijama Takımları 1–14 Yaş | SESA KIDS',
+    intro: 'Kız çocuklar için pamuklu, yumuşacık ve rengârenk pijama takımları. Yılbaşı, kedicik, renkli çilek, yavru ceylan ve çiçek desenleri; 1–14 yaş bedenler, manşetli paçalar.' },
+  { path: 'erkek-cocuk-pijama/', h1: 'Erkek çocuk pijama takımları', g: 'erkek', title: 'Erkek Çocuk Pijama Takımları 1–14 Yaş | SESA KIDS',
+    intro: 'Erkek çocuklar için pamuklu, rahat pijama takımları. Yılbaşı, dinozor, futbol, oyun kolu, arazi aracı ve ekose modeller; 1–14 yaş bedenler.' },
   { path: 'cocuk-pijama-takimi/', h1: 'Çocuk pijama takımları', g: null, title: 'Çocuk Pijama Takımı Modelleri – Kız ve Erkek | SESA KIDS',
-    intro: `Kız ve erkek çocuklar için ${PRODUCTS.length} desende çocuk pijama takımı. %100 pamuk, tene dost, manşetli; 2–12 yaş. Bedeninizi seçin, 360° inceleyin, kolayca sipariş verin.` },
+    intro: `Kız ve erkek çocuklar için ${PRODUCTS.length} desende çocuk pijama takımı. %100 pamuk, tene dost, manşetli; 1–14 yaş. Bedeninizi seçin, 3D inceleyin, kolayca sipariş verin.` },
 ];
 for (const c of CATS) {
   const list = PRODUCTS.filter((p) => !c.g || p.gender === c.g);
@@ -307,7 +307,7 @@ Sitemap: ${BASE}/sitemap.xml
 `);
 writeFileSync(join(STORE, 'llms.txt'), `# ${SITE.name}
 
-> ${SITE.name}, Türkiye'de kız ve erkek çocuklar için 2–12 yaş pamuklu pijama takımları satan bir çocuk giyim markasıdır. Tüm takımlar ${tl(PRODUCTS[0].price)}; site üzerinden veya SESA Asistan sohbetiyle sipariş verilir.
+> ${SITE.name}, Türkiye'de kız ve erkek çocuklar için 1–14 yaş pamuklu pijama takımları satan bir çocuk giyim markasıdır. Tüm takımlar ${tl(PRODUCTS[0].price)}; site üzerinden veya SESA Asistan sohbetiyle sipariş verilir.
 
 - Web: ${BASE}/
 - E-posta: ${SITE.email}

@@ -23,19 +23,19 @@ const M = {
 };
 
 const T = {
-  'kalpli-kedi': { m: ['heart', 'cat', 'heart', 'star'], cols: ['#f59bd6', '#ffb3d9', '#ffd45c', '#9fd3ff'] },
-  'renkli-kediler': { m: ['cat', 'paw', 'heart', 'cat'], cols: ['#f9a25c', '#ffd45c', '#79c3f6', '#f59bd6'] },
-  'dama-is-makineleri': { m: ['cone', 'digger', 'cone', 'star'], cols: ['#f9a25c', '#ffd45c', '#2f5fb3', '#79c3f6'], tex: 'checker' },
-  'ayicikli-beyaz-ekose': { m: ['bear', 'heart', 'bear', 'button'], cols: ['#c0392b', '#b5652f', '#e98a7e', '#2b2f6b'], tex: 'plaid' },
-  'renkli-cilekler': { m: ['strawberry', 'heart', 'flower', 'strawberry'], cols: ['#ef5a7a', '#f59bd6', '#ffd45c', '#7fd0a0'] },
-  'polis-arabalari': { m: ['car', 'star', 'car', 'cloud'], cols: ['#3f7fe0', '#5b6472', '#ffd45c', '#a9b6c8'] },
-  'ayicikli-bej-ekose': { m: ['bear', 'moon', 'bear', 'star'], cols: ['#b5652f', '#d9a46c', '#c0392b', '#ffd45c'], tex: 'plaid' },
-  'safari-dostlari': { m: ['leaf', 'flower', 'sun', 'leaf'], cols: ['#4fae7a', '#3aa0c8', '#f59bd6', '#ffd45c'] },
-  gezegenler: { m: ['planet', 'star', 'moon', 'rocket', 'star'], cols: ['#ffd45c', '#f59bd6', '#79c3f6', '#ffffff'], night: true },
-  'kirmizi-ekose': { m: ['star', 'moon', 'button', 'star'], cols: ['#c0283a', '#2b2f6b', '#ffd45c', '#e98a7e'], tex: 'plaid' },
-  'mavi-cizgili': { m: ['cloud', 'star', 'moon', 'cloud'], cols: ['#2f62d0', '#79c3f6', '#ffd45c', '#ffffff'], tex: 'stripes' },
-  'mavi-kareli': { m: ['cloud', 'moon', 'star', 'button'], cols: ['#5f8fd8', '#a9c8f2', '#ffd45c', '#ffffff'], tex: 'plaid' },
-  'krem-cilekler': { m: ['strawberry', 'flower', 'heart', 'strawberry'], cols: ['#d9455f', '#f59bd6', '#7fd0a0', '#ffd45c'] },
+  'yilbasi-erkek': { m: ['star', 'heart', 'star', 'moon'], cols: ['#d3262e', '#2f8a4f', '#ffd45c', '#ffffff'] },
+  'yilbasi-kiz': { m: ['star', 'heart', 'star', 'moon'], cols: ['#d3262e', '#2f8a4f', '#ffd45c', '#ffffff'] },
+  'oyun-kolu': { m: ['star', 'button', 'star', 'cloud'], cols: ['#14958c', '#3f7fe0', '#ffd45c', '#7fd0a0'] },
+  'yavru-ceylan': { m: ['flower', 'heart', 'leaf', 'cloud'], cols: ['#f59bd6', '#9fd3ff', '#ffd45c', '#b5652f'] },
+  gol: { m: ['star', 'sun', 'star', 'cloud'], cols: ['#1f4fc8', '#7fd0a0', '#ffd45c', '#ffffff'] },
+  'futbol-desenli': { m: ['star', 'sun', 'star', 'cloud'], cols: ['#1f4fc8', '#7fd0a0', '#ffd45c', '#ffffff'] },
+  'renkli-cilekler': { m: ['strawberry', 'heart', 'flower', 'strawberry'], cols: ['#ef5a7a', '#f9a25c', '#8a7fd0', '#7fd0a0'] },
+  'mint-dinozorlar': { m: ['leaf', 'sun', 'leaf', 'star'], cols: ['#5f9a72', '#f9a25c', '#ffd45c', '#a9d8b8'] },
+  'lacivert-dinozorlar': { m: ['leaf', 'star', 'moon', 'leaf'], cols: ['#e07a2c', '#5f9a72', '#ffd45c', '#ffffff'], night: true },
+  kedicikler: { m: ['cat', 'paw', 'heart', 'cat'], cols: ['#e98a3a', '#f59bd6', '#9aa0a8', '#ffd45c'] },
+  'kirmizi-ekose-gomlek': { m: ['moon', 'star', 'button', 'star'], cols: ['#b3202a', '#2b2f6b', '#ffd45c', '#ffffff'], tex: 'plaid' },
+  'cicek-madalyon': { m: ['flower', 'heart', 'flower', 'leaf'], cols: ['#e48aa2', '#f9c46b', '#9fd3ff', '#7fbf95'] },
+  'arazi-araci': { m: ['car', 'star', 'car', 'cloud'], cols: ['#c08a3e', '#5b6472', '#ffd45c', '#a9b6c8'] },
 };
 
 // Sabit tohumlu rastgele: her ürün her açılışta aynı düzende
