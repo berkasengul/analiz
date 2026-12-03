@@ -1726,7 +1726,7 @@ function mount() {
   const main = document.querySelector("main");
   const L = T[lang()];
   main.querySelectorAll(":scope > .x-sec, :scope > .x-foot").forEach((s) => { Stage.remove(s); s.remove(); });
-  const secs = [secIced(L), secGround(), secHoliday(L), secBazaar(), secDecade(L), xFoot()];
+  const secs = [secIced(L), secGround(), secHoliday(L), secDecade(L), xFoot()]; // Turkish Bazaar and Hasan Kale live under Products
   secs.forEach((s) => s.querySelectorAll("h2, .x-tile, .x-hol__buy, .x-decade__lead, .x-foot__cols").forEach((el) => el.classList.add("x-fx")));
   main.append(...secs);
   secs.forEach((s) => s._3d && s._3d());
@@ -1817,7 +1817,7 @@ const chev = () => h("span", { class: "x-chev", "aria-hidden": "true", html: '<s
 function navLinks() {
   const L = T[lang()].nav, l = lang();
   const header = document.querySelector(".header");
-  // header: Bold Istanbul · Products ▾ · Turkish Bazaar · Story · Film · Contact (Hasan Kale is inside Products)
+  // header: Bold Istanbul · Products ▾ · Story · Film · Contact (Turkish Bazaar and Hasan Kale are inside Products)
   const nav = document.querySelector(".header__nav");
   if (nav && !(nav.querySelector(".x-nav--drop") && nav.dataset.xLang === l)) {
     nav.querySelectorAll(".x-nav").forEach((a) => a.remove());
@@ -1825,7 +1825,7 @@ function navLinks() {
     drop.addEventListener("pointerenter", showMega);
     drop.addEventListener("pointerleave", () => hideMega(220));
     drop.addEventListener("focus", showMega);
-    const items = [drop, h("a", { href: "#/carsi", class: "x-nav", lang: "en" }, L.bazaar)];
+    const items = [drop];
     const after = nav.querySelectorAll("a:not(.x-nav)")[1] || null;
     items.forEach((a) => nav.insertBefore(a, after));
     nav.dataset.xLang = l;
@@ -1854,7 +1854,7 @@ function navLinks() {
   // current page marker
   const key = routeKey();
   document.querySelectorAll(".header__nav .x-nav").forEach((a) => {
-    const on = key && ((a.classList.contains("x-nav--drop") && /^(group:(all|iced|coffee|book|art)|p:|holiday)/.test(key) && !/^p:(turkish-coffee-set|mosaic|yellow|evil)/.test(key)) || (a.getAttribute("href") === "#/carsi" && key === "group:bazaar"));
+    const on = key && ((a.classList.contains("x-nav--drop") && /^(group:(all|iced|coffee|book|art|bazaar)|p:|holiday)/.test(key)));
     a.classList.toggle("is-current", !!on);
   });
   syncBagBtn();
