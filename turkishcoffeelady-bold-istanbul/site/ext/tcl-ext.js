@@ -26,7 +26,8 @@ const T = {
       size: "8.5 fl oz · 250 ml · zero sugar",
       live: "Available now in the Holiday Bundle",
       soon: "Coming soon",
-      badge: "Soon",
+      badge: "Coming soon",
+      fresh: "New",
       pre: "Pre-order",
       view: "Explore",
       notify: "Get notified",
@@ -87,6 +88,7 @@ const T = {
       live: "Şimdi yılbaşı paketinde",
       soon: "Yakında",
       badge: "Yakında",
+      fresh: "Yeni",
       pre: "Ön sipariş",
       view: "İncele",
       notify: "Haber ver",
@@ -775,7 +777,7 @@ const Stage = (() => {
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
     el.prepend(cv);
     const view = { el, cv, ctx: cv.getContext("2d"), scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10, base: 0 };
-    if (opt.plinth) { view.plinth = makePlinth(); view.plinth.visible = false; scene.add(view.plinth); }
+    if (opt.plinth) { view.plinth = makePlinth(); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
     const ready = () => {
       const obj = build(kind, opt);
       if (opt.norm) norm(obj);
@@ -818,7 +820,7 @@ const Stage = (() => {
   }
 
   function setPlinth(view, kind) {
-    const on = !!view.plinth && PLINTH_KINDS.has(kind);
+    const on = !!view.plinth && (view.opt.plinthAny || PLINTH_KINDS.has(kind));
     if (view.plinth) view.plinth.visible = on;
     view.base = on ? PLINTH_H : 0;
   }
@@ -892,10 +894,12 @@ const Stage = (() => {
       if (v.box) {
         const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = w / vh;
         const top = v.opt.center && v.objH ? v.objH : v.box.h, bh = top + v.base;
-        const d = Math.max((bh * v.box.fit) / tn, (Math.max(v.box.w, v.base ? 0.8 : 0) * v.box.fit * 1.25) / (tn * asp));
+        const d = Math.max((bh * v.box.fit) / tn, (Math.max(v.box.w, v.base ? 0.8 * (v.opt.plinthR || 1) : 0) * v.box.fit * (v.opt.wpad || 1.25)) / (tn * asp));
         const cy = (top - v.base) * 0.5;
-        v.camera.position.set(0, cy + bh * 0.06, d);
-        v.camera.lookAt(0, cy, 0);
+        // a raised camera looks down on the piece, the way a product is shot for a launch
+        const el = ((v.opt.elev || 0) * Math.PI) / 180;
+        v.camera.position.set(0, cy + bh * 0.06 + Math.sin(el) * d, Math.cos(el) * d + (v.opt.dz || 0));
+        v.camera.lookAt(0, cy - Math.sin(el) * bh * 0.08 + (v.opt.ly || 0) * bh, 0);
       }
       v.camera.aspect = w / vh;
       v.camera.updateProjectionMatrix();
@@ -954,9 +958,26 @@ function letters(text) {
     k < all.length - 1 ? " " : []]);
 }
 
+/* a flavour name set as two voices: the character in spaced capitals, the city in a large italic */
+function flavorName(name, cls) {
+  const [adj, ...rest] = name.split(" ");
+  return h("span", { class: `x-fn ${cls || ""}` },
+    h("span", { class: "x-fn__adj" }, adj),
+    h("span", { class: "x-fn__city" }, ...letters(rest.join(" ")).flat()));
+}
+/* the seal on the stage: gold "new" for the can on sale, an open ring for the ones to come */
+function stageSeal(live, s) {
+  const l = lang();
+  return live
+    ? h("span", { class: "x-seal x-seal--new", role: "img", "aria-label": s.fresh, style: `background-image:url("${U(`ext/img/stamp-${l === "tr" ? "yeni" : "new"}.svg`)}")` })
+    : h("span", { class: "x-seal x-seal--soon", role: "img", "aria-label": s.badge, html: `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="x-seal-arc" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/><text font-size="8.4" fill="currentColor" font-family="Jost, sans-serif" textLength="266" lengthAdjust="spacing"><textPath href="#x-seal-arc" textLength="266" lengthAdjust="spacing">TURKISH COFFEE LADY · TURKISH COFFEE LADY ·</textPath></text></svg><b>${s.badge}</b>` });
+}
+
 function secIced(L) {
   const s = L.iced, l = lang();
   const stage = h("div", { class: "x-show__stage", title: s.hint, "data-hover": "" });
+  const beam = h("div", { class: "x-show__beam", "aria-hidden": "true" });
+  const seal = h("div", { class: "x-show__seal" });
   const wallA = h("div", { class: "x-show__wall" }), wallB = h("div", { class: "x-show__wall" });
   const wipe = h("div", { class: "x-show__wipe", "aria-hidden": "true" });
   const name = h("h3", { class: "x-show__name" });
@@ -966,14 +987,14 @@ function secIced(L) {
   const act = h("div", { class: "x-show__act" });
   const list = h("ul", { class: "x-show__list", role: "list" });
   const sec = h("section", { class: "x-sec x-show", id: "x-shop" },
-    wipe, wallA, wallB,
+    wipe, wallA, wallB, h("div", { class: "x-show__veil", "aria-hidden": "true" }),
     h("div", { class: "x-show__grid" },
       h("div", { class: "x-show__copy" },
         h("h2", { class: "x-show__title" }, s.title),
         h("p", { class: "x-show__lead" }, s.lead),
         h("div", { class: "x-show__flavor", "aria-live": "polite" }, name, note, city),
         status, act),
-      stage,
+      h("div", { class: "x-show__set" }, beam, stage, seal),
       h("div", { class: "x-show__side" }, list, h("p", { class: "x-show__size" }, s.size))));
   let cur = -1, front = wallA, view = null, wipeT = 0;
   const openBold = () => zoomTo(stage, "#/urun", ICED[0].c1, "cut/bold-istanbul.webp");
@@ -996,7 +1017,7 @@ function secIced(L) {
     back.classList.add("is-on");
     front.classList.remove("is-on");
     front = back;
-    name.replaceChildren(...letters(p.name).flat());
+    name.replaceChildren(flavorName(p.name));
     note.textContent = p.note[l];
     city.textContent = p.city[l];
     status.replaceChildren(p.live ? s.live : h("span", { class: "x-soon" }, s.soon));
@@ -1004,21 +1025,28 @@ function secIced(L) {
       ? [h("a", { class: "x-btn x-btn--light", href: "#/urun", onclick: (e) => { e.preventDefault(); openBold(); } }, s.view, arrow()),
         h("a", { class: "x-btn x-btn--ghost", href: "#/p/brew-your-dream" }, s.pre)]
       : [h("a", { class: "x-btn x-btn--ghost", href: "#/iletisim" }, s.notify, arrow())]));
+    seal.replaceChildren(stageSeal(p.live, s));
     list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
     sec.classList.toggle("is-soon", !p.live);
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
     if (view) Stage.swap(view, "can", { id: p.id });
   }
-  ICED.forEach((p, i) => list.append(h("li", {},
-    h("button", { type: "button", style: `--sw:${p.c2}`, onclick: (e) => (i === 0 && cur === 0 ? openBold() : pick(i, e.currentTarget)) },
-      h("span", { class: "x-show__dot", "aria-hidden": "true" }),
-      h("span", { class: "x-show__bn" }, p.name),
-      p.live ? h("span", { class: "x-show__go", "aria-hidden": "true" }, arrow()) : h("span", { class: "x-badge" }, s.badge)))));
+  ICED.forEach((p, i) => {
+    const [adj, ...rest] = p.name.split(" ");
+    list.append(h("li", {},
+      h("button", { type: "button", class: "x-pick", style: `--sw:${p.c2};--sw1:${p.c1}`, "aria-label": `${p.name}, ${p.live ? s.fresh : s.badge}`, onclick: (e) => (i === 0 && cur === 0 ? openBold() : pick(i, e.currentTarget)) },
+        h("span", { class: "x-pick__can", "aria-hidden": "true" }, h("img", { src: U(`cut/${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
+        h("span", { class: "x-pick__txt" },
+          h("span", { class: "x-pick__adj" }, adj),
+          h("span", { class: "x-pick__city" }, rest.join(" ")),
+          h("span", { class: "x-pick__note" }, p.note[l])),
+        p.live ? h("span", { class: "x-tag x-tag--new" }, s.fresh) : h("span", { class: "x-tag x-tag--soon" }, s.badge))));
+  });
   pick(0);
   sec._3d = () => {
     Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
     swapFx(stage);
-    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, fit: 1.24, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
+    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, fit: 1.17, wpad: 0.92, elev: 13, ly: -0.03, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
   };
   return sec;
 }
@@ -1065,7 +1093,9 @@ function secHoliday(L) {
   const x = L.holiday;
   const stage = h("div", { class: "x-hol__stage", "data-hover": "" });
   const sec = h("section", { class: "x-sec x-hol", id: "x-holiday" },
-    ornaments(),
+    h("div", { class: "x-hol__bg", "aria-hidden": "true" }),
+    h("div", { class: "x-hol__glow", "aria-hidden": "true" }),
+    ornaments(4),
     h("div", { class: "x-hol__inner" },
       stage,
       h("div", { class: "x-hol__copy" },
@@ -1076,7 +1106,15 @@ function secHoliday(L) {
           h("a", { class: "x-btn x-btn--gold", href: "#/p/brew-your-dream" }, x.cta, arrow())),
         h("a", { class: "x-link", href: "#/yilbasi" }, x.guide, arrow()))));
   snow(sec);
-  sec._3d = () => Stage.add(stage, "bundle", { fov: 22, fit: 1.16, onClick: () => zoomTo(stage, "#/p/brew-your-dream", "#3a0c0f", "ext/img/book-bundle.webp") });
+  // the backdrop is a lit table under a velvet wall: keep the gift standing on the table's edge
+  // whatever the window's shape (the table top sits 19% above the picture's foot)
+  const floor = () => {
+    const r = sec.getBoundingClientRect(), wide = innerWidth > 900;
+    const ih = Math.max(r.height, r.width * (wide ? 1536 / 2752 : 1536 / 2752));
+    sec.style.setProperty("--floor", `${Math.round(ih * 0.19)}px`);
+  };
+  floor(); addEventListener("resize", floor); requestAnimationFrame(floor);
+  sec._3d = () => Stage.add(stage, "bundle", { fov: 22, fit: 1.04, elev: 12, onClick: () => zoomTo(stage, "#/p/brew-your-dream", "#3a0c0f", "ext/img/book-bundle.webp") });
   return sec;
 }
 
@@ -1138,13 +1176,13 @@ function secBazaar() {
    full-bleed colour panels, a scroll-driven 3D showcase, and a large-type footer */
 const X = {
   en: {
-    scroll: "Scroll to turn the collection", of: "of", soon: "Coming soon", view: "Explore", add: "Add to bag", pre: "Pre-order", shop: "Shop the collection",
+    prev: "Previous product", next: "Next product", fresh: "New", of: "/", soon: "Coming soon", view: "Explore", add: "Add to bag", pre: "Pre-order", shop: "Shop the collection",
     cta: ["The Holiday Bundle", "The founder's book and a can of Bold Istanbul. Pre-order now; delivery after December 23, 2026."],
     cols: { shop: "Shop", house: "The house", gifts: "Gifts" }, word: ["Good coffee.", "Good fortune."],
     more: "More from the house",
   },
   tr: {
-    scroll: "Koleksiyonu çevirmek için kaydır", of: "/", soon: "Yakında", view: "İncele", add: "Sepete ekle", pre: "Ön sipariş", shop: "Koleksiyona git",
+    prev: "Önceki ürün", next: "Sonraki ürün", fresh: "Yeni", of: "/", soon: "Yakında", view: "İncele", add: "Sepete ekle", pre: "Ön sipariş", shop: "Koleksiyona git",
     cta: ["Yılbaşı Paketi", "Kurucunun kitabı ve bir kutu Bold Istanbul. Şimdi ön sipariş; teslimat 23 Aralık 2026 sonrası."],
     cols: { shop: "Mağaza", house: "Ev", gifts: "Hediyeler" }, word: ["İyi kahve.", "İyi talih."],
     more: "Evden diğerleri",
@@ -1166,7 +1204,7 @@ function itemOfCan(c) {
   const l = lang(), x = X[l];
   return {
     key: c.id, name: c.name, note: c.note[l], line: c.city[l], a: c.c1, b: c.c2, ink: "#fff", img: `cut/${c.id}.webp`, view: { kind: "can", id: c.id },
-    href: c.live ? "#/urun" : null, soon: !c.live, cta: c.live ? x.view : null,
+    href: c.live ? "#/urun" : null, soon: !c.live, cta: c.live ? x.view : null, fresh: !!c.live, split: true,
   };
 }
 
@@ -1194,30 +1232,36 @@ function panels(items, o = {}) {
   return h("div", { class: `x-panels ${o.cls || ""}`, style: o.h ? `--ph:${o.h}` : null }, items.map((it) => panel(it, o)));
 }
 
-/* scroll-driven 3D showcase: the section pins, and each screen of scroll turns to the next product */
+/* 3D showcase: one screen; the products sit on the right as small pictures, and arrows or a
+   tap turn to the next one. Scrolling simply carries on down the page. */
 function showcase(items, o = {}) {
   const x = X[lang()], n = items.length;
   const wipe = h("div", { class: "x-sc__wipe", "aria-hidden": "true" });
   const stage = h("div", { class: "x-sc__stage", "data-hover": "" });
+  const seal = h("div", { class: "x-sc__seal" });
   const photos = h("div", { class: "x-sc__photos" }, items.map((it) => it.view ? null : h("img", { src: U(it.img), alt: "", "data-k": it.key, loading: "lazy", decoding: "async" })));
   const name = h("h2", { class: "x-sc__name" });
   const note = h("p", { class: "x-sc__note" });
   const line = h("p", { class: "x-sc__line" });
   const price = h("p", { class: "x-sc__price" });
   const act = h("div", { class: "x-sc__act" });
-  const count = h("p", { class: "x-sc__count" });
-  const list = h("ol", { class: "x-sc__list" }, items.map((it, i) => h("li", {}, h("button", { type: "button", onclick: () => jump(i) },
-    h("span", { class: "x-sc__dot", style: `--sw:${it.b}`, "aria-hidden": "true" }), h("span", {}, it.name), it.soon ? h("span", { class: "x-badge" }, x.soon) : null))));
-  const sec = h("section", { class: "x-sc", style: `--n:${n}` },
+  const count = h("p", { class: "x-sc__count", "aria-live": "polite" });
+  const arrowBtn = (dir) => h("button", { type: "button", class: `x-sc__arw x-sc__arw--${dir}`, "aria-label": dir === "prev" ? x.prev : x.next, onclick: () => apply((cur + (dir === "prev" ? n - 1 : 1)) % n),
+    html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir === "prev" ? "M19 12H6M11 6l-6 6 6 6" : "M5 12h13M13 6l6 6-6 6"}"/></svg>` });
+  const nav = h("div", { class: "x-sc__nav" }, arrowBtn("prev"), count, arrowBtn("next"));
+  const list = h("ol", { class: "x-sc__list" }, items.map((it, i) => h("li", {}, h("button", { type: "button", onclick: () => apply(i), "aria-label": it.name + (it.price ? `, ${it.price}` : "") + (it.soon ? `, ${x.soon}` : "") },
+    h("span", { class: "x-sc__thumb", style: `--sw:${it.b};--sw1:${it.a}`, "aria-hidden": "true" }, h("img", { src: U(it.img), alt: "", loading: "lazy", decoding: "async" })),
+    h("span", { class: "x-sc__bt" }, h("span", { class: "x-sc__bn" }, it.name), it.price ? h("span", { class: "x-sc__bp" }, it.price) : null),
+    it.fresh ? h("span", { class: "x-tag x-tag--new" }, x.fresh) : it.soon ? h("span", { class: "x-tag x-tag--soon" }, x.soon) : null))));
+  const sec = h("section", { class: "x-sc", style: `--n:${n}`, tabindex: "-1" },
     h("div", { class: "x-sc__pin" },
-      wipe, h("div", { class: "x-city", "aria-hidden": "true" }), photos, stage,
+      wipe, h("div", { class: "x-city", "aria-hidden": "true" }), photos, stage, seal,
       h("div", { class: "x-sc__copy" },
         o.head || null,
-        count,
         h("div", { class: "x-sc__flavor", "aria-live": "polite" }, name, note, line),
         price, act),
-      h("div", { class: "x-sc__side" }, list, h("p", { class: "x-sc__hint" }, x.scroll)),
-      h("div", { class: "x-sc__bar", "aria-hidden": "true" }, h("i"))));
+      nav,
+      h("div", { class: "x-sc__side" }, list)));
   let cur = -1, view = null, wipeT = 0;
   function apply(i) {
     if (i === cur) return;
@@ -1231,7 +1275,7 @@ function showcase(items, o = {}) {
     } else { sec.style.setProperty("--a", it.a); sec.style.setProperty("--b", it.b); }
     sec.style.setProperty("--ink", it.ink || "#fff");
     count.textContent = `${String(i + 1).padStart(2, "0")} ${x.of} ${String(n).padStart(2, "0")}`;
-    name.replaceChildren(...letters(it.name).flat());
+    name.replaceChildren(it.split ? flavorName(it.name) : h("span", {}, ...letters(it.name).flat()));
     note.textContent = it.note || "";
     line.replaceChildren(...[it.icon ? h("img", { src: U(it.icon), alt: "" }) : null, it.line || ""].filter(Boolean));
     price.textContent = it.price || "";
@@ -1242,29 +1286,37 @@ function showcase(items, o = {}) {
       it.soon ? h("span", { class: "x-soon" }, x.soon) : null,
       it.extra ? it.extra() : null,
     ].filter(Boolean));
+    seal.replaceChildren(...(it.fresh || it.soon ? [stageSeal(!!it.fresh, { fresh: x.fresh, badge: x.soon })] : []));
     list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+    const on = list.children[i];
+    if (!first && on && list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: on.offsetLeft - (list.clientWidth - on.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
     photos.querySelectorAll("img").forEach((im) => im.classList.toggle("is-on", im.dataset.k === it.key));
     sec.classList.toggle("is-photo", !it.view);
     sec.classList.toggle("is-long", it.name.length > 18);
+    sec.classList.toggle("is-split", !!it.split);
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
     if (view) Stage.swap(view, it.view ? it.view.kind : "none", { ...(it.view || {}) });
   }
-  function jump(i) {
-    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-    scrollTo({ top: r.top + scrollY + ((i + 0.5) / n) * span, behavior: reduce ? "auto" : "smooth" });
-  }
-  sec._scroll = () => {
-    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-    const p = Math.min(0.9999, Math.max(0, -r.top / span));
-    sec.style.setProperty("--p", p.toFixed(4));
-    apply(Math.floor(p * n));
-  };
+  sec.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); apply((cur + 1) % n); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); apply((cur + n - 1) % n); }
+  });
+  // a sideways swipe across the picture turns to the next product (the 3D piece keeps its own drag)
+  let sx = null;
+  sec.addEventListener("touchstart", (e) => { sx = e.target.closest(".x-sc__stage, .x-sc__side, .x-sc__nav") ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  sec.addEventListener("touchend", (e) => {
+    if (!sx) return;
+    const dx = e.changedTouches[0].clientX - sx[0], dy = e.changedTouches[0].clientY - sx[1];
+    sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) apply((cur + (dx < 0 ? 1 : n - 1)) % n);
+  }, { passive: true });
   apply(0);
   sec._3d = () => {
     const it = items[cur];
     Stage.preload(items.filter((c) => c.view).map((c) => c.view));
     swapFx(stage);
-    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, center: true, clipTop: true, plinth: true, fit: 1.12, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, center: true, clipTop: true, plinth: true, fit: 1.06, elev: 11, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
   };
   return sec;
 }
