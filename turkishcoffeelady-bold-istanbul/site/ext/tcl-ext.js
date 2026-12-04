@@ -465,6 +465,91 @@ const Stage = (() => {
     m.position.y = 0.002;
     return m;
   }
+  // a real can end: a printed neck that narrows, a rolled double seam, the lid sunk
+  // inside it with its score line, a rivet and a pull tab
+  let lidTex = null;
+  function lidTexture() {
+    if (lidTex) return lidTex;
+    const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
+    const b = document.createElement("canvas"); b.width = b.height = N;
+    const x = c.getContext("2d"), y = b.getContext("2d"), m = N / 2;
+    // spun aluminium: fine concentric turning lines
+    x.fillStyle = "#c3c7cd"; x.fillRect(0, 0, N, N);
+    y.fillStyle = "#808080"; y.fillRect(0, 0, N, N);
+    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let r = 2; r < m; r += 1.4) {
+      const l = 175 + rnd() * 40;
+      x.strokeStyle = `rgba(${l},${l + 3},${l + 8},0.5)`; x.lineWidth = 1;
+      x.beginPath(); x.arc(m, m, r, 0, Math.PI * 2); x.stroke();
+    }
+    const groove = (draw, w, lo, hi) => {
+      // a pressed line: dark on one side, a highlight beside it
+      x.save(); y.save();
+      x.lineJoin = y.lineJoin = "round";
+      x.strokeStyle = lo; x.lineWidth = w; draw(x); x.stroke();
+      x.translate(0, w * 0.7); x.strokeStyle = hi; x.lineWidth = w * 0.6; draw(x); x.stroke();
+      y.strokeStyle = "#3a3a3a"; y.lineWidth = w; draw(y); y.stroke();
+      x.restore(); y.restore();
+    };
+    // the raised panel ring near the edge and a second one closer in
+    groove((g) => { g.beginPath(); g.arc(m, m, m * 0.93, 0, Math.PI * 2); }, 5, "rgba(70,74,82,0.55)", "rgba(255,255,255,0.7)");
+    groove((g) => { g.beginPath(); g.arc(m, m, m * 0.62, Math.PI * 0.62, Math.PI * 0.38 + Math.PI * 2 - Math.PI * 0.0); }, 3, "rgba(70,74,82,0.35)", "rgba(255,255,255,0.55)");
+    // the opening: a rounded tongue from the rivet toward the back edge
+    const open = (g) => {
+      g.beginPath();
+      g.moveTo(m - 46, m - 70);
+      g.bezierCurveTo(m - 92, m - 120, m - 96, m - 200, m - 40, m - 214);
+      g.quadraticCurveTo(m, m - 222, m + 40, m - 214);
+      g.bezierCurveTo(m + 96, m - 200, m + 92, m - 120, m + 46, m - 70);
+      g.quadraticCurveTo(m, m - 58, m - 46, m - 70);
+    };
+    x.save(); open(x); x.fillStyle = "rgba(150,156,166,0.35)"; x.fill(); x.restore();
+    groove(open, 4, "rgba(52,56,64,0.75)", "rgba(255,255,255,0.75)");
+    // the rivet bump
+    const rg = x.createRadialGradient(m - 6, m - 6, 2, m, m, 26);
+    rg.addColorStop(0, "#f4f6f8"); rg.addColorStop(0.6, "#b9bec6"); rg.addColorStop(1, "rgba(120,126,136,0)");
+    x.fillStyle = rg; x.beginPath(); x.arc(m, m, 26, 0, Math.PI * 2); x.fill();
+    const yb = y.createRadialGradient(m, m, 0, m, m, 26); yb.addColorStop(0, "#e0e0e0"); yb.addColorStop(1, "#808080");
+    y.fillStyle = yb; y.beginPath(); y.arc(m, m, 26, 0, Math.PI * 2); y.fill();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const bt = new THREE.CanvasTexture(b);
+    lidTex = { map: t, bump: bt };
+    return lidTex;
+  }
+  function makeCanEnd(R, y) {
+    const g = new THREE.Group();
+    const alu = new THREE.MeshStandardMaterial({ color: 0xd3d6db, metalness: 1, roughness: 0.26, envMapIntensity: 1.15, side: THREE.DoubleSide });
+    // profile from the printed neck up over the seam and down into the lid well (in body radii)
+    const P = [[0.93, 0], [0.912, 0.05], [0.9, 0.1], [0.904, 0.13], [0.918, 0.15], [0.922, 0.175], [0.916, 0.2], [0.9, 0.213], [0.882, 0.208], [0.873, 0.19], [0.869, 0.16], [0.862, 0.13], [0.85, 0.112], [0.838, 0.118], [0.826, 0.124]];
+    const seam = new THREE.Mesh(new THREE.LatheGeometry(P.map(([a, b]) => new THREE.Vector2(a * R, y + b * R)), 96), alu);
+    g.add(seam);
+    const lt = lidTexture();
+    const lid = new THREE.Mesh(new THREE.CircleGeometry(0.826 * R, 96), new THREE.MeshStandardMaterial({ map: lt.map, bumpMap: lt.bump, bumpScale: 1.2, color: 0xe6e8ec, metalness: 0.92, roughness: 0.34, envMapIntensity: 1.1 }));
+    lid.rotation.x = -Math.PI / 2; lid.position.y = y + 0.124 * R; g.add(lid);
+    // pull tab: a stamped plate with a finger hole, riveted at the centre, ring toward the viewer
+    const s = new THREE.Shape(), w0 = 0.12 * R, w1 = 0.17 * R, n = -0.34 * R, rc = 0.3 * R;
+    s.moveTo(-w0, n + 0.06 * R);
+    s.quadraticCurveTo(-w0, n, 0, n);
+    s.quadraticCurveTo(w0, n, w0, n + 0.06 * R);
+    s.lineTo(w1, rc);
+    s.absarc(0, rc, w1, 0, Math.PI, false);
+    s.lineTo(-w0, n + 0.06 * R);
+    const hole = new THREE.Path(); hole.absellipse(0, rc + 0.01 * R, 0.11 * R, 0.1 * R, 0, Math.PI * 2, true);
+    s.holes.push(hole);
+    const slot = new THREE.Path(); slot.absellipse(0, 0.07 * R, 0.05 * R, 0.018 * R, 0, Math.PI * 2, true);
+    s.holes.push(slot);
+    const tabGeo = new THREE.ExtrudeGeometry(s, { depth: 0.012 * R, bevelEnabled: true, bevelThickness: 0.008 * R, bevelSize: 0.012 * R, bevelSegments: 3, curveSegments: 28 });
+    const tabM = new THREE.MeshStandardMaterial({ color: 0xb9bec6, metalness: 1, roughness: 0.2, envMapIntensity: 1.4 });
+    const tab = new THREE.Mesh(tabGeo, tabM);
+    tab.rotation.x = Math.PI / 2; // shape +y points toward the viewer (+z)
+    tab.position.y = y + 0.124 * R + 0.034 * R;
+    tab.rotation.z = 0;
+    const tg = new THREE.Group(); tg.add(tab); tg.rotation.y = Math.PI; g.add(tg);
+    const hs = shadowPlane(0.3 * R, 0.5); hs.scale.set(1, 1, 2); hs.position.set(0, y + 0.124 * R + 0.002, 0.3 * R); g.add(hs);
+    const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.045 * R, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), tabM);
+    rivet.scale.y = 0.5; rivet.position.y = y + 0.124 * R + 0.034 * R; g.add(rivet);
+    return g;
+  }
   function makeCan(id) {
     const g = new THREE.Group();
     // every flavour shares the Bold Istanbul can: same slim profile, same print layout
@@ -472,18 +557,21 @@ const Stage = (() => {
     const H = 1, k = H / (front.rows[front.rows.length - 1][0] - front.rows[0][0]);
     const y0 = front.rows[0][0];
     const seg = 64;
+    // the photographed rim is left off the print; the metal end is built for real above it
+    const rows = front.rows.filter((r) => r[0] >= 30);
+    const ref = rows[3], R = ((ref[2] - ref[1]) / 2) * k;
+    const neck = (y) => { const t = Math.min(1, Math.max(0, (y - 30) / 22)); return 0.93 + 0.07 * t * t * (3 - 2 * t); };
     for (const isBack of [false, true]) {
       const P = isBack ? back : front;
       const pos = [], uv = [], idx = [];
-      const rows = front.rows;
       rows.forEach(([y, a, b], j) => {
-        const r = (b - a) / 2;
+        const r = (y < 60 ? R * neck(y) : ((b - a) / 2) * k);
         const tr = P.rows.find((q) => q[0] === y) || P.rows[Math.min(j, P.rows.length - 1)];
         const tcx = (tr[1] + tr[2]) / 2, trr = (tr[2] - tr[1]) / 2;
         for (let i = 0; i <= seg; i++) {
           const th = -Math.PI / 2 + (i / seg) * Math.PI;
           const s = Math.sin(th), c = Math.cos(th);
-          const X = s * r * k * (isBack ? -1 : 1), Z = c * r * k * (isBack ? -1 : 1);
+          const X = s * r * (isBack ? -1 : 1), Z = c * r * (isBack ? -1 : 1);
           pos.push(X, H - (y - y0) * k, Z);
           uv.push((tcx + s * trr * 0.94) / P.W, 1 - y / P.H);
         }
@@ -499,18 +587,11 @@ const Stage = (() => {
       geo.setIndex(idx);
       geo.computeVertexNormals();
       const map = tex(`ext/img/can-${id}${isBack ? "-back" : ""}.webp`);
-      const m = new THREE.MeshStandardMaterial({ map, roughness: 0.32, metalness: 0.25, envMapIntensity: 0.9, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.22 });
+      const m = new THREE.MeshStandardMaterial({ map, roughness: 0.3, metalness: 0.22, envMapIntensity: 0.9, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.16 });
       g.add(new THREE.Mesh(geo, m));
     }
-    const top = front.rows[0];
-    const lid = new THREE.Mesh(new THREE.CircleGeometry(((top[2] - top[1]) / 2) * k * 0.98, 48), new THREE.MeshStandardMaterial({ color: 0xd4d7dc, metalness: 1, roughness: 0.22 }));
-    lid.rotation.x = -Math.PI / 2;
-    lid.position.y = H - 0.002;
-    g.add(lid);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(((top[2] - top[1]) / 2) * k * 0.9, 0.008, 8, 48), lid.material);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = H + 0.002;
-    g.add(ring);
+    const yTop = H - (rows[0][0] - y0) * k;
+    g.add(makeCanEnd(R, yTop - 0.0005));
     g.userData.size = { w: 0.42, h: 1 };
     return g;
   }
@@ -763,13 +844,24 @@ const Stage = (() => {
     if (prev) return prev;
     const scene = new THREE.Scene();
     if (env) scene.environment = env;
-    scene.add(new THREE.HemisphereLight(0xfff6e8, 0xb8a58a, 1.1));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
-    key.position.set(-2, 3, 4);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xffe2b8, 1.2);
-    rim.position.set(3, 2, -3);
-    scene.add(rim);
+    if (opt.cine) {
+      // a film set: a soft warm key from high front-left, two rims carving the edges
+      // out of the dark, a weak top light for the lid and the stand, very little fill
+      scene.add(new THREE.HemisphereLight(0xfff1e2, 0x141c30, 0.3));
+      const key = new THREE.DirectionalLight(0xfff0dc, 2.7); key.position.set(-3.4, 3.2, 2.2); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xdfe8ff, 0.12); fill.position.set(3, 0.6, 3); scene.add(fill);
+      const rimR = new THREE.DirectionalLight(0xc6dcff, 2.6); rimR.position.set(3.2, 1.6, -2.6); scene.add(rimR);
+      const rimL = new THREE.DirectionalLight(0xffd6a0, 1.5); rimL.position.set(-3.2, 1.2, -2.2); scene.add(rimL);
+      const top = new THREE.DirectionalLight(0xfff6ea, 0.9); top.position.set(0, 5, 0.6); scene.add(top);
+    } else {
+      scene.add(new THREE.HemisphereLight(0xfff6e8, 0xb8a58a, 1.1));
+      const key = new THREE.DirectionalLight(0xffffff, 1.6);
+      key.position.set(-2, 3, 4);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffe2b8, 1.2);
+      rim.position.set(3, 2, -3);
+      scene.add(rim);
+    }
     const camera = new THREE.PerspectiveCamera(opt.fov || 24, 1, 0.1, 50);
     const pivot = new THREE.Group();
     scene.add(pivot);
@@ -777,9 +869,9 @@ const Stage = (() => {
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
     el.prepend(cv);
     const view = { el, cv, ctx: cv.getContext("2d"), scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10, base: 0 };
-    if (opt.plinth) { view.plinth = makePlinth(); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
+    if (opt.plinth) { view.plinth = cine(makePlinth(), opt.cine); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
     const ready = () => {
-      const obj = build(kind, opt);
+      const obj = cine(build(kind, opt), opt.cine);
       if (opt.norm) norm(obj);
       const { w, h: hh } = obj.userData.size;
       pivot.add(obj);
@@ -819,6 +911,15 @@ const Stage = (() => {
     return view;
   }
 
+  // under film light the prints carry less self-glow, so the shading reads as real
+  function cine(obj, on) {
+    if (!on) return obj;
+    obj.traverse((o) => {
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach((m) => { if (m.userData.cine) return; m.userData.cine = 1; if (m.emissiveIntensity && m.emissiveMap) m.emissiveIntensity *= 0.3; if (m.envMapIntensity != null) m.envMapIntensity *= 0.75; if (m.map && m.map.isCanvasTexture && m.clearcoat != null) m.color.multiplyScalar(0.56); });
+    });
+    return obj;
+  }
   function setPlinth(view, kind) {
     const on = !!view.plinth && (view.opt.plinthAny || PLINTH_KINDS.has(kind));
     if (view.plinth) view.plinth.visible = on;
@@ -893,11 +994,13 @@ const Stage = (() => {
       if (vh < 40) continue;
       if (v.box) {
         const tn = 2 * Math.tan((v.camera.fov * Math.PI) / 360), asp = w / vh;
-        const top = v.opt.center && v.objH ? v.objH : v.box.h, bh = top + v.base;
-        const d = Math.max((bh * v.box.fit) / tn, (Math.max(v.box.w, v.base ? 0.8 * (v.opt.plinthR || 1) : 0) * v.box.fit * (v.opt.wpad || 1.25)) / (tn * asp));
-        const cy = (top - v.base) * 0.5;
-        // a raised camera looks down on the piece, the way a product is shot for a launch
+        // a raised camera looks down on the piece, the way a product is shot for a launch;
+        // the stand's near rim then reaches lower on screen, so the frame makes room for it
         const el = ((v.opt.elev || 0) * Math.PI) / 180;
+        const pe = v.base ? Math.sin(el) * 0.36 * (v.opt.plinthR || 1) : 0;
+        const top = v.opt.center && v.objH ? v.objH : v.box.h, bh = top + v.base + pe;
+        const d = Math.max((bh * v.box.fit) / tn, (Math.max(v.box.w, v.base ? 0.8 * (v.opt.plinthR || 1) : 0) * v.box.fit * (v.opt.wpad || 1.25)) / (tn * asp));
+        const cy = (top - v.base - pe) * 0.5;
         v.camera.position.set(0, cy + bh * 0.06 + Math.sin(el) * d, Math.cos(el) * d + (v.opt.dz || 0));
         v.camera.lookAt(0, cy - Math.sin(el) * bh * 0.08 + (v.opt.ly || 0) * bh, 0);
       }
@@ -918,7 +1021,7 @@ const Stage = (() => {
   }
   function swap(view, kind, opt) {
     const go = () => {
-      const obj = build(kind, opt);
+      const obj = cine(build(kind, opt), view.opt.cine);
       if (view.opt.norm) norm(obj);
       const run = () => {
         view.pivot.clear();
@@ -1046,7 +1149,7 @@ function secIced(L) {
   sec._3d = () => {
     Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
     swapFx(stage);
-    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, fit: 1.17, wpad: 0.92, elev: 13, ly: -0.03, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
+    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, cine: true, fit: 1.06, wpad: 0.92, elev: 20, ly: -0.03, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
   };
   return sec;
 }
@@ -1094,7 +1197,9 @@ function secHoliday(L) {
   const stage = h("div", { class: "x-hol__stage", "data-hover": "" });
   const sec = h("section", { class: "x-sec x-hol", id: "x-holiday" },
     h("div", { class: "x-hol__bg", "aria-hidden": "true" }),
-    h("div", { class: "x-hol__glow", "aria-hidden": "true" }),
+    h("div", { class: "x-hol__bokeh", "aria-hidden": "true" }),
+    h("div", { class: "x-hol__spot", "aria-hidden": "true" }),
+    h("div", { class: "x-hol__table", "aria-hidden": "true" }),
     ornaments(4),
     h("div", { class: "x-hol__inner" },
       stage,
@@ -1106,15 +1211,7 @@ function secHoliday(L) {
           h("a", { class: "x-btn x-btn--gold", href: "#/p/brew-your-dream" }, x.cta, arrow())),
         h("a", { class: "x-link", href: "#/yilbasi" }, x.guide, arrow()))));
   snow(sec);
-  // the backdrop is a lit table under a velvet wall: keep the gift standing on the table's edge
-  // whatever the window's shape (the table top sits 19% above the picture's foot)
-  const floor = () => {
-    const r = sec.getBoundingClientRect(), wide = innerWidth > 900;
-    const ih = Math.max(r.height, r.width * (wide ? 1536 / 2752 : 1536 / 2752));
-    sec.style.setProperty("--floor", `${Math.round(ih * 0.19)}px`);
-  };
-  floor(); addEventListener("resize", floor); requestAnimationFrame(floor);
-  sec._3d = () => Stage.add(stage, "bundle", { fov: 22, fit: 1.04, elev: 12, onClick: () => zoomTo(stage, "#/p/brew-your-dream", "#3a0c0f", "ext/img/book-bundle.webp") });
+  sec._3d = () => Stage.add(stage, "bundle", { fov: 20, fit: 0.98, elev: 7, cine: true, onClick: () => zoomTo(stage, "#/p/brew-your-dream", "#3a0c0f", "ext/img/book-bundle.webp") });
   return sec;
 }
 
@@ -1316,7 +1413,7 @@ function showcase(items, o = {}) {
     const it = items[cur];
     Stage.preload(items.filter((c) => c.view).map((c) => c.view));
     swapFx(stage);
-    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, center: true, clipTop: true, plinth: true, fit: 1.06, elev: 11, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
+    view = Stage.add(stage, it.view ? it.view.kind : "none", { ...(it.view || {}), norm: true, center: true, clipTop: true, plinth: true, cine: true, fit: 1.06, elev: 11, fov: 22, onClick: () => { const c = items[cur]; if (c.href && !c.soon) zoomTo(stage, c.href, c.a, c.img); } });
   };
   return sec;
 }
