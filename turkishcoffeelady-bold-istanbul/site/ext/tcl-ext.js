@@ -437,23 +437,30 @@ const Stage = (() => {
   // the stand: a turned pedestal of dark Nero marble, a bevelled top that catches the light,
   // a brushed-gold inlay under the lip and a recessed gold foot
   let marbleTex = null;
+  // Marmara marble (the white stone of Istanbul's palaces and fountains): warm ivory, soft grey-blue veins
   function marble() {
     if (marbleTex) return marbleTex;
     const mk = (W, H, radial) => {
       const c = document.createElement("canvas"); c.width = W; c.height = H;
       const g = c.getContext("2d");
-      const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#15161a"); bg.addColorStop(0.5, "#1d1e23"); bg.addColorStop(1, "#121317");
+      const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#efe9df"); bg.addColorStop(0.5, "#f6f2ea"); bg.addColorStop(1, "#e8e1d5");
       g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      let seed = radial ? 23 : 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      for (let i = 0; i < 1800; i++) { const l = 30 + rnd() * 30; g.fillStyle = `rgba(${l},${l},${l + 4},0.35)`; g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3); }
-      // soft white veins, a few brighter threads
-      for (let i = 0; i < 14; i++) {
-        let x = rnd() * W, y = rnd() * H, a = rnd() * Math.PI;
-        const w = i < 4 ? 1.6 + rnd() * 1.2 : 0.5 + rnd() * 0.8, o = i < 4 ? 0.5 : 0.22;
-        g.strokeStyle = `rgba(214,210,200,${o})`; g.lineWidth = w; g.beginPath(); g.moveTo(x, y);
-        for (let s = 0; s < 60; s++) { a += (rnd() - 0.5) * 0.5; x += Math.cos(a) * 14; y += Math.sin(a) * 6; g.lineTo(x, y); }
-        g.stroke();
-        g.strokeStyle = `rgba(214,210,200,${o * 0.25})`; g.lineWidth = w * 5; g.stroke();
+      let seed = radial ? 31 : 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      // cloudy depth in the stone
+      for (let i = 0; i < 26; i++) {
+        const x = rnd() * W, y = rnd() * H, r = (radial ? 120 : 90) + rnd() * 220;
+        const cg = g.createRadialGradient(x, y, 0, x, y, r); const o = 0.05 + rnd() * 0.06;
+        cg.addColorStop(0, `rgba(176,170,160,${o})`); cg.addColorStop(1, "rgba(176,170,160,0)");
+        g.fillStyle = cg; g.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      // veins: a few long grey-blue threads with a soft halo, many faint hairlines
+      for (let i = 0; i < 24; i++) {
+        let x = rnd() * W, y = rnd() * H, a = (radial ? rnd() * Math.PI : -0.25 + rnd() * 0.5);
+        const main = i < 6, w = main ? 1.6 + rnd() * 1.4 : 0.5 + rnd() * 0.7, o = main ? 0.62 : 0.28;
+        g.beginPath(); g.moveTo(x, y);
+        for (let s = 0; s < 70; s++) { a += (rnd() - 0.5) * 0.42; x += Math.cos(a) * 16; y += Math.sin(a) * (radial ? 16 : 5); g.lineTo(x, y); }
+        g.strokeStyle = `rgba(110,118,132,${o * 0.25})`; g.lineWidth = w * 6; g.stroke();
+        g.strokeStyle = `rgba(92,100,114,${o})`; g.lineWidth = w; g.stroke();
       }
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8;
       return t;
@@ -461,26 +468,28 @@ const Stage = (() => {
     marbleTex = { side: mk(2048, 256, false), top: mk(1024, 1024, true) };
     return marbleTex;
   }
+  // a two-step marble pedestal: a polished drum on a wider plinth step, a fine gold line between them
   function makePlinth() {
     const g = new THREE.Group(), m = marble();
-    const side = new THREE.MeshPhysicalMaterial({ map: m.side, color: 0xffffff, roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.2 });
-    const topM = new THREE.MeshPhysicalMaterial({ map: m.top, color: 0xffffff, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.85 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xc08a3e, metalness: 1, roughness: 0.34, envMapIntensity: 1.1, emissive: 0x1e1204, emissiveIntensity: 0.4 });
-    const R = 0.31;
-    // body: bevelled top edge, straight wall, a small cove into the gold foot
-    const prof = [[R - 0.012, 0], [R - 0.004, -0.0015], [R, -0.006], [R + 0.001, -0.012], [R + 0.001, -0.058], [R - 0.004, -0.064], [R - 0.008, -0.068]];
-    const body = new THREE.Mesh(new THREE.LatheGeometry(prof.slice().reverse().map(([a, b]) => new THREE.Vector2(a, b)), 160), side);
-    g.add(body);
-    const top = new THREE.Mesh(new THREE.CircleGeometry(R - 0.012, 160), topM);
+    const side = new THREE.MeshPhysicalMaterial({ map: m.side, color: 0xf4f0ea, roughness: 0.28, metalness: 0, clearcoat: 0.9, clearcoatRoughness: 0.12, envMapIntensity: 0.9 });
+    const topM = new THREE.MeshPhysicalMaterial({ map: m.top, color: 0xf6f2ec, roughness: 0.24, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.8 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xd6a85e, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.2, emissive: 0x7a5420, emissiveIntensity: 0.55 });
+    const R = 0.3, R2 = R + 0.03, lv = PLINTH_H;
+    // upper drum: softly rounded top edge, straight wall
+    const drum = [[R - 0.014, 0], [R - 0.005, -0.0012], [R - 0.001, -0.005], [R, -0.01], [R, -0.058], [R - 0.004, -0.062]];
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(drum.slice().reverse().map(([a, b]) => new THREE.Vector2(a, b)), 160), side));
+    const top = new THREE.Mesh(new THREE.CircleGeometry(R - 0.014, 160), topM);
     top.rotation.x = -Math.PI / 2; g.add(top);
-    // gold inlay just under the bevel
-    const inlay = new THREE.Mesh(new THREE.TorusGeometry(R + 0.0014, 0.0022, 10, 200), gold);
-    inlay.rotation.x = Math.PI / 2; inlay.position.y = -0.016; g.add(inlay);
-    // recessed gold foot with a rounded edge
-    const footP = [[R - 0.008, -0.068], [R + 0.012, -0.07], [R + 0.018, -0.074], [R + 0.02, -0.08], [R + 0.018, -0.086], [R + 0.01, -0.09], [0, -0.09]];
-    const foot = new THREE.Mesh(new THREE.LatheGeometry(footP.slice().reverse().map(([a, b]) => new THREE.Vector2(a, b)), 160), gold);
-    g.add(foot);
-    const sh = shadowPlane(1.05, 0.5); sh.position.y = -PLINTH_H + 0.002; g.add(sh);
+    // the fine gold line where drum meets step
+    const line = new THREE.Mesh(new THREE.TorusGeometry(R + 0.002, 0.0034, 12, 220), gold);
+    line.rotation.x = Math.PI / 2; line.position.y = -0.0645; g.add(line);
+    // and a hairline gold ring inlaid in the top, framing whatever stands on it
+    const ring = new THREE.Mesh(new THREE.RingGeometry(R - 0.034, R - 0.03, 200), gold);
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.0006; g.add(ring);
+    // lower step: wider, with its own small bevel, closed underneath
+    const step = [[R + 0.004, -0.067], [R2 - 0.006, -0.067], [R2 - 0.001, -0.0695], [R2, -0.073], [R2, -lv + 0.003], [R2 - 0.003, -lv], [0, -lv]];
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(step.slice().reverse().map(([a, b]) => new THREE.Vector2(a, b)), 160), side));
+    const sh = shadowPlane(1.1, 0.5); sh.position.y = -lv + 0.002; g.add(sh);
     return g;
   }
   function shadowPlane(w = 1.2, o = 0.42) {
@@ -860,8 +869,9 @@ const Stage = (() => {
     if (kind === "none") { const g = new THREE.Group(); g.userData.size = { w: 0.42, h: 1 }; return g; }
     if (kind === "bundle") {
       const g = new THREE.Group();
-      const b = makeBook(); b.position.x = -0.22; b.rotation.y = 0.18; g.add(b);
-      const c = makeCan("bold-istanbul"); c.scale.setScalar(0.72); c.position.set(0.3, 0, 0.12); c.rotation.y = -0.3; g.add(c);
+      // the pair is set so its visual middle sits on the group's centre line (and so under the spotlight)
+      const b = makeBook(); b.position.x = -0.18; b.rotation.y = 0.18; g.add(b);
+      const c = makeCan("bold-istanbul"); c.scale.setScalar(0.72); c.position.set(0.34, 0, 0.12); c.rotation.y = -0.3; g.add(c);
       g.userData.size = { w: 1.05, h: 0.95 };
       return g;
     }
@@ -1205,7 +1215,7 @@ function secIced(L) {
     const [adj, ...rest] = p.name.split(" ");
     list.append(h("li", {},
       h("button", { type: "button", class: "x-pick", style: `--sw:${p.c2};--sw1:${p.c1}`, "aria-label": `${p.name}, ${p.live ? s.fresh : s.badge}`, onclick: (e) => (i === 0 && cur === 0 ? openBold() : pick(i, e.currentTarget)) },
-        h("span", { class: "x-pick__can", "aria-hidden": "true" }, h("img", { src: U(`cut/${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
+        h("span", { class: "x-pick__can", "aria-hidden": "true" }, h("img", { src: U(`ext/img/thumb/can-${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
         h("span", { class: "x-pick__txt" },
           h("span", { class: "x-pick__adj" }, adj),
           h("span", { class: "x-pick__city" }, rest.join(" ")),
@@ -1381,14 +1391,14 @@ function itemOf(p) {
     city: vid && CITY_WALL.has(vid) ? `fon/${vid}-duvar.webp` : null,
     key: p.slug, name: p.short || nm(p), note: p.sub[l], price: p.price == null ? null : (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
     a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { ...p.view } : null,
-    href: prodHref(p), cta: p.pre ? x.pre : x.view, soon: !!p.soon,
+    href: prodHref(p), cta: x.view, soon: !!p.soon,
     add: p.soon ? null : () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
   };
 }
 function itemOfCan(c) {
   const l = lang(), x = X[l];
   return {
-    key: c.id, name: c.name, note: c.note[l], line: c.city[l], a: c.c1, b: c.c2, ink: "#fff", img: `cut/${c.id}.webp`, view: { kind: "can", id: c.id },
+    key: c.id, name: c.name, note: c.note[l], line: c.city[l], a: c.c1, b: c.c2, ink: "#fff", img: `ext/img/thumb/can-${c.id}.webp`, view: { kind: "can", id: c.id },
     href: c.live ? "#/urun" : null, soon: !c.live, cta: c.live ? x.view : null, fresh: !!c.live, split: true,
   };
 }
@@ -2182,7 +2192,7 @@ function urunVis() {
   // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
   const grid = hero.querySelector(".pp-grid") || hero;
   grid.prepend(stage);
-  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, cine: true, fit: 1.3, elev: 4, sway: 0.28, fov: 20 });
+  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, cine: true, fit: 1.14, elev: 4, sway: 0.28, fov: 20 });
   // look closer: turn to a side, move in on the print, drag along it
   const tr = lang() === "tr";
   const V = [["front", tr ? "Ön" : "Front", 0], ["side", tr ? "Yan" : "Side", -Math.PI / 2], ["back", tr ? "Arka" : "Back", Math.PI]];
