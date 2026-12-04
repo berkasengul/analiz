@@ -660,16 +660,16 @@ html .tcl-open__title { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.04
 .x-legal { background: #0d0b0a; color: #efe8dc; min-height: 100vh; padding: clamp(120px, 14vh, 160px) clamp(20px, 5vw, 72px) 96px; }
 .x-legal__wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .x-legal__nav { position: sticky; top: 120px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(232, 199, 154, 0.22); }
-.x-legal__nav a { padding: 10px 0 10px 18px; margin-left: -1px; border-left: 1px solid transparent; color: rgba(239, 232, 220, 0.62); font: 400 0.86rem/1.35 Jost, sans-serif; letter-spacing: 0.02em; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.x-legal__nav a { padding: 10px 0 10px 18px; margin-left: -1px; border-left: 1px solid transparent; color: rgba(239, 232, 220, 0.62); font: 400 0.86rem/1.35 var(--sans); letter-spacing: 0.02em; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
 .x-legal__nav a:hover { color: #efe8dc; }
 .x-legal__nav a[aria-current="page"] { color: #e8c79a; border-left-color: #e8c79a; }
-.x-legal__doc { max-width: 720px; font: 300 1rem/1.75 Jost, sans-serif; }
-.x-legal__eyebrow { font: 500 0.7rem/1 Jost, sans-serif; letter-spacing: 0.28em; text-transform: uppercase; color: #e8c79a; margin: 0 0 18px; }
-.x-legal__doc h1 { font: 500 clamp(2.1rem, 4.4vw, 3.4rem)/1.08 "Cormorant Garamond", Georgia, serif; margin: 0 0 12px; color: #f6f0e6; }
+.x-legal__doc { max-width: 720px; font: 300 1rem/1.75 var(--sans); }
+.x-legal__eyebrow { font: 500 0.7rem/1 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; color: #e8c79a; margin: 0 0 18px; }
+.x-legal__doc h1 { font: 400 clamp(2.1rem, 4.4vw, 3.4rem)/1.08 var(--wide); margin: 0 0 12px; color: #f6f0e6; }
 .x-legal__date { font-size: 0.82rem; color: rgba(239, 232, 220, 0.5); margin: 0 0 40px; padding-bottom: 28px; border-bottom: 1px solid rgba(239, 232, 220, 0.12); }
 .x-legal__doc > p { color: rgba(239, 232, 220, 0.86); }
 .x-legal__sec { margin-top: 38px; }
-.x-legal__sec h2 { font: 500 1.45rem/1.2 "Cormorant Garamond", Georgia, serif; color: #f6f0e6; margin: 0 0 12px; }
+.x-legal__sec h2 { font: 400 1.45rem/1.2 var(--wide); color: #f6f0e6; margin: 0 0 12px; }
 .x-legal__sec p, .x-legal__sec li { color: rgba(239, 232, 220, 0.8); }
 .x-legal__sec ul { padding-left: 1.1em; margin: 0; display: grid; gap: 8px; }
 .x-legal__sec li::marker { color: #e8c79a; }
@@ -691,7 +691,7 @@ html .tcl-open__title { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.04
 
 /* footer legal links */
 .x-legal-links { display: flex; flex-wrap: wrap; gap: 6px 22px; width: 100%; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(239, 232, 220, 0.1); }
-.x-legal-links a { font: 400 0.74rem/1.4 Jost, sans-serif; letter-spacing: 0.06em; color: rgba(239, 232, 220, 0.6); text-decoration: none; }
+.x-legal-links a { font: 400 0.74rem/1.4 var(--sans); letter-spacing: 0.06em; color: rgba(239, 232, 220, 0.6); text-decoration: none; }
 .x-legal-links a:hover { color: #e8c79a; }
 .tcl-footer__bottom:has(.x-legal-links) { flex-wrap: wrap; }
 
@@ -699,13 +699,13 @@ html .tcl-open__title { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.04
 .x-notice { position: fixed; left: 50%; bottom: 20px; z-index: 90; width: min(640px, calc(100vw - 32px)); display: flex; align-items: center; gap: 18px; padding: 14px 14px 14px 22px; background: rgba(16, 13, 12, 0.92); color: #efe8dc; border: 1px solid rgba(232, 199, 154, 0.3); border-radius: 6px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transform: translate(-50%, 140%); opacity: 0; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.4s; }
 .x-notice.is-in { transform: translate(-50%, 0); opacity: 1; }
 .x-notice.is-out { transform: translate(-50%, 140%); opacity: 0; }
-.x-notice p { margin: 0; font: 300 0.84rem/1.5 Jost, sans-serif; flex: 1; }
+.x-notice p { margin: 0; font: 300 0.84rem/1.5 var(--sans); flex: 1; }
 .x-notice a { color: #e8c79a; }
 .x-notice .x-btn { flex: none; padding: 10px 20px; }
 @media (max-width: 560px) { .x-notice { bottom: 12px; padding: 12px 12px 12px 16px; gap: 12px; } .x-notice p { font-size: 0.78rem; } }
 
 /* contact form: where the data goes */
-.x-formnote { font: 300 0.78rem/1.55 Jost, sans-serif; color: rgba(239, 232, 220, 0.62); margin: 4px 0 14px; grid-column: 1 / -1; }
+.x-formnote { font: 300 0.78rem/1.55 var(--sans); color: rgba(239, 232, 220, 0.62); margin: 4px 0 14px; grid-column: 1 / -1; }
 .x-formnote a { color: #e8c79a; }
 
 /* ===== v8: the "new" seal is a clean vector mark that stamps down fast ===== */
@@ -1103,3 +1103,155 @@ html .tcl-open .tcl-open__world.is-portrait .tcl-open__new { left: 4.6%; top: 43
   .x-hol__copy { padding-bottom: 70px; }
   .x-hol .x-orn { left: 4%; right: 4%; top: 60px; transform: scale(0.7); }
 }
+
+/* ================================================================= v13 */
+/* iced stage: a straight-on product shot that always fits under the header */
+.x-show__grid { padding-top: 104px; padding-bottom: 40px; }
+.x-show__set { height: min(calc(100svh - 150px), 860px); }
+.x-show__seal { left: 13%; top: 7%; }
+/* facts drawn out from the can */
+.x-show__notes { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.x-cn { position: absolute; left: 0; top: 0; display: flex; align-items: center; height: 0; }
+.x-cn--l { flex-direction: row-reverse; }
+.x-cn--l > * { translate: 0; }
+.x-cn--l { transform: translateX(-100%); }
+.x-cn__dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--x-gold); box-shadow: 0 0 0 4px rgba(226, 189, 127, 0.18), 0 0 14px rgba(255, 220, 160, 0.6); }
+.x-cn--l .x-cn__dot { margin-right: -4.5px; }
+.x-cn--r .x-cn__dot { margin-left: -4.5px; }
+.x-cn__line { width: clamp(34px, 4.6vw, 76px); height: 1px; flex: none; background: linear-gradient(90deg, rgba(226, 189, 127, 0.9), rgba(226, 189, 127, 0.35)); transform-origin: left center; }
+.x-cn--l .x-cn__line { background: linear-gradient(270deg, rgba(226, 189, 127, 0.9), rgba(226, 189, 127, 0.35)); transform-origin: right center; }
+.x-cn__txt { display: flex; flex-direction: column; gap: 3px; padding: 0 10px; white-space: nowrap; }
+.x-cn--l .x-cn__txt { text-align: right; align-items: flex-end; }
+.x-cn__txt small { font: 500 0.62rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--x-gold); }
+.x-cn__txt b { font: italic 500 clamp(1rem, 1.25vw, 1.25rem)/1.1 var(--wide); color: var(--x-bone); }
+.x-show.is-swap .x-cn__line { animation: x-cn-draw 0.7s calc(1s + var(--i) * 0.14s) var(--x-ease-out) both; }
+.x-show.is-swap .x-cn__txt, .x-show.is-swap .x-cn__dot { animation: x-rise 0.7s calc(1.2s + var(--i) * 0.14s) var(--x-ease-out) both; }
+@keyframes x-cn-draw { from { transform: scaleX(0); } to { transform: none; } }
+@media (max-width: 760px) {
+  .x-show__set { height: 60svh; }
+  .x-cn__line { width: 22px; }
+  .x-cn__txt { padding: 0 6px; }
+  .x-cn__txt small { font-size: 0.54rem; letter-spacing: 0.16em; }
+  .x-cn__txt b { font-size: 0.92rem; }
+  .x-show__seal { left: 6%; top: 4%; width: 64px; }
+}
+@media (max-width: 760px) { .x-cn__txt { white-space: normal; max-width: 76px; } .x-cn__txt b { line-height: 1.05; } }
+/* pouch panels: each colour carries its city's drawing, faint, as on the iced pages */
+.x-panel__city { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--city) center 58% / cover no-repeat; mix-blend-mode: luminosity; opacity: 0.34;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 92%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 92%); transition: opacity 0.8s var(--x-ease-out), transform 1.6s var(--x-ease-out); }
+.x-panel:hover .x-panel__city { opacity: 0.44; transform: scale(1.03); }
+
+/* #/urun: a dark studio, one light on the can; the ways to buy inside the first screen */
+.pp-hero.x-urun { background: #060a18; }
+.x-uv__bg { background: radial-gradient(28% 50% at 73% 46%, rgba(52, 104, 190, 0.5), rgba(20, 40, 90, 0.2) 55%, transparent 78%), linear-gradient(160deg, #0d1c44 0%, #070d22 60%, #050813 100%); }
+.x-uv__bg:after { opacity: 0.42; background-position: 70% 30%; }
+.x-uv:before { content: ""; position: absolute; z-index: 1; right: 8%; top: -12%; width: 40%; height: 92%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 240, 214, 0.22), rgba(255, 240, 214, 0.05) 70%, transparent); clip-path: polygon(42% 0, 58% 0, 96% 100%, 4% 100%); filter: blur(40px); opacity: 0.75; }
+.x-uv__glow { right: 15%; top: auto; bottom: 9vh; width: 30%; background: radial-gradient(closest-side, rgba(255, 230, 190, 0.18), transparent); }
+@media (min-width: 901px) {
+  .x-uv:after { background: linear-gradient(90deg, rgba(5, 8, 19, 0.85) 0%, rgba(5, 8, 19, 0.5) 34%, rgba(5, 8, 19, 0) 58%), linear-gradient(180deg, rgba(5, 8, 19, 0.4) 0%, transparent 18%, transparent 70%, #060a18 100%); }
+  .x-uv__stage { height: calc(100svh - 84px); }
+  .x-urun .pp-copy h1 { font-size: clamp(2.8rem, 4.3vw, 4.9rem); line-height: 0.98; white-space: nowrap; }
+  .x-urun .pp-copy h1 br { display: none; }
+  .x-urun .pp-tagline { margin-top: 14px; }
+}
+/* inspect controls under the can */
+.x-uvc { position: absolute; z-index: 4; right: 6%; width: 42%; top: calc(100svh - 128px); display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+.x-uvc > * { pointer-events: auto; }
+.x-uvc__views { display: flex; padding: 4px; border-radius: 999px; border: 1px solid rgba(245, 239, 228, 0.18); background: rgba(6, 10, 26, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.x-uvc__views button, .x-uvc__z { border: 0; background: none; color: rgba(245, 239, 228, 0.78); font: 500 0.7rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 16px; border-radius: 999px; cursor: pointer; transition: background-color 0.3s, color 0.3s; }
+.x-uvc__views button:hover, .x-uvc__z:hover { color: #fff; }
+.x-uvc__views button[aria-pressed="true"] { background: var(--x-bone); color: #15110d; }
+.x-uvc__sep { width: 1px; height: 22px; background: rgba(245, 239, 228, 0.2); }
+.x-uvc__z { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(226, 189, 127, 0.55); background: rgba(6, 10, 26, 0.55); color: var(--x-gold); padding: 10px 16px 10px 12px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.x-uvc__z[aria-pressed="true"] { background: var(--x-gold); color: #1c1408; }
+.x-uvc__zi svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.x-uvc button:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 2px; }
+.x-uvc__hint { flex-basis: 100%; text-align: center; font: 400 0.68rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245, 239, 228, 0.5); }
+.x-uv__stage.is-zoom { cursor: move; }
+.x-uv__stage.is-zoom ~ .x-uvc .x-uvc__hint { font-size: 0; }
+.x-uv__stage.is-zoom ~ .x-uvc .x-uvc__hint:after { content: attr(data-z); font-size: 0.68rem; }
+.x-urun .pp-viewer-top { z-index: 3; }
+@media (max-width: 900px) {
+  .x-uvc { position: relative; right: auto; top: auto; width: 100%; order: -1; margin: -4px 0 18px; gap: 8px; }
+  .x-uvc__views button, .x-uvc__z { padding: 10px 12px; font-size: 0.64rem; letter-spacing: 0.14em; }
+  .x-uvc__sep { display: none; }
+}
+.x-uvc__zt { font: inherit; letter-spacing: inherit; }
+
+/* ===== v14: type set C (Marcellus inscription caps, Montserrat text, Bodoni Moda italic accents); phone showcase fits the screen ===== */
+:root, html, body {
+  --wide: "Marcellus", "Trajan Pro", Georgia, serif !important;
+  --display: "Marcellus", "Trajan Pro", Georgia, serif !important;
+  --font-display: "Marcellus", Georgia, serif !important;
+  --serif: "Bodoni Moda", "Didot", Georgia, serif !important;
+  --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif !important;
+  --mono: "Montserrat", "Helvetica Neue", Arial, sans-serif !important;
+}
+html { font-synthesis: none; }
+body { font-family: var(--sans); }
+/* Marcellus has one weight; the headings were tuned for a condensed Garamond, so open the tracking a touch */
+.x-sec h2, .x-sec h3, .x-page h1, .x-page h2, .x-page h3, .x-sc__name, .x-fn__city, .x-mega__t, .x-pick__city, .x-visit__title { font-weight: 400; letter-spacing: 0.01em; font-style: normal; }
+.x-fn__adj, .x-pick__adj { font-family: var(--sans); font-weight: 500; }
+.x-fn__adj { letter-spacing: 0.42em; font-size: clamp(0.78rem, 0.95vw, 0.95rem); }
+.x-pick__adj { letter-spacing: 0.3em; font-size: 0.6rem; }
+.x-fn__city { letter-spacing: 0.02em; font-size: clamp(3.1rem, 5.6vw, 5.2rem); }
+.x-visit__title { font-family: var(--wide); }
+/* italic accents (taglines, notes) take the Bodoni italic */
+.x-show__note, .x-sc__note { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+@media (max-width: 760px) {
+  /* one column that never grows past the phone: long product names used to widen the grid to ~500px */
+  .x-sc__pin { grid-template-columns: minmax(0, 1fr) !important; }
+  .x-sc__pin > * { min-width: 0; max-width: 100%; }
+  .x-sc__stage, .x-sc__photos { justify-self: stretch; width: 100%; }
+  .x-sc__name { font-size: clamp(1.9rem, 9vw, 2.8rem); overflow-wrap: anywhere; }
+  .x-sc.is-long .x-sc__name { font-size: clamp(1.6rem, 7.2vw, 2.2rem); }
+  .x-fn__city { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+}
+/* #/urun: the can is drawn by our own stage, so the app loader fades at once instead of waiting on its model */
+html.x-urun-on .loader { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+@media (max-width: 760px) {
+  /* the phone panel height rule was also catching the wrapped grid, so its cards spilled over the footer */
+  .x-panels.x-panels--wrap { height: auto; min-height: 0; }
+}
+
+/* iced stage, lighter: the bright Bosphorus blue of the collection pages with the city drawn behind it,
+   only a soft vignette at the edges so the can still reads as lit from above */
+.x-show { --c1: #1a3a7e; --c2: #3b7bd0; }
+.x-show__veil { background:
+  radial-gradient(60% 72% at 50% 46%, transparent 0%, transparent 55%, rgba(6, 14, 40, 0.32) 100%),
+  linear-gradient(180deg, rgba(6, 14, 40, 0.18), transparent 22%, transparent 70%, rgba(6, 14, 40, 0.42)); }
+.x-show__wall.is-on { opacity: 0.9; }
+.x-show__beam { opacity: 0.42; }
+
+/* holiday: the spotlight is aimed (by script) at the middle of the book and can, a little brighter,
+   and leaves a pool of warm light on the table right under them */
+.x-hol__spot { left: var(--spot-x, 32%); width: min(64%, 980px);
+  background: linear-gradient(180deg, rgba(255, 232, 190, 0.3), rgba(255, 228, 182, 0.1) 68%, transparent);
+  clip-path: polygon(42% 0, 58% 0, 94% 100%, 6% 100%); filter: blur(34px); }
+.x-hol__table { background:
+    radial-gradient(26% 80% at var(--spot-x, 32%) 0%, rgba(255, 220, 168, 0.34), transparent 72%),
+    linear-gradient(180deg, #2a1a10 0%, #170e08 36%, #080504 100%); }
+.x-hol__stage:after { inset: 4% 4% 12%; background: radial-gradient(closest-side, rgba(255, 230, 186, 0.22), transparent); }
+@media (max-width: 760px) {
+  .x-hol__spot { left: var(--spot-x, 50%); width: 120%; }
+  .x-hol__table { background:
+    radial-gradient(48% 70% at var(--spot-x, 50%) 0%, rgba(255, 220, 168, 0.3), transparent 72%),
+    linear-gradient(180deg, #2a1a10 0%, #170e08 36%, #080504 100%); }
+}
+
+/* legal links follow the new text face */
+.x-legal-links a { font-family: var(--sans); }
+/* maker's credit: the last line of the site, small and quiet, the name in the display face */
+.x-made { width: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 9px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(239, 232, 220, 0.06);
+  font: 400 0.62rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(239, 232, 220, 0.34); }
+.x-made__mark { display: inline-flex; width: 7px; height: 7px; }
+.x-made__mark svg { width: 100%; height: 100%; fill: #c9a467; opacity: 0.7; }
+.x-made__n { font: 400 0.8rem/1 var(--wide); letter-spacing: 0.12em; text-transform: none; color: rgba(239, 232, 220, 0.56); transition: color 0.3s; }
+.x-made:hover .x-made__n { color: #e8c79a; }
+@media (max-width: 760px) { .x-made { justify-content: center; margin-top: 14px; } }
+.tcl-footer__bottom .x-made { max-width: none !important; flex: 1 0 100%; text-align: right; }
+/* product page headings in the display face (Marcellus wants open tracking, not the tight Garamond setting) */
+.pp h1, .pp-details h2, .pp-tabpanel h3, .tcl-page-title, .tcl-film__title, .tcl-journey__title { font-weight: 400; letter-spacing: 0.01em; }
+.pp-tagline { font-weight: 400; }

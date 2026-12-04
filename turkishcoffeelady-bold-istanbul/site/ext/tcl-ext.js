@@ -434,20 +434,53 @@ const Stage = (() => {
     stoneTex = new THREE.CanvasTexture(c); stoneTex.colorSpace = THREE.SRGBColorSpace; stoneTex.wrapS = THREE.RepeatWrapping;
     return stoneTex;
   }
+  // the stand: a turned pedestal of dark Nero marble, a bevelled top that catches the light,
+  // a brushed-gold inlay under the lip and a recessed gold foot
+  let marbleTex = null;
+  function marble() {
+    if (marbleTex) return marbleTex;
+    const mk = (W, H, radial) => {
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const g = c.getContext("2d");
+      const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#15161a"); bg.addColorStop(0.5, "#1d1e23"); bg.addColorStop(1, "#121317");
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      let seed = radial ? 23 : 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 1800; i++) { const l = 30 + rnd() * 30; g.fillStyle = `rgba(${l},${l},${l + 4},0.35)`; g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3); }
+      // soft white veins, a few brighter threads
+      for (let i = 0; i < 14; i++) {
+        let x = rnd() * W, y = rnd() * H, a = rnd() * Math.PI;
+        const w = i < 4 ? 1.6 + rnd() * 1.2 : 0.5 + rnd() * 0.8, o = i < 4 ? 0.5 : 0.22;
+        g.strokeStyle = `rgba(214,210,200,${o})`; g.lineWidth = w; g.beginPath(); g.moveTo(x, y);
+        for (let s = 0; s < 60; s++) { a += (rnd() - 0.5) * 0.5; x += Math.cos(a) * 14; y += Math.sin(a) * 6; g.lineTo(x, y); }
+        g.stroke();
+        g.strokeStyle = `rgba(214,210,200,${o * 0.25})`; g.lineWidth = w * 5; g.stroke();
+      }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8;
+      return t;
+    };
+    marbleTex = { side: mk(2048, 256, false), top: mk(1024, 1024, true) };
+    return marbleTex;
+  }
   function makePlinth() {
-    const g = new THREE.Group(), t = travertine();
-    const stone = new THREE.MeshPhysicalMaterial({ map: t, color: 0xffffff, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, envMapIntensity: 0.8 });
-    const top = new THREE.MeshPhysicalMaterial({ map: t, color: 0xfff8ee, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.12 });
-    const brass = new THREE.MeshStandardMaterial({ color: 0xc8a062, metalness: 1, roughness: 0.28, emissive: 0x3a2a12, emissiveIntensity: 0.5 });
-    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 120), [stone, top, stone]);
-    drum.position.y = -0.03; g.add(drum);
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.0045, 10, 140), brass);
-    lip.rotation.x = Math.PI / 2; g.add(lip);
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.334, 0.334, 0.008, 120), brass);
-    band.position.y = -0.064; g.add(band);
-    const step = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.34, 0.022, 120), stone);
-    step.position.y = -0.079; g.add(step);
-    const sh = shadowPlane(1.0, 0.42); sh.position.y = -PLINTH_H + 0.002; g.add(sh);
+    const g = new THREE.Group(), m = marble();
+    const side = new THREE.MeshPhysicalMaterial({ map: m.side, color: 0xffffff, roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.2 });
+    const topM = new THREE.MeshPhysicalMaterial({ map: m.top, color: 0xffffff, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.85 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xc08a3e, metalness: 1, roughness: 0.34, envMapIntensity: 1.1, emissive: 0x1e1204, emissiveIntensity: 0.4 });
+    const R = 0.31;
+    // body: bevelled top edge, straight wall, a small cove into the gold foot
+    const prof = [[R - 0.012, 0], [R - 0.004, -0.0015], [R, -0.006], [R + 0.001, -0.012], [R + 0.001, -0.058], [R - 0.004, -0.064], [R - 0.008, -0.068]];
+    const body = new THREE.Mesh(new THREE.LatheGeometry(prof.slice().reverse().map(([a, b]) => new THREE.Vector2(a, b)), 160), side);
+    g.add(body);
+    const top = new THREE.Mesh(new THREE.CircleGeometry(R - 0.012, 160), topM);
+    top.rotation.x = -Math.PI / 2; g.add(top);
+    // gold inlay just under the bevel
+    const inlay = new THREE.Mesh(new THREE.TorusGeometry(R + 0.0014, 0.0022, 10, 200), gold);
+    inlay.rotation.x = Math.PI / 2; inlay.position.y = -0.016; g.add(inlay);
+    // recessed gold foot with a rounded edge
+    const footP = [[R - 0.008, -0.068], [R + 0.012, -0.07], [R + 0.018, -0.074], [R + 0.02, -0.08], [R + 0.018, -0.086], [R + 0.01, -0.09], [0, -0.09]];
+    const foot = new THREE.Mesh(new THREE.LatheGeometry(footP.slice().reverse().map(([a, b]) => new THREE.Vector2(a, b)), 160), gold);
+    g.add(foot);
+    const sh = shadowPlane(1.05, 0.5); sh.position.y = -PLINTH_H + 0.002; g.add(sh);
     return g;
   }
   function shadowPlane(w = 1.2, o = 0.42) {
@@ -520,12 +553,17 @@ const Stage = (() => {
     const g = new THREE.Group();
     const alu = new THREE.MeshStandardMaterial({ color: 0xd3d6db, metalness: 1, roughness: 0.26, envMapIntensity: 1.15, side: THREE.DoubleSide });
     // profile from the printed neck up over the seam and down into the lid well (in body radii)
-    const P = [[0.93, 0], [0.912, 0.05], [0.9, 0.1], [0.904, 0.13], [0.918, 0.15], [0.922, 0.175], [0.916, 0.2], [0.9, 0.213], [0.882, 0.208], [0.873, 0.19], [0.869, 0.16], [0.862, 0.13], [0.85, 0.112], [0.838, 0.118], [0.826, 0.124]];
-    const seam = new THREE.Mesh(new THREE.LatheGeometry(P.map(([a, b]) => new THREE.Vector2(a * R, y + b * R)), 96), alu);
+    const P = [[1.0, 0], [0.99, 0.025], [0.955, 0.06], [0.92, 0.1], [0.906, 0.13], [0.912, 0.15], [0.922, 0.17], [0.924, 0.19], [0.916, 0.21], [0.9, 0.222], [0.882, 0.216], [0.873, 0.2], [0.869, 0.17], [0.862, 0.14], [0.85, 0.122], [0.838, 0.128], [0.826, 0.134]];
+    // a real 250 ml slim can: the double seam stands barely proud of the print (about 1.4% of the height in
+    // the product photo) and is nearly as wide as the body, so squash the drawn profile to those proportions
+    const SY = 0.4, SR = 0.55;
+    const Q = P.map(([a, b]) => [1 - (1 - a) * SR, b * SY]);
+    const LR = Q[Q.length - 1][0], LY = Q[Q.length - 1][1];
+    const seam = new THREE.Mesh(new THREE.LatheGeometry(Q.map(([a, b]) => new THREE.Vector2(a * R, y + b * R)), 96), alu);
     g.add(seam);
     const lt = lidTexture();
-    const lid = new THREE.Mesh(new THREE.CircleGeometry(0.826 * R, 96), new THREE.MeshStandardMaterial({ map: lt.map, bumpMap: lt.bump, bumpScale: 1.2, color: 0xe6e8ec, metalness: 0.92, roughness: 0.34, envMapIntensity: 1.1 }));
-    lid.rotation.x = -Math.PI / 2; lid.position.y = y + 0.124 * R; g.add(lid);
+    const lid = new THREE.Mesh(new THREE.CircleGeometry(LR * R, 96), new THREE.MeshStandardMaterial({ map: lt.map, bumpMap: lt.bump, bumpScale: 1.2, color: 0xe6e8ec, metalness: 0.92, roughness: 0.34, envMapIntensity: 1.1 }));
+    lid.rotation.x = -Math.PI / 2; lid.position.y = y + LY * R; g.add(lid);
     // pull tab: a stamped plate with a finger hole, riveted at the centre, ring toward the viewer
     const s = new THREE.Shape(), w0 = 0.12 * R, w1 = 0.17 * R, n = -0.34 * R, rc = 0.3 * R;
     s.moveTo(-w0, n + 0.06 * R);
@@ -542,12 +580,12 @@ const Stage = (() => {
     const tabM = new THREE.MeshStandardMaterial({ color: 0xb9bec6, metalness: 1, roughness: 0.2, envMapIntensity: 1.4 });
     const tab = new THREE.Mesh(tabGeo, tabM);
     tab.rotation.x = Math.PI / 2; // shape +y points toward the viewer (+z)
-    tab.position.y = y + 0.124 * R + 0.034 * R;
+    tab.position.y = y + LY * R + 0.034 * R;
     tab.rotation.z = 0;
     const tg = new THREE.Group(); tg.add(tab); tg.rotation.y = Math.PI; g.add(tg);
-    const hs = shadowPlane(0.3 * R, 0.5); hs.scale.set(1, 1, 2); hs.position.set(0, y + 0.124 * R + 0.002, 0.3 * R); g.add(hs);
+    const hs = shadowPlane(0.3 * R, 0.5); hs.scale.set(1, 1, 2); hs.position.set(0, y + LY * R + 0.002, 0.3 * R); g.add(hs);
     const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.045 * R, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), tabM);
-    rivet.scale.y = 0.5; rivet.position.y = y + 0.124 * R + 0.034 * R; g.add(rivet);
+    rivet.scale.y = 0.5; rivet.position.y = y + LY * R + 0.034 * R; g.add(rivet);
     return g;
   }
   function makeCan(id) {
@@ -558,14 +596,13 @@ const Stage = (() => {
     const y0 = front.rows[0][0];
     const seg = 64;
     // the photographed rim is left off the print; the metal end is built for real above it
-    const rows = front.rows.filter((r) => r[0] >= 30);
+    const rows = front.rows.filter((r) => r[0] >= 20);
     const ref = rows[3], R = ((ref[2] - ref[1]) / 2) * k;
-    const neck = (y) => { const t = Math.min(1, Math.max(0, (y - 30) / 22)); return 0.93 + 0.07 * t * t * (3 - 2 * t); };
-    for (const isBack of [false, true]) {
+        for (const isBack of [false, true]) {
       const P = isBack ? back : front;
       const pos = [], uv = [], idx = [];
       rows.forEach(([y, a, b], j) => {
-        const r = (y < 60 ? R * neck(y) : ((b - a) / 2) * k);
+        const r = y < 60 ? R : ((b - a) / 2) * k;
         const tr = P.rows.find((q) => q[0] === y) || P.rows[Math.min(j, P.rows.length - 1)];
         const tcx = (tr[1] + tr[2]) / 2, trr = (tr[2] - tr[1]) / 2;
         for (let i = 0; i <= seg; i++) {
@@ -791,13 +828,13 @@ const Stage = (() => {
     grd.addColorStop(0, "#9fd0ef"); grd.addColorStop(1, "#5b9bd0");
     x.fillStyle = grd; x.fillRect(0, 0, 640, 400);
     x.fillStyle = "#fff";
-    x.font = "italic 64px 'Cormorant Garamond', Georgia, serif";
+    x.font = "italic 64px 'Bodoni Moda', Georgia, serif";
     x.textAlign = "center";
     x.fillText("A gift for you", 320, 215);
-    x.font = "500 22px Jost, Arial, sans-serif";
+    x.font = "500 22px Montserrat, Arial, sans-serif";
     x.fillText("TURKISH COFFEE LADY", 320, 110);
     x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 2; x.strokeRect(24, 24, 592, 352);
-    x.font = "500 20px Jost, Arial"; x.fillText("E-GIFT CARD", 320, 320);
+    x.font = "500 20px Montserrat, Arial"; x.fillText("E-GIFT CARD", 320, 320);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const geo = new THREE.BoxGeometry(0.86, 0.54, 0.012);
     const front = new THREE.MeshStandardMaterial({ map: t, roughness: 0.3, metalness: 0.1, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.2 });
@@ -890,10 +927,14 @@ const Stage = (() => {
     else ready();
     // interaction
     let down = null;
-    el.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now(), yaw: view.drag }; el.setPointerCapture(e.pointerId); el.classList.add("is-drag"); });
+    el.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now(), yaw: view.drag, f: view.focus ?? 0.55 }; el.setPointerCapture(e.pointerId); el.classList.add("is-drag"); });
     el.addEventListener("pointermove", (e) => {
       if (!down) return;
-      const nd = down.yaw + (e.clientX - down.x) * 0.012;
+      // moved in close, an up-down drag travels along the piece
+      if ((view.zoom || 1) > 1.05) view.focus = Math.min(0.95, Math.max(0.08, down.f + (e.clientY - down.y) * 0.0024));
+      let nd = down.yaw + (e.clientX - down.x) * 0.012;
+      // a limited turn (opt.yawLim, radians): the piece leans left and right on a soft stop, never shows its back
+      if (opt.yawLim) nd = opt.yawLim * Math.tanh(nd / opt.yawLim);
       view.vel = nd - view.drag;
       view.drag = nd;
     });
@@ -916,7 +957,7 @@ const Stage = (() => {
     if (!on) return obj;
     obj.traverse((o) => {
       const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
-      ms.forEach((m) => { if (m.userData.cine) return; m.userData.cine = 1; if (m.emissiveIntensity && m.emissiveMap) m.emissiveIntensity *= 0.3; if (m.envMapIntensity != null) m.envMapIntensity *= 0.75; if (m.map && m.map.isCanvasTexture && m.clearcoat != null) m.color.multiplyScalar(0.56); });
+      ms.forEach((m) => { if (m.userData.cine) return; m.userData.cine = 1; if (m.emissiveIntensity && m.emissiveMap) m.emissiveIntensity *= 0.3; if (m.envMapIntensity != null) m.envMapIntensity *= 0.75; });
     });
     return obj;
   }
@@ -936,6 +977,7 @@ const Stage = (() => {
     });
   }
 
+  const _p = new THREE.Vector3();
   const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
   // quintic ease-in-out: a slow start and a long, soft landing
   const ease5 = (p) => (p < 0.5 ? 16 * p ** 5 : 1 - Math.pow(-2 * p + 2, 5) / 2);
@@ -960,9 +1002,14 @@ const Stage = (() => {
       if (!v.el.classList.contains("is-drag")) {
         v.drag += v.vel;
         v.vel *= 0.92;
+        if (v.opt.yawLim) { const L = v.opt.yawLim; if (Math.abs(v.drag) > L) { v.drag = Math.sign(v.drag) * L; v.vel = 0; } }
         if (!v.spin) v.drag *= 0.97;
       }
-      const base = v.spin ? (t + v.t0) * (0.35 + v.hover * 0.5) : Math.sin((t + v.t0) * 0.55) * 0.5 + v.hover * 0.3;
+      // a chosen view (front, side, back) holds the piece still and turns it there
+      if (v.yawT != null) { v.yaw += (v.yawT - v.yaw) * Math.min(1, dt * 4.5); }
+      v.holdS = (v.holdS || 0) + ((v.hold ? 1 : 0) - (v.holdS || 0)) * Math.min(1, dt * 3);
+      const sway = v.spin ? (t + v.t0) * (0.35 + v.hover * 0.5) : Math.sin((t + v.t0) * 0.55) * (v.opt.sway ?? 0.5) + v.hover * 0.3;
+      const base = sway * (1 - v.holdS);
       v.pivot.rotation.y = v.yaw + base + v.drag;
       v.pivot.rotation.z = 0;
       let sc = 1, lift = Math.sin((t + v.t0) * 1.2) * 0.006;
@@ -1001,8 +1048,14 @@ const Stage = (() => {
         const top = v.opt.center && v.objH ? v.objH : v.box.h, bh = top + v.base + pe;
         const d = Math.max((bh * v.box.fit) / tn, (Math.max(v.box.w, v.base ? 0.8 * (v.opt.plinthR || 1) : 0) * v.box.fit * (v.opt.wpad || 1.25)) / (tn * asp));
         const cy = (top - v.base - pe) * 0.5;
-        v.camera.position.set(0, cy + bh * 0.06 + Math.sin(el) * d, Math.cos(el) * d + (v.opt.dz || 0));
-        v.camera.lookAt(0, cy - Math.sin(el) * bh * 0.08 + (v.opt.ly || 0) * bh, 0);
+        // zoom: the camera moves in along its line and settles on the part asked for
+        v.zoomS = (v.zoomS || 1) + ((v.zoom || 1) - (v.zoomS || 1)) * Math.min(1, dt * 4);
+        const zk = v.zoomS, zf = Math.min(1, Math.max(0, (zk - 1) / 1.4)), dd = d / zk;
+        const fy = v.focus != null ? v.focus * (v.objH || 1) : cy;
+        const ly = cy - Math.sin(el) * bh * 0.08 + (v.opt.ly || 0) * bh;
+        const py = cy + bh * 0.06 + Math.sin(el) * d, sh = (fy - ly) * zf;
+        v.camera.position.set(0, ly + (py - ly) * (dd / d) + sh, Math.cos(el) * dd + (v.opt.dz || 0));
+        v.camera.lookAt(0, ly + sh, 0);
       }
       v.camera.aspect = w / vh;
       v.camera.updateProjectionMatrix();
@@ -1017,6 +1070,7 @@ const Stage = (() => {
       const sw = Math.min(cw, Math.floor(w * pr)), sh = Math.min(ch, Math.floor(vh * pr));
       v.ctx.clearRect(0, 0, cw, ch);
       v.ctx.drawImage(canvas, 0, canvas.height - sh, sw, sh, 0, Math.round(ins * pr), sw, sh);
+      if (v.onFrame) v.onFrame((x, y, z) => { _p.set(x, y, z).project(v.camera); return { x: ((_p.x + 1) / 2) * w, y: ((1 - _p.y) / 2) * vh + ins }; }, v);
     }
   }
   function swap(view, kind, opt) {
@@ -1050,7 +1104,15 @@ const Stage = (() => {
     });
     "requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 2500 }) : setTimeout(run, 800);
   }
-  return { add, remove, swap, preload };
+  // product-page controls: turn to a named side, move in, hold still
+  function look(view, o = {}) {
+    if (!view) return;
+    if (o.yaw != null) { const cur = view.yaw + view.drag; view.drag = 0; view.yaw = cur; const k = Math.round((cur - o.yaw) / (Math.PI * 2)); view.yawT = o.yaw + k * Math.PI * 2; }
+    if (o.zoom != null) view.zoom = o.zoom;
+    if (o.focus !== undefined) view.focus = o.focus;
+    if (o.hold != null) view.hold = o.hold;
+  }
+  return { add, remove, swap, preload, look };
 })();
 
 /* ------------------------------------------------------------------ home sections */
@@ -1073,13 +1135,14 @@ function stageSeal(live, s) {
   const l = lang();
   return live
     ? h("span", { class: "x-seal x-seal--new", role: "img", "aria-label": s.fresh, style: `background-image:url("${U(`ext/img/stamp-${l === "tr" ? "yeni" : "new"}.svg`)}")` })
-    : h("span", { class: "x-seal x-seal--soon", role: "img", "aria-label": s.badge, html: `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="x-seal-arc" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/><text font-size="8.4" fill="currentColor" font-family="Jost, sans-serif" textLength="266" lengthAdjust="spacing"><textPath href="#x-seal-arc" textLength="266" lengthAdjust="spacing">TURKISH COFFEE LADY · TURKISH COFFEE LADY ·</textPath></text></svg><b>${s.badge}</b>` });
+    : h("span", { class: "x-seal x-seal--soon", role: "img", "aria-label": s.badge, html: `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="x-seal-arc" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/><text font-size="8.4" fill="currentColor" font-family="Montserrat, sans-serif" textLength="266" lengthAdjust="spacing"><textPath href="#x-seal-arc" textLength="266" lengthAdjust="spacing">TURKISH COFFEE LADY · TURKISH COFFEE LADY ·</textPath></text></svg><b>${s.badge}</b>` });
 }
 
 function secIced(L) {
   const s = L.iced, l = lang();
   const stage = h("div", { class: "x-show__stage", title: s.hint, "data-hover": "" });
   const beam = h("div", { class: "x-show__beam", "aria-hidden": "true" });
+  const notes = h("div", { class: "x-show__notes", "aria-hidden": "true" });
   const seal = h("div", { class: "x-show__seal" });
   const wallA = h("div", { class: "x-show__wall" }), wallB = h("div", { class: "x-show__wall" });
   const wipe = h("div", { class: "x-show__wipe", "aria-hidden": "true" });
@@ -1097,7 +1160,7 @@ function secIced(L) {
         h("p", { class: "x-show__lead" }, s.lead),
         h("div", { class: "x-show__flavor", "aria-live": "polite" }, name, note, city),
         status, act),
-      h("div", { class: "x-show__set" }, beam, stage, seal),
+      h("div", { class: "x-show__set" }, beam, stage, seal, notes),
       h("div", { class: "x-show__side" }, list, h("p", { class: "x-show__size" }, s.size))));
   let cur = -1, front = wallA, view = null, wipeT = 0;
   const openBold = () => zoomTo(stage, "#/urun", ICED[0].c1, "cut/bold-istanbul.webp");
@@ -1129,6 +1192,10 @@ function secIced(L) {
         h("a", { class: "x-btn x-btn--ghost", href: "#/p/brew-your-dream" }, s.pre)]
       : [h("a", { class: "x-btn x-btn--ghost", href: "#/iletisim" }, s.notify, arrow())]));
     seal.replaceChildren(stageSeal(p.live, s));
+    // short facts drawn out from the can on fine lines
+    const F = l === "tr" ? [["Hacim", "250 ml"], ["Şeker", "Sıfır"], ["Tat", p.note[l]]] : [["Volume", "8.5 fl oz"], ["Sugar", "Zero"], ["Taste", p.note[l]]];
+    notes.replaceChildren(...F.map(([k, v], n) => h("div", { class: `x-cn x-cn--${n === 0 ? "l" : "r"}`, style: `--i:${n}` },
+      h("i", { class: "x-cn__dot" }), h("i", { class: "x-cn__line" }), h("span", { class: "x-cn__txt" }, h("small", {}, k), h("b", {}, v)))));
     list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
     sec.classList.toggle("is-soon", !p.live);
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
@@ -1146,10 +1213,20 @@ function secIced(L) {
         p.live ? h("span", { class: "x-tag x-tag--new" }, s.fresh) : h("span", { class: "x-tag x-tag--soon" }, s.badge))));
   });
   pick(0);
+  // anchor each fact to the can's edge at its own height, whatever the screen
+  const AT = [0.5, 0.7, 0.34];
+  const place = (pr) => {
+    const sr = stage.getBoundingClientRect(), nr = notes.getBoundingClientRect();
+    notes.querySelectorAll(".x-cn").forEach((el, n) => {
+      const q = pr(n === 0 ? -0.2 : 0.2, AT[n], 0);
+      el.style.translate = `${Math.round(q.x + sr.left - nr.left)}px ${Math.round(q.y + sr.top - nr.top)}px`;
+    });
+  };
   sec._3d = () => {
     Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
     swapFx(stage);
-    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, cine: true, fit: 1.06, wpad: 0.92, elev: 20, ly: -0.03, fov: 22, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
+    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, cine: true, fit: 1.12, wpad: 0.9, elev: 4, sway: 0.32, ly: 0, fov: 20, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
+    view.onFrame = place;
   };
   return sec;
 }
@@ -1211,7 +1288,16 @@ function secHoliday(L) {
           h("a", { class: "x-btn x-btn--gold", href: "#/p/brew-your-dream" }, x.cta, arrow())),
         h("a", { class: "x-link", href: "#/yilbasi" }, x.guide, arrow()))));
   snow(sec);
-  sec._3d = () => Stage.add(stage, "bundle", { fov: 20, fit: 0.98, elev: 7, cine: true, onClick: () => zoomTo(stage, "#/p/brew-your-dream", "#3a0c0f", "ext/img/book-bundle.webp") });
+  // the light falls exactly where the book and can stand, whatever the layout does
+  const aim = () => {
+    const a = sec.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    sec.style.setProperty("--spot-x", (((b.left + b.width / 2 - a.left) / a.width) * 100).toFixed(2) + "%");
+  };
+  if (window.ResizeObserver) new ResizeObserver(aim).observe(sec);
+  requestAnimationFrame(aim);
+  // bigger, and it only leans: a small sway and a drag that stops before the backs come round
+  sec._3d = () => Stage.add(stage, "bundle", { fov: 20, fit: 0.86, elev: 7, cine: true, sway: 0.16, yawLim: 0.42, onClick: () => zoomTo(stage, "#/p/brew-your-dream", "#3a0c0f", "ext/img/book-bundle.webp") });
   return sec;
 }
 
@@ -1288,9 +1374,11 @@ const X = {
 const FIT = { can: 1.24, pouch: 1.14, bundle: 1.16, card: 1.3, book: 1.2, none: 1.2 };
 
 /* a product as a showcase / panel item */
+const CITY_WALL = new Set(["bold-istanbul", "silky-mardin", "piney-aegean", "minty-cappadocia", "pistachio-zeugma"]);
 function itemOf(p) {
-  const l = lang(), x = X[l];
+  const l = lang(), x = X[l], vid = p.view && p.view.id;
   return {
+    city: vid && CITY_WALL.has(vid) ? `fon/${vid}-duvar.webp` : null,
     key: p.slug, name: p.short || nm(p), note: p.sub[l], price: p.price == null ? null : (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
     a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { ...p.view } : null,
     href: prodHref(p), cta: p.pre ? x.pre : x.view, soon: !!p.soon,
@@ -1311,6 +1399,7 @@ function panel(it, o = {}) {
   const stage = h("div", { class: "x-panel__stage" });
   const go = (e) => { if (!it.href) return; e && e.preventDefault(); zoomTo(stage, it.href, it.a, it.img); };
   const el = h("article", { class: `x-panel${it.view ? "" : " x-panel--photo"}${it.soon ? " is-soon" : ""}`, style: `--c:${it.a};--c2:${it.b};--ink:${it.ink || "#fff"}`, "data-hover": "" },
+    it.city ? h("div", { class: "x-panel__city", style: `--city:url("${U(it.city)}")`, "aria-hidden": "true" }) : null,
     it.href ? h("a", { class: "x-panel__hit", href: it.href, "aria-label": it.name, onclick: go }) : null,
     stage,
     h("div", { class: "x-panel__info" },
@@ -1910,6 +1999,7 @@ function renderPage(key) {
 function syncPage() {
   const key = routeKey(), main = document.querySelector("main");
   document.documentElement.classList.toggle("x-routed", !!key);
+  if (location.hash !== "#/urun") document.documentElement.classList.remove("x-urun-on");
   if (!key) {
     if (state.page) { Stage.remove(state.page); state.page.remove(); state.page = null; state.pageKey = null; }
     return;
@@ -2024,8 +2114,14 @@ function footLegal() {
   const cur = fb.querySelector(".x-legal-links");
   if (cur && cur.dataset.lang === lang()) return;
   cur && cur.remove();
+  fb.querySelector(".x-made") && fb.querySelector(".x-made").remove();
   const n = legalLinks(); n.dataset.lang = lang();
-  fb.append(n);
+  // the maker's mark: one quiet line at the very end of the page
+  const made = h("p", { class: "x-made", "data-lang": lang() },
+    h("span", { class: "x-made__k" }, lang() === "tr" ? "Tasarım ve geliştirme" : "Designed & built by"),
+    h("span", { class: "x-made__mark", "aria-hidden": "true", html: '<svg viewBox="0 0 12 12"><path d="M6 0l1.3 4.7L12 6l-4.7 1.3L6 12 4.7 7.3 0 6l4.7-1.3z"/></svg>' }),
+    h("span", { class: "x-made__n" }, "BerkAI Studio"));
+  fb.append(n, made);
 }
 
 /* Bold Istanbul is sold two ways: the single can, and with the founder's book in the Holiday Bundle */
@@ -2052,12 +2148,29 @@ function urunBuy() {
   const acts = document.querySelector(".pp-copy .pp-actions");
   if (!acts) return;
   const l = lang(), prev = acts.previousElementSibling;
+  // our stage draws the can here, so the app's own model loader must not sit over the page waiting for it
+  document.documentElement.classList.add("x-urun-on");
+  document.querySelectorAll('.pp-breadcrumb a[href="#flavors"]').forEach((a) => a.setAttribute("href", "#/"));
   urunVis();
+  uvLabels();
   if (prev && prev.classList.contains("x-ubuy") && prev.dataset.lang === l) return;
   document.querySelectorAll(".x-ubuy").forEach((e) => e.remove());
   const el = h("div", { class: "x-ubuy", "data-lang": l }, buyWays(),
     h("p", { class: "x-ubuy__note" }, l === "tr" ? "Yılbaşı Paketi ön siparişte; teslimat 23 Aralık 2026 sonrası." : "The Holiday Bundle is on pre-order; delivery after December 23, 2026."));
   acts.parentNode.insertBefore(el, acts);
+}
+// the inspect controls follow the page language
+function uvLabels() {
+  const c = document.querySelector(".x-uvc");
+  if (!c) return;
+  const tr = lang() === "tr", z = c.querySelector(".x-uvc__z"), on = z.getAttribute("aria-pressed") === "true";
+  const t = { front: tr ? "Ön" : "Front", side: tr ? "Yan" : "Side", back: tr ? "Arka" : "Back" };
+  c.querySelectorAll("[data-v]").forEach((b) => (b.textContent = t[b.dataset.v]));
+  z.querySelector(".x-uvc__zt").textContent = on ? (tr ? "Uzaklaş" : "Zoom out") : (tr ? "Yakınlaş" : "Zoom in");
+  const hint = c.querySelector(".x-uvc__hint");
+  hint.textContent = tr ? "Sürükleyerek çevirin" : "Drag to turn";
+  hint.dataset.z = tr ? "Yukarı aşağı sürükleyerek gezinin" : "Drag up or down to move along";
+  c.setAttribute("aria-label", tr ? "Ürünü incele" : "Inspect the product");
 }
 function urunVis() {
   const hero = document.querySelector(".pp-hero");
@@ -2067,8 +2180,36 @@ function urunVis() {
   const uv = h("div", { class: "x-uv", "aria-hidden": "true" }, h("div", { class: "x-uv__bg" }), h("div", { class: "x-uv__glow" }));
   hero.prepend(uv);
   // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
-  (hero.querySelector(".pp-grid") || hero).prepend(stage);
-  Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, fit: 1.3, fov: 20 });
+  const grid = hero.querySelector(".pp-grid") || hero;
+  grid.prepend(stage);
+  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, cine: true, fit: 1.3, elev: 4, sway: 0.28, fov: 20 });
+  // look closer: turn to a side, move in on the print, drag along it
+  const tr = lang() === "tr";
+  const V = [["front", tr ? "Ön" : "Front", 0], ["side", tr ? "Yan" : "Side", -Math.PI / 2], ["back", tr ? "Arka" : "Back", Math.PI]];
+  let zoomed = false;
+  const zbtn = h("button", { type: "button", class: "x-uvc__z", "aria-pressed": "false", onclick: () => setZoom(!zoomed) },
+    h("span", { class: "x-uvc__zi", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>' }),
+    h("span", { class: "x-uvc__zt" }, tr ? "Yakınlaş" : "Zoom in"));
+  const setZoom = (on) => {
+    zoomed = on;
+    Stage.look(view, { zoom: on ? 2.3 : 1, focus: on ? 0.6 : null, hold: on || ctl.querySelector("[aria-pressed='true'][data-v]") != null });
+    zbtn.setAttribute("aria-pressed", on);
+    uvLabels();
+    zbtn.querySelector(".x-uvc__zi").innerHTML = on ? '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+    stage.classList.toggle("is-zoom", on);
+  };
+  const ctl = h("div", { class: "x-uvc", role: "group", "aria-label": tr ? "Ürünü incele" : "Inspect the product" },
+    h("div", { class: "x-uvc__views" }, V.map(([k, t, yaw]) => h("button", { type: "button", "data-v": k, "aria-pressed": "false", onclick: (e) => {
+      const was = e.currentTarget.getAttribute("aria-pressed") === "true";
+      ctl.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      if (!was) e.currentTarget.setAttribute("aria-pressed", "true");
+      Stage.look(view, { yaw, hold: !was || zoomed });
+    } }, t))),
+    h("i", { class: "x-uvc__sep", "aria-hidden": "true" }), zbtn,
+    h("p", { class: "x-uvc__hint" }, tr ? "Sürükleyerek çevirin" : "Drag to turn"));
+  stage.addEventListener("dblclick", () => setZoom(!zoomed));
+  stage.after(ctl);
+  ctl.querySelector(".x-uvc__hint").dataset.z = tr ? "Yukarı aşağı sürükleyerek gezinin" : "Drag up or down to move along";
 }
 
 /* the opening's last frame: a Buy button beside "Explore in 3D", with both ways to buy */
