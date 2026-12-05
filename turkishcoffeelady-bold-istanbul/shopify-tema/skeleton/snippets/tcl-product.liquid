@@ -1,0 +1,18 @@
+{%- comment -%} One product added in Shopify, as the site reads it (see templates/index.liquid). {%- endcomment -%}
+{
+  "h": {{ p.handle | json }},
+  "t": {{ p.title | json }},
+  "type": {{ p.type | json }},
+  "tags": {{ p.tags | json }},
+  "cols": {{ p.collections | map: 'handle' | json }},
+  "d": {{ p.description | replace: '</p>', '[[br]]' | replace: '<br>', '[[br]]' | replace: '<br/>', '[[br]]' | replace: '<br />', '[[br]]' | strip_html | strip | json }},
+  "img": {% if p.featured_image %}{{ p.featured_image | image_url: width: 1400 | prepend: 'https:' | json }}{% else %}null{% endif %},
+  "iw": {{ p.featured_image.width | default: 0 }}, "ih": {{ p.featured_image.height | default: 0 }},
+  "v": [{% for v in p.variants %}[{{ v.id }},{{ v.price | divided_by: 100.0 }},{{ v.available }},{{ v.title | json }}]{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "shape": {{ mf.tcl_shape.value | append: '' | json }},
+  "group": {{ mf.tcl_group.value | append: '' | json }},
+  "sub": {{ mf.tcl_subtitle.value | append: '' | json }},
+  "color": {{ mf.tcl_color.value | append: '' | json }},
+  "label": {% render 'tcl-img', f: mf.tcl_label.value %},
+  "back": {% render 'tcl-img', f: mf.tcl_label_back.value %}
+}

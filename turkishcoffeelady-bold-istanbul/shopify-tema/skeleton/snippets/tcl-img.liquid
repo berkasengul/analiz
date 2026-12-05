@@ -1,0 +1,4 @@
+{%- comment -%} A file metafield picture → { "u": url, "w": width, "h": height }, or null. {%- endcomment -%}
+{%- if f != blank and f.media_type == 'image' -%}
+  { "u": {{ f | image_url: width: 2048 | prepend: 'https:' | json }}, "w": {{ f.width | default: 0 }}, "h": {{ f.height | default: 0 }} }
+{%- else -%}null{%- endif -%}

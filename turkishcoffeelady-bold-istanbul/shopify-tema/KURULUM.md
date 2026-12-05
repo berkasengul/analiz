@@ -36,7 +36,8 @@ Yeni temada **… → Customize → Theme settings (dişli simgesi)**:
 - **Search engines**: ana sayfanın Google açıklaması.
 - **Save**.
 
-Diğer bütün ürünlerin fiyatları mağazadan canlı okunur. Shopify'da bir fiyat değişince sitede de değişir.
+Diğer bütün ürünlerin fiyatları ve stokları mağazadan canlı okunur. Shopify'da bir fiyat değişince sitede de
+değişir; bir ürün silinince ya da stoğu bitince sitede satılmaz (ödeme sayfasında hata çıkmaz).
 
 ## 4. Önizlemede test edin
 Tema kütüphanesinde **… → Preview**. Telefonda ve bilgisayarda kontrol edin:
@@ -54,9 +55,44 @@ bir yerde barındırıp **Videos → "Or a direct .mp4 link"** kutusuna doğruda
 **Publish**. Alan adına ve DNS'e dokunmaya gerek yok; site zaten turkishcoffeelady.com üzerinde açılır.
 Geri dönmek gerekirse eski temada **Publish** demek yeterli; tek tıkla eski haline döner.
 
+## 6. Siteye yeni ürün eklemek
+Mağazadaki her ürün sitede çıkmaz (kafe menüsü, baklava, latte vb. sitede görünmemeli). Bir ürünün sitede
+görünmesi için Shopify'da ürünü açın ve **Tags** kutusuna `site` yazın. Kaydedince ürün:
+- uygun bölümde (Buzlu kahve, Türk kahvesi, Kitap, Çarşı, Hasan Kale) ve **Tüm ürünler** sayfasında listelenir,
+- kendi ürün sayfasını alır (fotoğraf, başlık, açıklama, fiyat, varyantlar, sepete ekle),
+- stok bitince "Tükendi" olur; Shopify'dan silinirse siteden de kalkar.
+
+Bölüm, ürünün türüne, koleksiyonuna ve etiketlerine bakılarak seçilir (örn. "coffee" → Türk kahvesi).
+Kesin olsun isterseniz aşağıdaki `tcl_group` alanını doldurun.
+
+### 3D göstermek (kutu, paket, tablo)
+Önce bir kez alanları tanımlayın: *Settings → Custom data → Products → Add definition*.
+Hepsinin "Namespace and key" değeri `custom.` ile başlar:
+
+| Ad | Namespace and key | Tür | Ne yazılır |
+|---|---|---|---|
+| 3D şekil | `custom.tcl_shape` | Single line text | `kutu`, `paket` veya `tablo` |
+| 3D etiket | `custom.tcl_label` | File (yalnızca görsel) | Etiket / ön yüz görseli |
+| 3D arka yüz | `custom.tcl_label_back` | File (yalnızca görsel) | Paketin arka yüzü (isteğe bağlı) |
+| Bölüm | `custom.tcl_group` | Single line text | `buzlu`, `kahve`, `kitap`, `carsi` veya `sanat` (isteğe bağlı) |
+| Alt başlık | `custom.tcl_subtitle` | Single line text | Örn. "Naneli · 250 ml" (isteğe bağlı) |
+| Renk | `custom.tcl_color` | Color | Ürün sayfasının arka plan rengi (isteğe bağlı) |
+
+Şekil ve etiket doldurulan ürün `site` etiketi olmasa da sitede çıkar.
+
+Görseller:
+- **Kutu:** kutunun etrafına sarılan etiketin düz, tek parça hali. Oran yaklaşık **1,14 : 1** (örn. 2280 × 2000 px).
+  Ön yüz tasarımı görselin tam ortasında olmalı; sol ve sağ kenarlar kutunun arkasında birleşir.
+- **Paket:** önden ve arkadan dümdüz çekilmiş fotoğraf, paketin kenarlarına tam oturacak şekilde kırpılmış
+  (görselin tamamı paketin yüzüne kaplanır, kenarda boşluk kalmasın).
+- **Tablo:** eserin kendisi, çerçevesiz. En-boy oranı görselden alınır.
+
+Şekli olmayan ürünler sitede, ürünün Shopify'daki ana fotoğrafıyla (2D) gösterilir.
+
 ## Nasıl çalışıyor
 - Ana sayfa sitenin tamamıdır. Sayfalar `#/magaza`, `#/urun`, `#/p/...` gibi site içi adreslerle açılır.
 - Shopify'ın kendi adresleri (`/products/...`, `/collections/...`, `/pages/contact`) sitedeki karşılığına yönlenir.
+  Sitede olmayan ürünlerin (kafe menüsü vb.) `/products/...` sayfası sade düzende açılır.
 - Sepet, ödemeyi Shopify'ın kendi sepet bağlantısıyla (`/cart/varyant:adet`) başlatır.
 - Sözleşmeler, sepet sayfası, arama ve müşteri hesabı sitenin yazı tipi ve renkleriyle sade bir düzende açılır.
 - Eski temaya kurulmuş uygulamalar (yorum, açılır pencere vb.) bu temada kendiliğinden görünmez.

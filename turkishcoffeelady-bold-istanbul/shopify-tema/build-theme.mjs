@@ -142,15 +142,14 @@ for (const f of files) {
   } else fs.copyFileSync(from, to);
 }
 
-// product redirects: variant id → in-site route
-const bc = fs.readFileSync(path.join(SITE, "ext/tcl-ext.js"), "utf8");
-const vmap = {};
-for (const ch of bc.split("P({").slice(1)) {
-  const sl = ch.match(/slug:\s*"([^"]+)"/), v = ch.match(/vid:\s*(\d+)/);
-  if (sl && v) vmap[v[1]] = sl[1];
-}
+// product redirects: every variant id the site's own catalogue sells (theme.liquid checks a product against it)
+const ext = fs.readFileSync(path.join(SITE, "ext/tcl-ext.js"), "utf8");
+const cat = ext.slice(ext.indexOf("const CATALOG = ["), ext.indexOf("const BY = "));
+const known = [...new Set(cat.match(/\b\d{13,15}\b/g))];
+if (known.length < 10) problems.push(`only ${known.length} catalogue variant ids found`);
 const lay = path.join(OUT, "layout/theme.liquid");
-fs.writeFileSync(lay, fs.readFileSync(lay, "utf8").replace("__VMAP__", JSON.stringify(vmap)));
+fs.writeFileSync(lay, fs.readFileSync(lay, "utf8").replace("__KNOWN__", "," + known.join(",") + ","));
+console.log("catalogue variants", known.length);
 
 if (problems.length) { console.log("PROBLEMS:\n" + problems.join("\n")); process.exitCode = 1; }
 console.log("files", files.length, "→", OUT);

@@ -15,10 +15,31 @@
     when 'product'
       if settings.can_product != blank and product.id == settings.can_product.id
         assign route = '#/urun'
-      elsif product.gift_card?
-        assign route = '#/p/e-gift-card'
       else
-        assign route = 'product'
+        comment
+          Products the site knows (its own catalogue, listed at build time, or tagged "site" / given
+          a 3D shape) open on the site; anything else in the store keeps Shopify's plain product page.
+        endcomment
+        assign known_ids = '__KNOWN__'
+        assign site_product = false
+        for v in product.variants
+          assign needle = ',' | append: v.id | append: ','
+          if known_ids contains needle
+            assign site_product = true
+          endif
+        endfor
+        for t in product.tags
+          assign tl = t | downcase | strip
+          if tl == 'site' or tl == 'sitede' or tl == 'bold-site'
+            assign site_product = true
+          endif
+        endfor
+        if product.metafields.custom.tcl_shape != blank or product.metafields.custom.tcl_label != blank
+          assign site_product = true
+        endif
+        if site_product
+          assign route = '#/p/' | append: product.handle
+        endif
       endif
     when 'collection'
       assign h = collection.handle
@@ -63,17 +84,6 @@
       <script>
         (function () {
           var root = {{ routes.root_url | json }}.replace(/\/?$/, "/"), r = {{ route | json }};
-          if (r === "product") {
-            var map = __VMAP__, ids = [{{ product.variants | map: 'id' | join: ',' }}], h = {{ product.handle | json }};
-            r = "#/magaza";
-            for (var i = 0; i < ids.length; i++) if (map[ids[i]]) { r = "#/p/" + map[ids[i]]; break; }
-            if (r === "#/magaza") {
-              if (/hasan|galata|harmony|still-life/.test(h)) r = "#/magaza/hasan-kale";
-              else if (/book|bundle|brew/.test(h)) r = "#/magaza/kitap";
-              else if (/bazaar|lamp|bowl|evil-eye|tray|set/.test(h)) r = "#/carsi";
-              else if (/coffee|kahve|mardin|zeugma|aegean|cappadocia|istanbul/.test(h)) r = "#/magaza/turk-kahvesi";
-            }
-          }
           location.replace(root + r);
         })();
       </script>

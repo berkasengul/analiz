@@ -18,7 +18,7 @@ const T = {
       iced: ["Iced Turkish Coffee", "Five cities in a can"],
       coffee: ["Turkish Coffee", "Ground for the cezve"],
       book: ["The Book & Gifts", "Brew Your Dream, gift cards"],
-      bazaar: ["Turkish Bazaar", "Ceramics, lamps, coffee sets"],
+      bazaar: ["Turkish Bazaar", "Ceramics, the evil eye, coffee sets"],
       art: ["Hasan Kale", "Original works"],
       holiday: ["Holiday Gift Guide", "Wrapped for the season"],
     },
@@ -66,7 +66,7 @@ const T = {
       iced: ["Iced Turkish Coffee", "The world's first iced Turkish coffee in a can. Bold Istanbul is here; four more cities follow."],
       coffee: ["Turkish Coffee", "Premium ground coffee from 100% Arabica beans, ground fine for the slow cezve brew. 8.8 oz · 250 g each."],
       book: ["The Book & Gifts", "Brew Your Dream, the story behind the brand, and gift cards for the coffee lovers on your list."],
-      bazaar: ["Turkish Bazaar", "The table around the cup: hand-painted ceramics, mosaic lamps and coffee sets chosen in Türkiye."],
+      bazaar: ["Turkish Bazaar", "The table around the cup: hand-painted ceramics, the evil eye and coffee sets chosen in Türkiye."],
       art: ["Hasan Kale", "Original works by the micro-artist whose Istanbul is painted on every Bold Istanbul can. Each comes with a certificate of authenticity."],
       holiday: ["Holiday Gift Guide", "Gifts for every name on the list, from a $10 e-gift card to an original by Hasan Kale."],
     },
@@ -79,7 +79,7 @@ const T = {
       iced: ["Buzlu Türk Kahvesi", "Kutuda beş şehir"],
       coffee: ["Türk Kahvesi", "Cezve için öğütülmüş"],
       book: ["Kitap ve Hediyeler", "Hayalini Demle, hediye kartları"],
-      bazaar: ["Turkish Bazaar", "Seramik, lamba, kahve takımları"],
+      bazaar: ["Turkish Bazaar", "Seramik, nazar boncuğu, kahve takımları"],
       art: ["Hasan Kale", "Orijinal eserler"],
       holiday: ["Yılbaşı Hediye Rehberi", "Sezona hazır hediyeler"],
     },
@@ -127,7 +127,7 @@ const T = {
       iced: ["Buzlu Türk Kahvesi", "Dünyanın ilk kutu buzlu Türk kahvesi. Bold Istanbul burada; dört şehir daha geliyor."],
       coffee: ["Türk Kahvesi", "%100 Arabica çekirdekten premium öğütülmüş kahve; ağır cezve demlemesi için ince öğütülmüş. Her biri 250 g."],
       book: ["Kitap ve Hediyeler", "Markanın hikâyesi Hayalini Demle ve listendeki kahve severler için hediye kartları."],
-      bazaar: ["Turkish Bazaar", "Fincanın etrafındaki sofra: el boyaması seramikler, mozaik lambalar ve Türkiye'de seçilmiş kahve takımları."],
+      bazaar: ["Turkish Bazaar", "Fincanın etrafındaki sofra: el boyaması seramikler, nazar boncukları ve Türkiye'de seçilmiş kahve takımları."],
       art: ["Hasan Kale", "İstanbul'u her Bold Istanbul kutusunun üzerinde olan mikro sanatçının orijinal eserleri. Her biri orijinallik sertifikasıyla gelir."],
       holiday: ["Yılbaşı Hediye Rehberi", "Listedeki her isim için: 10 dolarlık e-hediye kartından Hasan Kale orijinaline."],
     },
@@ -154,13 +154,86 @@ const ICED = [
   { id: "pistachio-zeugma", name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, city: { en: "The mosaics of Zeugma", tr: "Zeugma mozaikleri" }, wall: "fon/pistachio-zeugma-duvar.webp", c1: "#33461a", c2: "#86a83c" },
 ];
 
+/* ------------------------------------------------------------------ products added in Shopify
+   On the Shopify theme, a product tagged "site" appears on the site by itself, in the collection
+   its metafields, type or tags point to. With a 3D shape (can / pouch / frame) and a label image
+   in its metafields it is shown in 3D like the house's own pieces; otherwise as a photograph. */
+const TONES = { iced: ["#14285a", "#2f6cc0", "#dbe8ff"], coffee: ["#5a0f14", "#b8323a", "#ffd9c9"], book: ["#3a0c0f", "#8a2424", "#ffe2d6"], bazaar: ["#0b4f52", "#1c8a86", "#d8f3ee"], art: ["#141217", "#3a3346", "#efe6ff"] };
+const SHAPES = { can: "can", kutu: "can", pouch: "pouch", paket: "pouch", bag: "pouch", frame: "frame", tablo: "frame", "çerçeve": "frame", cerceve: "frame" };
+const GROUP_WORDS = { iced: "iced", buzlu: "iced", coffee: "coffee", kahve: "coffee", "turk-kahvesi": "coffee", book: "book", kitap: "book", bazaar: "bazaar", carsi: "bazaar", "çarşı": "bazaar", art: "art", sanat: "art", "hasan-kale": "art" };
+function shopGroup(x, shape) {
+  const g = GROUP_WORDS[String(x.group || "").trim().toLowerCase()];
+  if (g) return g;
+  if (shape === "can") return "iced";
+  if (shape === "pouch") return "coffee";
+  if (shape === "frame") return "art";
+  const s = [x.type, ...(x.cols || []), ...(x.tags || [])].join(" ").toLowerCase();
+  if (/iced|buzlu|\bcan\b|rtd/.test(s)) return "iced";
+  if (/hasan|\bart\b|painting|tablo|sanat/.test(s)) return "art";
+  if (/book|kitap/.test(s)) return "book";
+  if (/coffee|kahve/.test(s)) return "coffee";
+  return "bazaar";
+}
+function mixHex(hex, t) {
+  const m = String(hex || "").match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return null;
+  const n = parseInt(m[1], 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t));
+  return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+function shopExtra(known) {
+  if (!SHOP || !Array.isArray(SHOP.x)) return [];
+  const have = new Set(known.flatMap((p) => (p.opts ? p.opts.map((o) => o[1]) : [p.vid])).filter(Boolean).map(String));
+  const slugs = new Set(known.map((p) => p.slug));
+  return SHOP.x.filter(Boolean).map((x) => {
+    const vs = (x.v || []).filter((v) => v && v[0]);
+    if (!vs.length || vs.some((v) => have.has(String(v[0])))) return null;
+    const buy = vs.filter((v) => v[2]), use = buy.length ? buy : vs;
+    const shape = SHAPES[String(x.shape || "").trim().toLowerCase()];
+    const group = shopGroup(x, shape);
+    const tone = x.color && mixHex(x.color, 0) ? [mixHex(x.color, -0.6), mixHex(x.color, 0), mixHex(x.color, 0.85)] : TONES[group];
+    const lab = x.label && x.label.u ? x.label : null, back = x.back && x.back.u ? x.back : lab;
+    const ar = (f) => (f && f.w && f.h ? f.w / f.h : null);
+    let view = null;
+    if (shape === "can" && lab) view = { kind: "can", id: x.h, wrap: lab.u };
+    else if (shape === "pouch" && lab) view = { kind: "pouch", id: x.h, front: lab.u, back: back.u, ar: ar(lab) };
+    else if (shape === "frame" && (lab || x.img)) view = { kind: "frame", id: x.h, art: (lab ? lab.u : x.img), ar: lab ? ar(lab) : x.iw && x.ih ? x.iw / x.ih : 1 };
+    const dec = (t) => { const el = document.createElement("textarea"); el.innerHTML = t; return el.value; };
+    const paras = String(x.d || "").split(/\[\[br\]\]|\n+/).map((t) => dec(t).replace(/\s+/g, " ").trim()).filter(Boolean);
+    const sub = String(x.sub || x.type || "").trim();
+    const slug = slugs.has(x.h) ? `s-${x.h}` : x.h;
+    slugs.add(slug);
+    const p = {
+      slug, handle: x.h, group, extra: true, out: !buy.length,
+      name: { en: x.t, tr: x.t }, sub: { en: sub, tr: sub },
+      img: x.img || (lab && lab.u) || "brand/icon-512.png", theme: tone, view,
+      desc: { en: paras.length ? paras : [x.t], tr: paras.length ? paras : [x.t] },
+    };
+    if (use.length > 1) { p.opts = use.map((v) => [v[1], v[0], v[3]]); p.price = Math.min(...use.map((v) => v[1])); }
+    else { p.vid = use[0][0]; p.price = use[0][1]; }
+    return p;
+  }).filter(Boolean);
+}
+
 /* ------------------------------------------------------------------ catalogue
    Prices and variant ids come from the live Turkish Coffee Lady store, so the bag hands
    over to the store's own secure checkout at the last step. */
-// On the Shopify theme, live prices from the store replace the ones written here.
+// On the Shopify theme the store's live data is applied here: live prices, the product's Shopify
+// handle, and products that were removed from the store drop off the site (their checkout link
+// would fail with "Link no longer exists").
+const CORE = new Set(["brew-your-dream", "e-gift-card"]);
 const P = (o) => {
-  const live = SHOP && SHOP.v && o.vid && SHOP.v[o.vid];
-  if (live && live[0] > 0) o.price = live[0];
+  if (!SHOP || !SHOP.v) return o;
+  const ids = o.opts ? o.opts.map((x) => x[1]) : o.vid ? [o.vid] : [];
+  if (!ids.length) return o;
+  const live = ids.map((id) => SHOP.v[id]).filter(Boolean);
+  // removed from the store: drop it, except the products whole sections are built around (shown as sold out)
+  if (!live.length) { if (CORE.has(o.slug)) o.out = true; else o.gone = true; return o; }
+  o.handle = live[0][2];
+  if (!live.some((x) => x[1])) o.out = true;
+  if (o.opts) {
+    o.opts = o.opts.filter((x) => SHOP.v[x[1]]).map((x) => [SHOP.v[x[1]][0] > 0 ? SHOP.v[x[1]][0] : x[0], x[1]]);
+    o.price = o.opts[0][0];
+  } else if (live[0][0] > 0) o.price = live[0][0];
   return o;
 };
 // Bold Istanbul on its own. The store does not list the single can yet; once it does, put its
@@ -239,7 +312,6 @@ const CATALOG = [
     brew: true,
   }),
   P({ slug: "turkish-coffee-set", view: { kind: "coffeeset" }, group: "bazaar", vid: 43670175940848, price: 120, img: "ext/img/authentic-turkish-coffee-set-with-colorful-tray.webp", name: { en: "Turkish Coffee Set with Colorful Tray", tr: "Renkli Tepsili Türk Kahvesi Takımı" }, sub: { en: "Authentic, chosen in Türkiye", tr: "Otantik, Türkiye'de seçildi" }, theme: ["#0b4f52", "#1c8a86", "#d8f3ee"], desc: { en: ["An authentic Turkish coffee set, served on a colourful tray. The way coffee is offered to a guest in Türkiye."], tr: ["Renkli bir tepside sunulan otantik Türk kahvesi takımı. Türkiye'de misafire kahvenin ikram edildiği gibi."] } }),
-  P({ slug: "mosaic-table-lamp", view: { kind: "lamp" }, group: "bazaar", vid: 43712954237168, price: 150, img: "ext/img/ceramic-mosaic-table-lamp-1.webp", name: { en: "Ceramic Mosaic Table Lamp", tr: "Seramik Mozaik Masa Lambası" }, sub: { en: "The Grand Bazaar glow", tr: "Kapalıçarşı ışıltısı" }, theme: ["#2a1240", "#7b3d8f", "#f1dcff"], desc: { en: ["A ceramic table lamp with a mosaic shade, the warm patterned light of the Grand Bazaar at home."], tr: ["Mozaik başlıklı seramik masa lambası; Kapalıçarşı'nın sıcak, desenli ışığı evinde."] } }),
   P({ slug: "yellow-handmade-bowl", view: { kind: "bowl" }, group: "bazaar", vid: 43678623727856, price: 45, img: "ext/img/yellow-handmade-bowl.webp", name: { en: "Yellow Handmade Bowl", tr: "Sarı El Yapımı Kase" }, sub: { en: "Hand-painted in Cappadocia", tr: "Kapadokya'da el boyaması" }, theme: ["#6a4a06", "#d2a32e", "#fff1c9"], desc: { en: ["A handmade bowl, hand-painted in Cappadocia, Türkiye."], tr: ["Kapadokya'da elde boyanmış, el yapımı bir kase."] } }),
   P({ slug: "evil-eye-decor", view: { kind: "eye" }, group: "bazaar", vid: 43712980779248, price: 65, img: "ext/img/evil-eye-decor.webp", name: { en: "Evil Eye Decor", tr: "Nazar Boncuğu Süsü" }, sub: { en: "For good fortune", tr: "Bereket ve şans için" }, theme: ["#0d2f6e", "#2f6cc0", "#dbe8ff"], desc: { en: ["The nazar, Türkiye's blue eye, hung at the door to keep the good fortune in. The same eye that sits on every Turkish Coffee Lady can."], tr: ["Türkiye'nin mavi gözü nazar; bereket içeride kalsın diye kapıya asılır. Her Turkish Coffee Lady kutusundaki göz."] } }),
   P({
@@ -260,7 +332,8 @@ const CATALOG = [
     desc: { en: ["Ottoman motifs, pomegranates and ancient armour meet handcrafted porcelain in a poetic still life about heritage, knowledge and the passage of time.", "Only one original."], tr: ["Osmanlı motifleri, narlar ve kadim zırh, el yapımı porselenle buluşuyor: miras, bilgi ve zamanın akışı üzerine şiirsel bir natürmort.", "Tek orijinal."] },
     facts: { en: [["Medium", "Oil on canvas"], ["Size", "120 × 120 cm · 47 × 47 in"], ["Year", "2024"], ["Ships", "Custom protective art crate, with certificate"]], tr: [["Teknik", "Tuval üzerine yağlı boya"], ["Ölçü", "120 × 120 cm"], ["Yıl", "2024"], ["Gönderim", "Özel koruyucu sandık, sertifikalı"]] },
   }),
-];
+].filter((p) => !p.gone);
+CATALOG.push(...shopExtra(CATALOG));
 const BY = Object.fromEntries(CATALOG.map((p) => [p.slug, p]));
 
 const GROUPS = [
@@ -289,7 +362,7 @@ const h = (tag, attrs = {}, ...kids) => {
 const arrow = () => h("span", { class: "x-arrow", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>' });
 const isHome = () => !!document.querySelector("main > section#acilis");
 const money = (n) => (n == null ? "" : "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)));
-const nm = (p, l = lang()) => p.name[l];
+const nm = (p, l = lang()) => (p ? p.name[l] : "");
 // one page per product: the single can lives on #/urun, everything else on #/p/<slug>
 const CANON = { "bold-istanbul-can": "#/urun" };
 const prodHref = (p) => CANON[p.slug] || `#/p/${p.slug}`;
@@ -377,7 +450,8 @@ const Stage = (() => {
     if (!texCache.has(p)) {
       let done;
       const ready = new Promise((r) => (done = r));
-      const t = loader.load(U(p) + "?v=8", () => done(), undefined, () => done());
+      const url = U(p);
+      const t = loader.load(url.includes("?") ? url : url + "?v=8", () => done(), undefined, () => done());
       t.userData.ready = ready;
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -605,7 +679,8 @@ const Stage = (() => {
     rivet.scale.y = 0.5; rivet.position.y = y + LY * R + 0.034 * R; g.add(rivet);
     return g;
   }
-  function makeCan(id) {
+  // o.wrap: one flat wrap-around label (products added in Shopify); its middle faces the front
+  function makeCan(id, o = {}) {
     const g = new THREE.Group();
     // every flavour shares the Bold Istanbul can: same slim profile, same print layout
     const front = profiles["bold-istanbul"], back = profiles["bold-istanbul-arka"];
@@ -627,7 +702,8 @@ const Stage = (() => {
           const s = Math.sin(th), c = Math.cos(th);
           const X = s * r * (isBack ? -1 : 1), Z = c * r * (isBack ? -1 : 1);
           pos.push(X, H - (y - y0) * k, Z);
-          uv.push((tcx + s * trr * 0.94) / P.W, 1 - y / P.H);
+          if (o.wrap) uv.push(0.5 + (th + (isBack ? Math.PI : 0)) / (Math.PI * 2), 1 - (y - rows[0][0]) / (rows[rows.length - 1][0] - rows[0][0]));
+          else uv.push((tcx + s * trr * 0.94) / P.W, 1 - y / P.H);
         }
       });
       for (let j = 0; j < rows.length - 1; j++)
@@ -640,7 +716,7 @@ const Stage = (() => {
       geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
       geo.setIndex(idx);
       geo.computeVertexNormals();
-      const map = tex(`ext/img/can-${id}${isBack ? "-back" : ""}.webp`);
+      const map = o.wrap ? wrap(tex(o.wrap)) : tex(`ext/img/can-${id}${isBack ? "-back" : ""}.webp`);
       const m = new THREE.MeshStandardMaterial({ map, roughness: 0.3, metalness: 0.22, envMapIntensity: 0.9, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.16 });
       g.add(new THREE.Mesh(geo, m));
     }
@@ -653,12 +729,13 @@ const Stage = (() => {
   // stand-up pouches: crisp front and a printed back, with the bag's real proportions
   const POUCH = { "bold-istanbul": 0.5714, "silky-mardin": 0.5714, "piney-aegean": 0.408, "pistachio-zeugma": 0.415 };
   const wrap = (t, rx = 1) => { t.wrapS = THREE.RepeatWrapping; t.repeat.x = rx; return t; };
-  function makePouch(id) {
-    const ar = POUCH[id] || 0.57, h = 1.05, w = h * ar, d = 0.075 + 0.11 * ar;
+  // o.front / o.back / o.ar: a pouch added in Shopify, from its own front and back pictures
+  function makePouch(id, o = {}) {
+    const ar = o.ar || POUCH[id] || 0.57, h = 1.05, w = h * ar, d = 0.075 + 0.11 * ar;
     const g = new THREE.Group();
     const sx = 48, sy = 72;
     for (const isBack of [false, true]) {
-      const map = tex(`ext/img/3d/pouch-${id}${isBack ? "-back" : ""}.webp`);
+      const map = o.front ? tex(isBack ? o.back || o.front : o.front) : tex(`ext/img/3d/pouch-${id}${isBack ? "-back" : ""}.webp`);
       const geo = new THREE.PlaneGeometry(w, h, sx, sy);
       const p = geo.attributes.position;
       for (let i = 0; i < p.count; i++) {
@@ -686,7 +763,7 @@ const Stage = (() => {
       const geo = new THREE.ShapeGeometry(new THREE.Shape(pts), 1);
       const uv = geo.attributes.uv, gp = geo.attributes.position;
       for (let i = 0; i < gp.count; i++) uv.setXY(i, gp.getX(i) / w + 0.5, 0.012);
-      const map = tex(`ext/img/3d/pouch-${id}.webp`);
+      const map = o.front ? tex(o.front) : tex(`ext/img/3d/pouch-${id}.webp`);
       const base = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, roughness: 0.6, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.12, side: THREE.DoubleSide }));
       base.rotation.x = Math.PI / 2; base.position.y = 0.001;
       g.add(base);
@@ -805,8 +882,10 @@ const Stage = (() => {
     silent: { t: "ext/img/3d/art-silent.webp", w: 0.76, h: 1, d: 0.04, edge: 0x141414 },
     still: { t: "ext/img/3d/art-still.webp", w: 1, h: 1, d: 0.045, edge: 0x5d5d86 },
   };
-  function makeFrame(id) {
-    const f = FRAMES[id] || FRAMES.galata, map = tex(f.t);
+  // o.art / o.ar: a framed piece added in Shopify, sized to its picture
+  function makeFrame(id, o = {}) {
+    const ar = o.ar || 1;
+    const f = o.art ? { t: o.art, w: ar >= 1 ? 1 : ar, h: ar >= 1 ? 1 / ar : 1, d: 0.045, edge: 0x2a2420 } : FRAMES[id] || FRAMES.galata, map = tex(f.t);
     const front = new THREE.MeshStandardMaterial({ map, roughness: 0.55, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.2 });
     const edge = new THREE.MeshStandardMaterial({ color: f.edge, roughness: 0.7 });
     const back = new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.9 });
@@ -864,14 +943,14 @@ const Stage = (() => {
   }
 
   function build(kind, opt) {
-    if (kind === "can") return makeCan(opt.id);
-    if (kind === "pouch") return makePouch(opt.id);
+    if (kind === "can") return makeCan(opt.id, opt);
+    if (kind === "pouch") return makePouch(opt.id, opt);
     if (kind === "duo") return makeDuo();
     if (kind === "lamp") return makeLamp();
     if (kind === "bowl") return makeBowl();
     if (kind === "coffeeset") return makeCoffeeSet();
     if (kind === "eye") return makeEye();
-    if (kind === "frame") return makeFrame(opt.id);
+    if (kind === "frame") return makeFrame(opt.id, opt);
     if (kind === "book") return makeBook();
     if (kind === "card") return makeCard();
     if (kind === "none") { const g = new THREE.Group(); g.userData.size = { w: 0.42, h: 1 }; return g; }
@@ -1116,9 +1195,10 @@ const Stage = (() => {
   // fetch the pictures of the pieces a view may switch to, so a change never waits
   function preload(list) {
     if (!renderer) init();
-    const run = () => list.forEach(({ kind, id }) => {
-      if (kind === "can") { tex(`ext/img/can-${id}.webp`); tex(`ext/img/can-${id}-back.webp`); }
-      if (kind === "pouch") { tex(`ext/img/3d/pouch-${id}.webp`); tex(`ext/img/3d/pouch-${id}-back.webp`); }
+    const run = () => list.forEach(({ kind, id, wrap: w, front, back, art }) => {
+      if (kind === "can") { if (w) tex(w); else { tex(`ext/img/can-${id}.webp`); tex(`ext/img/can-${id}-back.webp`); } }
+      if (kind === "pouch") { if (front) { tex(front); if (back) tex(back); } else { tex(`ext/img/3d/pouch-${id}.webp`); tex(`ext/img/3d/pouch-${id}-back.webp`); } }
+      if (kind === "frame" && art) tex(art);
     });
     "requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 2500 }) : setTimeout(run, 800);
   }
@@ -1400,7 +1480,7 @@ function itemOf(p) {
     key: p.slug, name: p.short || nm(p), note: p.sub[l], price: p.price == null ? null : (p.opts ? (l === "en" ? "from " : "") : "") + money(p.price), pre: p.pre,
     a: p.theme[0], b: p.theme[1], ink: p.theme[2], img: p.img, view: p.view ? { ...p.view } : null,
     href: prodHref(p), cta: x.view, soon: !!p.soon,
-    add: p.soon ? null : () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
+    add: p.soon || p.out ? null : () => { Bag.add(p.slug, p.vid || p.opts[0][1], p.opts ? p.opts[0][0] : p.price); openBag(); },
   };
 }
 function itemOfCan(c) {
@@ -1581,7 +1661,7 @@ function more(except) {
 function pageGroup(key) {
   let items;
   if (key === "all") items = ["iced", "coffee", "book", "bazaar", "art", "holiday"].map(groupItem);
-  else if (key === "iced") items = ICED.map(itemOfCan);
+  else if (key === "iced") items = ICED.map(itemOfCan).concat(CATALOG.filter((p) => p.group === "iced" && p.extra).map(itemOf));
   else items = CATALOG.filter((p) => p.group === key).map(itemOf);
   const pg = h("div", { class: `x-pg x-pg--${key}` },
     showcase(items, { head: scHead(key) }),
@@ -1594,18 +1674,18 @@ function pageGroup(key) {
 
 function pageHoliday() {
   const L = T[lang()], G = L.guide;
-  const pick = (slug, label, icon) => ({ ...itemOf(BY[slug]), line: label, icon });
+  const pick = (slug, label, icon) => (BY[slug] ? { ...itemOf(BY[slug]), line: label, icon } : null);
   const items = [
     pick("brew-your-dream", G.story, "ext/icons/gift-box.webp"),
     pick("e-gift-card", G.under50, "ext/icons/ribbon.webp"),
     pick("bold-istanbul", G.under50, "ext/icons/ribbon.webp"),
     pick("yellow-handmade-bowl", G.under50, "ext/icons/ribbon.webp"),
     pick("turkish-coffee-set", G.table, "ext/icons/tea-cup.webp"),
-    pick("mosaic-table-lamp", G.table, "ext/icons/tea-cup.webp"),
+    pick("duo-gift-set", G.under50, "ext/icons/ribbon.webp"),
     pick("evil-eye-decor", G.table, "ext/icons/tea-cup.webp"),
     pick("galata-dreams", G.collector, "ext/icons/crown.webp"),
     pick("the-silent-harmony", G.collector, "ext/icons/crown.webp"),
-  ];
+  ].filter(Boolean);
   const sc = showcase(items, { head: scHead("holiday") });
   sc.querySelector(".x-sc__pin").prepend(ornaments(9));
   snow(sc.querySelector(".x-sc__pin"));
@@ -1650,12 +1730,13 @@ function pageProduct(p) {
         crumbs([P2.shop, "#/magaza"], [L.groups[p.group][0], GROUP_ROUTE[p.group]]),
         p.pre ? h("span", { class: "x-badge x-badge--gold" }, P2.preorder) : null,
         h("h1", { class: "x-pp__name" }, nm(p)),
-        h("p", { class: "x-pp__sub" }, p.sub[l]),
+        p.sub[l] ? h("p", { class: "x-pp__sub" }, p.sub[l]) : null,
         price,
-        p.opts ? h("div", { class: "x-pp__opts", role: "radiogroup", "aria-label": P2.amount }, p.opts.map(([v], i) => h("button", { type: "button", role: "radio", "aria-checked": i === 0, onclick: (e) => {
+        p.opts ? h("div", { class: "x-pp__opts", role: "radiogroup", "aria-label": P2.amount }, p.opts.map(([v, , label], i) => h("button", { type: "button", role: "radio", "aria-checked": i === 0, onclick: (e) => {
           opt = i; price.textContent = money(v);
           e.currentTarget.parentNode.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-checked", j === i));
-        } }, money(v)))) : null,
+        } }, label || money(v)))) : null,
+        p.out ? h("div", { class: "x-pp__buy" }, h("button", { class: "x-btn x-btn--light x-pp__add", type: "button", disabled: "" }, l === "tr" ? "Tükendi" : "Sold out")) :
         p.soon ? h("div", { class: "x-pp__buy x-pp__buy--soon" },
           h("p", { class: "x-pp__soon" }, l === "tr" ? "Tek kutu satışı çok yakında. Şimdilik Bold Istanbul, kurucunun kitabıyla birlikte Yılbaşı Paketi'nde." : "The single can is coming soon. For now Bold Istanbul comes in the Holiday Bundle with the founder's book."),
           h("a", { class: "x-btn x-btn--gold", href: "#/p/brew-your-dream" }, (l === "tr" ? "Kitapla birlikte al · " : "Buy with the book · ") + money(BY["brew-your-dream"].price), arrow()),
@@ -2156,7 +2237,9 @@ function buyWays() {
         : h("button", { class: "x-btn x-btn--light x-way__btn", type: "button", onclick: () => { Bag.add(can.slug, can.vid, can.price); openBag(); } }, tr ? "Sepete ekle" : "Add to bag", arrow())),
     way("x-way--book", tr ? "Kitapla birlikte" : "With the book", tr ? "Yılbaşı Paketi" : "Holiday Bundle", tr ? "Hayalini Demle kitabı + 1 kutu Bold Istanbul" : "Brew Your Dream book + 1 can of Bold Istanbul",
       money(bun.price), h("span", { class: "x-badge x-badge--gold" }, T[l].page.preorder),
-      h("button", { class: "x-btn x-btn--gold x-way__btn", type: "button", onclick: () => { Bag.add(bun.slug, bun.vid, bun.price); openBag(); } }, tr ? "Satın al" : "Buy now", arrow())));
+      bun.out
+        ? h("button", { class: "x-btn x-btn--gold x-way__btn", type: "button", disabled: "" }, tr ? "Tükendi" : "Sold out")
+        : h("button", { class: "x-btn x-btn--gold x-way__btn", type: "button", onclick: () => { Bag.add(bun.slug, bun.vid, bun.price); openBag(); } }, tr ? "Satın al" : "Buy now", arrow())));
 }
 
 /* the Bold Istanbul page (#/urun): the two ways to buy beside the can, and the can itself
@@ -2261,7 +2344,9 @@ function chooser() {
 const ALIAS = { "#/incele": "#/urun", "#/p/bold-istanbul-can": "#/urun", "#/urunler": "#/magaza", "#/kitap": "#/magaza/kitap", "#/magaza/hasan-kale": "#/hasan-kale" };
 function canon() {
   const hs = location.hash.split("?")[0].replace(/\/$/, "");
-  const to = ALIAS[hs] || (/^#\/urunler\//.test(hs) ? "#/magaza" : null);
+  // Shopify product URLs arrive as #/p/<shopify-handle>; send them to the site's own page
+  const ph = hs.match(/^#\/p\/([\w-]+)$/), byHandle = ph && !BY[ph[1]] && CATALOG.find((p) => p.handle === ph[1]);
+  const to = ALIAS[hs] || (byHandle ? prodHref(byHandle) : null) || (/^#\/urunler\//.test(hs) ? "#/magaza" : null);
   if (to) { location.replace(location.pathname + location.search + to); return true; }
   return false;
 }

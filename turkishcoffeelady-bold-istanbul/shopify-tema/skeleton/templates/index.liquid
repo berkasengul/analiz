@@ -1,20 +1,39 @@
 {%- comment -%}
-  The whole home page is drawn by the site scripts into #root. This only hands them the
-  store's live prices (by variant id) and the single can picked in Theme settings.
+  The whole home page is drawn by the site scripts into #root. This hands them the store's live data:
+  - v: every variant → [price, available, product handle] (live prices; removed products drop off the site)
+  - x: products tagged "site" (or with a 3D shape/label metafield) that the site shows on its own
+  - can: the single can picked in Theme settings
 {%- endcomment -%}
+{%- paginate collections.all.products by 250 -%}
+  {%- capture vmap -%}
+    {%- for p in collections.all.products -%}
+      {%- for v in p.variants -%}"{{ v.id }}":[{{ v.price | divided_by: 100.0 }},{{ v.available }},{{ p.handle | json }}],{%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture extra -%}
+    {%- for p in collections.all.products -%}
+      {%- liquid
+        assign mf = p.metafields.custom
+        assign on_site = false
+        for t in p.tags
+          assign tl = t | downcase | strip
+          if tl == 'site' or tl == 'sitede' or tl == 'bold-site'
+            assign on_site = true
+          endif
+        endfor
+        if mf.tcl_shape != blank or mf.tcl_label != blank
+          assign on_site = true
+        endif
+      -%}
+      {%- if on_site -%}{%- render 'tcl-product', p: p, mf: mf -%},{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endpaginate -%}
 <script>
   window.TCL_SHOP = Object.assign(window.TCL_SHOP || {}, {
     currency: {{ cart.currency.iso_code | json }},
-    v: {
-      {%- paginate collections.all.products by 250 -%}
-        {%- for p in collections.all.products -%}
-          {%- for v in p.variants -%}
-            "{{ v.id }}": [{{ v.price | divided_by: 100.0 }}, {{ v.available }}],
-          {%- endfor -%}
-        {%- endfor -%}
-      {%- endpaginate -%}
-      "_": 0
-    },
+    v: { {{ vmap }} "_": 0 },
+    x: [ {{ extra }} null ],
     can: {%- if settings.can_product != blank -%}
       {%- assign cv = settings.can_product.selected_or_first_available_variant -%}
       { "vid": {{ cv.id }}, "price": {{ cv.price | divided_by: 100.0 }}, "available": {{ cv.available }} }
