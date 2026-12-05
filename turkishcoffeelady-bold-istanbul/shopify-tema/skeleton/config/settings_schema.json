@@ -1,0 +1,41 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Bold Istanbul",
+    "theme_version": "1.0.0",
+    "theme_author": "BerkAI Studio",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Videos",
+    "settings": [
+      { "type": "paragraph", "content": "Upload the four .mp4 files from the theme package's videos folder to Content → Files, then pick each one here. A direct .mp4 link also works." },
+      { "type": "header", "content": "Opening film · desktop (acilis-v8-1920.mp4)" },
+      { "type": "video", "id": "video_v8", "label": "Video" },
+      { "type": "text", "id": "video_v8_url", "label": "Or a direct .mp4 link" },
+      { "type": "header", "content": "Opening film · phone (acilis-m9.mp4)" },
+      { "type": "video", "id": "video_m9", "label": "Video" },
+      { "type": "text", "id": "video_m9_url", "label": "Or a direct .mp4 link" },
+      { "type": "header", "content": "Documentary · A Cup of Courage (bir-fincan-cesaret.mp4)" },
+      { "type": "video", "id": "video_film", "label": "Video" },
+      { "type": "text", "id": "video_film_url", "label": "Or a direct .mp4 link" },
+      { "type": "header", "content": "Film section background loop (loop.mp4)" },
+      { "type": "video", "id": "video_loop", "label": "Video" },
+      { "type": "text", "id": "video_loop_url", "label": "Or a direct .mp4 link" }
+    ]
+  },
+  {
+    "name": "Products",
+    "settings": [
+      { "type": "paragraph", "content": "Pick the single-can Bold Istanbul product once it is listed. Until then the site shows it as Coming soon. All other prices are read live from the store." },
+      { "type": "product", "id": "can_product", "label": "Bold Istanbul · single can" }
+    ]
+  },
+  {
+    "name": "Search engines",
+    "settings": [
+      { "type": "textarea", "id": "seo_description", "label": "Home page description", "default": "Bold Istanbul iced Turkish coffee and the story behind it: A Cup of Courage, the Turkish Coffee Lady documentary." }
+    ]
+  }
+]

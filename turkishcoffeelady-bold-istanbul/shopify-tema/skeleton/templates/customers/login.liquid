@@ -1,0 +1,18 @@
+<section class="tp-wrap tp-form">
+  <h1>Sign in</h1>
+  {%- form 'customer_login' -%}
+    {{ form.errors | default_errors }}
+    <label>Email<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>Password<input type="password" name="customer[password]" autocomplete="current-password" required></label>
+    <button class="tp-btn" type="submit">Sign in</button>
+  {%- endform -%}
+  <p><a href="{{ routes.account_register_url }}">Create an account</a></p>
+  <details><summary>Forgot your password?</summary>
+    {%- form 'recover_customer_password' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p>We've sent you an email with a link to reset your password.</p>{%- endif -%}
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <button class="tp-btn tp-btn--ghost" type="submit">Send reset link</button>
+    {%- endform -%}
+  </details>
+</section>

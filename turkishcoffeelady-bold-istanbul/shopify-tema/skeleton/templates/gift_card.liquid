@@ -1,0 +1,22 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gift card · {{ shop.name }}</title>
+    <link rel="stylesheet" href="{{ 'fonts__c__fonts.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'tcl-plain.css' | asset_url }}">
+    {{ content_for_header }}
+  </head>
+  <body class="tcl-plain">
+    <main class="tp-main"><section class="tp-wrap tp-narrow tp-center">
+      <h1>{{ shop.name }} gift card</h1>
+      <p class="tp-price">{{ gift_card.balance | money }}</p>
+      {%- if gift_card.enabled == false or gift_card.expired -%}<p>This gift card is no longer active.</p>{%- endif -%}
+      <p class="tp-code">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.expires_on -%}<p class="tp-note">Expires {{ gift_card.expires_on | date: format: 'date' }}</p>{%- endif -%}
+      <p><a class="tp-btn" href="{{ shop.url }}">Shop now</a></p>
+    </section></main>
+  </body>
+</html>

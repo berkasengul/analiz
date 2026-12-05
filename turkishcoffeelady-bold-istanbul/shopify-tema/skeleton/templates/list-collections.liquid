@@ -1,0 +1,8 @@
+<section class="tp-wrap">
+  <h1>Collections</h1>
+  <ul class="tp-grid">
+    {%- for c in collections -%}
+      <li><a href="{{ c.url }}">{% if c.featured_image %}{{ c.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: c.title }}{% endif %}<span>{{ c.title }}</span></a></li>
+    {%- endfor -%}
+  </ul>
+</section>

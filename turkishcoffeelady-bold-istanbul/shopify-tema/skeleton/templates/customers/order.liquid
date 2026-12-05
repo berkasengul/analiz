@@ -1,0 +1,12 @@
+<section class="tp-wrap tp-narrow">
+  <p><a href="{{ routes.account_url }}">← Your account</a></p>
+  <h1>Order {{ order.name }}</h1>
+  <p class="tp-note">{{ order.created_at | date: format: 'date' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <ul class="tp-cart">
+    {%- for item in order.line_items -%}
+      <li><span>{{ item.title }} × {{ item.quantity }}</span><span class="tp-price">{{ item.final_line_price | money }}</span></li>
+    {%- endfor -%}
+  </ul>
+  <p class="tp-total">Total <strong>{{ order.total_price | money }}</strong></p>
+  {%- if order.shipping_address -%}<h2>Shipping address</h2><p>{{ order.shipping_address | format_address }}</p>{%- endif -%}
+</section>

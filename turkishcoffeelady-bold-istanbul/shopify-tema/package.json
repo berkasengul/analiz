@@ -1,0 +1,17 @@
+{
+  "name": "bold-istanbul-shopify-tema",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-theme.mjs out",
+    "check": "node tc.mjs \"$PWD/out\"",
+    "mock": "node mock.mjs out 8830"
+  },
+  "dependencies": {
+    "@shopify/theme-check-node": "^4.1.0",
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.0",
+    "liquidjs": "^10.31.0",
+    "magic-string": "^1.4.5"
+  }
+}

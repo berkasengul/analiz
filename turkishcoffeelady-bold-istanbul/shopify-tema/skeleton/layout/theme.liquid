@@ -1,0 +1,144 @@
+<!doctype html>
+{%- liquid
+  assign spa = false
+  if template.name == 'index'
+    assign spa = true
+  endif
+
+  comment
+    The site lives on the home page and uses in-page routes (#/...). Shopify's own product,
+    collection and some page URLs open the matching in-site page; policies, cart, search,
+    accounts and any other page render with the plain layout below.
+  endcomment
+  assign route = ''
+  case template.name
+    when 'product'
+      if settings.can_product != blank and product.id == settings.can_product.id
+        assign route = '#/urun'
+      elsif product.gift_card?
+        assign route = '#/p/e-gift-card'
+      else
+        assign route = 'product'
+      endif
+    when 'collection'
+      assign h = collection.handle
+      assign route = '#/magaza'
+      if h contains 'iced' or h contains 'buzlu' or h contains 'can'
+        assign route = '#/magaza/buzlu'
+      elsif h contains 'book' or h contains 'kitap' or h contains 'holiday' or h contains 'bundle'
+        assign route = '#/magaza/kitap'
+      elsif h contains 'hasan' or h contains 'art'
+        assign route = '#/magaza/hasan-kale'
+      elsif h contains 'bazaar' or h contains 'carsi'
+        assign route = '#/carsi'
+      elsif h contains 'coffee' or h contains 'kahve'
+        assign route = '#/magaza/turk-kahvesi'
+      endif
+    when 'list-collections'
+      assign route = '#/magaza'
+    when 'page'
+      assign h = page.handle
+      if h contains 'contact' or h contains 'iletisim'
+        assign route = '#/iletisim'
+      elsif h contains 'about' or h contains 'story' or h contains 'hikaye'
+        assign route = '#/hikaye'
+      endif
+  endcase
+
+  assign ta = 'ext__tcl-ext.js' | asset_url | split: 'ext__tcl-ext.js' | first
+  if ta contains '//' and ta.size > 1
+    assign ta_first = ta | slice: 0, 2
+    if ta_first == '//'
+      assign ta = 'https:' | append: ta
+    endif
+  endif
+
+-%}
+<html lang="{{ request.locale.iso_code | default: 'en' }}" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    {%- if route != '' -%}
+      <script>
+        (function () {
+          var root = {{ routes.root_url | json }}.replace(/\/?$/, "/"), r = {{ route | json }};
+          if (r === "product") {
+            var map = __VMAP__, ids = [{{ product.variants | map: 'id' | join: ',' }}], h = {{ product.handle | json }};
+            r = "#/magaza";
+            for (var i = 0; i < ids.length; i++) if (map[ids[i]]) { r = "#/p/" + map[ids[i]]; break; }
+            if (r === "#/magaza") {
+              if (/hasan|galata|harmony|still-life/.test(h)) r = "#/magaza/hasan-kale";
+              else if (/book|bundle|brew/.test(h)) r = "#/magaza/kitap";
+              else if (/bazaar|lamp|bowl|evil-eye|tray|set/.test(h)) r = "#/carsi";
+              else if (/coffee|kahve|mardin|zeugma|aegean|cappadocia|istanbul/.test(h)) r = "#/magaza/turk-kahvesi";
+            }
+          }
+          location.replace(root + r);
+        })();
+      </script>
+    {%- endif -%}
+    <title>
+      {%- if spa -%}Bold Istanbul · {{ shop.name }}
+      {%- else -%}{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}{%- endif -%}
+    </title>
+    {%- if page_description != blank and spa == false -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- else -%}
+      <meta name="description" content="{{ settings.seo_description | escape }}">
+    {%- endif -%}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta name="theme-color" content="#0c0a09">
+    <link rel="icon" href="{{ 'favicon-32.png' | asset_url }}" sizes="32x32" type="image/png">
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:title" content="{% if spa %}Bold Istanbul · {{ shop.name | escape }}{% else %}{{ page_title | escape }}{% endif %}">
+    <meta property="og:description" content="{{ settings.seo_description | escape }}">
+    <meta property="og:image" content="https:{{ 'film__open__acilis-v8-poster.webp' | asset_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script>window.__TA = {{ ta | json }};</script>
+    {%- render 'tcl-videos' -%}
+    <script>window.TCL_SHOP = Object.assign(window.TCL_SHOP || {}, { root: {{ routes.root_url | json }} });</script>
+
+    <link rel="stylesheet" href="{{ 'fonts__c__fonts.css' | asset_url }}">
+    {%- if spa -%}
+      <script type="importmap">
+        {
+          "imports": {
+            "three": {{ 'vendor__three.module.js' | asset_url | split: '?' | first | json }},
+            "three/addons/loaders/RGBELoader.js": {{ 'vendor__addons__loaders__RGBELoader.js' | asset_url | split: '?' | first | json }},
+            "three/addons/controls/OrbitControls.js": {{ 'vendor__addons__controls__OrbitControls.js' | asset_url | split: '?' | first | json }}
+          }
+        }
+      </script>
+      <script type="module" crossorigin src="{{ 'index-65-v6.js' | asset_url | split: '?' | first }}"></script>
+      <link rel="stylesheet" crossorigin href="{{ 'index-BHjtP_GL.css' | asset_url }}">
+      <link rel="stylesheet" href="{{ 'film__film.css' | asset_url }}">
+      <link rel="stylesheet" href="{{ 'product__page.css' | asset_url }}">
+      <link rel="stylesheet" href="{{ 'product__unified.css' | asset_url }}">
+      <link rel="stylesheet" href="{{ 'product__client.css' | asset_url }}">
+      <link rel="stylesheet" href="{{ 'product__panorama.css' | asset_url }}">
+      <link rel="stylesheet" href="{{ 'ext__tcl-ext.css' | asset_url }}">
+      <script type="module" src="{{ 'ext__tcl-ext.js' | asset_url }}"></script>
+    {%- else -%}
+      <link rel="stylesheet" href="{{ 'tcl-plain.css' | asset_url }}">
+    {%- endif -%}
+
+    {{ content_for_header }}
+  </head>
+  <body{% unless spa %} class="tcl-plain"{% endunless %}>
+    {%- if spa -%}
+      <div id="root"></div>
+      {{ content_for_layout }}
+    {%- else -%}
+      {%- render 'plain-header' -%}
+      <main class="tp-main" id="main">{{ content_for_layout }}</main>
+      {%- render 'plain-footer' -%}
+    {%- endif -%}
+  </body>
+</html>

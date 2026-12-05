@@ -1,0 +1,18 @@
+<section class="tp-wrap tp-narrow">
+  <h1>Your account</h1>
+  <p>{{ customer.name }} · {{ customer.email }}</p>
+  <p><a href="{{ routes.account_addresses_url }}">Addresses ({{ customer.addresses_count }})</a> · <a href="{{ routes.account_logout_url }}">Sign out</a></p>
+  <h2>Orders</h2>
+  {%- paginate customer.orders by 20 -%}
+    {%- if customer.orders.size > 0 -%}
+      <ul class="tp-cart">
+        {%- for order in customer.orders -%}
+          <li><a href="{{ order.customer_url }}">{{ order.name }}</a><span>{{ order.created_at | date: format: 'date' }}</span><span>{{ order.financial_status_label }}</span><span class="tp-price">{{ order.total_price | money }}</span></li>
+        {%- endfor -%}
+      </ul>
+      {{ paginate | default_pagination }}
+    {%- else -%}
+      <p>You haven't placed any orders yet.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>

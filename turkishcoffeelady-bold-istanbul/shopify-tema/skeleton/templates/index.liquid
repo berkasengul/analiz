@@ -1,0 +1,29 @@
+{%- comment -%}
+  The whole home page is drawn by the site scripts into #root. This only hands them the
+  store's live prices (by variant id) and the single can picked in Theme settings.
+{%- endcomment -%}
+<script>
+  window.TCL_SHOP = Object.assign(window.TCL_SHOP || {}, {
+    currency: {{ cart.currency.iso_code | json }},
+    v: {
+      {%- paginate collections.all.products by 250 -%}
+        {%- for p in collections.all.products -%}
+          {%- for v in p.variants -%}
+            "{{ v.id }}": [{{ v.price | divided_by: 100.0 }}, {{ v.available }}],
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
+      "_": 0
+    },
+    can: {%- if settings.can_product != blank -%}
+      {%- assign cv = settings.can_product.selected_or_first_available_variant -%}
+      { "vid": {{ cv.id }}, "price": {{ cv.price | divided_by: 100.0 }}, "available": {{ cv.available }} }
+    {%- else -%} null {%- endif %}
+  });
+</script>
+<noscript>
+  <div style="padding:48px 24px;font-family:sans-serif;text-align:center">
+    <h1>{{ shop.name }}</h1>
+    <p><a href="{{ routes.all_products_collection_url }}">Shop all products</a></p>
+  </div>
+</noscript>

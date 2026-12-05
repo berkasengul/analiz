@@ -1,0 +1,19 @@
+<section class="tp-wrap">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" method="get" class="tp-search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search" aria-label="Search">
+    <button class="tp-btn" type="submit">Search</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <ul class="tp-grid">
+        {%- for r in search.results -%}
+          <li><a href="{{ r.url }}">{% if r.featured_image %}{{ r.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: r.title }}{% endif %}<span>{{ r.title }}</span></a></li>
+        {%- else -%}
+          <li>No results for “{{ search.terms | escape }}”.</li>
+        {%- endfor -%}
+      </ul>
+      {{ paginate | default_pagination }}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>

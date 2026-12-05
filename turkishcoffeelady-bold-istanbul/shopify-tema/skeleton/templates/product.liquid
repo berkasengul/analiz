@@ -1,0 +1,17 @@
+{%- assign v = product.selected_or_first_available_variant -%}
+<section class="tp-wrap tp-product">
+  {%- if product.featured_image -%}
+    <div class="tp-product__media">{{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', alt: product.title }}</div>
+  {%- endif -%}
+  <div class="tp-product__info">
+    <h1>{{ product.title }}</h1>
+    <p class="tp-price">{{ v.price | money }}</p>
+    <div class="tp-rte">{{ product.description }}</div>
+    {%- form 'product', product -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      <button class="tp-btn" type="submit" {% unless v.available %}disabled{% endunless %}>
+        {%- if v.available -%}Add to bag{%- else -%}Sold out{%- endif -%}
+      </button>
+    {%- endform -%}
+  </div>
+</section>

@@ -1,0 +1,9 @@
+<section class="tp-wrap tp-form">
+  <h1>Activate your account</h1>
+  {%- form 'activate_customer_password' -%}
+    {{ form.errors | default_errors }}
+    <label>Password<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+    <label>Confirm password<input type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
+    <button class="tp-btn" type="submit">Activate</button>
+  {%- endform -%}
+</section>

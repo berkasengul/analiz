@@ -1,0 +1,33 @@
+<section class="tp-wrap tp-narrow">
+  <p><a href="{{ routes.account_url }}">← Your account</a></p>
+  <h1>Addresses</h1>
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <div class="tp-post">
+        <p>{{ address | format_address }}</p>
+        {%- if address == customer.default_address -%}<p class="tp-note">Default</p>{%- endif -%}
+        {%- form 'customer_address', address -%}
+          <input type="hidden" name="_method" value="delete">
+          <button class="tp-btn tp-btn--ghost" type="submit">Delete</button>
+        {%- endform -%}
+      </div>
+    {%- endfor -%}
+  {%- endpaginate -%}
+  <h2>Add an address</h2>
+  {%- form 'customer_address', customer.new_address -%}
+    {{ form.errors | default_errors }}
+    <div class="tp-form">
+      <label>First name<input name="address[first_name]" autocomplete="given-name"></label>
+      <label>Last name<input name="address[last_name]" autocomplete="family-name"></label>
+      <label>Address<input name="address[address1]" autocomplete="address-line1"></label>
+      <label>Apartment, suite<input name="address[address2]" autocomplete="address-line2"></label>
+      <label>City<input name="address[city]" autocomplete="address-level2"></label>
+      <label>Country<select name="address[country]">{{ all_country_option_tags }}</select></label>
+      <label>Province / state<input name="address[province]" autocomplete="address-level1"></label>
+      <label>Postal code<input name="address[zip]" autocomplete="postal-code"></label>
+      <label>Phone<input name="address[phone]" autocomplete="tel"></label>
+      <label class="tp-check"><input type="checkbox" name="address[default]" value="1"> Set as default</label>
+      <button class="tp-btn" type="submit">Save address</button>
+    </div>
+  {%- endform -%}
+</section>

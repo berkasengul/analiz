@@ -1,0 +1,26 @@
+<section class="tp-wrap tp-narrow">
+  <h1>Your bag</h1>
+  {%- if cart.item_count > 0 -%}
+    {%- form 'cart', cart -%}
+      <ul class="tp-cart">
+        {%- for item in cart.items -%}
+          <li>
+            {%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: alt: item.title }}{%- endif -%}
+            <a href="{{ item.url }}">{{ item.product.title }}{% unless item.variant.title contains 'Default' %} · {{ item.variant.title }}{% endunless %}</a>
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+            <span class="tp-price">{{ item.final_line_price | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="tp-total">Subtotal <strong>{{ cart.total_price | money }}</strong></p>
+      <p class="tp-note">Shipping and taxes are calculated at checkout.</p>
+      <div class="tp-actions">
+        <button class="tp-btn tp-btn--ghost" type="submit" name="update">Update</button>
+        <button class="tp-btn" type="submit" name="checkout">Secure checkout</button>
+      </div>
+    {%- endform -%}
+  {%- else -%}
+    <p>Your bag is empty.</p>
+    <p><a class="tp-btn" href="{{ routes.root_url }}#/magaza">Continue shopping</a></p>
+  {%- endif -%}
+</section>

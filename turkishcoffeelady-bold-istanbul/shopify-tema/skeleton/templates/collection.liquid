@@ -1,0 +1,13 @@
+<section class="tp-wrap">
+  <h1>{{ collection.title }}</h1>
+  {%- paginate collection.products by 24 -%}
+    <ul class="tp-grid">
+      {%- for p in collection.products -%}
+        <li><a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: p.title }}{% endif %}<span>{{ p.title }}</span><span class="tp-price">{{ p.price | money }}</span></a></li>
+      {%- else -%}
+        <li>No products yet.</li>
+      {%- endfor -%}
+    </ul>
+    {{ paginate | default_pagination }}
+  {%- endpaginate -%}
+</section>

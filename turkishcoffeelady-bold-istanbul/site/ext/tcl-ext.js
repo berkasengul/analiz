@@ -5,7 +5,9 @@ import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const BASE = new URL("../", import.meta.url).href;
 const U = (p) => new URL(p, BASE).href;
-const STORE = "https://turkishcoffeelady.com"; // used only for the final secure checkout step
+// On the Shopify theme the store is this same site (cart permalink → checkout); elsewhere it is the live store.
+const SHOP = window.TCL_SHOP || null;
+const STORE = SHOP ? String(SHOP.root || "/").replace(/\/$/, "") : "https://turkishcoffeelady.com";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ------------------------------------------------------------------ copy */
@@ -155,10 +157,16 @@ const ICED = [
 /* ------------------------------------------------------------------ catalogue
    Prices and variant ids come from the live Turkish Coffee Lady store, so the bag hands
    over to the store's own secure checkout at the last step. */
-const P = (o) => o;
+// On the Shopify theme, live prices from the store replace the ones written here.
+const P = (o) => {
+  const live = SHOP && SHOP.v && o.vid && SHOP.v[o.vid];
+  if (live && live[0] > 0) o.price = live[0];
+  return o;
+};
 // Bold Istanbul on its own. The store does not list the single can yet; once it does, put its
 // variant id and price here and every "single can" button on the site adds it to the bag.
-const CAN1 = { vid: null, price: null };
+// On the Shopify theme the single can is picked in Theme settings (Bold Istanbul tek kutu).
+const CAN1 = SHOP && SHOP.can && SHOP.can.vid && SHOP.can.available !== false ? { vid: SHOP.can.vid, price: SHOP.can.price } : { vid: null, price: null };
 const CATALOG = [
   P({
     slug: "bold-istanbul-can", group: "iced", vid: CAN1.vid, price: CAN1.price, soon: !CAN1.vid, short: "Bold Istanbul",

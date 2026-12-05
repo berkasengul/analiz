@@ -1,0 +1,11 @@
+<header class="tp-header">
+  <a class="tp-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+    <img src="{{ 'brand__logo-lockup-cream.png' | asset_url }}" alt="{{ shop.name }}" width="165" height="48">
+  </a>
+  <nav class="tp-nav" aria-label="Main">
+    <a href="{{ routes.root_url }}#/magaza">Shop</a>
+    <a href="{{ routes.root_url }}#/film">Film</a>
+    <a href="{{ routes.root_url }}#/iletisim">Contact</a>
+    <a href="{{ routes.cart_url }}">Bag{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
+  </nav>
+</header>

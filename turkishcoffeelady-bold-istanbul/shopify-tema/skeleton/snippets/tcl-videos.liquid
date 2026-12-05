@@ -1,0 +1,30 @@
+{%- comment -%}
+  Videos cannot be theme assets. They are uploaded to Content → Files and picked in
+  Theme settings → Videos (or given as a direct .mp4 link). The site reads window.__TV.
+{%- endcomment -%}
+{%- assign keys = 'm9,v8,film,loop' | split: ',' -%}
+<script>
+  window.__TV = {
+  {%- for k in keys -%}
+    {%- liquid
+      assign vid_key = 'video_' | append: k
+      assign url_key = 'video_' | append: k | append: '_url'
+      assign v = settings[vid_key]
+      assign best = ''
+      assign bh = 0
+      if v != blank
+        for s in v.sources
+          if s.format == 'mp4' and s.height > bh
+            assign best = s.url
+            assign bh = s.height
+          endif
+        endfor
+      endif
+      if best == ''
+        assign best = settings[url_key] | default: ''
+      endif
+    -%}
+    {{ k | json }}: {{ best | json }}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  };
+</script>

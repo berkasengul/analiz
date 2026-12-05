@@ -1,0 +1,8 @@
+<footer class="tp-footer">
+  <nav aria-label="Policies">
+    {%- for policy in shop.policies -%}
+      <a href="{{ policy.url }}">{{ policy.title }}</a>
+    {%- endfor -%}
+  </nav>
+  <p>© {{ 'now' | date: '%Y' }} {{ shop.name }} · <span class="tp-made">Designed &amp; built by <b>BerkAI Studio</b></span></p>
+</footer>
