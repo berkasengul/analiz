@@ -1,7 +1,8 @@
 import { PRODUCTS, HERO_COUNT, byId, formatPrice, sizeLabel, stockOf } from './products.js';
 import { renderModel, modelThumb, loadProductImage } from './garments.js';
 import { createStory } from './story.js';
-import { createLineup, createIcons, createFinale, createViewer } from './scenes.js';
+import { createRunway } from './runway.js';
+import { createIcons, createFinale, createViewer } from './scenes.js';
 import { createBag } from './bag.js';
 import { createChat } from './chat.js';
 import { paintBackdrop } from './themes.js';
@@ -100,10 +101,19 @@ const whenNear = (el, fn) => {
 let lineup = null;
 let gridFilter = 'all';
 whenNear($('.why'), () => createIcons($('.icons3d'), $$('.why-card')));
-whenNear($('.world-stage'), () => {
-  lineup = createLineup($('.lineup'), PRODUCTS, { onOpen: (p) => openDetail(p.id), price: formatPrice });
-  if (!lineup) $('.world-stage').hidden = true;
-  else if (gridFilter !== 'all') lineup.setFilter((p) => p.gender === gridFilter);
+whenNear($('[data-rw]'), () => {
+  lineup = createRunway($('[data-rw]'), PRODUCTS, {
+    room: (id, size) => cart.room(id, size),
+    add: (id, size, quiet) => {
+      if (!cart.room(id, size) || !cart.add(id, size)) return false;
+      if (!quiet) { bumpBadge(); toast(`${byId(id).name} (${sizeLabel(size)}) sepete eklendi.`); }
+      return true;
+    },
+    done: (msg) => { bumpBadge(); toast(msg); },
+    filter: (f) => setFilter(f),
+    open: (id) => openDetail(id),
+  });
+  if (gridFilter !== 'all') setFilter(gridFilter);
 });
 whenNear($('.finale'), () => createFinale($('.finale3d'), PRODUCTS, { onOpen: (p) => openDetail(p.id), price: formatPrice }));
 // Ürün detayı görüntüleyicisi: sayfa sakinleşince (ya da ilk ürün açılınca) kurulur
@@ -170,7 +180,9 @@ function setFilter(f) {
   $$('.chip').forEach((x) => x.classList.toggle('is-active', x.dataset.filter === f));
   renderGrid(f);
   gridFilter = f;
-  lineup?.setFilter((p) => f === 'all' || p.gender === f);
+  const fn = (p) => f === 'all' || p.gender === f;
+  fn.key = f;
+  lineup?.setFilter(fn);
 }
 $$('.chip').forEach((c) => c.addEventListener('click', () => setFilter(c.dataset.filter)));
 $('[data-goto="all"]').addEventListener('click', () => {

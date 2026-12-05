@@ -39,14 +39,14 @@ const TEEN = ['9-10', '10-11', '11-12', '12-13'];
 
 const CATALOG = [
   make({
-    code: '3020', slug: 'yilbasi-erkek', gender: 'erkek', name: 'Erkek Yılbaşı Takımı',
+    code: '3020', slug: 'yilbasi-erkek', pair: '4013', gender: 'erkek', name: 'Erkek Yılbaşı Takımı',
     accent: '#d3262e', tint: '#fdeaea', podium: '#f6c4c6',
     colorName: 'Kırmızı / Noel Baba, çam ağacı ve kurabiye desenli', chart: ALL,
     groups: { '1-5': 8, '5-9': 8, '9-13': 8 },
     desc: 'Kırmızı interlok kumaş üzerinde Noel Baba, süslü çam ağaçları, hediye paketleri ve zencefilli kurabiyeler. Ribanalı yaka, bilek ve paçalar.',
   }),
   make({
-    code: '4013', slug: 'yilbasi-kiz', gender: 'kiz', name: 'Kız Yılbaşı Takımı',
+    code: '4013', slug: 'yilbasi-kiz', pair: '3020', gender: 'kiz', name: 'Kız Yılbaşı Takımı',
     accent: '#d3262e', tint: '#fdeaea', podium: '#f6c4c6',
     colorName: 'Kırmızı / Noel Baba, çam ağacı ve kurabiye desenli', chart: ALL,
     groups: { '1-5': 8, '5-9': 8, '9-13': 8 },
