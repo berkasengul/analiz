@@ -94,6 +94,9 @@ Görseller:
 - Shopify'ın kendi adresleri (`/products/...`, `/collections/...`, `/pages/contact`) sitedeki karşılığına yönlenir.
   Sitede olmayan ürünlerin (kafe menüsü vb.) `/products/...` sayfası sade düzende açılır.
 - Sepet, ödemeyi Shopify'ın kendi sepet bağlantısıyla (`/cart/varyant:adet`) başlatır.
+- Tema, Turkish Coffee Lady ürünlerini tanımayan bir mağazaya (örn. ayrı bir test mağazası) yüklenirse hiçbir ürünü
+  gizlemez; bütün ürünler ve sayfalar görünür, ödeme turkishcoffeelady.com'a gider. Mağazadan silinen ürünü siteden
+  kaldırma kontrolü yalnızca gerçek mağazada çalışır. Bir bölümün bütün ürünleri silinirse bölümde "şu an ürün yok" yazar.
 - Sözleşmeler, sepet sayfası, arama ve müşteri hesabı sitenin yazı tipi ve renkleriyle sade bir düzende açılır.
 - Eski temaya kurulmuş uygulamalar (yorum, açılır pencere vb.) bu temada kendiliğinden görünmez.
   Gerekirse *Customize → App embeds* bölümünden açılabilir.

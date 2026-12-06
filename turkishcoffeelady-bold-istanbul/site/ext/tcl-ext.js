@@ -7,7 +7,12 @@ const BASE = new URL("../", import.meta.url).href;
 const U = (p) => new URL(p, BASE).href;
 // On the Shopify theme the store is this same site (cart permalink → checkout); elsewhere it is the live store.
 const SHOP = window.TCL_SHOP || null;
-const STORE = SHOP ? String(SHOP.root || "/").replace(/\/$/, "") : "https://turkishcoffeelady.com";
+// The theme can also be installed on a store that does not sell this catalogue (a development or test
+// store). Then the live data says nothing about our products: nothing is dropped and checkout goes to the
+// live Turkish Coffee Lady store. Recognised by the four coffee bags, the book bundle and the gift card.
+const ANCHORS = [44245124677872, 44245126054128, 44245128511728, 44245151645936, 51180079972592, 47223229645040];
+const FOREIGN = !!(SHOP && SHOP.v && !ANCHORS.some((id) => SHOP.v[id]));
+const STORE = SHOP && !FOREIGN ? String(SHOP.root || "/").replace(/\/$/, "") : "https://turkishcoffeelady.com";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ------------------------------------------------------------------ copy */
@@ -222,7 +227,7 @@ function shopExtra(known) {
 // would fail with "Link no longer exists").
 const CORE = new Set(["brew-your-dream", "e-gift-card"]);
 const P = (o) => {
-  if (!SHOP || !SHOP.v) return o;
+  if (!SHOP || !SHOP.v || FOREIGN) return o;
   const ids = o.opts ? o.opts.map((x) => x[1]) : o.vid ? [o.vid] : [];
   if (!ids.length) return o;
   const live = ids.map((id) => SHOP.v[id]).filter(Boolean);
@@ -1519,6 +1524,13 @@ function panels(items, o = {}) {
 /* 3D showcase: one screen; the products sit on the right as small pictures, and arrows or a
    tap turn to the next one. Scrolling simply carries on down the page. */
 function showcase(items, o = {}) {
+  // every product of a section was removed from the store: say so instead of an empty stage
+  if (!items.length) {
+    const tr = lang() === "tr";
+    return h("section", { class: "x-sc x-sc--empty", style: "min-height:60vh;display:grid;place-items:center;text-align:center;padding:120px 24px" },
+      h("div", {}, o.head || null, h("p", { style: "opacity:.75;margin:18px 0 28px" }, tr ? "Bu bölümde şu an ürün yok." : "Nothing in this section right now."),
+        h("a", { class: "x-btn x-btn--light", href: "#/magaza" }, T[lang()].nav.all, arrow())));
+  }
   const x = X[lang()], n = items.length;
   const wipe = h("div", { class: "x-sc__wipe", "aria-hidden": "true" });
   const stage = h("div", { class: "x-sc__stage", "data-hover": "" });
