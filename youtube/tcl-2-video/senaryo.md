@@ -1,206 +1,293 @@
-# BerkAİ · Turkish Coffee Lady 2: "Müşteri geri döndü, sıfırdan yaptık"
+# BerkAİ · Turkish Coffee Lady 2: "Müşteri geri döndü, sıfırdan yaptık, 30.000 TL'ye sattık"
 
-**Taslak v1, onay bekliyor.** Onay gelmeden seslendirmeye geçilmez (YAZIM_REHBERI).
+**Taslak v2.** Seslendirme bu metinden yapılır (`tcl2v/script.py` ile aynı).
 
-- **Hedef:** 113 cümle, ham ses ~600 sn. 1.25x hızlandırınca ~8–9 dk.
-- **[A]:** Avatar konuşur (HeyGen).
-- **[S]:** Sadece ses (ElevenLabs "Berkay" sesi). Ekranda site kaydı, kart ya da görsel.
-- **Kanal kuralı 7:** Videoda fiyat ya da kazanç rakamı yok.
-- **[doğrula]** işaretli cümleler senin onayını bekleyen bilgiler.
+- Avatar yok, tamamı ElevenLabs "Berkay" sesi + ekran.
+- **Satış rakamı ilk 10 saniyede:** "Bu siteyi gerçek bir firmaya otuz bin liraya sattık." (kanal kuralı 7 bu bölüm için senin kararınla kaldırıldı).
+- **Higgsfield ortaklık linki:** Açılış videosu bölümünde ve kapanışta izleyici açıklamaya yönlendirilir; "ortaklık linkim, oradan üye olursan bana küçük bir pay geliyor" açıklaması sesli olarak da var.
+- Müşteri mailleri gösterilmez, sadece anlatılır.
+
+1. Kanka, şu gördüğün bir web sitesi. Ve bu siteyi gerçek bir firmaya otuz bin liraya sattık.  
+   *alt yazı:* 30.000 TL'ye sattık · *görsel:* `clip`
+2. Aşağı kaydırıyorsun, kahve paketi açılıyor, kaşık içine giriyor ve önüne Bold Istanbul kutusu iniyor.  
+   *alt yazı:* Kaydır, paket açılsın · *görsel:* `clip`
+3. Kutu bir kaidenin üstüne oturuyor. Tıklıyorsun, elinde çevirir gibi üç boyutlu inceliyorsun.  
+   *alt yazı:* Tıkla, 3D incele · *görsel:* `clip`
+4. Buzlu kahveler, Türk kahveleri, kitap, hediyelik çarşı, sanat eserleri. Hepsi gerçek mağazaya bağlı, fiyatı da stoğu da canlı.  
+   *alt yazı:* Gerçek mağaza, canlı stok · *görsel:* `clip`
+5. Telefonda da aynısı.  
+   *alt yazı:* Telefonda aynısı · *görsel:* `phone`
+6. Ama bu sitenin bir hikâyesi var. Çünkü bu, bu markaya yaptığım ikinci site.  
+   *alt yazı:* Bu ikinci site · *görsel:* `clip`
+7. Birincisini kimse istemeden yaptım. İkincisini müşteri istedi ve parasını ödedi.  
+   *alt yazı:* İkincisini müşteri istedi · *görsel:* `clip`
+8. Bu videoda sana üç şey göstereceğim.  
+   *alt yazı:* Bu videoda 3 şey · *görsel:* `three`
+9. Claude'un bulduğu bir markaya habersiz site yapıp mail atınca ne oldu, müşteri geri dönünce neden her şeyi bırakıp sıfırdan başladık ve teslim tarihine karşı nasıl yarıştık.  
+   *alt yazı:* Demo, dönüş, sıfırdan · *görsel:* `three`
+10. En sonda da son anda yakaladığımız hatayı anlatacağım. Onu kaçırsaydık müşteri ödeme sayfasında hata görecekti.  
+   *alt yazı:* Sonda: son anda yakalanan hata · *görsel:* `bug`
+11. Hepsini ekranda göstereceğim. Şimdi en başa dönelim.  
+   *alt yazı:* En başa dönelim · *görsel:* `bug`
+
+## Birinci site: kimse istemedi
+
+12. Her şey Claude'a yeni ürün çıkaran ama sitesi bunu anlatmayan markalar bul dememle başladı.  
+   *alt yazı:* Yeni ürün var, sayfası yok · *görsel:* `talk`
+13. Bulduğu markalardan biri Turkish Coffee Lady'ydi. Amerika'da Türk kahvesi satan bir marka.  
+   *alt yazı:* Turkish Coffee Lady · *görsel:* `talk`
+14. Yeni bir ürün duyurmuşlardı: kutuda buzlu Türk kahvesi. Beş tat var ve her biri bir şehrin adını taşıyor.  
+   *alt yazı:* 5 tat, 5 şehir · *görsel:* `talk`
+15. Ama sitelerinde bu kutuları tanıtan bir sayfa yoktu.  
+   *alt yazı:* Lansman sayfası yok · *görsel:* `talk`
+16. Ben de kimse istemeden bir demo yaptım. İşte o ilk site.  
+   *alt yazı:* İlk site: demo · *görsel:* `clip`
+17. Kutular kendi şehrinin önünde duruyor, kaydırdıkça biri gidip diğeri geliyor.  
+   *alt yazı:* Her kutu kendi şehrinde · *görsel:* `clip`
+18. Siteyi Netlify'a koydum, linki aldım ve markaya kısa bir mail attım.  
+   *alt yazı:* Netlify linki + kısa mail · *görsel:* `mail`
+19. Mailde ne vardı? Üç cümle: yeni serinizi gördüm, bu kutulara yakışan bir site hazırladım, linki burada.  
+   *alt yazı:* Sadece 3 cümle · *görsel:* `mail`
+20. Sonra beklemeye başladım.  
+   *alt yazı:* Ve bekle · *görsel:* `mail`
+21. Açık konuşayım, cevap pek beklemiyordum. Bu maillerin çoğu cevapsız kalıyor.  
+   *alt yazı:* Çoğu cevapsız kalır · *görsel:* `mail`
+
+## Cevap geldi
+
+22. Ama bu sefer cevap geldi.  
+   *alt yazı:* Cevap geldi · *görsel:* `inbox`
+23. Siteyi beğenmişler ve görüşmek istediler.  
+   *alt yazı:* Görüşelim dediler · *görsel:* `inbox`
+24. Görüşmede ilk öğrendiğim şey şuydu: benim sitem güzeldi ama onların işini çözmüyordu.  
+   *alt yazı:* Güzel ama işi çözmüyor · *görsel:* `clip`
+25. Ben sadece buzlu kahve kutularını düşünmüştüm. Markanın ise çok daha fazlası vardı.  
+   *alt yazı:* Markanın çok daha fazlası var · *görsel:* `clip`
+26. Paket Türk kahveleri, kendi çıkardıkları bir kitap, hediyelik eşyalar, bir sanatçının eserleri.  
+   *alt yazı:* Kahve, kitap, çarşı, sanat · *görsel:* `clip`
+27. Hepsinin de gerçek mağazalarında satılması gerekiyordu. Benim demomda sepet bile yoktu, sadece bir bekleme listesi vardı.  
+   *alt yazı:* Demoda sepet bile yok · *görsel:* `clip`
+28. Bir de tarih verdiler: beş Aralık, Dünya Türk Kahvesi Günü. Site o güne hazır olmalıydı.  
+   *alt yazı:* 5 Aralık: Dünya Türk Kahvesi Günü · *görsel:* `date`
+29. İşte o an karar verdim: eskisini düzeltmeyeceğiz, sıfırdan yapacağız.  
+   *alt yazı:* Düzeltme yok, sıfırdan · *görsel:* `ab`
+30. Neden? Çünkü eski site bir vitrindi. Onlara lazım olan çalışan bir mağazaydı.  
+   *alt yazı:* Vitrin değil, mağaza · *görsel:* `ab`
+31. Vitrini yamayla mağazaya çeviremezsin.  
+   *alt yazı:* Yamayla olmaz · *görsel:* `ab`
+
+## Müşterinin istek listesi
+
+32. Müşterinin isteklerini Claude'a tek bir listeye yazdırdım.  
+   *alt yazı:* İstekler tek listede · *görsel:* `list`
+33. Açılışta sinematik bir video olsun: kaydırdıkça paket açılsın, kahve dökülsün, kutu ortaya çıksın.  
+   *alt yazı:* Sinematik açılış · *görsel:* `list`
+34. Bütün ürünler üç boyutlu olsun ve mağazaya bağlansın.  
+   *alt yazı:* 3D + mağazaya bağlı · *görsel:* `list`
+35. Türk kahvesi, kitap, hediyelik çarşı, sanat ve yılbaşı paketi için ayrı bölümler olsun.  
+   *alt yazı:* Her ürüne bölüm · *görsel:* `list`
+36. Markanın yıl dönümü öne çıksın.  
+   *alt yazı:* Yıl dönümü · *görsel:* `list`
+37. Gizlilik, çerez ve satış sözleşmesi sayfaları olsun. İletişim kısmında adres ve harita olsun.  
+   *alt yazı:* Yasal sayfalar + harita · *görsel:* `list`
+38. En önemlisi de şu: bütün bunlar markanın mevcut Shopify mağazasının içinde çalışacak.  
+   *alt yazı:* Hepsi Shopify içinde · *görsel:* `list`
+39. Yani müşteri fiyatı mağazada değiştirince sitede de değişecek. Her seferinde benim araya girmem gerekmeyecek.  
+   *alt yazı:* Fiyat değişir, site de değişir · *görsel:* `list`
+
+## Açılış videosu
+
+40. İlk iş açılış videosuydu. Beni en çok da bu yordu.  
+   *alt yazı:* Beni en çok bu yordu · *görsel:* `clip`
+41. Videoyu Higgsfield'da ürettik. İlk denemede paket güzel açıldı, kaşık kahveyi aldı…  
+   *alt yazı:* Higgsfield'da ilk deneme · *görsel:* `clip`
+42. …ve kahveyi geri paketin içine döktü.  
+   *alt yazı:* Kahve geri pakete · *görsel:* `bug`
+43. Bir daha denedik. Yine içine döktü.  
+   *alt yazı:* Yine içine · *görsel:* `bug`
+44. Bir denemede kahve dökülürken arkadaki fincan kayboldu. Bir başkasında açık paketin ağzı kendiliğinden kapandı.  
+   *alt yazı:* Fincan kayboldu, paket kapandı · *görsel:* `bug`
+45. Abi bir kaşık kahveyi düzgün döktüremedik, saatlerce.  
+   *alt yazı:* Saatlerce bir kaşık kahve · *görsel:* `bug`
+46. Sonunda ne işe yaradı? Videoyu tek seferde ürettirmeyi bıraktık.  
+   *alt yazı:* Tek seferde ürettirme · *görsel:* `frames`
+47. Önce her önemli anın tek karesini görsel olarak ürettik: kapalı paket, açılan paket, kaşık, kutu.  
+   *alt yazı:* Önce kareler · *görsel:* `frames`
+48. Sonra bu kareleri başlangıç ve bitiş olarak verip aradaki hareketi ürettirdik.  
+   *alt yazı:* Başlangıç → bitiş · *görsel:* `frames`
+49. Model nereden başlayıp nereye varacağını görünce tutarlılık geldi.  
+   *alt yazı:* Tutarlılık geldi · *görsel:* `frames`
+50. Gece arka planını da gündüz, güneşli bir İstanbul'la değiştirdik. Ürün çok daha net okundu.  
+   *alt yazı:* Gece → gündüz · *görsel:* `ab`
+51. Bu arada Higgsfield linkini açıklamaya koydum. Ortaklık linkim; oradan üye olursan bana küçük bir pay geliyor.  
+   *alt yazı:* Higgsfield linki açıklamada · *görsel:* `hflink`
+52. Açılış videosu gibi bir şey denemek istersen oradan başlayabilirsin.  
+   *alt yazı:* Sen de dene · *görsel:* `hflink`
+53. Video sitenin en üstünde ve kaydırmaya bağlı. Aşağı indikçe ilerliyor, yukarı çıkınca geri sarıyor.  
+   *alt yazı:* Kaydırmaya bağlı · *görsel:* `clip`
+54. Telefonda önce mavi bir ekran geliyor, video ancak kaydırınca başlıyordu. İlk kareyi hemen göstererek bunu da çözdük.  
+   *alt yazı:* Mavi ekran → ilk kare · *görsel:* `phone`
+
+## 3D ürünler
+
+55. İkinci iş ürünlerdi.  
+   *alt yazı:* İkinci iş: ürünler · *görsel:* `clip`
+56. Kutuların üç boyutlu modelini Claude kodla kurdu. Etiketi kutuya sardı, üstüne gerçek bir kapak ve açma halkası ekledi.  
+   *alt yazı:* Kapak + açma halkası · *görsel:* `full`
+57. İlk hali gerçek kutuya benzemiyordu, oranlar tutmuyordu. Ürün fotoğrafından ölçtürünce düzeldi.  
+   *alt yazı:* Fotoğraftan ölçtür · *görsel:* `full`
+58. Paket kahveler için ayrı bir model var. Önü ve arkası gerçek paket fotoğraflarından geliyor.  
+   *alt yazı:* Paket: önü + arkası · *görsel:* `clip`
+59. Paketlerin arkası ilk başta bomboştu. Müşteri arka yüzü de görmek istedi, ekledik.  
+   *alt yazı:* Arka yüz dolu · *görsel:* `clip`
+60. Her ürün şık bir kaidenin üstünde duruyor. Kaideyi üç kere değiştirdik: siyah mermer fazla ağır durdu, sitenin renklerine uyan sade bir kaide kaldı.  
+   *alt yazı:* Kaide: 3 deneme · *görsel:* `clip`
+61. Ürüne tıklayınca ayrı bir sayfa açılıyor. Önünü, arkasını çevirip yakından bakıyorsun, hemen altında da sepete ekle düğmesi var.  
+   *alt yazı:* Çevir, bak, sepete ekle · *görsel:* `clip`
+
+## Geçişler ve bölümler
+
+62. Sonra ürünler arasındaki geçişe geldik.  
+   *alt yazı:* Ürün geçişleri · *görsel:* `clip`
+63. Daha önce başka bir marka için yaptığımız sitede çok sevdiğim bir ürün geçişi vardı. Claude'a onu buraya uyarla dedim.  
+   *alt yazı:* Eski işten uyarla · *görsel:* `clip`
+64. Bir tat seçince eski kutu kayarak çıkıyor, yenisi yerine oturuyor.  
+   *alt yazı:* Kayar, yerine oturur · *görsel:* `clip`
+65. İlk denemede kutu her geçişte büyüyüp küçülüyordu. Tek cümleyle söyledim: büyüme olmasın. Düzeldi.  
+   *alt yazı:* Büyüme olmasın · *görsel:* `clip`
+66. Sonra bölümler geldi: Türk kahvesi, kitap, çarşı, sanat ve yılbaşı paketi.  
+   *alt yazı:* Kahve, kitap, çarşı, sanat · *görsel:* `clip`
+67. Yılbaşı paketi için ayrı bir sahne kurduk. Paket spot ışığının altında hafifçe sallanıyor.  
+   *alt yazı:* Yılbaşı: spot ışığı · *görsel:* `clip`
+68. Menüye de bütün ürünleri gösteren büyük bir açılır menü ekledik.  
+   *alt yazı:* Büyük açılır menü · *görsel:* `clip`
+69. Burada bir şey söyleyeyim.  
+   *alt yazı:* Bir şey söyleyeyim · *görsel:* `focus`
+70. Bu sitenin hiçbir yerine tek satır kod yazmadım.  
+   *alt yazı:* Tek satır kod yok · *görsel:* `focus`
+71. Ama Claude yaptı, ben izledim de değil. Her ekrana ben baktım, beğenmediğim yeri söyledim.  
+   *alt yazı:* Her ekrana ben baktım · *görsel:* `focus`
+72. Fark burada. Yapay zekâ çok hızlı yapıyor ama neyin iyi olduğunu sen biliyorsun.  
+   *alt yazı:* Neyin iyi olduğunu sen bilirsin · *görsel:* `focus`
+
+## Shopify'a taşımak
+
+73. Gelelim en zor teknik kısma: bunu Shopify'a koymak.  
+   *alt yazı:* En zor kısım: Shopify · *görsel:* `talk`
+74. Bizim site tek bir sayfa ama içinde üç boyutlu sahneler, videolar ve yüzlerce dosya var.  
+   *alt yazı:* 3D + video + yüzlerce dosya · *görsel:* `talk`
+75. Shopify ise kendi tema yapısını istiyor. Dosyaların hepsi tek klasörde olacak ve sınır elli megabayt.  
+   *alt yazı:* Tek klasör, 50 MB sınır · *görsel:* `talk`
+76. Claude bunun için bir dönüştürücü yazdı. Siteyi alıyor, Shopify temasına çeviriyor.  
+   *alt yazı:* Site → Shopify teması · *görsel:* `talk`
+77. Videolar temaya sığmadı. Onları mağazanın dosyalarına ayrı yükledik, tema ayarlarından seçiliyor.  
+   *alt yazı:* Videolar ayrı · *görsel:* `shopify`
+78. Sonuçta tema on dört megabayt oldu, videolar ayrı duruyor.  
+   *alt yazı:* Tema: 14 MB · *görsel:* `shopify`
+79. Fiyatlar ve stoklar mağazadan canlı geliyor.  
+   *alt yazı:* Fiyat + stok canlı · *görsel:* `shopify`
+80. Müşteri yeni bir ürün eklemek isterse ne yapacak? Shopify'da ürüne site etiketi yazacak. O kadar.  
+   *alt yazı:* Etiket: site. O kadar. · *görsel:* `shopify`
+81. Ürün sitede kendi bölümünde çıkıyor ve kendi sayfasını alıyor.  
+   *alt yazı:* Kendi bölümü, kendi sayfası · *görsel:* `shopify`
+82. Üç boyutlu görünsün isterse ürüne etiket görselini yüklüyor, görsel kutunun üstüne kendiliğinden sarılıyor.  
+   *alt yazı:* Görseli yükle, kutuya sarılsın · *görsel:* `shopify`
+83. Bunun için ona adım adım bir kurulum rehberi de yazdık.  
+   *alt yazı:* Adım adım rehber · *görsel:* `full`
+84. Yayınlamadan önce önizlemede test ediyor, beğenirse tek tıkla yayına alıyor. Beğenmezse yine tek tıkla eski temasına dönüyor.  
+   *alt yazı:* Önizle, tek tıkla yayınla · *görsel:* `full`
+85. Her değişiklikten sonra Claude'a bilgisayarda ve telefonda ekran görüntüsü aldırdım.  
+   *alt yazı:* Bilgisayar + telefon · *görsel:* `phone`
+86. Telefonda en alttaki bağlantılara tıklanamıyordu. Sonra Claude'a sitedeki bütün linkleri tek tek denettirdim.  
+   *alt yazı:* Bütün linkleri denettir · *görsel:* `phone`
+87. Kanka bu adımı atlama. Müşterinin ilk yapacağı şey siteyi telefonda açmak.  
+   *alt yazı:* Bu adımı atlama · *görsel:* `phone`
+
+## Sen nasıl yaparsın?
+
+88. Peki sen bunu nasıl yaparsın? Müşteri geri döndüğünde yapman gerekenler şunlar.  
+   *alt yazı:* Müşteri dönünce · *görsel:* `list`
+89. Bir. İlk görüşmede anlatma, dinle. Ne sattıklarını, nerede sattıklarını, siteye ne zaman ihtiyaç duyduklarını sor.  
+   *alt yazı:* 1. Dinle · *görsel:* `list`
+90. İki. İstekleri Claude'a tek bir listeye yazdır ve müşteriye geri gönder. Böylece herkes aynı listeye bakar.  
+   *alt yazı:* 2. Tek liste · *görsel:* `list`
+91. Üç. Mevcut sistemlerini sor. Shopify mı, başka bir şey mi? Sitenin oraya uyması gerekecek.  
+   *alt yazı:* 3. Sistemlerini sor · *görsel:* `list`
+92. Dört. Demonu düzeltmeye çalışma. Gerekiyorsa sıfırdan başla; Claude ile sıfırdan başlamak sandığın kadar pahalı değil.  
+   *alt yazı:* 4. Gerekirse sıfırdan · *görsel:* `list`
+93. Beş. Her şeyi müşterinin kendisinin yönetebileceği şekilde kur: ürün ekleme, fiyat, stok. Seni her küçük iş için aramasın.  
+   *alt yazı:* 5. Kendisi yönetsin · *görsel:* `list`
+94. Altı. Teslimden önce sepetten ödemeye kadar gerçek bir siparişi baştan sona dene.  
+   *alt yazı:* 6. Gerçek sipariş dene · *görsel:* `list`
+
+## Para kısmı
+
+95. Para kısmı. Başta söyledim, bu site otuz bin liraya satıldı.  
+   *alt yazı:* 30.000 TL · *görsel:* `money`
+96. Ama bu rakam herkes için aynı değil. Fiyat işin kapsamına, markaya ve senin deneyimine göre değişir.  
+   *alt yazı:* Fiyat kapsama göre · *görsel:* `money`
+97. Bir şeye dikkat et: demoyu kimse istemeden, kendi zamanımla yaptım. Para getiren ikinci siteydi.  
+   *alt yazı:* Demo kapıyı açar · *görsel:* `list`
+98. Demo kapıyı açıyor. İşi ise müşteriyi dinlemek getiriyor.  
+   *alt yazı:* İşi dinlemek getirir · *görsel:* `list`
+99. Ödemeyi aşamalara böl: başta, önizlemede ve yayında.  
+   *alt yazı:* Ödemeyi böl · *görsel:* `list`
+100. Bir de aylık bakımı konuş: yeni ürün, yeni kampanya, yeni bölüm. Bu site bitmedi, büyüyecek.  
+   *alt yazı:* Aylık bakım · *görsel:* `list`
+101. Ve kimse sana kazanç garantisi veremez. Ben de vermiyorum.  
+   *alt yazı:* Kazanç garantisi yok · *görsel:* `list`
+
+## Son anda yakalanan hata
+
+102. Şimdi baştaki söze gelelim: son anda yakaladığımız hata.  
+   *alt yazı:* Son anda yakalanan hata · *görsel:* `bug`
+103. Her şey hazırdı. Önizlemede bir ürünü sepete atıp ödemeye geçtim.  
+   *alt yazı:* Sepet → ödeme · *görsel:* `checkout`
+104. Ekranda şu yazıyordu: Link no longer exists. Yani bu bağlantı artık yok.  
+   *alt yazı:* Link no longer exists · *görsel:* `checkout`
+105. Ne olmuş biliyor musun? Mağazadan bir ürün silinmiş. Bir lamba.  
+   *alt yazı:* Silinen ürün: bir lamba · *görsel:* `checkout`
+106. Bizim site o ürünü hâlâ tanıyor ve sepete ekliyordu. Shopify ise böyle bir ürün yok diyordu.  
+   *alt yazı:* Site biliyor, Shopify bilmiyor · *görsel:* `bug`
+107. Müşteri bunu ilk siparişte görebilirdi.  
+   *alt yazı:* İlk siparişte hata · *görsel:* `bug`
+108. Claude'a gösterdim. Site artık her açılışta mağazayı kontrol ediyor.  
+   *alt yazı:* Her açılışta kontrol · *görsel:* `bug`
+109. Silinen ürün siteden kendiliğinden kalkıyor. Stoğu biten ürünün üstünde tükendi yazıyor ve sepete eklenmiyor.  
+   *alt yazı:* Silinen kalkar, biten 'Tükendi' · *görsel:* `checkout`
+110. Ders şu: teslimden önce siteye kendi gözünle bakma, müşterinin yerine geçip satın almaya çalış.  
+   *alt yazı:* Müşteri gibi satın al · *görsel:* `checkout`
+
+## Özet
+
+111. Özetleyeyim.  
+   *alt yazı:* Özet · *görsel:* `recap`
+112. Claude markayı buldu. Kimse istemeden demo yaptık, mail attık ve cevap geldi.  
+   *alt yazı:* Buldu, demo, mail · *görsel:* `recap`
+113. Dinledik, sıfırdan yaptık, mağazaya bağladık ve hatayı son anda yakaladık.  
+   *alt yazı:* Dinle, yap, bağla · *görsel:* `recap`
+114. Demo kapıyı açar, işi dinlemek getirir.  
+   *alt yazı:* Demo açar, dinlemek getirir · *görsel:* `recap`
+115. Higgsfield linki açıklamada. Sen söyle, sıradaki videoda hangi sektöre site yapalım? Yorumlara yaz, en çok isteneni yapıyorum.  
+   *alt yazı:* Sıradaki sektör? · *görsel:* `comment`
+116. Hadi görüşürüz.  
+   *alt yazı:* Hadi görüşürüz · *görsel:* `comment`
 
 ---
 
-## 1 · Açılış: yeni site turu (0:00–0:35) [S]
-*Ekranda: yeni sitenin açılış kaydırması, kaideye inen kutu, 3D inceleme, bölümler, telefon görünümü.*
+## Değişenler (v1 → v2)
+- Açılışa satış cümlesi eklendi (30.000 TL), 7. cümle "parasını ödedi" ile bitiyor.
+- "Bir önceki videoda anlattım" cümlesi çıkarıldı (bölüm yayında değilse yanlış olurdu).
+- Yıl dönümü cümlesinde sayı yok.
+- Para bölümü 30.000 TL ile yeniden yazıldı; "demo ücretsizdi" çıkarıldı, kazanç garantisi yok uyarısı eklendi.
+- Ödeme hatası: "müşteri görebilirdi" (kesin olmayan ifade).
+- Higgsfield ortaklık linki yönlendirmesi + açıklama eklendi.
 
-1. Kanka, şu gördüğün bir web sitesi. Ve bunu gerçek bir firmaya teslim ettik.
-2. Aşağı kaydırıyorsun, kahve paketi açılıyor, kaşık içine giriyor ve önüne Bold Istanbul kutusu iniyor.
-3. Kutu bir kaidenin üstüne oturuyor. Tıklıyorsun, elinde çevirir gibi üç boyutlu inceliyorsun.
-4. Buzlu kahveler, Türk kahveleri, kitap, hediyelik çarşı, sanat eserleri. Hepsi gerçek mağazaya bağlı, fiyatı da stoğu da canlı.
-5. Telefonda da aynısı.
-6. Ama bu sitenin bir hikâyesi var. Çünkü bu, bu markaya yaptığım ikinci site.
-7. Birincisini kimse istemeden yaptım. İkincisini müşteri istedi.
-
-## 2 · Kanca ve söz (0:35–1:05) [A]
-
-8. Bu videoda sana üç şey göstereceğim.
-9. Claude'un bulduğu bir markaya habersiz site yapıp mail atınca ne oldu, müşteri geri dönünce neden her şeyi bırakıp sıfırdan başladık ve teslim tarihine karşı nasıl yarıştık.
-10. En sonda da teslimden hemen önce yakaladığımız hatayı anlatacağım. Onu kaçırsaydık müşteri ilk siparişte ödeme sayfasında hata görecekti.
-11. Hepsini ekranda göstereceğim. Şimdi en başa dönelim.
-
-## 3 · Birinci site (1:05–2:20) [S]
-*Ekranda: Claude'la yazışma (1. kısa an), eski Instagram duyurusu, turkishcoffelady.netlify.app kaydı (eski site sadece burada görünür), mail kartı (gerçek yazışma gösterilmez).*
-
-12. Her şey Claude'a "yeni ürün çıkaran ama sitesi bunu anlatmayan markalar bul" dememle başladı.
-13. Bulduğu markalardan biri Turkish Coffee Lady'ydi. Amerika'da Türk kahvesi satan bir marka.
-14. Yeni bir ürün duyurmuşlardı: kutuda buzlu Türk kahvesi. Beş tat var ve her biri bir şehrin adını taşıyor.
-15. Ama sitelerinde bu kutuları tanıtan bir sayfa yoktu.
-16. Ben de kimse istemeden bir demo yaptım. İşte o ilk site.
-17. Kutular kendi şehrinin önünde duruyor, kaydırdıkça biri gidip diğeri geliyor.
-18. Nasıl yaptığımı bir önceki videoda adım adım anlattım, linki açıklamada. **[doğrula: o bölüm yayında mı?]**
-19. Siteyi Netlify'a koydum, linki aldım ve markaya kısa bir mail attım.
-20. Mailde ne vardı? Üç cümle: yeni serinizi gördüm, bu kutulara yakışan bir site hazırladım, linki burada.
-21. Sonra beklemeye başladım.
-22. Açık konuşayım, cevap pek beklemiyordum. Bu maillerin çoğu cevapsız kalıyor.
-
-## 4 · Cevap geldi (2:20–3:10): 23–24 [A], 25–32 [S]
-*Ekranda: gelen kutusunda "1 yeni ileti" animasyonu (gerçek mail gösterilmez), sonra eski demo ile marka mağazasının yan yana görüntüsü.*
-
-23. Ama bu sefer cevap geldi.
-24. Siteyi beğenmişler ve görüşmek istediler.
-25. Görüşmede ilk öğrendiğim şey şuydu: benim sitem güzeldi ama onların işini çözmüyordu.
-26. Ben sadece buzlu kahve kutularını düşünmüştüm. Markanın ise çok daha fazlası vardı.
-27. Paket Türk kahveleri, kendi çıkardıkları bir kitap, hediyelik eşyalar, bir sanatçının eserleri.
-28. Hepsinin de gerçek mağazalarında satılması gerekiyordu. Benim demomda sepet bile yoktu, sadece bir bekleme listesi vardı.
-29. Bir de tarih verdiler: 5 Aralık, Dünya Türk Kahvesi Günü. Site o güne hazır olmalıydı.
-30. İşte o an karar verdim: eskisini düzeltmeyeceğiz, sıfırdan yapacağız.
-31. Neden? Çünkü eski site bir vitrindi. Onlara lazım olan çalışan bir mağazaydı.
-32. Vitrini yamayla mağazaya çeviremezsin.
-
-## 5 · İstek listesi (3:10–3:45) [S]
-*Ekranda: madde madde istek kartı (list).*
-
-33. Müşterinin isteklerini Claude'a tek bir listeye yazdırdım.
-34. Açılışta sinematik bir video olsun: kaydırdıkça paket açılsın, kahve dökülsün, kutu ortaya çıksın.
-35. Bütün ürünler üç boyutlu olsun ve mağazaya bağlansın.
-36. Türk kahvesi, kitap, hediyelik çarşı, sanat ve yılbaşı paketi için ayrı bölümler olsun.
-37. Markanın yıl dönümü öne çıksın. **[doğrula: kaçıncı yıl? Önceki bölümde "16 yıllık marka" dedik, sen "10. yıl dönümü" demiştin]**
-38. Gizlilik, çerez ve satış sözleşmesi sayfaları olsun. İletişim kısmında adres ve harita olsun.
-39. En önemlisi de şu: bütün bunlar markanın mevcut Shopify mağazasının içinde çalışacak.
-40. Yani müşteri fiyatı mağazada değiştirince sitede de değişecek. Her seferinde benim araya girmem gerekmeyecek.
-
-## 6 · Yapım (3:45–7:30) [S]; 68–71 [A]
-
-### 6a · Açılış videosu
-*Ekranda: Higgsfield denemeleri (`higgsfield/` klasöründeki kareler ve videolar), hatalı denemeler, son hali.*
-
-41. İlk iş açılış videosuydu. Beni en çok da bu yordu.
-42. Videoyu Higgsfield'da ürettik. İlk denemede paket güzel açıldı, kaşık kahveyi aldı…
-43. …ve kahveyi geri paketin içine döktü.
-44. Bir daha denedik. Yine içine döktü.
-45. Bir denemede kahve dökülürken arkadaki fincan kayboldu. Bir başkasında açık paketin ağzı kendiliğinden kapandı.
-46. Abi bir kaşık kahveyi düzgün döktüremedik, saatlerce.
-47. Sonunda ne işe yaradı? Videoyu tek seferde ürettirmeyi bıraktık.
-48. Önce her önemli anın tek karesini görsel olarak ürettik: kapalı paket, açılan paket, kaşık, kutu.
-49. Sonra bu kareleri başlangıç ve bitiş olarak verip aradaki hareketi ürettirdik.
-50. Model nereden başlayıp nereye varacağını görünce tutarlılık geldi. **[doğrula: sonunda işe yarayan yöntem bu muydu?]**
-51. Gece arka planını da gündüz, güneşli bir İstanbul'la değiştirdik. Ürün çok daha net okundu.
-52. Video sitenin en üstünde ve kaydırmaya bağlı. Aşağı indikçe ilerliyor, yukarı çıkınca geri sarıyor.
-53. Telefonda önce mavi bir ekran geliyor, video ancak kaydırınca başlıyordu. İlk kareyi hemen göstererek bunu da çözdük.
-
-### 6b · 3D ürünler
-*Ekranda: kutunun 3D incelemesi, paketin önü ve arkası, kaideler, ürün sayfası.*
-
-54. İkinci iş ürünlerdi.
-55. Kutuların üç boyutlu modelini Claude kodla kurdu. Etiketi kutuya sardı, üstüne gerçek bir kapak ve açma halkası ekledi.
-56. İlk hali gerçek kutuya benzemiyordu, oranlar tutmuyordu. Ürün fotoğrafından ölçtürünce düzeldi.
-57. Paket kahveler için ayrı bir model var. Önü ve arkası gerçek paket fotoğraflarından geliyor.
-58. Paketlerin arkası ilk başta bomboştu. Müşteri arka yüzü de görmek istedi, ekledik.
-59. Her ürün şık bir kaidenin üstünde duruyor. Kaideyi üç kere değiştirdik: siyah mermer fazla ağır durdu, sitenin renklerine uyan sade bir kaide kaldı.
-60. Ürüne tıklayınca ayrı bir sayfa açılıyor. Önünü, arkasını çevirip yakından bakıyorsun, hemen altında da sepete ekle düğmesi var.
-
-### 6c · Ürün geçişleri ve bölümler
-*Ekranda: lezzet seçerken kutu değişimi, bölümler, yılbaşı sahnesi, açılır menü.*
-
-61. Sonra ürünler arasındaki geçişe geldik.
-62. Daha önce başka bir marka için yaptığımız sitede çok sevdiğim bir ürün geçişi vardı. Claude'a onu buraya uyarla dedim.
-63. Bir tat seçince eski kutu kayarak çıkıyor, yenisi yerine oturuyor.
-64. İlk denemede kutu her geçişte büyüyüp küçülüyordu. Tek cümleyle söyledim: büyüme olmasın. Düzeldi.
-65. Sonra bölümler geldi: Türk kahvesi, kitap, çarşı, sanat ve yılbaşı paketi.
-66. Yılbaşı paketi için ayrı bir sahne kurduk. Paket spot ışığının altında hafifçe sallanıyor.
-67. Menüye de bütün ürünleri gösteren büyük bir açılır menü ekledik.
-
-### 6d · Ara [A]
-
-68. Burada bir şey söyleyeyim.
-69. Bu sitenin hiçbir yerine tek satır kod yazmadım.
-70. Ama "Claude yaptı, ben izledim" de değil. Her ekrana ben baktım, beğenmediğim yeri söyledim.
-71. Fark burada. Yapay zekâ çok hızlı yapıyor ama neyin iyi olduğunu sen biliyorsun.
-
-### 6e · Shopify
-*Ekranda: dönüştürücü komutu (2. ve son kısa yazışma anı), tema zip'i, kurulum rehberi sayfası, "site" etiketi.*
-
-72. Gelelim en zor teknik kısma: bunu Shopify'a koymak.
-73. Bizim site tek bir sayfa ama içinde üç boyutlu sahneler, videolar ve yüzlerce dosya var.
-74. Shopify ise kendi tema yapısını istiyor. Dosyaların hepsi tek klasörde olacak ve sınır elli megabayt.
-75. Claude bunun için bir dönüştürücü yazdı. Siteyi alıyor, Shopify temasına çeviriyor.
-76. Videolar temaya sığmadı. Onları mağazanın dosyalarına ayrı yükledik, tema ayarlarından seçiliyor.
-77. Sonuçta tema on dört megabayt oldu, videolar ayrı duruyor.
-78. Fiyatlar ve stoklar mağazadan canlı geliyor.
-79. Müşteri yeni bir ürün eklemek isterse ne yapacak? Shopify'da ürüne "site" etiketi yazacak. O kadar.
-80. Ürün sitede kendi bölümünde çıkıyor ve kendi sayfasını alıyor.
-81. Üç boyutlu görünsün isterse ürüne etiket görselini yüklüyor, görsel kutunun üstüne kendiliğinden sarılıyor.
-82. Bunun için ona adım adım bir kurulum rehberi de yazdık.
-83. Yayınlamadan önce önizlemede test ediyor, beğenirse tek tıkla yayına alıyor. Beğenmezse yine tek tıkla eski temasına dönüyor.
-
-### 6f · Kontrol
-*Ekranda: masaüstü ve telefon ekran görüntüleri yan yana.*
-
-84. Her değişiklikten sonra Claude'a bilgisayarda ve telefonda ekran görüntüsü aldırdım.
-85. Telefonda en alttaki bağlantılara tıklanamıyordu. Sonra Claude'a sitedeki bütün linkleri tek tek denettirdim.
-86. Kanka bu adımı atlama. Müşterinin ilk yapacağı şey siteyi telefonda açmak.
-
-## 7 · Sen nasıl yaparsın (7:30–8:40) [S]
-*Ekranda: 6 adımlık yol haritası kartı (howto).*
-
-87. Peki sen bunu nasıl yaparsın? Müşteri geri döndüğünde yapman gerekenler şunlar.
-88. Bir. İlk görüşmede anlatma, dinle. Ne sattıklarını, nerede sattıklarını, siteye ne zaman ihtiyaç duyduklarını sor.
-89. İki. İstekleri Claude'a tek bir listeye yazdır ve müşteriye geri gönder: "Bunları mı istiyorsunuz?" Böylece herkes aynı listeye bakar.
-90. Üç. Mevcut sistemlerini sor. Shopify mı, başka bir şey mi? Sitenin oraya uyması gerekecek.
-91. Dört. Demonu düzeltmeye çalışma. Vitrin ile mağaza ayrı şeyler. Gerekiyorsa sıfırdan başla; Claude ile sıfırdan başlamak sandığın kadar pahalı değil.
-92. Beş. Her şeyi müşterinin kendisinin yönetebileceği şekilde kur: ürün ekleme, fiyat, stok. Seni her küçük iş için aramasın.
-93. Altı. Teslimden önce sepetten ödemeye kadar gerçek bir siparişi baştan sona dene.
-
-## 8 · İş mantığı, rakamsız (8:40–9:10) [A]
-
-94. Para kısmı. Rakam vermeyeceğim, fiyat işin kapsamına göre değişir.
-95. Ama şu kadarını söyleyeyim: demo ücretsizdi, ücretli olan ikinci siteydi. **[doğrula]**
-96. Demo kapıyı açıyor. İşi ise müşteriyi dinlemek getiriyor.
-97. Ödemeyi aşamalara böl: başta, önizlemede ve yayında.
-98. Bir de aylık bakımı konuş: yeni ürün, yeni kampanya, yeni bölüm. Bu site bitmedi, büyüyecek.
-
-## 9 · Sözün ödenmesi: teslimden önceki hata (9:10–9:50) [S]
-*Ekranda: sepet, ödeme sayfasında "Link no longer exists", düzeltilmiş hali ("Tükendi" düğmesi).*
-
-99. Şimdi baştaki söze gelelim: teslimden hemen önce yakaladığımız hata.
-100. Her şey hazırdı. Önizlemede bir ürünü sepete atıp ödemeye geçtim.
-101. Ekranda şu yazıyordu: "Link no longer exists", yani bu bağlantı artık yok.
-102. Ne olmuş biliyor musun? Mağazadan bir ürün silinmiş. Bir lamba.
-103. Bizim site o ürünü hâlâ tanıyor ve sepete ekliyordu. Shopify ise "böyle bir ürün yok" diyordu.
-104. Müşteri bunu ilk siparişte görecekti. **[doğrula: yayından önce mi yakaladık?]**
-105. Claude'a gösterdim. Site artık her açılışta mağazayı kontrol ediyor.
-106. Silinen ürün siteden kendiliğinden kalkıyor. Stoğu biten ürünün üstünde "Tükendi" yazıyor ve sepete eklenmiyor.
-107. Ders şu: teslimden önce siteye kendi gözünle bakma, müşterinin yerine geçip satın almaya çalış.
-
-## 10 · Kapanış (9:50–10:15) [A]
-
-108. Özetleyeyim.
-109. Claude markayı buldu. Kimse istemeden demo yaptık, mail attık ve cevap geldi.
-110. Dinledik, sıfırdan yaptık, mağazaya bağladık ve hatayı teslimden önce yakaladık.
-111. Demo kapıyı açar, işi dinlemek getirir.
-112. Sen söyle, sıradaki videoda hangi sektöre site yapalım? Yorumlara yaz, en çok isteneni yapıyorum.
-113. Hadi görüşürüz.
-
----
-
-## Doğrulanacaklar
-- **18:** Önceki Turkish Coffee Lady bölümü yayında mı? Yayında değilse cümle çıkar.
-- **37:** Markanın yaşı ya da yıl dönümü.
-- **50:** Açılış videosunda sonunda işe yarayan yöntem.
-- **95:** Demo ücretsizdi, ikinci site ücretliydi. Doğru değilse cümle çıkar.
-- **104:** Ödeme hatası yayından önce mi yakalandı?
-- **Genel:** Site 5 Aralık'a yetişti mi, şu an turkishcoffeelady.com'da yayında mı? Açılış ve kapanış cümleleri buna göre ayarlanır.
-
-## Seslendirme notları (SAY sözlüğü)
+## Seslendirme sözlüğü (SAY)
+- Turkish Coffee Lady → Törkiş Kofi Leydi
 - Claude → Klod
 - Netlify → Netlifay
-- Turkish Coffee Lady → Törkiş Kofi Leydi
 - Shopify → Şopifay
 - Higgsfield → Higsfild
 - Bold Istanbul → Bold İstanbul
-
-## Görüntü kaynakları
-- **Yeni site:** `turkishcoffeelady-bold-istanbul/site`. Yerelde açılıp Playwright ile masaüstü ve telefon ağır çekim kaydı alınır.
-- **Eski site:** turkishcoffelady.netlify.app. Sadece 3. bölümde bir kez görünür.
-- **Higgsfield:** Denemeler ve kareler `higgsfield/` klasöründe.
-- **Thumbnail:** `youtube/thumbnail-3d-kutular.jpg`. Not: kanal kuralı 7 ile çakışıyor (üzerinde "30.000 TL" var).
+- Link no longer exists → link no longır igzists
