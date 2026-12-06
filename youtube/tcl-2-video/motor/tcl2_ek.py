@@ -112,12 +112,12 @@ def sc_frames(c, t, r, x, y, st, b):
             with fx(c, ps, xx, y - 120, (xx - 200, y - 170, xx + 200, y - 70)): chip(c, xx, y - 120, s, "pin", NAVY, 26, dark=True)
 
 def sc_hflink(c, t, r, x, y, st, b):
-    w, h = 1260, 470; wx, wy = x - w / 2, y - 230
+    w, h = 1260, 560; wx, wy = x - w / 2, y - 250
     with fx(c, st, x, y, (wx - 30, wy - 30, wx + w + 30, wy + h + 30)):
         card(c, wx, wy, w, h, 28, sh=.14)
         text(c, "AÇIKLAMA", wx + 50, wy + 70, "b", 26, ORANGE_T, track=2)
         text(c, "Bu videoda kullandıklarım:", wx + 50, wy + 132, "s", 32, INK)
-        rows = [("sparkle", "Claude", "yazılım ve kod"), ("film", "Higgsfield", "açılış videosu · ortaklık linki")]
+        rows = [("sparkle", "Claude", "yazılım ve kod"), ("film", "Higgsfield", "açılış videosu · ortaklık linki"), ("msg", "ElevenLabs", "seslendirme · ortaklık linki")]
         for i, (ic, a_, s_) in enumerate(rows):
             ps = appear(t, r["t0"] + .4 + i * .5, .45)
             if not ps: continue
@@ -132,8 +132,8 @@ def sc_hflink(c, t, r, x, y, st, b):
     ps = appear(t, r["t0"] + 1.6, .45)
     if ps:
         bob = 10 * math.sin(t * 4)
-        with fx(c, ps, x, y + 330, (x - 520, y + 270, x + 520, y + 400)):
-            chip(c, x, y + 330 + bob, "Link açıklamada", "link", ORANGE, 30)
+        with fx(c, ps, x, y + 380, (x - 520, y + 320, x + 520, y + 450)):
+            chip(c, x, y + 380 + bob, "Linkler açıklamada", "link", ORANGE, 30)
 
 KUTU = "kutu_on.png"
 def sc_shopify(c, t, r, x, y, st, b):
