@@ -18,8 +18,12 @@ Kod yazmadan web sitesi yapmak, yapay zeka ile para kazanmak ve müşteri bulmak
 Claude'un bulduğu bir kahve markasına kimse istemeden bir demo site yaptım ve mail attım. Cevap geldi. Müşteriyi dinledikten sonra eski siteyi bırakıp sıfırdan, markanın Shopify mağazasına bağlı 3D bir site yaptık. Bu videoda her adımı ekranda gösteriyorum.
 
 🎬 Açılış videosunu ürettiğim Higgsfield:
-👉 [HIGGSFIELD ORTAKLIK LİNKİ]
-(Ortaklık linkidir: bu linkten üye olursan kanala küçük bir pay gelir.)
+👉 https://higgsfield.ai?fpr=brkai
+
+🎙️ Videodaki seslendirme ElevenLabs ile:
+👉 https://try.elevenlabs.io/2n0exp1ddmz9
+
+(İkisi de ortaklık linkidir: bu linklerden üye olursan kanala küçük bir pay gelir.)
 
 ⏱️ Bölümler
 0:00 Site turu ve 30.000 TL
@@ -38,6 +42,7 @@ Claude'un bulduğu bir kahve markasına kimse istemeden bir demo site yaptım ve
 🛠️ Kullandıklarım
 • Claude: siteyi, 3D ürünleri ve Shopify temasını yazdı
 • Higgsfield: açılış videosu (link yukarıda)
+• ElevenLabs: seslendirme (link yukarıda)
 • Shopify: markanın kendi mağazası
 • Netlify: ilk demo sitesi
 
@@ -48,7 +53,7 @@ Claude'un bulduğu bir kahve markasına kimse istemeden bir demo site yaptım ve
 #yapayzeka #claude #higgsfield #websitesi #shopify #3dwebsite #yapayzekailepara
 ```
 
-**Yüklemeden önce:** `[HIGGSFIELD ORTAKLIK LİNKİ]` yerine kendi linkini koy. YouTube'da "Ücretli tanıtım" kutusunu, ortaklık linki tek başına zorunlu kılmaz; marka sana ödeme yaptıysa işaretle. Avatar yok, "değiştirilmiş/yapay içerik" işareti gerekmiyor (ses kendi klonlanmış sesinse YouTube kuralını bir kez kontrol et).
+**Yüklemeden önce:** Linkler eklendi. YouTube'da "Ücretli tanıtım" kutusunu, ortaklık linki tek başına zorunlu kılmaz; marka sana ödeme yaptıysa işaretle. Avatar yok, "değiştirilmiş/yapay içerik" işareti gerekmiyor (ses kendi klonlanmış sesinse YouTube kuralını bir kez kontrol et).
 
 ---
 
