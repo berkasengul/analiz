@@ -122,7 +122,7 @@ def sc_hflink(c, t, r, x, y, st, b):
             ps = appear(t, r["t0"] + .4 + i * .5, .45)
             if not ps: continue
             yy = wy + 200 + i * 104
-            hi = i == 1
+            hi = i == (2 if len(r["beats"]) > 2 and t >= r["beats"][2]["t"] - .05 else 1)
             with fx(c, ps, x, yy + 40, (wx, yy - 10, wx + w, yy + 96)):
                 rrect(c, wx + 36, yy, w - 72, 88, 22, "#FFF4EA" if hi else SOFT)
                 if hi: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(wx + 36, yy, w - 72, 88), 22, 22), paint(ORANGE, 1, 3))

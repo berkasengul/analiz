@@ -2,7 +2,7 @@
 # (cümle, "alt *yazı*", (sahne, parametre...))  ·  ("ch", "bölüm", "italik")  ·  ("", "", (sahne...), süre)
 SAY = {
     "Turkish Coffee Lady": "Törkiş Kofi Leydi", "Claude": "Klod", "Netlify": "Netlifay", "Shopify": "Şopifay",
-    "Higgsfield": "Higsfild", "Bold Istanbul": "Bold İstanbul", "Link no longer exists": "link no longır igzists",
+    "Higgsfield": "Higsfild", "ElevenLabs": "İlevın Lebs", "Bold Istanbul": "Bold İstanbul", "Link no longer exists": "link no longır igzists",
 }
 SCRIPT = [
   # ---- 1 · açılış: yeni site + 30.000 TL ----
@@ -68,6 +68,7 @@ SCRIPT = [
   ("Gece arka planını da gündüz, güneşli bir İstanbul'la değiştirdik. Ürün çok daha net okundu.", "Gece → *gündüz*", ("ab", "hf_gece.jpg", "hf_gunduz.jpg", "Gece", "Gündüz")),
   ("Bu arada Higgsfield linkini açıklamaya koydum. Ortaklık linkim; oradan üye olursan bana küçük bir pay geliyor.", "Higgsfield linki *açıklamada*", ("hflink",)),
   ("Açılış videosu gibi bir şey denemek istersen oradan başlayabilirsin.", "Sen de *dene*", ("hflink",)),
+  ("Bu videodaki sesi de ElevenLabs'la ürettim. Onun linki de açıklamada, o da ortaklık linkim.", "Ses: *ElevenLabs*", ("hflink",)),
   ("Video sitenin en üstünde ve kaydırmaya bağlı. Aşağı indikçe ilerliyor, yukarı çıkınca geri sarıyor.", "Kaydırmaya *bağlı*", ("clip", "yeni_acilis:3")),
   ("Telefonda önce mavi bir ekran geliyor, video ancak kaydırınca başlıyordu. İlk kareyi hemen göstererek bunu da çözdük.", "Mavi ekran → *ilk kare*", ("phone", "@yeni_mobil:0")),
 
@@ -144,6 +145,6 @@ SCRIPT = [
   ("Claude markayı buldu. Kimse istemeden demo yaptık, mail attık ve cevap geldi.", "Buldu, demo, *mail*", ("recap", 1)),
   ("Dinledik, sıfırdan yaptık, mağazaya bağladık ve hatayı son anda yakaladık.", "Dinle, yap, *bağla*", ("recap", 2)),
   ("Demo kapıyı açar, işi dinlemek getirir.", "Demo açar, *dinlemek getirir*", ("recap", 3)),
-  ("Higgsfield linki açıklamada. Sen söyle, sıradaki videoda hangi sektöre site yapalım? Yorumlara yaz, en çok isteneni yapıyorum.", "Sıradaki *sektör?*", ("comment",)),
+  ("Higgsfield ve ElevenLabs linkleri açıklamada. Sen söyle, sıradaki videoda hangi sektöre site yapalım? Yorumlara yaz, en çok isteneni yapıyorum.", "Sıradaki *sektör?*", ("comment",)),
   ("Hadi görüşürüz.", "Hadi *görüşürüz*", ("comment",)),
 ]

@@ -31,13 +31,13 @@ Claude'un bulduğu bir kahve markasına kimse istemeden bir demo site yaptım ve
 1:38 Cevap geldi
 2:23 Müşterinin istek listesi
 3:00 Açılış videosu (Higgsfield)
-4:08 3D ürünler
-4:49 Geçişler ve bölümler
-5:37 Shopify'a taşımak
-6:48 Sen nasıl yaparsın?
-7:33 Para kısmı
-8:06 Son anda yakalanan hata
-8:47 Özet
+4:13 3D ürünler
+4:54 Geçişler ve bölümler
+5:41 Shopify'a taşımak
+6:53 Sen nasıl yaparsın?
+7:37 Para kısmı
+8:11 Son anda yakalanan hata
+8:52 Özet
 
 🛠️ Kullandıklarım
 • Claude: siteyi, 3D ürünleri ve Shopify temasını yazdı

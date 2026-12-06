@@ -123,154 +123,156 @@
    *alt yazı:* Higgsfield linki açıklamada · *görsel:* `hflink`
 52. Açılış videosu gibi bir şey denemek istersen oradan başlayabilirsin.  
    *alt yazı:* Sen de dene · *görsel:* `hflink`
-53. Video sitenin en üstünde ve kaydırmaya bağlı. Aşağı indikçe ilerliyor, yukarı çıkınca geri sarıyor.  
+53. Bu videodaki sesi de ElevenLabs'la ürettim. Onun linki de açıklamada, o da ortaklık linkim.  
+   *alt yazı:* Ses: ElevenLabs · *görsel:* `hflink`
+54. Video sitenin en üstünde ve kaydırmaya bağlı. Aşağı indikçe ilerliyor, yukarı çıkınca geri sarıyor.  
    *alt yazı:* Kaydırmaya bağlı · *görsel:* `clip`
-54. Telefonda önce mavi bir ekran geliyor, video ancak kaydırınca başlıyordu. İlk kareyi hemen göstererek bunu da çözdük.  
+55. Telefonda önce mavi bir ekran geliyor, video ancak kaydırınca başlıyordu. İlk kareyi hemen göstererek bunu da çözdük.  
    *alt yazı:* Mavi ekran → ilk kare · *görsel:* `phone`
 
 ## 3D ürünler
 
-55. İkinci iş ürünlerdi.  
+56. İkinci iş ürünlerdi.  
    *alt yazı:* İkinci iş: ürünler · *görsel:* `clip`
-56. Kutuların üç boyutlu modelini Claude kodla kurdu. Etiketi kutuya sardı, üstüne gerçek bir kapak ve açma halkası ekledi.  
+57. Kutuların üç boyutlu modelini Claude kodla kurdu. Etiketi kutuya sardı, üstüne gerçek bir kapak ve açma halkası ekledi.  
    *alt yazı:* Kapak + açma halkası · *görsel:* `full`
-57. İlk hali gerçek kutuya benzemiyordu, oranlar tutmuyordu. Ürün fotoğrafından ölçtürünce düzeldi.  
+58. İlk hali gerçek kutuya benzemiyordu, oranlar tutmuyordu. Ürün fotoğrafından ölçtürünce düzeldi.  
    *alt yazı:* Fotoğraftan ölçtür · *görsel:* `full`
-58. Paket kahveler için ayrı bir model var. Önü ve arkası gerçek paket fotoğraflarından geliyor.  
+59. Paket kahveler için ayrı bir model var. Önü ve arkası gerçek paket fotoğraflarından geliyor.  
    *alt yazı:* Paket: önü + arkası · *görsel:* `clip`
-59. Paketlerin arkası ilk başta bomboştu. Müşteri arka yüzü de görmek istedi, ekledik.  
+60. Paketlerin arkası ilk başta bomboştu. Müşteri arka yüzü de görmek istedi, ekledik.  
    *alt yazı:* Arka yüz dolu · *görsel:* `clip`
-60. Her ürün şık bir kaidenin üstünde duruyor. Kaideyi üç kere değiştirdik: siyah mermer fazla ağır durdu, sitenin renklerine uyan sade bir kaide kaldı.  
+61. Her ürün şık bir kaidenin üstünde duruyor. Kaideyi üç kere değiştirdik: siyah mermer fazla ağır durdu, sitenin renklerine uyan sade bir kaide kaldı.  
    *alt yazı:* Kaide: 3 deneme · *görsel:* `clip`
-61. Ürüne tıklayınca ayrı bir sayfa açılıyor. Önünü, arkasını çevirip yakından bakıyorsun, hemen altında da sepete ekle düğmesi var.  
+62. Ürüne tıklayınca ayrı bir sayfa açılıyor. Önünü, arkasını çevirip yakından bakıyorsun, hemen altında da sepete ekle düğmesi var.  
    *alt yazı:* Çevir, bak, sepete ekle · *görsel:* `clip`
 
 ## Geçişler ve bölümler
 
-62. Sonra ürünler arasındaki geçişe geldik.  
+63. Sonra ürünler arasındaki geçişe geldik.  
    *alt yazı:* Ürün geçişleri · *görsel:* `clip`
-63. Daha önce başka bir marka için yaptığımız sitede çok sevdiğim bir ürün geçişi vardı. Claude'a onu buraya uyarla dedim.  
+64. Daha önce başka bir marka için yaptığımız sitede çok sevdiğim bir ürün geçişi vardı. Claude'a onu buraya uyarla dedim.  
    *alt yazı:* Eski işten uyarla · *görsel:* `clip`
-64. Bir tat seçince eski kutu kayarak çıkıyor, yenisi yerine oturuyor.  
+65. Bir tat seçince eski kutu kayarak çıkıyor, yenisi yerine oturuyor.  
    *alt yazı:* Kayar, yerine oturur · *görsel:* `clip`
-65. İlk denemede kutu her geçişte büyüyüp küçülüyordu. Tek cümleyle söyledim: büyüme olmasın. Düzeldi.  
+66. İlk denemede kutu her geçişte büyüyüp küçülüyordu. Tek cümleyle söyledim: büyüme olmasın. Düzeldi.  
    *alt yazı:* Büyüme olmasın · *görsel:* `clip`
-66. Sonra bölümler geldi: Türk kahvesi, kitap, çarşı, sanat ve yılbaşı paketi.  
+67. Sonra bölümler geldi: Türk kahvesi, kitap, çarşı, sanat ve yılbaşı paketi.  
    *alt yazı:* Kahve, kitap, çarşı, sanat · *görsel:* `clip`
-67. Yılbaşı paketi için ayrı bir sahne kurduk. Paket spot ışığının altında hafifçe sallanıyor.  
+68. Yılbaşı paketi için ayrı bir sahne kurduk. Paket spot ışığının altında hafifçe sallanıyor.  
    *alt yazı:* Yılbaşı: spot ışığı · *görsel:* `clip`
-68. Menüye de bütün ürünleri gösteren büyük bir açılır menü ekledik.  
+69. Menüye de bütün ürünleri gösteren büyük bir açılır menü ekledik.  
    *alt yazı:* Büyük açılır menü · *görsel:* `clip`
-69. Burada bir şey söyleyeyim.  
+70. Burada bir şey söyleyeyim.  
    *alt yazı:* Bir şey söyleyeyim · *görsel:* `focus`
-70. Bu sitenin hiçbir yerine tek satır kod yazmadım.  
+71. Bu sitenin hiçbir yerine tek satır kod yazmadım.  
    *alt yazı:* Tek satır kod yok · *görsel:* `focus`
-71. Ama Claude yaptı, ben izledim de değil. Her ekrana ben baktım, beğenmediğim yeri söyledim.  
+72. Ama Claude yaptı, ben izledim de değil. Her ekrana ben baktım, beğenmediğim yeri söyledim.  
    *alt yazı:* Her ekrana ben baktım · *görsel:* `focus`
-72. Fark burada. Yapay zekâ çok hızlı yapıyor ama neyin iyi olduğunu sen biliyorsun.  
+73. Fark burada. Yapay zekâ çok hızlı yapıyor ama neyin iyi olduğunu sen biliyorsun.  
    *alt yazı:* Neyin iyi olduğunu sen bilirsin · *görsel:* `focus`
 
 ## Shopify'a taşımak
 
-73. Gelelim en zor teknik kısma: bunu Shopify'a koymak.  
+74. Gelelim en zor teknik kısma: bunu Shopify'a koymak.  
    *alt yazı:* En zor kısım: Shopify · *görsel:* `talk`
-74. Bizim site tek bir sayfa ama içinde üç boyutlu sahneler, videolar ve yüzlerce dosya var.  
+75. Bizim site tek bir sayfa ama içinde üç boyutlu sahneler, videolar ve yüzlerce dosya var.  
    *alt yazı:* 3D + video + yüzlerce dosya · *görsel:* `talk`
-75. Shopify ise kendi tema yapısını istiyor. Dosyaların hepsi tek klasörde olacak ve sınır elli megabayt.  
+76. Shopify ise kendi tema yapısını istiyor. Dosyaların hepsi tek klasörde olacak ve sınır elli megabayt.  
    *alt yazı:* Tek klasör, 50 MB sınır · *görsel:* `talk`
-76. Claude bunun için bir dönüştürücü yazdı. Siteyi alıyor, Shopify temasına çeviriyor.  
+77. Claude bunun için bir dönüştürücü yazdı. Siteyi alıyor, Shopify temasına çeviriyor.  
    *alt yazı:* Site → Shopify teması · *görsel:* `talk`
-77. Videolar temaya sığmadı. Onları mağazanın dosyalarına ayrı yükledik, tema ayarlarından seçiliyor.  
+78. Videolar temaya sığmadı. Onları mağazanın dosyalarına ayrı yükledik, tema ayarlarından seçiliyor.  
    *alt yazı:* Videolar ayrı · *görsel:* `shopify`
-78. Sonuçta tema on dört megabayt oldu, videolar ayrı duruyor.  
+79. Sonuçta tema on dört megabayt oldu, videolar ayrı duruyor.  
    *alt yazı:* Tema: 14 MB · *görsel:* `shopify`
-79. Fiyatlar ve stoklar mağazadan canlı geliyor.  
+80. Fiyatlar ve stoklar mağazadan canlı geliyor.  
    *alt yazı:* Fiyat + stok canlı · *görsel:* `shopify`
-80. Müşteri yeni bir ürün eklemek isterse ne yapacak? Shopify'da ürüne site etiketi yazacak. O kadar.  
+81. Müşteri yeni bir ürün eklemek isterse ne yapacak? Shopify'da ürüne site etiketi yazacak. O kadar.  
    *alt yazı:* Etiket: site. O kadar. · *görsel:* `shopify`
-81. Ürün sitede kendi bölümünde çıkıyor ve kendi sayfasını alıyor.  
+82. Ürün sitede kendi bölümünde çıkıyor ve kendi sayfasını alıyor.  
    *alt yazı:* Kendi bölümü, kendi sayfası · *görsel:* `shopify`
-82. Üç boyutlu görünsün isterse ürüne etiket görselini yüklüyor, görsel kutunun üstüne kendiliğinden sarılıyor.  
+83. Üç boyutlu görünsün isterse ürüne etiket görselini yüklüyor, görsel kutunun üstüne kendiliğinden sarılıyor.  
    *alt yazı:* Görseli yükle, kutuya sarılsın · *görsel:* `shopify`
-83. Bunun için ona adım adım bir kurulum rehberi de yazdık.  
+84. Bunun için ona adım adım bir kurulum rehberi de yazdık.  
    *alt yazı:* Adım adım rehber · *görsel:* `full`
-84. Yayınlamadan önce önizlemede test ediyor, beğenirse tek tıkla yayına alıyor. Beğenmezse yine tek tıkla eski temasına dönüyor.  
+85. Yayınlamadan önce önizlemede test ediyor, beğenirse tek tıkla yayına alıyor. Beğenmezse yine tek tıkla eski temasına dönüyor.  
    *alt yazı:* Önizle, tek tıkla yayınla · *görsel:* `full`
-85. Her değişiklikten sonra Claude'a bilgisayarda ve telefonda ekran görüntüsü aldırdım.  
+86. Her değişiklikten sonra Claude'a bilgisayarda ve telefonda ekran görüntüsü aldırdım.  
    *alt yazı:* Bilgisayar + telefon · *görsel:* `phone`
-86. Telefonda en alttaki bağlantılara tıklanamıyordu. Sonra Claude'a sitedeki bütün linkleri tek tek denettirdim.  
+87. Telefonda en alttaki bağlantılara tıklanamıyordu. Sonra Claude'a sitedeki bütün linkleri tek tek denettirdim.  
    *alt yazı:* Bütün linkleri denettir · *görsel:* `phone`
-87. Kanka bu adımı atlama. Müşterinin ilk yapacağı şey siteyi telefonda açmak.  
+88. Kanka bu adımı atlama. Müşterinin ilk yapacağı şey siteyi telefonda açmak.  
    *alt yazı:* Bu adımı atlama · *görsel:* `phone`
 
 ## Sen nasıl yaparsın?
 
-88. Peki sen bunu nasıl yaparsın? Müşteri geri döndüğünde yapman gerekenler şunlar.  
+89. Peki sen bunu nasıl yaparsın? Müşteri geri döndüğünde yapman gerekenler şunlar.  
    *alt yazı:* Müşteri dönünce · *görsel:* `list`
-89. Bir. İlk görüşmede anlatma, dinle. Ne sattıklarını, nerede sattıklarını, siteye ne zaman ihtiyaç duyduklarını sor.  
+90. Bir. İlk görüşmede anlatma, dinle. Ne sattıklarını, nerede sattıklarını, siteye ne zaman ihtiyaç duyduklarını sor.  
    *alt yazı:* 1. Dinle · *görsel:* `list`
-90. İki. İstekleri Claude'a tek bir listeye yazdır ve müşteriye geri gönder. Böylece herkes aynı listeye bakar.  
+91. İki. İstekleri Claude'a tek bir listeye yazdır ve müşteriye geri gönder. Böylece herkes aynı listeye bakar.  
    *alt yazı:* 2. Tek liste · *görsel:* `list`
-91. Üç. Mevcut sistemlerini sor. Shopify mı, başka bir şey mi? Sitenin oraya uyması gerekecek.  
+92. Üç. Mevcut sistemlerini sor. Shopify mı, başka bir şey mi? Sitenin oraya uyması gerekecek.  
    *alt yazı:* 3. Sistemlerini sor · *görsel:* `list`
-92. Dört. Demonu düzeltmeye çalışma. Gerekiyorsa sıfırdan başla; Claude ile sıfırdan başlamak sandığın kadar pahalı değil.  
+93. Dört. Demonu düzeltmeye çalışma. Gerekiyorsa sıfırdan başla; Claude ile sıfırdan başlamak sandığın kadar pahalı değil.  
    *alt yazı:* 4. Gerekirse sıfırdan · *görsel:* `list`
-93. Beş. Her şeyi müşterinin kendisinin yönetebileceği şekilde kur: ürün ekleme, fiyat, stok. Seni her küçük iş için aramasın.  
+94. Beş. Her şeyi müşterinin kendisinin yönetebileceği şekilde kur: ürün ekleme, fiyat, stok. Seni her küçük iş için aramasın.  
    *alt yazı:* 5. Kendisi yönetsin · *görsel:* `list`
-94. Altı. Teslimden önce sepetten ödemeye kadar gerçek bir siparişi baştan sona dene.  
+95. Altı. Teslimden önce sepetten ödemeye kadar gerçek bir siparişi baştan sona dene.  
    *alt yazı:* 6. Gerçek sipariş dene · *görsel:* `list`
 
 ## Para kısmı
 
-95. Para kısmı. Başta söyledim, bu site otuz bin liraya satıldı.  
-   *alt yazı:* 30.000 TL · *görsel:* `money`
-96. Ama bu rakam herkes için aynı değil. Fiyat işin kapsamına, markaya ve senin deneyimine göre değişir.  
+96. Para kısmı. Başta söyledim, bu site otuz bin liraya satıldı.  
+   *alt yazı:* Başta söyledim · *görsel:* `money`
+97. Ama bu rakam herkes için aynı değil. Fiyat işin kapsamına, markaya ve senin deneyimine göre değişir.  
    *alt yazı:* Fiyat kapsama göre · *görsel:* `money`
-97. Bir şeye dikkat et: demoyu kimse istemeden, kendi zamanımla yaptım. Para getiren ikinci siteydi.  
+98. Bir şeye dikkat et: demoyu kimse istemeden, kendi zamanımla yaptım. Para getiren ikinci siteydi.  
    *alt yazı:* Demo kapıyı açar · *görsel:* `list`
-98. Demo kapıyı açıyor. İşi ise müşteriyi dinlemek getiriyor.  
+99. Demo kapıyı açıyor. İşi ise müşteriyi dinlemek getiriyor.  
    *alt yazı:* İşi dinlemek getirir · *görsel:* `list`
-99. Ödemeyi aşamalara böl: başta, önizlemede ve yayında.  
+100. Ödemeyi aşamalara böl: başta, önizlemede ve yayında.  
    *alt yazı:* Ödemeyi böl · *görsel:* `list`
-100. Bir de aylık bakımı konuş: yeni ürün, yeni kampanya, yeni bölüm. Bu site bitmedi, büyüyecek.  
+101. Bir de aylık bakımı konuş: yeni ürün, yeni kampanya, yeni bölüm. Bu site bitmedi, büyüyecek.  
    *alt yazı:* Aylık bakım · *görsel:* `list`
-101. Ve kimse sana kazanç garantisi veremez. Ben de vermiyorum.  
+102. Ve kimse sana kazanç garantisi veremez. Ben de vermiyorum.  
    *alt yazı:* Kazanç garantisi yok · *görsel:* `list`
 
 ## Son anda yakalanan hata
 
-102. Şimdi baştaki söze gelelim: son anda yakaladığımız hata.  
+103. Şimdi baştaki söze gelelim: son anda yakaladığımız hata.  
    *alt yazı:* Son anda yakalanan hata · *görsel:* `bug`
-103. Her şey hazırdı. Önizlemede bir ürünü sepete atıp ödemeye geçtim.  
+104. Her şey hazırdı. Önizlemede bir ürünü sepete atıp ödemeye geçtim.  
    *alt yazı:* Sepet → ödeme · *görsel:* `checkout`
-104. Ekranda şu yazıyordu: Link no longer exists. Yani bu bağlantı artık yok.  
+105. Ekranda şu yazıyordu: Link no longer exists. Yani bu bağlantı artık yok.  
    *alt yazı:* Link no longer exists · *görsel:* `checkout`
-105. Ne olmuş biliyor musun? Mağazadan bir ürün silinmiş. Bir lamba.  
+106. Ne olmuş biliyor musun? Mağazadan bir ürün silinmiş. Bir lamba.  
    *alt yazı:* Silinen ürün: bir lamba · *görsel:* `checkout`
-106. Bizim site o ürünü hâlâ tanıyor ve sepete ekliyordu. Shopify ise böyle bir ürün yok diyordu.  
+107. Bizim site o ürünü hâlâ tanıyor ve sepete ekliyordu. Shopify ise böyle bir ürün yok diyordu.  
    *alt yazı:* Site biliyor, Shopify bilmiyor · *görsel:* `bug`
-107. Müşteri bunu ilk siparişte görebilirdi.  
+108. Müşteri bunu ilk siparişte görebilirdi.  
    *alt yazı:* İlk siparişte hata · *görsel:* `bug`
-108. Claude'a gösterdim. Site artık her açılışta mağazayı kontrol ediyor.  
+109. Claude'a gösterdim. Site artık her açılışta mağazayı kontrol ediyor.  
    *alt yazı:* Her açılışta kontrol · *görsel:* `bug`
-109. Silinen ürün siteden kendiliğinden kalkıyor. Stoğu biten ürünün üstünde tükendi yazıyor ve sepete eklenmiyor.  
+110. Silinen ürün siteden kendiliğinden kalkıyor. Stoğu biten ürünün üstünde tükendi yazıyor ve sepete eklenmiyor.  
    *alt yazı:* Silinen kalkar, biten 'Tükendi' · *görsel:* `checkout`
-110. Ders şu: teslimden önce siteye kendi gözünle bakma, müşterinin yerine geçip satın almaya çalış.  
+111. Ders şu: teslimden önce siteye kendi gözünle bakma, müşterinin yerine geçip satın almaya çalış.  
    *alt yazı:* Müşteri gibi satın al · *görsel:* `checkout`
 
 ## Özet
 
-111. Özetleyeyim.  
+112. Özetleyeyim.  
    *alt yazı:* Özet · *görsel:* `recap`
-112. Claude markayı buldu. Kimse istemeden demo yaptık, mail attık ve cevap geldi.  
+113. Claude markayı buldu. Kimse istemeden demo yaptık, mail attık ve cevap geldi.  
    *alt yazı:* Buldu, demo, mail · *görsel:* `recap`
-113. Dinledik, sıfırdan yaptık, mağazaya bağladık ve hatayı son anda yakaladık.  
+114. Dinledik, sıfırdan yaptık, mağazaya bağladık ve hatayı son anda yakaladık.  
    *alt yazı:* Dinle, yap, bağla · *görsel:* `recap`
-114. Demo kapıyı açar, işi dinlemek getirir.  
+115. Demo kapıyı açar, işi dinlemek getirir.  
    *alt yazı:* Demo açar, dinlemek getirir · *görsel:* `recap`
-115. Higgsfield linki açıklamada. Sen söyle, sıradaki videoda hangi sektöre site yapalım? Yorumlara yaz, en çok isteneni yapıyorum.  
+116. Higgsfield ve ElevenLabs linkleri açıklamada. Sen söyle, sıradaki videoda hangi sektöre site yapalım? Yorumlara yaz, en çok isteneni yapıyorum.  
    *alt yazı:* Sıradaki sektör? · *görsel:* `comment`
-116. Hadi görüşürüz.  
+117. Hadi görüşürüz.  
    *alt yazı:* Hadi görüşürüz · *görsel:* `comment`
 
 ---
@@ -289,5 +291,6 @@
 - Netlify → Netlifay
 - Shopify → Şopifay
 - Higgsfield → Higsfild
+- ElevenLabs → İlevın Lebs
 - Bold Istanbul → Bold İstanbul
 - Link no longer exists → link no longır igzists
