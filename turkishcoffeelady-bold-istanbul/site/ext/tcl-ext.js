@@ -2078,8 +2078,8 @@ const run3d = (root) => {
 /* ------------------------------------------------------------------ home: short film (YouTube), plays muted in a
    cinemascope frame; a click opens it full screen with sound. The link comes from Theme settings (window.__YT.film2). */
 const CIN = {
-  tr: { eyebrow: "Kısa film · Turkish Coffee Lady", title: "Türk kahvesi 500 yıl önce dünyayı nasıl değiştirdi?", cta: "Sesli izle", close: "Kapat", mute: "Sesi kapat", unmute: "Sesi aç", pause: "Durdur", play: "Oynat" },
-  en: { eyebrow: "Short film · Turkish Coffee Lady", title: "How did Turkish coffee change the world 500 years ago?", cta: "Watch with sound", close: "Close", mute: "Mute", unmute: "Unmute", pause: "Pause", play: "Play" },
+  tr: { eyebrow: "Kısa film · 1:44", title: "Türk kahvesi 500 yıl önce dünyayı nasıl değiştirdi?", lead: "Turkish Coffee Lady'den kısa bir film. Tıkla; tam ekran ve sesli açılsın.", cta: "Sesli izle", close: "Kapat", mute: "Sesi kapat", unmute: "Sesi aç", pause: "Durdur", play: "Oynat" },
+  en: { eyebrow: "Short film · 1:44", title: "How did Turkish coffee change the world 500 years ago?", lead: "A short film by Turkish Coffee Lady. Click to watch it full screen, with sound.", cta: "Watch with sound", close: "Close", mute: "Mute", unmute: "Unmute", pause: "Pause", play: "Play" },
 };
 const ytIdOf = (u) => {
   u = String(u || "").trim();
@@ -2128,15 +2128,15 @@ function secCinema() {
   const frame = h("div", { class: "x-cin__frame", role: "button", tabindex: "0", "aria-label": `${c.title} · ${c.cta}` },
     video, poster,
     h("div", { class: "x-cin__shade", "aria-hidden": "true" }),
-    h("div", { class: "x-cin__grain", "aria-hidden": "true" }),
-    h("div", { class: "x-cin__copy" },
-      h("p", { class: "x-cin__eyebrow" }, c.eyebrow),
-      h("h2", { class: "x-cin__title" }, c.title),
-      h("p", { class: "x-cin__cta" }, h("span", { class: "x-cin__ring", html: ico(SOUND) }), h("span", {}, c.cta), h("span", { class: "x-cin__len" }, "1:44"))),
+    h("span", { class: "x-cin__chip", "aria-hidden": "true" }, h("span", { class: "x-cin__ico", html: ico(SOUND) }), c.cta),
     h("div", { class: "x-cin__ui" }, muteBtn, closeBtn),
     h("div", { class: "x-cin__bar", "aria-hidden": "true" }, bar));
   const wrap = h("div", { class: "x-cin__wrap" }, frame);
-  const sec = h("section", { class: "x-sec x-cin", id: "x-cinema" }, wrap);
+  const sec = h("section", { class: "x-sec x-cin", id: "x-cinema" },
+    h("header", { class: "x-cin__head x-art__head" },
+      h("div", { class: "x-cin__t" }, h("p", { class: "x-cin__eyebrow" }, c.eyebrow), h("h2", {}, c.title)),
+      h("div", {}, h("p", {}, c.lead), h("button", { type: "button", class: "x-link x-cin__go", onclick: () => openIt() }, c.cta, arrow()))),
+    wrap);
 
   let ifr = null, yt = null, open = false, muted = true, seen = false, state = -1, dur = 104;
   const quiet = reduce;
@@ -2223,7 +2223,7 @@ function mount() {
   const main = document.querySelector("main");
   const L = T[lang()];
   main.querySelectorAll(":scope > .x-sec, :scope > .x-foot").forEach((s) => { Stage.remove(s); s.remove(); });
-  const secs = [secIced(L), secGround(), secCinema(), secHoliday(L), secDecade(L), xFoot()].filter(Boolean); // Turkish Bazaar and Hasan Kale live under Products
+  const secs = [secIced(L), secGround(), secHoliday(L), secCinema(), secDecade(L), xFoot()].filter(Boolean); // Turkish Bazaar and Hasan Kale live under Products
   secs.forEach((s) => s.querySelectorAll("h2, .x-tile, .x-hol__buy, .x-decade__lead, .x-foot__cols").forEach((el) => el.classList.add("x-fx")));
   main.append(...secs);
   secs.forEach((s) => s._3d && s._3d());
