@@ -631,7 +631,7 @@ const Stage = (() => {
     geo.computeVertexNormals();
     const mat = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 2, color: 0xe2d5bf, roughness: 0.72, metalness: 0, envMapIntensity: 0.45 });
     g.add(new THREE.Mesh(geo, mat));
-    const sh = shadowPlane(0.95, 0.75); sh.position.y = -H + 0.002; g.add(sh);
+    const sh = shadowPlane(0.76, 0.8); sh.position.y = -H + 0.002; g.add(sh);
     const ao = shadowPlane(0.6, 1); ao.position.y = -H + 0.003; ao.material.color.setRGB(0.25, 0.25, 0.25); g.add(ao);
     return g;
   }
@@ -1384,6 +1384,8 @@ function secIced(L) {
     ? { eyebrow: "Buzlu Türk kahvesi", spec: "250 ml · Sıfır şeker", view: "Ürünü incele", pre: "Ön sipariş", soon: "Yakında", notify: "Haber ver" }
     : { eyebrow: "Iced Turkish coffee", spec: "8.5 fl oz · Zero sugar", view: "View the product", pre: "Pre-order", soon: "Coming soon", notify: "Get notified" };
   const stage = h("div", { class: "x-iq__stage", title: s.hint });
+  const seal = h("div", { class: "x-iq__seal", "aria-hidden": "true" });
+  stage.append(seal);
   const city = h("div", { class: "x-iq__city", "aria-hidden": "true" });
   const name = h("h2", { class: "x-iq__name" });
   const note = h("p", { class: "x-iq__note" });
@@ -1434,6 +1436,7 @@ function secIced(L) {
         h("a", { class: "x-iq__link", href: "#/p/brew-your-dream" }, t.pre)]
       : [h("span", { class: "x-iq__soon" }, t.soon), h("a", { class: "x-iq__link", href: "#/iletisim" }, t.notify)]));
     tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    seal.replaceChildren(stageSeal(!!p.live, { fresh: tr ? "Yeni" : "New", badge: t.soon }));
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
     if (view) Stage.swap(view, "can", { id: p.id, dir });
   }
@@ -1442,7 +1445,8 @@ function secIced(L) {
     tabs.append(h("li", {},
       h("button", { type: "button", class: "x-iq__tab", "aria-label": `${p.name}${p.live ? "" : `, ${t.soon}`}`, onclick: () => (i === 0 && cur === 0 ? openBold() : pick(i)) },
         h("span", { class: "x-iq__thumb", "aria-hidden": "true" }, h("img", { src: U(`ext/img/thumb/can-${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
-        h("span", { class: "x-iq__tt" }, h("span", { class: "x-iq__cityname" }, p.name)))));
+        h("span", { class: "x-iq__tt" }, h("span", { class: "x-iq__cityname" }, p.name),
+          h("span", { class: `x-iq__tag${p.live ? " is-new" : ""}` }, p.live ? (tr ? "Yeni" : "New") : t.soon)))));
   });
   pick(0);
   sec._3d = () => {
@@ -2531,6 +2535,7 @@ function urunBuy() {
   document.querySelectorAll('.pp-breadcrumb a[href="#flavors"]').forEach((a) => a.setAttribute("href", "#/"));
   urunVis();
   uvLabels();
+  document.querySelectorAll(".x-urun .pp-copy h1").forEach((t) => { const n = [...t.childNodes].reverse().find((c) => c.nodeType === 3 && c.textContent.trim()); if (n && /\.\s*$/.test(n.textContent)) n.textContent = n.textContent.replace(/\.\s*$/, ""); });
   if (prev && prev.classList.contains("x-ubuy") && prev.dataset.lang === l) return;
   document.querySelectorAll(".x-ubuy").forEach((e) => e.remove());
   const el = h("div", { class: "x-ubuy", "data-lang": l }, buyWays(),
@@ -2560,7 +2565,7 @@ function urunVis() {
   // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
   const grid = hero.querySelector(".pp-grid") || hero;
   grid.prepend(stage);
-  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, cine: true, fit: 1.14, elev: 4, sway: 0.28, fov: 20 });
+  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, stone: true, plinthR: 1.55, cine: true, fit: 1.1, wpad: 0.5, elev: 7, sway: 0.12, fov: 20 });
   // look closer: turn to a side, move in on the print, drag along it
   const tr = lang() === "tr";
   const V = [["front", tr ? "Ön" : "Front", 0], ["side", tr ? "Yan" : "Side", -Math.PI / 2], ["back", tr ? "Arka" : "Back", Math.PI]];

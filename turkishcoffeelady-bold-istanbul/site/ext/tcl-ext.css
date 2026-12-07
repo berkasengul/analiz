@@ -1510,3 +1510,25 @@ html.x-cin-lock .header { opacity: 0; pointer-events: none; }
 .x-iq .x-iq__note { color: color-mix(in srgb, var(--x-gold) 45%, #fff6e2); }
 .x-iq__copy, .x-iq__nav { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22); }
 .x-iq__soon { color: #fff3dc; border-color: rgba(255, 243, 220, 0.6); }
+
+/* ICED: the seal beside the can, and a small tag on each tab: gold "new" for the can on sale */
+.x-iq__seal { position: absolute; z-index: 3; left: 14%; top: 14%; width: clamp(92px, 8.5vw, 132px); aspect-ratio: 1; pointer-events: none; }
+.x-iq .x-seal--soon { color: #fff6e6; }
+.x-iq__tt { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.x-iq__tag { order: -1; font-family: var(--sans); font-size: 9.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1; padding: 5px 9px 4px; border-radius: 999px; color: #fff6e6; border: 1px solid rgba(255, 246, 230, 0.55); text-shadow: none; }
+.x-iq__tag.is-new { color: #1a1206; background: linear-gradient(135deg, #f7dc9e, #e2bd7f 60%, #c99a4f); border-color: transparent; box-shadow: 0 4px 14px rgba(226, 189, 127, 0.45); }
+.x-iq__tt:after { bottom: -12px; }
+@media (max-width: 760px) { .x-iq__seal { left: 6%; top: 6%; width: 84px; } }
+
+/* #/urun, after the launch shot: the real Istanbul evening behind the can, a calm dark field on
+   the left for the copy, the title in the house serif, the can on the travertine disc */
+.x-uv__bg { background: url("../fon/iced-bold-istanbul.webp") 72% 58% / cover no-repeat !important; filter: blur(1.2px) saturate(1.05) !important; animation: none !important; inset: -6px !important; }
+.x-uv__bg:after, .x-uv:before { display: none !important; }
+.x-uv:after { background: linear-gradient(90deg, rgba(5, 10, 26, 0.92) 0%, rgba(5, 10, 26, 0.78) 30%, rgba(5, 10, 26, 0.25) 52%, rgba(5, 10, 26, 0) 66%), linear-gradient(180deg, rgba(5, 10, 26, 0.55) 0%, transparent 16%, transparent 78%, rgba(5, 10, 26, 0.85) 100%) !important; }
+.x-uv__glow { right: 14%; bottom: 10vh; top: auto; width: 30%; background: radial-gradient(closest-side, rgba(150, 190, 255, 0.18), transparent) !important; }
+.x-urun .pp-copy h1 { font-family: var(--serif) !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+@media (max-width: 900px) {
+  .x-uv__bg { background-image: url("../fon/iced-bold-istanbul-m.webp") !important; background-position: 70% 60% !important; height: 70vh; bottom: auto !important; }
+  .x-uv:after { background: linear-gradient(180deg, rgba(5, 10, 26, 0.5) 0%, rgba(5, 10, 26, 0.1) 22%, rgba(5, 10, 26, 0.35) 55%, #060a18 70%) !important; }
+}
+.pp-hero.x-urun { background: #060a18 !important; }
