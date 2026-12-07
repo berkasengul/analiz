@@ -28,10 +28,10 @@ dışındaki her şey (görseller, yazı tipleri, kodlar) temanın içindedir.
 3. Shopify'ın videoları işlemesini bekleyin (birkaç dakika sürebilir).
 4. Belgesel "Bir Fincan Cesaret" 36 dakika; Shopify en fazla 10 dakikalık video kabul ediyor. Bu yüzden
    belgesel YouTube'dan oynar: tema ayarlarında **Documentary → "Or a YouTube link"** kutusunda bağlantısı
-   hazır gelir. Bölüm kartlarına tıklanınca YouTube videosu o dakikadan başlar. Belgeselin altındaki ikinci
-   film ("How did Turkish coffee change the World 500 years ago?") da YouTube'dan gelir; bağlantısı
-   **Second film** kutusundadır, kutu boşaltılırsa o bölüm gizlenir. İki video da yalnızca oynat'a basınca
-   yüklenir (youtube-nocookie.com).
+   hazır gelir. Bölüm kartlarına tıklanınca YouTube videosu o dakikadan başlar. Ana sayfadaki kısa film
+   ("How did Turkish coffee change the World 500 years ago?") da YouTube'dan gelir: sayfada sessiz oynar,
+   tıklanınca tam ekran açılır ve sesi gelir. Bağlantısı **Home page short film** kutusundadır; kutu
+   boşaltılırsa o bölüm gizlenir. İkisi de youtube-nocookie.com üzerinden oynar.
 
 ## 3. Tema ayarları
 Yeni temada **… → Customize → Theme settings (dişli simgesi)**:

@@ -2075,11 +2075,155 @@ const run3d = (root) => {
   root.querySelectorAll("*").forEach((el) => el._3d && el._3d());
 };
 
+/* ------------------------------------------------------------------ home: short film (YouTube), plays muted in a
+   cinemascope frame; a click opens it full screen with sound. The link comes from Theme settings (window.__YT.film2). */
+const CIN = {
+  tr: { eyebrow: "Kısa film · Turkish Coffee Lady", title: "Türk kahvesi 500 yıl önce dünyayı nasıl değiştirdi?", cta: "Sesli izle", close: "Kapat", mute: "Sesi kapat", unmute: "Sesi aç", pause: "Durdur", play: "Oynat" },
+  en: { eyebrow: "Short film · Turkish Coffee Lady", title: "How did Turkish coffee change the world 500 years ago?", cta: "Watch with sound", close: "Close", mute: "Mute", unmute: "Unmute", pause: "Pause", play: "Play" },
+};
+const ytIdOf = (u) => {
+  u = String(u || "").trim();
+  if (!u) return null;
+  const m = u.match(/(?:[?&]v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);
+  return m ? m[1] : /^[\w-]{11}$/.test(u) ? u : null;
+};
+const cinId = () => (window.__YT ? ytIdOf(window.__YT.film2) : "o63oOu4L7rc");
+
+// talks to a YouTube embed through postMessage (the iframe API without loading its script)
+function ytBridge(ifr, onInfo) {
+  let ready = false, n = 0;
+  const q = [];
+  const post = (m) => { try { ifr.contentWindow && ifr.contentWindow.postMessage(JSON.stringify(m), "*"); } catch (e) { /* not loaded yet */ } };
+  const onMsg = (e) => {
+    if (e.source !== ifr.contentWindow) return;
+    let d;
+    try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!d || !d.event) return;
+    if (!ready) { ready = true; q.splice(0).forEach(post); }
+    if (d.info && onInfo) onInfo(d.info);
+  };
+  addEventListener("message", onMsg);
+  const t = setInterval(() => { if (ready || ++n > 50 || !ifr.isConnected) return clearInterval(t); post({ event: "listening", id: "x-cin", channel: "widget" }); }, 400);
+  return {
+    cmd(func, args = []) { const m = { event: "command", func, args }; ready ? post(m) : q.push(m); },
+    stop() { removeEventListener("message", onMsg); clearInterval(t); },
+  };
+}
+
+function secCinema() {
+  const id = cinId();
+  if (!id) return null;
+  const c = CIN[lang()];
+  const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const SOUND = "M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z";
+  const MUTED = "M4 9v6h4l5 4V5L8 9H4zm16.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z";
+  const video = h("div", { class: "x-cin__video", "aria-hidden": "true" });
+  const poster = h("img", { class: "x-cin__poster", src: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, alt: "", decoding: "async",
+    // maxresdefault does not exist for every video; YouTube then answers with a 120 px grey placeholder
+    onload: (e) => { if (e.target.naturalWidth <= 120 && !e.target.dataset.f) { e.target.dataset.f = 1; e.target.classList.add("is-hq"); e.target.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } },
+    onerror: (e) => { if (!e.target.dataset.f) { e.target.dataset.f = 1; e.target.classList.add("is-hq"); e.target.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } } });
+  const bar = h("i");
+  const muteBtn = h("button", { type: "button", class: "x-cin__btn x-cin__mute", "aria-label": c.unmute, html: ico(MUTED) });
+  const closeBtn = h("button", { type: "button", class: "x-cin__btn x-cin__close", "aria-label": c.close }, h("span", {}, c.close), h("b", { "aria-hidden": "true" }, "×"));
+  const frame = h("div", { class: "x-cin__frame", role: "button", tabindex: "0", "aria-label": `${c.title} · ${c.cta}` },
+    video, poster,
+    h("div", { class: "x-cin__shade", "aria-hidden": "true" }),
+    h("div", { class: "x-cin__grain", "aria-hidden": "true" }),
+    h("div", { class: "x-cin__copy" },
+      h("p", { class: "x-cin__eyebrow" }, c.eyebrow),
+      h("h2", { class: "x-cin__title" }, c.title),
+      h("p", { class: "x-cin__cta" }, h("span", { class: "x-cin__ring", html: ico(SOUND) }), h("span", {}, c.cta), h("span", { class: "x-cin__len" }, "1:44"))),
+    h("div", { class: "x-cin__ui" }, muteBtn, closeBtn),
+    h("div", { class: "x-cin__bar", "aria-hidden": "true" }, bar));
+  const wrap = h("div", { class: "x-cin__wrap" }, frame);
+  const sec = h("section", { class: "x-sec x-cin", id: "x-cinema" }, wrap);
+
+  let ifr = null, yt = null, open = false, muted = true, seen = false, state = -1, dur = 104;
+  const quiet = reduce;
+  const build = () => {
+    if (ifr) return;
+    const o = encodeURIComponent(location.origin);
+    ifr = h("iframe", {
+      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=${quiet ? 0 : 1}&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=${o}`,
+      title: c.title, allow: "autoplay; encrypted-media; picture-in-picture", referrerpolicy: "strict-origin-when-cross-origin", tabindex: "-1",
+    });
+    video.append(ifr);
+    yt = ytBridge(ifr, (info) => {
+      if (typeof info.duration === "number" && info.duration > 0) dur = info.duration;
+      if (typeof info.currentTime === "number") bar.style.transform = `scaleX(${Math.min(1, info.currentTime / dur)})`;
+      if (typeof info.playerState === "number") {
+        state = info.playerState;
+        if (state === 1 && !seen) { seen = true; sec.classList.add("is-live"); }
+        frame.classList.toggle("is-paused", open && state === 2);
+      }
+      if (typeof info.muted === "boolean") setMuted(info.muted, true);
+    });
+    if (!quiet) yt.cmd("playVideo");
+  };
+  const setMuted = (m, fromPlayer) => {
+    muted = m;
+    muteBtn.innerHTML = ico(m ? MUTED : SOUND);
+    muteBtn.setAttribute("aria-label", m ? c.unmute : c.mute);
+    if (!fromPlayer && yt) { if (m) yt.cmd("mute"); else { yt.cmd("unMute"); yt.cmd("setVolume", [100]); } }
+  };
+  const place = (r) => Object.assign(frame.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
+  const onKey = (e) => { if (e.key === "Escape") closeIt(); };
+  function openIt() {
+    if (open) return;
+    build();
+    open = true;
+    place(wrap.getBoundingClientRect());
+    frame.classList.add("is-fixed");
+    void frame.offsetWidth;
+    document.documentElement.classList.add("x-cin-lock");
+    frame.classList.add("is-open");
+    frame.setAttribute("data-lenis-prevent", "");
+    Object.assign(frame.style, { top: "0px", left: "0px", width: "100vw", height: "100dvh" });
+    setMuted(false);
+    yt.cmd("seekTo", [0, true]);
+    yt.cmd("playVideo");
+    addEventListener("keydown", onKey);
+    setTimeout(() => closeBtn.focus({ preventScroll: true }), 400);
+  }
+  function closeIt() {
+    if (!open) return;
+    open = false;
+    removeEventListener("keydown", onKey);
+    setMuted(true);
+    frame.classList.remove("is-open", "is-paused");
+    place(wrap.getBoundingClientRect());
+    const done = () => {
+      frame.classList.remove("is-fixed");
+      frame.removeAttribute("style");
+      frame.removeAttribute("data-lenis-prevent");
+      document.documentElement.classList.remove("x-cin-lock");
+      if (quiet && yt) yt.cmd("pauseVideo");
+    };
+    reduce ? done() : setTimeout(done, 750);
+    frame.focus({ preventScroll: true });
+  }
+  frame.addEventListener("click", (e) => {
+    if (e.target.closest(".x-cin__btn")) return;
+    if (!open) return openIt();
+    if (!yt) return;
+    yt.cmd(state === 1 ? "pauseVideo" : "playVideo");
+  });
+  frame.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === frame) { e.preventDefault(); frame.click(); } });
+  closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closeIt(); });
+  muteBtn.addEventListener("click", (e) => { e.stopPropagation(); setMuted(!muted); if (yt && state !== 1) yt.cmd("playVideo"); });
+  // load when it comes near, pause while it is off screen
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting) { if (!quiet) { build(); yt.cmd("playVideo"); } }
+    else if (yt && !open) yt.cmd("pauseVideo");
+  }, { rootMargin: "300px 0px" }).observe(sec);
+  return sec;
+}
+
 function mount() {
   const main = document.querySelector("main");
   const L = T[lang()];
   main.querySelectorAll(":scope > .x-sec, :scope > .x-foot").forEach((s) => { Stage.remove(s); s.remove(); });
-  const secs = [secIced(L), secGround(), secHoliday(L), secDecade(L), xFoot()]; // Turkish Bazaar and Hasan Kale live under Products
+  const secs = [secIced(L), secGround(), secCinema(), secHoliday(L), secDecade(L), xFoot()].filter(Boolean); // Turkish Bazaar and Hasan Kale live under Products
   secs.forEach((s) => s.querySelectorAll("h2, .x-tile, .x-hol__buy, .x-decade__lead, .x-foot__cols").forEach((el) => el.classList.add("x-fx")));
   main.append(...secs);
   secs.forEach((s) => s._3d && s._3d());
