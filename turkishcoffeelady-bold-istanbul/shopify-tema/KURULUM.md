@@ -21,12 +21,17 @@ dışındaki her şey (görseller, yazı tipleri, kodlar) temanın içindedir.
 
 ## 2. Videoları yükleyin
 1. `bold-istanbul-videolar.zip` dosyasını bilgisayarda açın.
-2. *Content → Files → Upload files* ile 4 videoyu yükleyin:
+2. *Content → Files → Upload files* ile 3 videoyu yükleyin:
    - `acilis-v8-1920.mp4`: açılış filmi (bilgisayar)
    - `acilis-m9.mp4`: açılış filmi (telefon)
-   - `bir-fincan-cesaret.mp4`: belgesel "Bir Fincan Cesaret"
    - `loop.mp4`: film bölümünün arka plan döngüsü
 3. Shopify'ın videoları işlemesini bekleyin (birkaç dakika sürebilir).
+4. Belgesel "Bir Fincan Cesaret" 36 dakika; Shopify en fazla 10 dakikalık video kabul ediyor. Bu yüzden
+   belgesel YouTube'dan oynar: tema ayarlarında **Documentary → "Or a YouTube link"** kutusunda bağlantısı
+   hazır gelir. Bölüm kartlarına tıklanınca YouTube videosu o dakikadan başlar. Belgeselin altındaki ikinci
+   film ("How did Turkish coffee change the World 500 years ago?") da YouTube'dan gelir; bağlantısı
+   **Second film** kutusundadır, kutu boşaltılırsa o bölüm gizlenir. İki video da yalnızca oynat'a basınca
+   yüklenir (youtube-nocookie.com).
 
 ## 3. Tema ayarları
 Yeni temada **… → Customize → Theme settings (dişli simgesi)**:

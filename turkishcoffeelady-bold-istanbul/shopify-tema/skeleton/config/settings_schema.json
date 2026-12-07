@@ -1,8 +1,8 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Bold Istanbul 1.1",
-    "theme_version": "1.1.0",
+    "theme_name": "Bold Istanbul 1.2",
+    "theme_version": "1.2.0",
     "theme_author": "BerkAI Studio",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
@@ -20,6 +20,9 @@
       { "type": "header", "content": "Documentary · A Cup of Courage (bir-fincan-cesaret.mp4)" },
       { "type": "video", "id": "video_film", "label": "Video" },
       { "type": "text", "id": "video_film_url", "label": "Or a direct .mp4 link" },
+      { "type": "text", "id": "video_film_youtube", "label": "Or a YouTube link", "default": "https://www.youtube.com/watch?v=zXI4Pu0NAJY", "info": "Used when no video or .mp4 link is set above. Shopify video files are limited to 10 minutes; the 36-minute documentary plays from YouTube." },
+      { "type": "header", "content": "Second film under the documentary (YouTube)" },
+      { "type": "text", "id": "video_film2_youtube", "label": "YouTube link", "default": "https://www.youtube.com/watch?v=o63oOu4L7rc", "info": "Leave empty to hide it." },
       { "type": "header", "content": "Film section background loop (loop.mp4)" },
       { "type": "video", "id": "video_loop", "label": "Video" },
       { "type": "text", "id": "video_loop_url", "label": "Or a direct .mp4 link" }

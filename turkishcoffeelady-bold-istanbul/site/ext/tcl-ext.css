@@ -1322,3 +1322,12 @@ html.x-urun-on .loader { opacity: 0 !important; visibility: hidden !important; p
   .x-sc__name { font-size: clamp(2.6rem, min(5.4vw, 10.5vh), 5.6rem); }
   .x-sc.is-long .x-sc__name { font-size: clamp(2rem, min(3.3vw, 6.6vh), 3.6rem); }
 }
+
+/* second film under the documentary (YouTube, loads only when played) */
+.tcl-film2 { position: relative; z-index: 1; max-width: 1280px; margin: clamp(72px, 10vw, 140px) auto 0; display: grid; gap: 28px; align-items: center; }
+.tcl-film2__title { margin: 12px 0 0; font-family: var(--wide); font-weight: 500; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.12; letter-spacing: 0.01em; text-wrap: balance; }
+.tcl-film2 .tcl-player { width: 100%; margin: 0; }
+.tcl-film2 .tcl-player__cover img { width: 100%; height: 100%; object-fit: cover; }
+.tcl-film2 .tcl-player__cta { position: absolute; inset: 0; display: grid; place-items: center; }
+#film.tcl-film .tcl-film2 { color: var(--x-ink); }
+@media (min-width: 900px) { .tcl-film2 { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 72px); } }

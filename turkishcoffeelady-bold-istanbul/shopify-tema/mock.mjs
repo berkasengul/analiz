@@ -39,6 +39,7 @@ if (process.env.TEST) products.push(
 const NV = (process.env.NOVID || "").split(",");
 const settings = { seo_description: "Bold Istanbul iced Turkish coffee.", video_m9_url: `http://localhost:${PORT}/film/open/acilis-m9.mp4`, video_v8_url: `http://localhost:${PORT}/film/open/acilis-v8-1920.mp4`, video_film_url: `http://localhost:${PORT}/film/bir-fincan-cesaret.mp4`, video_loop_url: `http://localhost:${PORT}/film/loop.mp4`, can_product: process.env.CAN ? { id: 3, selected_or_first_available_variant: products[2].variants[0] } : null };
 for (const k of NV) if (k) settings[`video_${k}_url`] = "";
+settings.video_film_youtube = "https://www.youtube.com/watch?v=zXI4Pu0NAJY&t=1245s"; settings.video_film2_youtube = "https://youtu.be/o63oOu4L7rc";
 const base = { shop: { name: "Turkish Coffee Lady", policies: [{ url: "/policies/privacy-policy", title: "Privacy" }] }, settings, routes: { root_url: "/", cart_url: "/cart", search_url: "/search", all_products_collection_url: "/collections/all" }, request: { locale: { iso_code: "en" } }, canonical_url: "http://x/", page_title: "Turkish Coffee Lady", cart: { currency: { iso_code: "USD" }, item_count: 0 }, collections: { all: { products } }, content_for_header: "<script>window.Shopify={routes:{root:'/'}}</script>" };
 const eng = new Liquid({ root: [path.join(OUT, "templates"), path.join(OUT, "layout"), path.join(OUT, "snippets")], extname: ".liquid", strictFilters: false, globals: base });
 const block = (name) => class extends Tag {
