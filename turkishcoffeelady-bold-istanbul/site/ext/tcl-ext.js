@@ -152,11 +152,11 @@ const DECADE = [
 ];
 
 const ICED = [
-  { id: "bold-istanbul", name: "Bold Istanbul", note: { en: "Dark & rich", tr: "Koyu ve yoğun" }, city: { en: "Galata, the Maiden's Tower and the Bosphorus", tr: "Galata, Kız Kulesi ve Boğaz" }, wall: "fon/bold-istanbul-duvar.webp", c1: "#14285a", c2: "#2f6cc0", live: true },
-  { id: "silky-mardin", name: "Silky Mardin", note: { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, city: { en: "The stone arches of Mardin", tr: "Mardin'in taş kemerleri" }, wall: "fon/silky-mardin-duvar.webp", c1: "#0f4a63", c2: "#2f95bd" },
-  { id: "piney-aegean", name: "Piney Aegean", note: { en: "Mastic gum & Aegean herbs", tr: "Damla sakızı ve Ege otları" }, city: { en: "İzmir's Clock Tower", tr: "İzmir Saat Kulesi" }, wall: "fon/piney-aegean-duvar.webp", c1: "#6a1f40", c2: "#d0628c" },
-  { id: "minty-cappadocia", name: "Minty Cappadocia", note: { en: "Mint & cardamom", tr: "Nane ve kakule" }, city: { en: "The fairy chimneys of Cappadocia", tr: "Kapadokya peribacaları" }, wall: "fon/minty-cappadocia-duvar.webp", c1: "#5a430c", c2: "#d2a32e" },
-  { id: "pistachio-zeugma", name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, city: { en: "The mosaics of Zeugma", tr: "Zeugma mozaikleri" }, wall: "fon/pistachio-zeugma-duvar.webp", c1: "#33461a", c2: "#86a83c" },
+  { id: "bold-istanbul", bg: ["#0c3a96", "#3f8dff"], name: "Bold Istanbul", note: { en: "Dark & rich", tr: "Koyu ve yoğun" }, city: { en: "Galata, the Maiden's Tower and the Bosphorus", tr: "Galata, Kız Kulesi ve Boğaz" }, wall: "fon/bold-istanbul-duvar.webp", c1: "#14285a", c2: "#2f6cc0", live: true },
+  { id: "silky-mardin", bg: ["#06707f", "#2fd0cf"], name: "Silky Mardin", note: { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, city: { en: "The stone arches of Mardin", tr: "Mardin'in taş kemerleri" }, wall: "fon/silky-mardin-duvar.webp", c1: "#0f4a63", c2: "#2f95bd" },
+  { id: "piney-aegean", bg: ["#9c1d58", "#ff6aa6"], name: "Piney Aegean", note: { en: "Mastic gum & Aegean herbs", tr: "Damla sakızı ve Ege otları" }, city: { en: "İzmir's Clock Tower", tr: "İzmir Saat Kulesi" }, wall: "fon/piney-aegean-duvar.webp", c1: "#6a1f40", c2: "#d0628c" },
+  { id: "minty-cappadocia", bg: ["#8a5a00", "#f5bd2e"], name: "Minty Cappadocia", note: { en: "Mint & cardamom", tr: "Nane ve kakule" }, city: { en: "The fairy chimneys of Cappadocia", tr: "Kapadokya peribacaları" }, wall: "fon/minty-cappadocia-duvar.webp", c1: "#5a430c", c2: "#d2a32e" },
+  { id: "pistachio-zeugma", bg: ["#386812", "#9fd148"], name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, city: { en: "The mosaics of Zeugma", tr: "Zeugma mozaikleri" }, wall: "fon/pistachio-zeugma-duvar.webp", c1: "#33461a", c2: "#86a83c" },
 ];
 
 /* ------------------------------------------------------------------ products added in Shopify
@@ -1400,6 +1400,8 @@ function secIced(L) {
       stage),
     h("nav", { class: "x-iq__nav", "aria-label": s.title }, tabs));
   let cur = -1, view = null, ing = null, shown = false;
+  // each flavour stands in its own colour; its city shows through faintly
+  const tone = (p) => `--b1:${p.bg[0]};--b2:${p.bg[1]};--plate:url("${plate(p)}")`;
   const plate = (p) => U(`fon/iced-${p.id}${innerWidth < 700 ? "-m" : ""}.webp`);
   ICED.forEach((p) => { const im = new Image(); im.decoding = "async"; im.src = plate(p); });
   // the next flavour's city opens out from the can in a widening circle, then becomes the room
@@ -1407,7 +1409,7 @@ function secIced(L) {
     const r = stage.getBoundingClientRect(), R = sec.getBoundingClientRect();
     if (reduce || !r.width) return done();
     const cx = r.left - R.left + r.width / 2, cy = r.top - R.top + r.height * 0.5;
-    const w = h("div", { class: "x-iq__city x-iq__wipe", "aria-hidden": "true", style: `background-image:url("${plate(p)}")` });
+    const w = h("div", { class: "x-iq__city x-iq__wipe", "aria-hidden": "true", style: tone(p) });
     sec.insertBefore(w, city.nextSibling);
     const far = Math.hypot(Math.max(cx, R.width - cx), Math.max(cy, R.height - cy));
     w.animate([{ clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(${far}px at ${cx}px ${cy}px)` }], { duration: 1000, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" })
@@ -1421,7 +1423,7 @@ function secIced(L) {
     const room = () => {
       sec.style.setProperty("--c1", p.c1);
       sec.style.setProperty("--c2", p.c2);
-      city.style.backgroundImage = `url("${plate(p)}")`;
+      city.style.cssText = tone(p);
     };
     if (prev < 0 || !shown) room(); else wipe(p, room);
     const [adj, ...rest] = p.name.split(" ");
