@@ -579,6 +579,71 @@ const Stage = (() => {
     const sh = shadowPlane(1.1, 0.5); sh.position.y = -lv + 0.002; g.add(sh);
     return g;
   }
+  // a slab of natural travertine: a low, slightly oval stone with a hand-cut, chipped edge
+  let slabTex = null;
+  function slabTexture() {
+    if (slabTex) return slabTex;
+    const N = 1024, c = document.createElement("canvas"), b = document.createElement("canvas");
+    c.width = c.height = b.width = b.height = N;
+    const g = c.getContext("2d"), k = b.getContext("2d");
+    let seed = 19; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    g.fillStyle = "#e6d6b8"; g.fillRect(0, 0, N, N);
+    k.fillStyle = "#808080"; k.fillRect(0, 0, N, N);
+    // soft warm banding of the stone
+    for (let i = 0; i < 46; i++) {
+      const y = rnd() * N, hgt = 8 + rnd() * 60, o = 0.04 + rnd() * 0.07, warm = rnd() < 0.5;
+      g.fillStyle = warm ? `rgba(190,150,100,${o})` : `rgba(250,244,230,${o * 1.4})`;
+      g.beginPath(); g.moveTo(0, y);
+      for (let x = 0; x <= N; x += 32) g.lineTo(x, y + Math.sin(x * 0.006 + i) * 10 + (rnd() - 0.5) * 4);
+      g.lineTo(N, y + hgt); g.lineTo(0, y + hgt); g.closePath(); g.fill();
+    }
+    // pores: small elongated pits, darker in colour and lower in the bump map
+    for (let i = 0; i < 2400; i++) {
+      const x = rnd() * N, y = rnd() * N, w = 1 + rnd() * (rnd() < 0.1 ? 14 : 5), hh = 0.8 + rnd() * 2.2;
+      g.fillStyle = `rgba(${120 + rnd() * 40},${92 + rnd() * 30},${60 + rnd() * 24},${0.25 + rnd() * 0.35})`;
+      g.beginPath(); g.ellipse(x, y, w, hh, (rnd() - 0.5) * 0.3, 0, Math.PI * 2); g.fill();
+      k.fillStyle = `rgba(20,20,20,${0.5 + rnd() * 0.4})`;
+      k.beginPath(); k.ellipse(x, y, w, hh, 0, 0, Math.PI * 2); k.fill();
+    }
+    for (let i = 0; i < 9000; i++) { const v = 100 + rnd() * 70; k.fillStyle = `rgba(${v},${v},${v},0.35)`; k.fillRect(rnd() * N, rnd() * N, 2, 2); }
+    const mk = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
+    slabTex = { map: mk(c, true), bump: mk(b, false) };
+    return slabTex;
+  }
+  function makeStone() {
+    const g = new THREE.Group(), t = slabTexture();
+    const R = 0.325, RZ = 0.28, H = PLINTH_H, n = 180;
+    const nz = (a, s) => Math.sin(a * 3 + s) * 0.5 + Math.sin(a * 7 + s * 2.1) * 0.3 + Math.sin(a * 13 + s * 0.7) * 0.2;
+    const shape = new THREE.Shape();
+    for (let i = 0; i <= n; i++) {
+      const a = (i / n) * Math.PI * 2, f = 1 + nz(a, 1.3) * 0.028;
+      const x = Math.cos(a) * R * f, y = Math.sin(a) * RZ * f;
+      i ? shape.lineTo(x, y) : shape.moveTo(x, y);
+    }
+    const bev = 0.012;
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: H - bev * 2, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: n, steps: 3 });
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(0, -(H - bev), 0);
+    // a chipped, hand-cut wall: push the sides in and out with the angle and the height
+    const p = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x / R, z / RZ), a = Math.atan2(z / RZ, x / R);
+      if (r > 0.9) {
+        const d = (Math.sin(a * 23 + y * 90) * 0.5 + Math.sin(a * 41 - y * 140) * 0.3 + Math.sin(a * 67 + y * 230) * 0.2) * 0.006 * Math.min(1, (r - 0.9) * 10);
+        p.setX(i, x * (1 + d)); p.setZ(i, z * (1 + d));
+        if (y > -0.002) p.setY(i, y - Math.max(0, (r - 0.96) * 0.08) * (0.6 + 0.4 * Math.sin(a * 11)));
+      }
+      // stone grain wraps the whole slab: plan view on top, around the wall on the sides
+      if (y > -0.004 && r < 0.97) uv.setXY(i, x * 1.6 + 0.5, z * 1.6 + 0.5);
+      else uv.setXY(i, (a / (Math.PI * 2)) * 6, y * 6);
+    }
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 1.6, color: 0xf3e9d8, roughness: 0.86, metalness: 0, envMapIntensity: 0.55 });
+    const slab = new THREE.Mesh(geo, mat);
+    g.add(slab);
+    const sh = shadowPlane(1.25, 0.6); sh.position.y = -H + 0.002; g.add(sh);
+    return g;
+  }
   function shadowPlane(w = 1.2, o = 0.42) {
     const c = document.createElement("canvas");
     c.width = c.height = 128;
@@ -1008,7 +1073,7 @@ const Stage = (() => {
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
     el.prepend(cv);
     const view = { el, cv, ctx: cv.getContext("2d"), scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10, base: 0 };
-    if (opt.plinth) { view.plinth = cine(makePlinth(), opt.cine); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
+    if (opt.plinth) { view.plinth = cine(opt.stone ? makeStone() : makePlinth(), opt.cine); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
     const ready = () => {
       const obj = cine(build(kind, opt), opt.cine);
       if (opt.norm) norm(obj);
@@ -1121,7 +1186,29 @@ const Stage = (() => {
         sc *= 0.9 + 0.1 * e; lift += (1 - e) * 0.05;
         if (p >= 1) v.intro = null;
       }
-      if (v.sw) {
+      if (v.sw && v.opt.swap === "fly") {
+        // flavour change, after the cooler reference: the can lifts and leans out to one side,
+        // shrinking into depth; the next one sweeps in from the other side and settles with a
+        // small overshoot. The hand-over happens out at the edge, where the eye is on the colour
+        const k = v.sw, D = 1.3, cut = 0.4, dir = k.dir || 1;
+        if (k.t === 0) v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "start", dur: D } }));
+        k.t += dt;
+        const p = Math.min(1, k.t / D);
+        let u;
+        if (p < cut) { const q = p / cut; u = -(q * q * q); }
+        else {
+          if (!k.done) { k.go(); k.done = true; v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "mid" } })); }
+          const q = (p - cut) / (1 - cut), c1 = 1.15, c3 = c1 + 1, b = 1 + c3 * Math.pow(q - 1, 3) + c1 * Math.pow(q - 1, 2);
+          u = 1 - b;
+        }
+        const a = Math.abs(u);
+        v.pivot.position.x = u * 1.35 * dir;
+        v.pivot.rotation.z = -u * 0.55 * dir;
+        v.pivot.rotation.y += u * 2.2 * dir;
+        sc *= 1 - 0.38 * Math.min(1, a);
+        lift = Math.min(1, a) * 0.32;
+        if (p >= 1) { v.sw = null; v.pivot.position.x = 0; v.pivot.rotation.z = 0; }
+      } else if (v.sw) {
         // product change: one unhurried turn, always at full size and on the same spot; the
         // next piece takes over while the old one is edge-on, so the change itself is never seen
         const k = v.sw, D = 1.5;
@@ -1135,7 +1222,7 @@ const Stage = (() => {
       }
       v.pivot.scale.setScalar(sc);
       v.pivot.position.y = lift;
-      if (v.shadow) v.shadow.scale.setScalar(0.75 + 0.25 * sc - lift * 2);
+      if (v.shadow) v.shadow.scale.setScalar(Math.max(0.05, 0.75 + 0.25 * sc - lift * 2));
       // views under the fixed header frame the piece below it, with a constant inset, so
       // scrolling moves the piece with the page instead of squeezing it
       if (v.ins === undefined && v.opt.clipTop) { if (r.top > -2) v.ins = Math.max(0, Math.min(headerH, headerH - r.top)); }
@@ -1192,7 +1279,7 @@ const Stage = (() => {
         if (view.tok !== tok) return;
         if (reduce) return run();
         if (view.sw && !view.sw.done) view.sw.go = run;
-        else view.sw = { t: 0, done: false, go: run };
+        else view.sw = { t: 0, done: false, go: run, dir: opt.dir || 1 };
       });
     };
     profiles || (kind !== "can" && kind !== "bundle") ? go() : (view.pending = go);
@@ -1241,95 +1328,134 @@ function stageSeal(live, s) {
     : h("span", { class: "x-seal x-seal--soon", role: "img", "aria-label": s.badge, html: `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="x-seal-arc" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/><text font-size="8.4" fill="currentColor" font-family="Montserrat, sans-serif" textLength="266" lengthAdjust="spacing"><textPath href="#x-seal-arc" textLength="266" lengthAdjust="spacing">TURKISH COFFEE LADY · TURKISH COFFEE LADY ·</textPath></text></svg><b>${s.badge}</b>` });
 }
 
+/* what each iced flavour is made of, drawn small: they burst out around the can when it changes
+   and then hang in the air at different depths, the way the reference shows its fruit */
+const ING = {
+  bean: '<svg viewBox="0 0 40 52"><defs><radialGradient id="ib" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a5634"/><stop offset=".6" stop-color="#4e2c17"/><stop offset="1" stop-color="#2a160b"/></radialGradient></defs><ellipse cx="20" cy="26" rx="16" ry="22" fill="url(#ib)"/><path d="M21 5c-7 8 6 13 -1 21s6 14 1 22" stroke="#1d0e06" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>',
+  cream: '<svg viewBox="0 0 44 44"><defs><radialGradient id="ic" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fffdf8"/><stop offset=".7" stop-color="#efe2cc"/><stop offset="1" stop-color="#d9c4a2"/></radialGradient></defs><path d="M22 3c9 0 19 8 19 19s-8 19-19 19S3 33 3 22 13 3 22 3z" fill="url(#ic)"/><ellipse cx="15" cy="14" rx="5" ry="3.4" fill="#fff" opacity=".8"/></svg>',
+  mastic: '<svg viewBox="0 0 40 50"><defs><radialGradient id="im" cx=".4" cy=".55" r=".7"><stop offset="0" stop-color="#fff7d6"/><stop offset=".6" stop-color="#ecd88a" stop-opacity=".95"/><stop offset="1" stop-color="#c9a84a" stop-opacity=".9"/></radialGradient></defs><path d="M20 3C26 15 35 23 35 33a15 15 0 0 1-30 0C5 23 14 15 20 3z" fill="url(#im)"/><ellipse cx="14" cy="32" rx="3.5" ry="6" fill="#fff" opacity=".7"/></svg>',
+  herb: '<svg viewBox="0 0 50 50"><path d="M6 44C14 30 26 18 44 6" stroke="#4a6b2c" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#6f9440"><ellipse cx="14" cy="32" rx="7" ry="3.6" transform="rotate(-60 14 32)"/><ellipse cx="22" cy="31" rx="7" ry="3.6" transform="rotate(20 22 31)"/><ellipse cx="24" cy="21" rx="7" ry="3.6" transform="rotate(-60 24 21)"/><ellipse cx="32" cy="20" rx="7" ry="3.6" transform="rotate(20 32 20)"/><ellipse cx="36" cy="11" rx="6" ry="3.2" transform="rotate(-50 36 11)"/></g></svg>',
+  mint: '<svg viewBox="0 0 52 52"><defs><linearGradient id="in" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd08a"/><stop offset="1" stop-color="#2f7d45"/></linearGradient></defs><path d="M6 46C4 26 16 8 46 6c2 26-14 42-40 40z" fill="url(#in)"/><path d="M8 44C20 32 30 22 42 10M18 34l-4-10M26 26l-2-11M30 22l9 2M22 30l10 3" stroke="#1f5a30" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>',
+  cardamom: '<svg viewBox="0 0 34 52"><defs><radialGradient id="ik" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#b9cf86"/><stop offset=".7" stop-color="#7f9a4e"/><stop offset="1" stop-color="#55693a"/></radialGradient></defs><path d="M17 2c9 6 14 16 14 26 0 12-7 22-14 22S3 40 3 28C3 18 8 8 17 2z" fill="url(#ik)"/><path d="M17 4v44M11 9c-3 10-3 24 1 36M23 9c3 10 3 24-1 36" stroke="#4b5e31" stroke-width="1.2" fill="none" opacity=".6"/></svg>',
+  pistachio: '<svg viewBox="0 0 50 44"><defs><radialGradient id="ip" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#f1e3c4"/><stop offset="1" stop-color="#c7a979"/></radialGradient><radialGradient id="iq" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#b6d46a"/><stop offset="1" stop-color="#5f8a2c"/></radialGradient></defs><path d="M4 24C4 12 16 4 28 4s18 8 18 18-10 18-22 18S4 34 4 24z" fill="url(#ip)"/><path d="M14 22c2-8 10-12 18-10 6 2 6 10 0 14-7 5-20 6-18-4z" fill="url(#iq)"/><path d="M32 12c-8 1-14 5-17 11" stroke="#8a4a5a" stroke-width="1.6" fill="none" opacity=".55"/></svg>',
+};
+const ICED_ING = { "bold-istanbul": ["bean", "bean"], "silky-mardin": ["bean", "cream"], "piney-aegean": ["mastic", "herb"], "minty-cappadocia": ["mint", "cardamom"], "pistachio-zeugma": ["pistachio", "bean"] };
+// places around the can, in percent of the stage: x, y, size (px), front or back, blur (depth)
+const ING_SLOTS = [
+  [13, 18, 70, 0, 0.5], [86, 14, 86, 0, 1.4], [92, 50, 60, 0, 0.3], [9, 50, 54, 0, 1.6], [74, 34, 40, 0, 2.6], [28, 36, 38, 0, 3],
+  [2, 80, 130, 1, 4.5], [98, 82, 150, 1, 5.5], [24, 4, 64, 1, 3],
+];
+function floaters(stage) {
+  const back = h("div", { class: "x-ing x-ing--back", "aria-hidden": "true" });
+  const front = h("div", { class: "x-ing x-ing--front", "aria-hidden": "true" });
+  stage.prepend(back);
+  stage.append(front);
+  let live = [];
+  const small = () => stage.clientWidth < 520;
+  return (id, burst) => {
+    const kinds = ICED_ING[id] || ["bean", "bean"];
+    const cx = 50, cy = 46;
+    live.forEach((el) => {
+      const { x, y } = el._at;
+      const an = el.animate([{ transform: el._tf, opacity: 1 },
+        { transform: `translate(${(x - cx) * stage.clientWidth * 0.006}px, ${(y - cy) * stage.clientHeight * 0.006}px) ${el._tf} scale(.6) rotate(${el._r}deg)`, opacity: 0 }],
+        { duration: reduce ? 1 : 520, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" });
+      an.onfinish = () => el.remove();
+    });
+    live = [];
+    const slots = small() ? ING_SLOTS.filter((_, i) => i !== 5 && i !== 4) : ING_SLOTS;
+    slots.forEach(([x, y, size, isFront, blur], i) => {
+      const k = kinds[i % kinds.length], r = ((i * 67) % 120) - 60, sz = small() ? size * 0.55 : size;
+      const el = h("span", { class: "x-ing__i", style: `left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;--b:${blur}px;--d:${-i * 0.9}s;--t:${5 + (i % 4)}s` },
+        h("span", { class: "x-ing__a", html: ING[k] }));
+      el._at = { x, y }; el._r = r; el._tf = `translate(-50%, -50%) rotate(${r}deg)`;
+      (isFront ? front : back).append(el);
+      live.push(el);
+      if (!burst || reduce) { el.style.transform = el._tf; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, fill: "backwards" }); return; }
+      const dx = ((cx - x) / sz) * 100 * (stage.clientWidth / 100), dy = ((cy - y) / sz) * 100 * (stage.clientHeight / 100);
+      el.style.transform = el._tf;
+      el.animate([
+        { transform: `translate(calc(-50% + ${dx}%), calc(-50% + ${dy}%)) rotate(${r - 140}deg) scale(.15)`, opacity: 0 },
+        { opacity: 1, offset: 0.25 },
+        { transform: `${el._tf} scale(1.06)`, offset: 0.78 },
+        { transform: el._tf, opacity: 1 }],
+        { duration: 1050, delay: 480 + i * 35, easing: "cubic-bezier(.16,.84,.3,1)", fill: "backwards" });
+    });
+  };
+}
+
 function secIced(L) {
-  const s = L.iced, l = lang();
-  const stage = h("div", { class: "x-show__stage", title: s.hint, "data-hover": "" });
-  const beam = h("div", { class: "x-show__beam", "aria-hidden": "true" });
-  const notes = h("div", { class: "x-show__notes", "aria-hidden": "true" });
-  const seal = h("div", { class: "x-show__seal" });
-  const wallA = h("div", { class: "x-show__wall" }), wallB = h("div", { class: "x-show__wall" });
-  const wipe = h("div", { class: "x-show__wipe", "aria-hidden": "true" });
-  const name = h("h3", { class: "x-show__name" });
-  const note = h("p", { class: "x-show__note" });
-  const city = h("p", { class: "x-show__city" });
-  const status = h("p", { class: "x-show__status" });
-  const act = h("div", { class: "x-show__act" });
-  const list = h("ul", { class: "x-show__list", role: "list" });
-  const sec = h("section", { class: "x-sec x-show", id: "x-shop" },
-    wipe, wallA, wallB, h("div", { class: "x-show__veil", "aria-hidden": "true" }),
-    h("div", { class: "x-show__grid" },
-      h("div", { class: "x-show__copy" },
-        h("h2", { class: "x-show__title" }, s.title),
-        h("p", { class: "x-show__lead" }, s.lead),
-        h("div", { class: "x-show__flavor", "aria-live": "polite" }, name, note, city),
-        status, act),
-      h("div", { class: "x-show__set" }, beam, stage, seal, notes),
-      h("div", { class: "x-show__side" }, list, h("p", { class: "x-show__size" }, s.size))));
-  let cur = -1, front = wallA, view = null, wipeT = 0;
+  const s = L.iced, l = lang(), tr = l === "tr";
+  const t = tr
+    ? { eyebrow: "Buzlu Türk kahvesi", spec: "250 ml · Sıfır şeker", view: "Ürünü incele", pre: "Ön sipariş", soon: "Yakında", notify: "Haber ver" }
+    : { eyebrow: "Iced Turkish coffee", spec: "8.5 fl oz · Zero sugar", view: "View the product", pre: "Pre-order", soon: "Coming soon", notify: "Get notified" };
+  const stage = h("div", { class: "x-iq__stage", title: s.hint });
+  const city = h("div", { class: "x-iq__city", "aria-hidden": "true" });
+  const name = h("h2", { class: "x-iq__name" });
+  const note = h("p", { class: "x-iq__note" });
+  const spec = h("p", { class: "x-iq__spec" }, t.spec);
+  const act = h("div", { class: "x-iq__act" });
+  const tabs = h("ul", { class: "x-iq__tabs", role: "list" });
+  const sec = h("section", { class: "x-sec x-show x-iq", id: "x-shop" },
+    city, h("div", { class: "x-iq__light", "aria-hidden": "true" }),
+    h("div", { class: "x-iq__main" },
+      h("div", { class: "x-iq__copy" },
+        h("p", { class: "x-iq__eyebrow" }, t.eyebrow),
+        h("div", { class: "x-iq__flavor", "aria-live": "polite" }, name, note, spec),
+        act),
+      stage),
+    h("nav", { class: "x-iq__nav", "aria-label": s.title }, tabs));
+  let cur = -1, view = null, ing = null, shown = false;
+  // the colour of the next flavour spreads out from the can like a ripple, then becomes the room
+  function wipe(p, done) {
+    const r = stage.getBoundingClientRect(), R = sec.getBoundingClientRect();
+    if (reduce || !r.width) return done();
+    const cx = r.left - R.left + r.width / 2, cy = r.top - R.top + r.height * 0.46;
+    const d = Math.hypot(Math.max(cx, R.width - cx), Math.max(cy, R.height - cy)) * 2.3;
+    const w = h("div", { class: "x-iq__wipe", "aria-hidden": "true",
+      style: `left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px;--w1:${p.c1};--w2:${p.c2}` });
+    sec.insertBefore(w, city.nextSibling);
+    w.animate([{ transform: "scale(.04)", opacity: 0.9 }, { transform: "scale(1)", opacity: 1 }], { duration: 950, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" })
+      .onfinish = () => { done(); w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" }).onfinish = () => w.remove(); };
+  }
   const openBold = () => zoomTo(stage, "#/urun", ICED[0].c1, "cut/bold-istanbul.webp");
-  function pick(i, btn) {
+  function pick(i) {
     if (i === cur) return;
-    const p = ICED[i], first = cur < 0;
+    const p = ICED[i], prev = cur, dir = prev < 0 || i > prev ? 1 : -1;
     cur = i;
-    // colour wipe from the pressed swatch
-    if (!first && !reduce) {
-      const r = (btn || list).getBoundingClientRect(), sr = sec.getBoundingClientRect();
-      wipe.style.setProperty("--wx", `${r.left + r.width * 0.15 - sr.left}px`);
-      wipe.style.setProperty("--wy", `${r.top + r.height / 2 - sr.top}px`);
-      wipe.style.background = `linear-gradient(160deg, ${p.c2} 0%, ${p.c1} 78%)`;
-      wipe.classList.remove("is-run"); void wipe.offsetWidth; wipe.classList.add("is-run");
-      clearTimeout(wipeT);
-      wipeT = setTimeout(() => { sec.style.setProperty("--c1", p.c1); sec.style.setProperty("--c2", p.c2); }, 650);
-    } else { sec.style.setProperty("--c1", p.c1); sec.style.setProperty("--c2", p.c2); }
-    const back = front === wallA ? wallB : wallA;
-    back.style.backgroundImage = `url("${U(p.wall)}")`;
-    back.classList.add("is-on");
-    front.classList.remove("is-on");
-    front = back;
-    name.replaceChildren(flavorName(p.name));
+    const room = () => {
+      sec.style.setProperty("--c1", p.c1);
+      sec.style.setProperty("--c2", p.c2);
+      city.classList.toggle("is-on", p.id === "bold-istanbul");
+    };
+    if (prev < 0 || !shown) room(); else wipe(p, room);
+    const [adj, ...rest] = p.name.split(" ");
+    name.replaceChildren(h("span", {}, adj), h("span", {}, rest.join(" ")));
     note.textContent = p.note[l];
-    city.textContent = p.city[l];
-    status.replaceChildren(p.live ? s.live : h("span", { class: "x-soon" }, s.soon));
     act.replaceChildren(...(p.live
-      ? [h("a", { class: "x-btn x-btn--light", href: "#/urun", onclick: (e) => { e.preventDefault(); openBold(); } }, s.view, arrow()),
-        h("a", { class: "x-btn x-btn--ghost", href: "#/p/brew-your-dream" }, s.pre)]
-      : [h("a", { class: "x-btn x-btn--ghost", href: "#/iletisim" }, s.notify, arrow())]));
-    seal.replaceChildren(stageSeal(p.live, s));
-    // short facts drawn out from the can on fine lines
-    const F = l === "tr" ? [["Hacim", "250 ml"], ["Şeker", "Sıfır"], ["Tat", p.note[l]]] : [["Volume", "8.5 fl oz"], ["Sugar", "Zero"], ["Taste", p.note[l]]];
-    notes.replaceChildren(...F.map(([k, v], n) => h("div", { class: `x-cn x-cn--${n === 0 ? "l" : "r"}`, style: `--i:${n}` },
-      h("i", { class: "x-cn__dot" }), h("i", { class: "x-cn__line" }), h("span", { class: "x-cn__txt" }, h("small", {}, k), h("b", {}, v)))));
-    list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-    sec.classList.toggle("is-soon", !p.live);
+      ? [h("a", { class: "x-iq__btn", href: "#/urun", onclick: (e) => { e.preventDefault(); openBold(); } }, t.view, arrow()),
+        h("a", { class: "x-iq__link", href: "#/p/brew-your-dream" }, t.pre)]
+      : [h("span", { class: "x-iq__soon" }, t.soon), h("a", { class: "x-iq__link", href: "#/iletisim" }, t.notify)]));
+    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
-    if (view) Stage.swap(view, "can", { id: p.id });
+    if (view) Stage.swap(view, "can", { id: p.id, dir });
+    if (ing) ing(p.id, prev >= 0);
   }
   ICED.forEach((p, i) => {
     const [adj, ...rest] = p.name.split(" ");
-    list.append(h("li", {},
-      h("button", { type: "button", class: "x-pick", style: `--sw:${p.c2};--sw1:${p.c1}`, "aria-label": `${p.name}, ${p.live ? s.fresh : s.badge}`, onclick: (e) => (i === 0 && cur === 0 ? openBold() : pick(i, e.currentTarget)) },
-        h("span", { class: "x-pick__can", "aria-hidden": "true" }, h("img", { src: U(`ext/img/thumb/can-${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
-        h("span", { class: "x-pick__txt" },
-          h("span", { class: "x-pick__adj" }, adj),
-          h("span", { class: "x-pick__city" }, rest.join(" ")),
-          h("span", { class: "x-pick__note" }, p.note[l])),
-        p.live ? h("span", { class: "x-tag x-tag--new" }, s.fresh) : h("span", { class: "x-tag x-tag--soon" }, s.badge))));
+    tabs.append(h("li", {},
+      h("button", { type: "button", class: "x-iq__tab", "aria-label": `${p.name}${p.live ? "" : `, ${t.soon}`}`, onclick: () => (i === 0 && cur === 0 ? openBold() : pick(i)) },
+        h("span", { class: "x-iq__thumb", "aria-hidden": "true" }, h("img", { src: U(`ext/img/thumb/can-${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
+        h("span", { class: "x-iq__tt" }, h("span", { class: "x-iq__adj" }, adj), h("span", { class: "x-iq__cityname" }, rest.join(" "))))));
   });
   pick(0);
-  // anchor each fact to the can's edge at its own height, whatever the screen
-  const AT = [0.5, 0.7, 0.34];
-  const place = (pr) => {
-    const sr = stage.getBoundingClientRect(), nr = notes.getBoundingClientRect();
-    notes.querySelectorAll(".x-cn").forEach((el, n) => {
-      const q = pr(n === 0 ? -0.2 : 0.2, AT[n], 0);
-      el.style.translate = `${Math.round(q.x + sr.left - nr.left)}px ${Math.round(q.y + sr.top - nr.top)}px`;
-    });
-  };
   sec._3d = () => {
     Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
-    swapFx(stage);
-    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, cine: true, fit: 1.12, wpad: 0.9, elev: 4, sway: 0.32, ly: 0, fov: 20, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
-    view.onFrame = place;
+    shown = true;
+    view = Stage.add(stage, "can", { id: ICED[cur].id, swap: "fly", plinth: true, stone: true, plinthR: 1.6, cine: true, fit: 1.06, wpad: 0.62, elev: 9, sway: 0, yawLim: 0.5, ly: 0.02, fov: 18,
+      onClick: () => { if (ICED[cur].live) openBold(); } });
+    ing = floaters(stage);
+    ing(ICED[cur].id, false);
   };
   return sec;
 }
