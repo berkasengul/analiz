@@ -74,12 +74,14 @@ class TrendyolAPI:
     def urun_olustur(self, urunler: list[dict]) -> list[str]:
         """Ürünleri 1000'erli paketlerle gönderir, batchRequestId listesini döner."""
         return [
-            self._istek("POST", f"product/{self._satici}/products", json={"items": paket})["batchRequestId"]
+            self._istek("POST", f"product/{self._satici}/v2/products", json={"items": paket},
+                        headers={"storeFrontCode": "TR"})["batchRequestId"]
             for paket in _parcala(urunler, 1000)
         ]
 
     def batch_durumu(self, batch_id: str) -> dict:
-        return self._istek("GET", f"product/{self._satici}/products/batch-requests/{batch_id}")
+        return self._istek("GET", f"product/{self._satici}/products/batch-requests/{batch_id}",
+                           headers={"storeFrontCode": "TR"})
 
     def urunler(self, boyut: int = 100, **filtre) -> Iterator[dict]:
         """Onaylı ürünleri (Product v2) varyant varyant gezer.

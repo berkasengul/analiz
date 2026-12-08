@@ -159,17 +159,16 @@ def payload_uret(varyantlar: list[Varyant], es: OzellikEslestirici, kimlik: Kiml
             "stockCode": v.stok_kodu,
             "dimensionalWeight": v.desi,
             "description": v.aciklama or v.baslik,
-            "currencyType": "TRY",
+            "origin": "TR",
             "listPrice": v.satis_fiyati,
             "salePrice": v.satis_fiyati,
             "vatRate": round(kdv_orani * 100),
-            "cargoCompanyId": kimlik.kargo_firma_id,
             "shipmentAddressId": kimlik.sevkiyat_adres_id,
             "returningAddressId": kimlik.iade_adres_id,
             "images": [{"url": g} for g in v.gorseller],
             "attributes": ozellikler,
         })
-    for alan, deger in (("TY_MARKA_ID", kimlik.marka_id), ("TY_KARGO_FIRMA_ID", kimlik.kargo_firma_id)):
+    for alan, deger in (("TY_MARKA_ID", kimlik.marka_id),):
         if deger is None:
             hatalar.append(f".env içinde {alan} tanımlı değil")
     return urunler, sorted(set(hatalar), key=hatalar.index)
