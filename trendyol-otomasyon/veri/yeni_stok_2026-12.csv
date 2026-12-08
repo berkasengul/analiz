@@ -1,0 +1,137 @@
+﻿model_kodu;cinsiyet;desen;renk;seri;beden;adet
+3010;Erkek;Oyun kumandası desenli;Yeşil;1-5;1-2 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;1-5;2-3 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;1-5;3-4 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;1-5;4-5 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;5-9;5-6 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;5-9;6-7 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;5-9;7-8 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;5-9;8-9 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;9-13;9-10 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;9-13;10-11 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;9-13;11-12 Yaş;1
+3010;Erkek;Oyun kumandası desenli;Yeşil;9-13;12-13 Yaş;1
+3015;Erkek;Arazi aracı (jeep) baskılı;Antrasit;9-13;9-10 Yaş;1
+3015;Erkek;Arazi aracı (jeep) baskılı;Antrasit;9-13;10-11 Yaş;1
+3015;Erkek;Arazi aracı (jeep) baskılı;Antrasit;9-13;11-12 Yaş;1
+3015;Erkek;Arazi aracı (jeep) baskılı;Antrasit;9-13;12-13 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;5-9;5-6 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;5-9;6-7 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;5-9;7-8 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;5-9;8-9 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;9-13;9-10 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;9-13;10-11 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;9-13;11-12 Yaş;1
+3024;Erkek;Dinozor desenli;Mint yeşil;9-13;12-13 Yaş;1
+3019;Erkek;Dinozor desenli;Lacivert;1-5;1-2 Yaş;1
+3019;Erkek;Dinozor desenli;Lacivert;1-5;2-3 Yaş;1
+3019;Erkek;Dinozor desenli;Lacivert;1-5;3-4 Yaş;1
+3019;Erkek;Dinozor desenli;Lacivert;1-5;4-5 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;5-9;5-6 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;5-9;6-7 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;5-9;7-8 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;5-9;8-9 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;9-13;9-10 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;9-13;10-11 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;9-13;11-12 Yaş;1
+3025;Erkek;"Futbol ""GOAL"" baskılı";Saks mavi;9-13;12-13 Yaş;1
+3022;Erkek;Futbol desenli;Saks mavi;1-5;1-2 Yaş;1
+3022;Erkek;Futbol desenli;Saks mavi;1-5;2-3 Yaş;1
+3022;Erkek;Futbol desenli;Saks mavi;1-5;3-4 Yaş;1
+3022;Erkek;Futbol desenli;Saks mavi;1-5;4-5 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;5-9;5-6 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;5-9;6-7 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;5-9;7-8 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;5-9;8-9 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;9-13;9-10 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;9-13;10-11 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;9-13;11-12 Yaş;1
+D-1003;Erkek;Ekose gömlek yaka, düğmeli (göz bandı hediyeli);Kırmızı-siyah;9-13;12-13 Yaş;1
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;1-2 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;2-3 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;3-4 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;4-5 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;5-6 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;6-7 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;7-8 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;8-9 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;9-10 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;10-11 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;11-12 Yaş;2
+3020;Erkek;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;12-13 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;1-2 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;2-3 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;3-4 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;1-5;4-5 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;5-6 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;6-7 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;7-8 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;5-9;8-9 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;9-10 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;10-11 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;11-12 Yaş;2
+4013;Kız;Yılbaşı - Noel Baba desenli;Kırmızı;9-13;12-13 Yaş;2
+4010;Kız;Kedi desenli;Krem;1-5;1-2 Yaş;1
+4010;Kız;Kedi desenli;Krem;1-5;2-3 Yaş;1
+4010;Kız;Kedi desenli;Krem;1-5;3-4 Yaş;1
+4010;Kız;Kedi desenli;Krem;1-5;4-5 Yaş;1
+4010;Kız;Kedi desenli;Krem;5-9;5-6 Yaş;1
+4010;Kız;Kedi desenli;Krem;5-9;6-7 Yaş;1
+4010;Kız;Kedi desenli;Krem;5-9;7-8 Yaş;1
+4010;Kız;Kedi desenli;Krem;5-9;8-9 Yaş;1
+4010;Kız;Kedi desenli;Krem;9-13;9-10 Yaş;1
+4010;Kız;Kedi desenli;Krem;9-13;10-11 Yaş;1
+4010;Kız;Kedi desenli;Krem;9-13;11-12 Yaş;1
+4010;Kız;Kedi desenli;Krem;9-13;12-13 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;5-9;5-6 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;5-9;6-7 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;5-9;7-8 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;5-9;8-9 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;10-14;10-11 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;10-14;11-12 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;10-14;12-13 Yaş;1
+D-2002;Kız;(görsel gönderilmedi);?;10-14;13-14 Yaş;1
+4002;Kız;Çilek desenli;Krem;1-5;1-2 Yaş;1
+4002;Kız;Çilek desenli;Krem;1-5;2-3 Yaş;1
+4002;Kız;Çilek desenli;Krem;1-5;3-4 Yaş;1
+4002;Kız;Çilek desenli;Krem;1-5;4-5 Yaş;1
+4002;Kız;Çilek desenli;Krem;5-9;5-6 Yaş;1
+4002;Kız;Çilek desenli;Krem;5-9;6-7 Yaş;1
+4002;Kız;Çilek desenli;Krem;5-9;7-8 Yaş;1
+4002;Kız;Çilek desenli;Krem;5-9;8-9 Yaş;1
+4002;Kız;Çilek desenli;Krem;9-13;9-10 Yaş;1
+4002;Kız;Çilek desenli;Krem;9-13;10-11 Yaş;1
+4002;Kız;Çilek desenli;Krem;9-13;11-12 Yaş;1
+4002;Kız;Çilek desenli;Krem;9-13;12-13 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;1-5;1-2 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;1-5;2-3 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;1-5;3-4 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;1-5;4-5 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;5-9;5-6 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;5-9;6-7 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;5-9;7-8 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;5-9;8-9 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;9-13;9-10 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;9-13;10-11 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;9-13;11-12 Yaş;1
+4014;Kız;(görsel gönderilmedi);?;9-13;12-13 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;1-5;1-2 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;1-5;2-3 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;1-5;3-4 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;1-5;4-5 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;5-9;5-6 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;5-9;6-7 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;5-9;7-8 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;5-9;8-9 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;9-13;9-10 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;9-13;10-11 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;9-13;11-12 Yaş;1
+4001;Kız;(görsel gönderilmedi);?;9-13;12-13 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;5-9;5-6 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;5-9;6-7 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;5-9;7-8 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;5-9;8-9 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;9-13;9-10 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;9-13;10-11 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;9-13;11-12 Yaş;1
+4012;Kız;Çiçek madalyon baskılı, çizgili alt;Pembe;9-13;12-13 Yaş;1
