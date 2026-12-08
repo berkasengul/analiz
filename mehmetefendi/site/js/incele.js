@@ -11,14 +11,15 @@ const ORDER = [...URUN].sort((a, b) => (META[b.id]?.k === 'tin') - (META[a.id]?.
 let started = false, running = false, renderer, scene, camera, controls, holder, shadow, anim = null;
 let curId = null, swap = null, token = 0;
 
-const VIEWS = { front: [0, 1.45], side: [Math.PI / 2, 1.45], back: [Math.PI, 1.45], top: [0.25, 0.35] };
+const VIEWS = { front: [0, 1.52], side: [Math.PI / 2, 1.52], back: [Math.PI, 1.52], top: [0.25, 0.45] };
+let sway = 1, swayT = 0;   // tam karşıdan, hafif salınım; kullanıcı dokununca durur
 function goView(name) {
   const [az, pol] = VIEWS[name];
   const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
   const from = { az: sph.theta, pol: sph.phi, r: sph.radius };
   let toAz = az; while (toAz - from.az > Math.PI) toAz -= Math.PI * 2; while (toAz - from.az < -Math.PI) toAz += Math.PI * 2;
   anim = { t0: performance.now(), d: 900, from, to: { az: toAz, pol, r: Math.min(Math.max(from.r, 9.5), 13) } };
-  controls.autoRotate = false;
+  controls.autoRotate = false; sway = 0;
   document.querySelectorAll('#views button').forEach(b => b.classList.toggle('is-on', b.dataset.v === name));
 }
 
@@ -27,24 +28,26 @@ function start() {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.22;
   setRenderer(renderer);
   host.prepend(renderer.domElement);
   scene = new THREE.Scene();
   scene.environment = envMap(renderer);
   camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 0.9, 11.5);
-  const key = new THREE.DirectionalLight(0xffe6c4, 1.6); key.position.set(-4, 5, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffb070, 1.2); rim.position.set(5, 2, -4); scene.add(rim);
-  scene.add(new THREE.AmbientLight(0x3a2418, 0.6));
+  camera.position.set(0, 0.45, 11.5);
+  const key = new THREE.DirectionalLight(0xfff6ee, 1.8); key.position.set(-3, 4, 8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffe2c0, 0.7); fill.position.set(5, 1, 6); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffcf9a, 0.7); rim.position.set(5, 2, -4); scene.add(rim);
+  const back = new THREE.DirectionalLight(0xfff2e4, 1.5); back.position.set(-3, 3, -8); scene.add(back);
+  scene.add(new THREE.AmbientLight(0x5a3c2a, 0.8));
   holder = new THREE.Group(); scene.add(holder);
   shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.82; scene.add(shadow);
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
   controls.minDistance = 5.5; controls.maxDistance = 16; controls.minPolarAngle = 0.15; controls.maxPolarAngle = 1.78;
-  controls.target.set(0, 0, 0); controls.autoRotate = true; controls.autoRotateSpeed = 0.9;
-  controls.addEventListener('start', () => { controls.autoRotate = false; anim = null; });
+  controls.target.set(0, 0, 0); controls.autoRotate = false;
+  controls.addEventListener('start', () => { anim = null; sway = 0; });
   document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => goView(b.dataset.v)));
   $('vPrev').addEventListener('click', () => step(-1));
   $('vNext').addEventListener('click', () => step(1));
@@ -104,6 +107,8 @@ async function show(id) {
   g.scale.setScalar(0.001);
   holder.add(g);
   swap = { t0: performance.now(), d: 750, old, neu: g };
+  if (sway === 0) goView('front');
+  sway = 1; swayT = performance.now();
   const w = g.userData.width || 2; shadow.scale.setScalar(Math.max(0.8, w / 2.2));
 }
 function fromHash() {
@@ -127,6 +132,7 @@ function loop() {
     swap.neu.scale.setScalar(Math.max(0.001, e)); swap.neu.rotation.y = (1 - e) * -1.4;
     if (k >= 1) { if (swap.old) holder.remove(swap.old); swap = null; }
   }
+  holder.rotation.y += ((sway ? Math.sin((now - swayT) / 2200) * 0.38 : holder.rotation.y * 0.0) - holder.rotation.y) * 0.05;
   controls.update();
   renderer.render(scene, camera);
 }

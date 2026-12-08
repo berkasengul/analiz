@@ -14,7 +14,7 @@
   const STEP_T = [0, 3.0, 6.2, 10.5, 13.4];  // adım başlangıçları (sn)
   const TIN_ON = 13.5;                       // tenekeye tıklanabilir olduğu an
   // son karede tenekenin yeri (çerçeve oranı)
-  const TIN = { x0: 0.506, x1: 0.6735, y0: 0.267, y1: 0.839 };
+  const TIN = { x0: 0.501, x1: 0.678, y0: 0.267, y1: 0.839 };
   const HOLD = 0.06;                         // sonda filmin durduğu kaydırma payı
 
   let active = true, ready = false, cur = 0, target = 0, step = -1, raf = 0;

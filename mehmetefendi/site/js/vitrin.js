@@ -30,7 +30,7 @@ function start() {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
   setRenderer(renderer);
   stage.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -38,8 +38,10 @@ function start() {
   scene.fog = new THREE.Fog(0x1a0e0b, 14, 30);
   SH = shadowTex();
   camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  const key = new THREE.DirectionalLight(0xffe6c4, 1.5); key.position.set(-4, 6, 7); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffb070, 1.1); rim.position.set(5, 3, -5); scene.add(rim);
+  const key = new THREE.DirectionalLight(0xfff6ee, 1.7); key.position.set(-3, 5, 8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffe2c0, 0.6); fill.position.set(5, 1, 7); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffcf9a, 0.7); rim.position.set(5, 3, -5); scene.add(rim);
+  const back = new THREE.DirectionalLight(0xfff2e4, 1.5); back.position.set(-3, 3, -8); scene.add(back);
   scene.add(new THREE.AmbientLight(0x3a2418, 0.7));
   // zemin: sıcak, ortası aydınlık
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({
@@ -81,7 +83,7 @@ function size() {
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const narrow = w < 700;
   camera.fov = narrow ? 44 : 30;
-  camera.position.set(0, 1.4, narrow ? 13 : 13.5); camera.lookAt(0, -0.1, 0);
+  camera.position.set(0, 0.9, narrow ? 13 : 13.5); camera.lookAt(0, -0.05, 0);
   // yazı alanı: masaüstünde solda (sahne sağa), dar ekranda altta (sahne yukarı)
   camera.setViewOffset(w, h, w > 1000 ? -w * 0.1 : 0, narrow ? h * 0.15 : 0, w, h);
   camera.updateProjectionMatrix();
@@ -139,7 +141,7 @@ function loop(t) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
   pos += (idx - pos) * Math.min(1, dt * 6);
-  if (!drag) { spinV *= 0.94; spin += spinV; spin += dt * 0.45; }
+  if (!drag) { spinV *= 0.94; spin += spinV; const f = Math.round(spin / (Math.PI * 2)) * Math.PI * 2; if (Math.abs(spinV) < 0.01) spin += (f - spin) * Math.min(1, dt * 1.6); }
   const n = list.length;
   for (const [id, s] of slots) {
     const k = list.findIndex(u => u.id === id);
@@ -153,7 +155,7 @@ function loop(t) {
       const grow = Math.min(1, (t - s.born) / 600), e = 1 - Math.pow(1 - grow, 3);
       s.item.scale.setScalar(Math.max(0.001, e));
       const focus = Math.max(0, 1 - ad);
-      s.item.rotation.y = (spin * focus) + (1 - focus) * Math.sin(t / 2600 + k) * 0.25 + (1 - e) * -1.2;
+      s.item.rotation.y = (spin + Math.sin(t / 2200) * 0.3) * focus + (1 - focus) * Math.sin(t / 2600 + k) * 0.2 + (1 - e) * -1.2;
       s.item.position.y = Math.sin(t / 1300) * 0.04 * focus;
     }
   }

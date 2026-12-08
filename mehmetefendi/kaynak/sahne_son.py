@@ -1,4 +1,6 @@
-# Son sahne: Higgsfield karesindeki boş tenekenin yerine gerçek 500 g teneke fotoğrafını işler.
+# Son sahne: Higgsfield karesindeki boş tenekenin yerine 500 g tenekeyi tam karşıdan (göz hizası) işler.
+# Teneke görüntüsü sitenin 3D modelinden alınır (kaynak/higgsfield/teneke-3d.png: gerçek etiket dokusu,
+# site/_render.html ile three.js çıktısı).
 # Sahnenin ışığı (yatay parlaklık profili ve renk) tenekeye aktarılır, önündeki fincan tabağı korunur.
 import numpy as np
 from PIL import Image, ImageFilter
@@ -12,8 +14,10 @@ B = np.asarray(bg).astype(float)
 
 # yer tutucu teneke (1344 karesinde) 683..901 x 202..630 (kapak taşmasın diye 3 px geniş)
 X0, X1, Y0, Y1 = [v * S for v in (680, 904, 201, 631)]
-W, H = X1 - X0, Y1 - Y0
-tin = Image.open('site/img/sahne/teneke-500.webp').convert('RGBA')
+tin = Image.open('kaynak/higgsfield/teneke-3d.png').convert('RGBA')
+tin = tin.crop(tin.getchannel('A').getbbox())
+H = Y1 - Y0; W = round(H * tin.width / tin.height)
+cx = (X0 + X1) // 2; X0 = cx - W // 2; X1 = X0 + W
 tin = tin.resize((W, H), Image.LANCZOS)
 T = np.asarray(tin).astype(float)
 rgb, a = T[..., :3], T[..., 3] / 255

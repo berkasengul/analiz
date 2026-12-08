@@ -1,0 +1,20 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script src="js/model3d.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { envMap, buildProduct, setRenderer } from './js/urun3d.js';
+const S = 1400;
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(S, S); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; setRenderer(r);
+document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.environment = envMap(r);
+const k = new THREE.DirectionalLight(0xfff2e2, 1.7); k.position.set(-2, 3, 8); sc.add(k);
+const f = new THREE.DirectionalLight(0xffe6cc, 0.6); f.position.set(6, 1, 5); sc.add(f);
+sc.add(new THREE.AmbientLight(0x5a3c2a, 0.7));
+const cam = new THREE.PerspectiveCamera(10, 1, 0.1, 200);
+cam.position.set(0, 2.0, 30); cam.lookAt(0, 0.2, 0);
+const g = await buildProduct('turk-kahvesi-500g'); sc.add(g);
+r.render(sc, cam); window.DONE = true;
+</script></body></html>
