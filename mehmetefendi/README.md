@@ -7,30 +7,42 @@ Statik site, derleme gerekmez: `site/` klasörü olduğu gibi Netlify'a yükleni
 Yerelde açmak için: `cd site && python3 -m http.server 8000` → http://localhost:8000
 
 ## Sayfalar (adres çubuğunda `#/...`)
-- **Ana sayfa** (`#/`): kaydırdıkça ileri-geri oynayan açılış filmi, 6 adım:
-  Ateş → Kavrum → Koku → Cezve → Fincan → 1871. Son karede gerçek 500 g altın teneke fotoğrafı
-  Eminönü manzaralı masaya yerleşir ("EST. 1871 TAHMİS" mührüyle); tenekeye tıklamak 3D İncele'yi açar.
+- **Ana sayfa** (`#/`): kaydırdıkça ileri-geri oynayan açılış filmi, 5 adım:
+  Ateş → Kavrum → Koku → Fincan → 1871. Kavrumdan sonra sıcak bir buhar perdesi yükselir, altından
+  Eminönü manzaralı son sahne (pirinç tepsi, gerçek 500 g altın teneke, fincan, cezve) belirip netleşir.
+  Son karede tenekeye dokunmak 3D İncele'yi açar.
   Ardından tanıtım, üç kapı (Ürünler, Hikâye, Ritüel), Türk kahvesi rafı ve atasözü bölümü.
 - **Türk Kahvesi** (`#/turk-kahvesi`): imza ürün, boyutlar ve fiyatlar, pişirme oranları.
-- **Ürünler** (`#/urunler`, `#/urunler?k=filtre` …): 55 ürün, kategori filtresi. "Satın al" resmî mağazadaki ürün sayfasını açar.
+- **Ürünler** (`#/urunler`, `#/urunler?k=filtre` …): üstte 3D vitrin (kaideler üzerinde dönen ürünler; sürükle, kaydır,
+  oklar), altında 55 ürünlük ızgara ve kategori filtresi (filtre vitrini de değiştirir). Kartlar fareyle eğilir,
+  her kartta "3D" düğmesi var. "Satın al" resmî mağazadaki ürün sayfasını açar.
 - **Hikâye** (`#/hikaye`): 1871'den 2021'e zaman çizelgesi.
 - **Ritüel** (`#/rituel`): cezvede Türk kahvesi, 5 adım.
-- **3D İncele** (`#/incele`): three.js ile döndürülebilir altın teneke (Ön / Yan / Arka / Üst).
+- **3D İncele** (`#/incele?u=<ürün-id>`): 55 ürünün tamamı three.js ile döndürülebilir; teneke kutular gerçek
+  silindir model, diğerleri fotoğraftan üretilmiş kabartma modeller. Alttaki şeritten ya da ← → tuşlarıyla ürün değişir.
 - **İletişim** (`#/iletisim`): adres, harita bağlantısı, SSS, form (konsept: sunucuya bağlı değil).
 
 TR/EN dil düğmesi tüm sayfalarda çalışır (`site/js/i18n.js`).
 
 ## Açılış filmi
-`site/film/acilis-1920.mp4` (telefonda `acilis-1280.mp4`), 18,25 sn, 24 fps, 6 karede bir anahtar kare
-(kaydırmada akıcı sarma için). Üretim: `kaynak/film.sh`.
-- 0–10 sn: Higgsfield, Kling 3.0 Pro 1080p klip (`kaynak/higgsfield/klip-a-kavrum.mp4`): bakır tavada kavrulan çekirdekler, sonda duman.
-- 9–13 sn: cezve karesi, yavaş yaklaşma (Higgsfield görseli `kare-cezve.png`).
-- 12–18 sn: Eminönü karesi, fincandan geri çekilme (`kare-eminonu.png`).
-- Adım zamanları ve teneke konumu: `site/js/film.js` (`STEP_T`, `TIN`).
+`site/film/acilis-1920.mp4` (telefonda `acilis-1280.mp4`), 15,4 sn, 24 fps, 6 karede bir anahtar kare
+(kaydırmada akıcı sarma için). Üretim: `python3 kaynak/film.py` (ffmpeg, numpy, scipy, Pillow).
+- 0–9,6 sn: Higgsfield, Kling 3.0 Pro 1080p klip (`kaynak/higgsfield/klip-a-kavrum.mp4`): bakır tavada kavrulan çekirdekler.
+- 8,2–12,2 sn: kodla üretilen buhar geçişi (hareketli gürültü katmanları + bulanıklaştırma); son sahne buharın altında belirir.
+- 9,4–15,4 sn: son sahne, 1,34× yakından genele yavaş geri çekilme.
+- Son sahne: `kaynak/sahne_son.py`. Higgsfield GPT Image görseli (`kare-son-b.png`, tenekenin yeri boş) üzerine
+  gerçek teneke fotoğrafı ışık eşlemesiyle yerleştirilir → `kare-final-teneke.png` (2688×1504).
+- Adım zamanları ve teneke tıklama alanı: `site/js/film.js` (`STEP_T`, `TIN`).
 
-Not: ikinci bölüm (cezve → dökme → manzara) Higgsfield kredisi bittiği için kare üzerinde kamera hareketiyle yapıldı.
-Kredi yüklenince aynı iki kare başlangıç/bitiş karesi olarak Kling 3.0'a verilip gerçek video ile değiştirilebilir
-(10 sn, 1080p ≈ 25 kredi), sonra `kaynak/film.sh` yeniden çalıştırılır.
+Not: geçiş, video kredisi (Higgsfield, vidIQ, HeyGen) bulunmadığı için gerçek klip + kodla buhar olarak yapıldı.
+Kredi yüklenirse son kavrum karesi ve `kare-final-teneke.png` başlangıç/bitiş karesi olarak Kling'e verilip
+gerçek bir geçiş videosu üretilebilir.
+
+## 3D modeller
+- `kaynak/model3d.py` → `site/img/3d/` (ön doku, arka doku, derinlik haritası) + `site/js/model3d.js`.
+  Ürün fotoğrafı zeminden kesilir, siluetten derinlik çıkarılır (paket: yastık, kutu: pahlı blok, levha: ince).
+- `site/js/urun3d.js`: ortak three.js modülü (teneke silindiri, kabartma modeller, ortam ışığı).
+  `site/js/vitrin.js` ürünler sayfasındaki vitrin, `site/js/incele.js` 3D İncele sayfası.
 
 ## Ürün verisi ve görseller
 - `kaynak/katalog-ham.json`: online.mehmetefendi.com ana sayfasından alınan ad, fiyat, görsel, bağlantı (8 Aralık 2026).

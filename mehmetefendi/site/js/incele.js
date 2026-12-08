@@ -1,89 +1,21 @@
-// 3D İncele: altın teneke. Gövde dokusu kaynak/doku.py ile 500 g teneke fotoğrafından açıldı.
+// 3D İncele: tüm ürünler. #/incele?u=<ürün-id> ile doğrudan açılır.
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/addons/controls/OrbitControls.js';
+import { envMap, buildProduct, setRenderer, shadowTex, META } from './urun3d.js';
 
-const host = document.getElementById('viewer');
-let started = false, running = false, renderer, scene, camera, controls, tinGroup, anim = null;
-
-function canvasTex(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-
-function envMap(renderer) {
-  // yumuşak stüdyo ışığı: birkaç parlak panel + sıcak zemin
-  const s = new THREE.Scene();
-  s.background = new THREE.Color(0x1a0f0b);
-  const box = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: 0x2a1810, side: THREE.BackSide }));
-  s.add(box);
-  const panel = (w, h, c, x, y, z, ry = 0, rx = 0) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
-    m.position.set(x, y, z); m.rotation.set(rx, ry, 0); s.add(m);
-  };
-  panel(8, 5, 0xfff1dc, -6, 3, 4, Math.PI / 3);
-  panel(5, 8, 0xffd9a8, 7, 2, 2, -Math.PI / 2.4);
-  panel(12, 3, 0xffffff, 0, 5.8, 0, 0, Math.PI / 2);
-  panel(6, 4, 0x8a5a36, 0, 1, -8);
-  const pm = new THREE.PMREMGenerator(renderer);
-  const rt = pm.fromScene(s, 0.04); pm.dispose();
-  return rt.texture;
-}
-
-function buildTin() {
-  const g = new THREE.Group();
-  const R = 1, BODY = 3.41, LID = 0.42;
-  const loader = new THREE.TextureLoader();
-  const map = loader.load('img/sahne/teneke-doku.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
-  const bodyMat = new THREE.MeshStandardMaterial({ map, metalness: 0.45, roughness: 0.36, envMapIntensity: 1.1 });
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, BODY, 160, 1, true, -Math.PI, Math.PI * 2), bodyMat);
-  g.add(body);
-
-  const gold = new THREE.MeshStandardMaterial({ color: 0xb8894a, metalness: 0.9, roughness: 0.28 });
-  // alt kapak ve kenar
-  const bottom = new THREE.Mesh(new THREE.CircleGeometry(R, 96), gold); bottom.rotation.x = Math.PI / 2; bottom.position.y = -BODY / 2; g.add(bottom);
-  const rimB = new THREE.Mesh(new THREE.TorusGeometry(R * 0.995, 0.03, 16, 128), gold); rimB.rotation.x = Math.PI / 2; rimB.position.y = -BODY / 2 + 0.01; g.add(rimB);
-
-  // kapak: bordo plastik
-  const maroon = new THREE.MeshPhysicalMaterial({ color: 0x5e241c, roughness: 0.32, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.25 });
-  const lidSide = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.035, R * 1.035, LID, 128, 1, true), maroon);
-  lidSide.position.y = BODY / 2 + LID / 2 - 0.12; g.add(lidSide);
-  const lidTopTex = canvasTex(1024, 1024, (x, w, h) => {
-    const gr = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    gr.addColorStop(0, '#6a2a21'); gr.addColorStop(0.85, '#5a2219'); gr.addColorStop(1, '#3e150f');
-    x.fillStyle = gr; x.fillRect(0, 0, w, h);
-    x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 10;
-    [0.86, 0.62].forEach(r => { x.beginPath(); x.arc(w / 2, h / 2, w / 2 * r, 0, Math.PI * 2); x.stroke(); });
-    x.strokeStyle = 'rgba(255,220,200,.08)'; x.lineWidth = 4;
-    [0.85, 0.61].forEach(r => { x.beginPath(); x.arc(w / 2 - 3, h / 2 - 3, w / 2 * r, 0, Math.PI * 2); x.stroke(); });
-  });
-  const lidTop = new THREE.Mesh(new THREE.CircleGeometry(R * 1.035, 128), new THREE.MeshPhysicalMaterial({ map: lidTopTex, roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.3 }));
-  lidTop.rotation.x = -Math.PI / 2; lidTop.position.y = BODY / 2 + LID - 0.12; g.add(lidTop);
-  // kapak üstünde kabartma logo
-  const logo = loader.load('img/marka/logo.png', t => { t.colorSpace = THREE.SRGBColorSpace; });
-  const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.6), new THREE.MeshStandardMaterial({ map: logo, transparent: true, opacity: 0.16, roughness: 0.5, color: 0x2a0d08, depthWrite: false }));
-  emb.rotation.x = -Math.PI / 2; emb.position.y = lidTop.position.y + 0.002; g.add(emb);
-  const lidRim = new THREE.Mesh(new THREE.TorusGeometry(R * 1.03, 0.028, 16, 128), maroon); lidRim.rotation.x = Math.PI / 2; lidRim.position.y = lidTop.position.y - 0.01; g.add(lidRim);
-
-  g.position.y = -0.1;
-  return g;
-}
-
-function contactShadow() {
-  const t = canvasTex(256, 256, (x, w, h) => {
-    const gr = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(0.45, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = gr; x.fillRect(0, 0, w, h);
-  });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2; m.position.y = -1.82; return m;
-}
+const $ = s => document.getElementById(s);
+const host = $('viewer');
+const URUN = window.ME_URUNLER || [];
+// tenekeler başta, sonra katalog sırası
+const ORDER = [...URUN].sort((a, b) => (META[b.id]?.k === 'tin') - (META[a.id]?.k === 'tin'));
+let started = false, running = false, renderer, scene, camera, controls, holder, shadow, anim = null;
+let curId = null, swap = null, token = 0;
 
 const VIEWS = { front: [0, 1.45], side: [Math.PI / 2, 1.45], back: [Math.PI, 1.45], top: [0.25, 0.35] };
 function goView(name) {
   const [az, pol] = VIEWS[name];
   const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-  let from = { az: sph.theta, pol: sph.phi, r: sph.radius };
+  const from = { az: sph.theta, pol: sph.phi, r: sph.radius };
   let toAz = az; while (toAz - from.az > Math.PI) toAz -= Math.PI * 2; while (toAz - from.az < -Math.PI) toAz += Math.PI * 2;
   anim = { t0: performance.now(), d: 900, from, to: { az: toAz, pol, r: Math.min(Math.max(from.r, 9.5), 13) } };
   controls.autoRotate = false;
@@ -96,6 +28,7 @@ function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  setRenderer(renderer);
   host.prepend(renderer.domElement);
   scene = new THREE.Scene();
   scene.environment = envMap(renderer);
@@ -104,39 +37,104 @@ function start() {
   const key = new THREE.DirectionalLight(0xffe6c4, 1.6); key.position.set(-4, 5, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffb070, 1.2); rim.position.set(5, 2, -4); scene.add(rim);
   scene.add(new THREE.AmbientLight(0x3a2418, 0.6));
-  tinGroup = buildTin(); scene.add(tinGroup); scene.add(contactShadow());
+  holder = new THREE.Group(); scene.add(holder);
+  shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.82; scene.add(shadow);
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
   controls.minDistance = 5.5; controls.maxDistance = 16; controls.minPolarAngle = 0.15; controls.maxPolarAngle = 1.78;
   controls.target.set(0, 0, 0); controls.autoRotate = true; controls.autoRotateSpeed = 0.9;
   controls.addEventListener('start', () => { controls.autoRotate = false; anim = null; });
   document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => goView(b.dataset.v)));
+  $('vPrev').addEventListener('click', () => step(-1));
+  $('vNext').addEventListener('click', () => step(1));
+  addEventListener('keydown', e => { if (!running) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  buildStrip();
   addEventListener('resize', size); size();
 }
 function size() {
   if (!renderer) return;
   const w = host.clientWidth, h = host.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  // dar ekranda tenekeyi sığdır
   camera.fov = w < h ? 46 : 30; camera.updateProjectionMatrix();
-  // yazı alanı solda: masaüstünde nesneyi biraz sağa kaydır
-  camera.setViewOffset(w, h, w > 1000 ? -w * 0.06 : 0, w < h ? -h * 0.12 : 0, w, h);
+  camera.setViewOffset(w, h, w > 1000 ? -w * 0.06 : 0, w < h ? -h * 0.08 : h * 0.03, w, h);
 }
+
+/* ---------- ürün seçimi ---------- */
+const fmt = n => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+const T = (k, tr) => (window.ME_t ? ME_t(k, tr) : tr);
+const PAK = { tin: 'Metal teneke', bag: 'Valfli paket', box: 'Kutu', flat: 'Levha / kitap', relief: 'Obje' };
+function buildStrip() {
+  $('vStrip').innerHTML = ORDER.map(u => `<button data-id="${u.id}" title="${u.ad}"><img src="${u.img}" alt="" loading="lazy"></button>`).join('');
+  $('vStrip').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = '#/incele?u=' + b.dataset.id; });
+}
+function step(d) {
+  const i = ORDER.findIndex(u => u.id === curId);
+  const n = ORDER[(i + d + ORDER.length) % ORDER.length];
+  location.hash = '#/incele?u=' + n.id;
+}
+function info(u) {
+  const k = META[u.id]?.k || 'tin';
+  $('vName').textContent = u.ad;
+  $('vBuy').href = u.url;
+  $('vKat').textContent = window.ME_katAd ? ME_katAd(u.kat) : u.kat;
+  $('vPak').textContent = T('p.' + k, PAK[k]);
+  $('vFiyat').textContent = fmt(u.fiyat);
+  $('vSira').textContent = (ORDER.indexOf(u) + 1) + ' / ' + ORDER.length;
+  const strip = $('vStrip');
+  strip.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.id === u.id; b.classList.toggle('is-on', on);
+    if (on) strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' });
+  });
+}
+async function show(id) {
+  const u = ORDER.find(x => x.id === id) || ORDER.find(x => x.id === 'turk-kahvesi-500g') || ORDER[0];
+  if (!u) return;
+  if (u.id === curId) { info(u); return; }
+  curId = u.id; info(u);
+  const my = ++token;
+  $('vLoad').classList.add('is-on');
+  let g;
+  try { g = await buildProduct(u.id); } catch (e) { console.warn(e); $('vLoad').classList.remove('is-on'); return; }
+  if (my !== token) return;
+  $('vLoad').classList.remove('is-on');
+  if (swap) { if (swap.old) holder.remove(swap.old); swap.neu.scale.setScalar(1); swap.neu.rotation.y = 0; swap = null; }
+  const old = holder.children[holder.children.length - 1];
+  holder.children.slice(0, -1).forEach(c => holder.remove(c));
+  g.scale.setScalar(0.001);
+  holder.add(g);
+  swap = { t0: performance.now(), d: 750, old, neu: g };
+  const w = g.userData.width || 2; shadow.scale.setScalar(Math.max(0.8, w / 2.2));
+}
+function fromHash() {
+  const m = location.hash.match(/^#\/incele(?:\?(.*))?$/); if (!m) return;
+  show(new URLSearchParams(m[1] || '').get('u') || 'turk-kahvesi-500g');
+}
+
 function loop() {
   if (!running) return;
   requestAnimationFrame(loop);
+  const now = performance.now();
   if (anim) {
-    const k = Math.min(1, (performance.now() - anim.t0) / anim.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    const k = Math.min(1, (now - anim.t0) / anim.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     const az = anim.from.az + (anim.to.az - anim.from.az) * e, pol = anim.from.pol + (anim.to.pol - anim.from.pol) * e, r = anim.from.r + (anim.to.r - anim.from.r) * e;
     camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(r, pol, az));
     if (k >= 1) anim = null;
+  }
+  if (swap) {
+    const k = Math.min(1, (now - swap.t0) / swap.d), e = 1 - Math.pow(1 - k, 3);
+    if (swap.old) { swap.old.scale.setScalar(Math.max(0.001, 1 - Math.min(1, k * 2))); swap.old.rotation.y = e * 1.2; }
+    swap.neu.scale.setScalar(Math.max(0.001, e)); swap.neu.rotation.y = (1 - e) * -1.4;
+    if (k >= 1) { if (swap.old) holder.remove(swap.old); swap = null; }
   }
   controls.update();
   renderer.render(scene, camera);
 }
 function onPage(p) {
-  if (p === 'incele') { if (!started) start(); if (!running) { running = true; size(); loop(); } }
+  if (p === 'incele') { if (!started) start(); fromHash(); if (!running) { running = true; size(); loop(); } }
   else running = false;
 }
 document.addEventListener('me:page', e => onPage(e.detail));
+addEventListener('hashchange', () => { if (running) fromHash(); });
+document.addEventListener('me:lang', () => { const u = ORDER.find(x => x.id === curId); if (u) info(u); });
 onPage(document.body.dataset.page);

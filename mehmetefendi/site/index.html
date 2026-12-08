@@ -54,43 +54,34 @@
       <div class="film__media">
         <img class="poster" id="filmPoster" src="img/sahne/kavrum.webp" alt="">
         <video id="filmVideo" muted playsinline preload="auto" aria-hidden="true"></video>
-        <div class="film__tin" id="filmTin">
-          <img src="img/sahne/teneke-500.webp" alt="Kurukahveci Mehmet Efendi Türk Kahvesi teneke kutu">
-          <img class="refl" src="img/sahne/teneke-500.webp" alt="">
-          <div class="film__seal"><span>EST.<b>1871</b>TAHMİS</span></div>
-        </div>
+        <a class="film__tin" id="filmTin" href="#/incele" aria-label="Teneke kutuyu 3D incele"><span data-i18n="f.tin">3D İncele</span></a>
       </div>
       <div class="film__shade"></div>
       <div class="film__load" id="filmLoad">Film yükleniyor</div>
 
       <div class="film__copy" id="filmCopy">
         <div class="film__step is-on" data-step="0">
-          <div class="num">01 / 06</div>
+          <div class="num">01 / 05</div>
           <h2 data-i18n="f0.h">Aynı ateş<em>1871'den beri.</em></h2>
           <p data-i18n="f0.p">Çekirdekler bakır tavada, sabırla kavrulur. Tahmis Sokağı'nda başlayan hikâye hâlâ aynı ateşte sürüyor.</p>
         </div>
         <div class="film__step" data-step="1">
-          <div class="num">02 / 06</div>
+          <div class="num">02 / 05</div>
           <h2 data-i18n="f1.h">Rengini<em>zamanla bulur.</em></h2>
           <p data-i18n="f1.p">Yeşilden altına, altından koyu kahveye. Doğru kavrum, aceleye gelmez.</p>
         </div>
         <div class="film__step" data-step="2">
-          <div class="num">03 / 06</div>
+          <div class="num">03 / 05</div>
           <h2 data-i18n="f2.h">Eminönü'nü saran<em>o koku.</em></h2>
           <p data-i18n="f2.p">Mehmet Efendi, kavrulmuş ve öğütülmüş kahveyi hazır satarak İstanbul'a "kuru kahve"yi tanıttı. Lakabı da buradan geldi: Kurukahveci.</p>
         </div>
         <div class="film__step" data-step="3">
-          <div class="num">04 / 06</div>
-          <h2 data-i18n="f3.h">Kısık ateş,<em>bol köpük.</em></h2>
-          <p data-i18n="f3.p">Cezve acele sevmez. Köpük kabarınca ateşten alınır; işte Türk kahvesinin imzası.</p>
+          <div class="num">04 / 05</div>
+          <h2 data-i18n="f4.h">Bir fincanın<em>kırk yıl hatırı.</em></h2>
+          <p data-i18n="f4.p">Kısık ateşte, köpüğü kabarınca cezveden fincana. Sohbet, fincanın dibinde başlar.</p>
         </div>
         <div class="film__step" data-step="4">
-          <div class="num">05 / 06</div>
-          <h2 data-i18n="f4.h">Bir fincanın<em>kırk yıl hatırı.</em></h2>
-          <p data-i18n="f4.p">Yanında bir bardak su ve bir parça lokum. Sohbet, fincanın dibinde başlar.</p>
-        </div>
-        <div class="film__step" data-step="5">
-          <div class="num">06 / 06</div>
+          <div class="num">05 / 05</div>
           <h2 data-i18n="f5.h">Kurukahveci<em>Mehmet Efendi.</em></h2>
           <p data-i18n="f5.p">Altın tenekede, 1871'den bu yana değişmeyen lezzet. Türk kahvesinin İstanbul'daki adresi.</p>
           <div class="cta">
@@ -106,9 +97,8 @@
           <button data-go="0" class="is-on" data-i18n="t0">Ateş</button>
           <button data-go="1" data-i18n="t1">Kavrum</button>
           <button data-go="2" data-i18n="t2">Koku</button>
-          <button data-go="3" data-i18n="t3">Cezve</button>
-          <button data-go="4" data-i18n="t4">Fincan</button>
-          <button data-go="5" data-i18n="t5">1871</button>
+          <button data-go="3" data-i18n="t4">Fincan</button>
+          <button data-go="4" data-i18n="t5">1871</button>
           <div class="film__prog" id="filmProg"></div>
         </div>
         <div class="film__scroll" id="filmScroll"><span data-i18n="scroll">Kaydırın</span><i></i></div>
@@ -207,13 +197,32 @@
 
 <!-- ================= ÜRÜNLER ================= -->
 <section class="page" data-page="urunler">
-  <div class="page-head">
+  <div class="page-head page-head--tight">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="u.eye">Koleksiyon</div>
-      <h1 class="h1" style="margin-top:16px" data-i18n="u.h">Ürünler</h1>
+      <div><div class="eyebrow" data-i18n="u.eye">Koleksiyon</div>
+      <h1 class="h1" style="margin-top:16px" data-i18n="u.h">Ürünler</h1></div>
       <p class="lead" data-i18n="u.p">Türk kahvesinden yöresel çekirdeklere, sanat edisyonu fincanlardan retro koleksiyona. Satın alma, resmî online mağazada tamamlanır.</p>
     </div>
   </div>
+  <section class="vitrin" id="vitrin" tabindex="0" aria-label="3D vitrin">
+    <div class="vitrin__stage"></div>
+    <div class="vitrin__info">
+      <div class="vitrin__num" id="vtNum">01 / 55</div>
+      <div class="eyebrow" id="vtKat">Türk Kahvesi</div>
+      <h2 class="vitrin__name" id="vtName">Türk Kahvesi 500 g</h2>
+      <div class="vitrin__price" id="vtPrice">590,00 TL</div>
+      <div class="vitrin__btns">
+        <a class="btn btn--gold" id="vt3d" href="#/incele" data-i18n="vt.3d">3D İncele</a>
+        <a class="btn" id="vtBuy" href="https://online.mehmetefendi.com/" target="_blank" rel="noopener" data-i18n="view">Satın al</a>
+      </div>
+    </div>
+    <div class="vitrin__nav">
+      <button id="vtPrev" aria-label="Önceki">‹</button>
+      <span data-i18n="vt.help">Sürükle · Çevir · Seç</span>
+      <button id="vtNext" aria-label="Sonraki">›</button>
+    </div>
+    <div class="vitrin__badge" data-i18n="vt.badge">3D Vitrin</div>
+  </section>
   <section class="sec" style="padding-top:10px">
     <div class="wrap">
       <div class="filters" id="filters"></div>
@@ -307,15 +316,24 @@
   <div class="viewer" id="viewer">
     <div class="viewer__ui">
       <div class="eyebrow" data-i18n="v.eye">3D İncele</div>
-      <h1 class="h2" data-i18n="v.h">Altın teneke</h1>
+      <h1 class="h2" id="vName">Türk Kahvesi 500 g</h1>
       <p class="lead" data-i18n="v.p">Sürükleyerek çevirin, tekerlek ya da iki parmakla yakınlaştırın.</p>
-      <div style="margin-top:24px"><a class="btn btn--gold" href="https://online.mehmetefendi.com/turk-kahvesi-500g" target="_blank" rel="noopener" data-i18n="buy">Mağazada Satın Al</a></div>
+      <div class="viewer__btns">
+        <a class="btn btn--gold" id="vBuy" href="https://online.mehmetefendi.com/turk-kahvesi-500g" target="_blank" rel="noopener" data-i18n="buy">Mağazada Satın Al</a>
+        <a class="btn" href="#/urunler" data-i18n="v.all">Tüm ürünler</a>
+      </div>
     </div>
     <div class="viewer__spec">
-      <div><span data-i18n="v.s1">Ürün</span><b data-i18n="v.s1v">Türk Kahvesi</b></div>
-      <div><span data-i18n="v.s2">Net</span><b>500 g</b></div>
-      <div><span data-i18n="v.s3">Ambalaj</span><b data-i18n="v.s3v">Metal teneke</b></div>
-      <div><span data-i18n="v.s4">Fiyat</span><b>590,00 TL</b></div>
+      <div><span data-i18n="v.s1">Kategori</span><b id="vKat">Türk Kahvesi</b></div>
+      <div><span data-i18n="v.s3">Ambalaj</span><b id="vPak">Metal teneke</b></div>
+      <div><span data-i18n="v.s4">Fiyat</span><b id="vFiyat">590,00 TL</b></div>
+      <div><span data-i18n="v.s5">Sıra</span><b id="vSira">1 / 55</b></div>
+    </div>
+    <div class="viewer__load" id="vLoad" data-i18n="v.load">Model hazırlanıyor</div>
+    <div class="viewer__pick">
+      <button class="viewer__arrow" id="vPrev" aria-label="Önceki ürün">‹</button>
+      <div class="viewer__strip" id="vStrip"></div>
+      <button class="viewer__arrow" id="vNext" aria-label="Sonraki ürün">›</button>
     </div>
     <div class="viewer__views" id="views">
       <button data-v="front" class="is-on" data-i18n="v.front">Ön</button>
@@ -377,10 +395,12 @@
 </footer>
 
 <script src="js/urunler.js"></script>
+<script src="js/model3d.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script src="js/film.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module" src="js/incele.js"></script>
+<script type="module" src="js/vitrin.js"></script>
 </body>
 </html>

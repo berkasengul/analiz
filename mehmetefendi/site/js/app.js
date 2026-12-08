@@ -32,13 +32,16 @@
   const fmt = n => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
   const katAd = k => t('k.' + k, KAT_TR[k]);
   const ok = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 11 11 3M5 3h6v6"/></svg>';
+  const cube = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5z"/><path d="M2 5l6 3.5L14 5M8 8.5V14.5"/></svg>';
   function card(u) {
     const free = u.fiyat >= 500 ? `<span class="card__tag">${t('tag.free', 'Ücretsiz kargo')}</span>` : '';
     return `<article class="card">
-      <a class="card__img" href="${u.url}" target="_blank" rel="noopener">${free}<img src="${u.img}" alt="${u.ad}" loading="lazy"></a>
+      <div class="card__img"><a class="card__pic" href="${u.url}" target="_blank" rel="noopener">${free}<img src="${u.img}" alt="${u.ad}" loading="lazy"></a>
+      <a class="card__3d" href="#/incele?u=${u.id}" aria-label="${u.ad}: 3D">${cube}<span>${t('c.3d', '3D')}</span></a></div>
       <div class="card__body"><div class="card__cat">${katAd(u.kat)}</div><h3 class="card__name">${u.ad}</h3>
       <div class="card__foot"><span class="card__price">${fmt(u.fiyat)}</span><a class="card__buy" href="${u.url}" target="_blank" rel="noopener">${t('view', 'Satın al')} ${ok}</a></div></div></article>`;
   }
+  window.ME_katAd = k => katAd(k);
   let filtre = 'all';
   function renderGrid() {
     const fl = $('#filters'); if (!fl) return;
@@ -47,6 +50,8 @@
     $$('button', fl).forEach(b => b.addEventListener('click', () => { location.hash = '#/urunler' + (b.dataset.k === 'all' ? '' : '?k=' + b.dataset.k); }));
     const list = filtre === 'all' ? URUN : URUN.filter(u => u.kat === filtre);
     $('#grid').innerHTML = list.map(card).join('');
+    const ids = list.map(u => u.id);
+    if (String(ids) !== String(window.ME_LIST)) { window.ME_LIST = ids; document.dispatchEvent(new CustomEvent('me:list', { detail: ids })); }
   }
   function renderRails() {
     const turk = URUN.filter(u => u.kat === 'turk');
@@ -63,6 +68,21 @@
   /* ---------- görünürken beliren öğeler ---------- */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
   function observeReveal() { $$('.reveal:not(.is-in)').forEach(el => io ? io.observe(el) : el.classList.add('is-in')); }
+
+  /* ---------- kart fotoğraflarında hafif 3D eğim ---------- */
+  if (matchMedia('(hover:hover)').matches) {
+    document.addEventListener('pointermove', e => {
+      const im = e.target.closest && e.target.closest('.card__img');
+      if (!im) return;
+      const r = im.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      im.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg'); im.style.setProperty('--ry', (x * 11).toFixed(2) + 'deg');
+      im.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%'); im.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      const im = e.target.closest && e.target.closest('.card__img');
+      if (im && !im.contains(e.relatedTarget)) { im.style.setProperty('--rx', '0deg'); im.style.setProperty('--ry', '0deg'); }
+    });
+  }
 
   /* ---------- yönlendirme ---------- */
   const PAGES = $$('.page').map(p => p.dataset.page);
