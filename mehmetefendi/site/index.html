@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kurukahveci Mehmet Efendi · 1871'den beri</title>
+<meta name="description" content="Kurukahveci Mehmet Efendi için konsept site: 1871'den beri Tahmis Sokağı'nda kavrulan Türk kahvesinin hikâyesi, ürünleri ve ritüeli.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#130a08">
+<link rel="icon" href="img/marka/logo.png">
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ===== Üst menü ===== -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#/" aria-label="Kurukahveci Mehmet Efendi, ana sayfa">
+    <img src="img/marka/logo-krem.png" alt="" width="81" height="54">
+    <span class="nav__word">Kurukahveci<b>Mehmet Efendi</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Ana menü">
+    <a href="#/turk-kahvesi" data-i18n="nav.turk">Türk Kahvesi</a>
+    <a href="#/urunler" data-i18n="nav.urunler">Ürünler</a>
+    <a href="#/hikaye" data-i18n="nav.hikaye">Hikâye</a>
+    <a href="#/rituel" data-i18n="nav.rituel">Ritüel</a>
+    <a href="#/incele" data-i18n="nav.incele">3D İncele</a>
+    <a href="#/iletisim" data-i18n="nav.iletisim">İletişim</a>
+  </nav>
+  <div class="nav__right">
+    <div class="lang" role="group" aria-label="Dil">
+      <button data-lang="tr" class="is-on">TR</button><i></i><button data-lang="en">EN</button>
+    </div>
+    <a class="nav__shop d" href="https://online.mehmetefendi.com/" target="_blank" rel="noopener" data-i18n="nav.shop">Online Mağaza</a>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#/"><span>01</span><b data-i18n="nav.home">Ana Sayfa</b></a>
+  <a href="#/turk-kahvesi"><span>02</span><b data-i18n="nav.turk">Türk Kahvesi</b></a>
+  <a href="#/urunler"><span>03</span><b data-i18n="nav.urunler">Ürünler</b></a>
+  <a href="#/hikaye"><span>04</span><b data-i18n="nav.hikaye">Hikâye</b></a>
+  <a href="#/rituel"><span>05</span><b data-i18n="nav.rituel">Ritüel</b></a>
+  <a href="#/incele"><span>06</span><b data-i18n="nav.incele">3D İncele</b></a>
+  <a href="#/iletisim"><span>07</span><b data-i18n="nav.iletisim">İletişim</b></a>
+  <a class="nav__shop" href="https://online.mehmetefendi.com/" target="_blank" rel="noopener" data-i18n="nav.shop">Online Mağaza</a>
+</div>
+
+<main>
+<!-- ================= ANA SAYFA ================= -->
+<section class="page" data-page="home">
+  <div class="film" id="film">
+    <div class="film__stage">
+      <div class="film__media">
+        <img class="poster" id="filmPoster" src="img/sahne/kavrum.webp" alt="">
+        <video id="filmVideo" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="film__tin" id="filmTin">
+          <img src="img/sahne/teneke-500.webp" alt="Kurukahveci Mehmet Efendi Türk Kahvesi teneke kutu">
+          <img class="refl" src="img/sahne/teneke-500.webp" alt="">
+          <div class="film__seal"><span>EST.<b>1871</b>TAHMİS</span></div>
+        </div>
+      </div>
+      <div class="film__shade"></div>
+      <div class="film__load" id="filmLoad">Film yükleniyor</div>
+
+      <div class="film__copy" id="filmCopy">
+        <div class="film__step is-on" data-step="0">
+          <div class="num">01 / 06</div>
+          <h2 data-i18n="f0.h">Aynı ateş<em>1871'den beri.</em></h2>
+          <p data-i18n="f0.p">Çekirdekler bakır tavada, sabırla kavrulur. Tahmis Sokağı'nda başlayan hikâye hâlâ aynı ateşte sürüyor.</p>
+        </div>
+        <div class="film__step" data-step="1">
+          <div class="num">02 / 06</div>
+          <h2 data-i18n="f1.h">Rengini<em>zamanla bulur.</em></h2>
+          <p data-i18n="f1.p">Yeşilden altına, altından koyu kahveye. Doğru kavrum, aceleye gelmez.</p>
+        </div>
+        <div class="film__step" data-step="2">
+          <div class="num">03 / 06</div>
+          <h2 data-i18n="f2.h">Eminönü'nü saran<em>o koku.</em></h2>
+          <p data-i18n="f2.p">Mehmet Efendi, kavrulmuş ve öğütülmüş kahveyi hazır satarak İstanbul'a "kuru kahve"yi tanıttı. Lakabı da buradan geldi: Kurukahveci.</p>
+        </div>
+        <div class="film__step" data-step="3">
+          <div class="num">04 / 06</div>
+          <h2 data-i18n="f3.h">Kısık ateş,<em>bol köpük.</em></h2>
+          <p data-i18n="f3.p">Cezve acele sevmez. Köpük kabarınca ateşten alınır; işte Türk kahvesinin imzası.</p>
+        </div>
+        <div class="film__step" data-step="4">
+          <div class="num">05 / 06</div>
+          <h2 data-i18n="f4.h">Bir fincanın<em>kırk yıl hatırı.</em></h2>
+          <p data-i18n="f4.p">Yanında bir bardak su ve bir parça lokum. Sohbet, fincanın dibinde başlar.</p>
+        </div>
+        <div class="film__step" data-step="5">
+          <div class="num">06 / 06</div>
+          <h2 data-i18n="f5.h">Kurukahveci<em>Mehmet Efendi.</em></h2>
+          <p data-i18n="f5.p">Altın tenekede, 1871'den bu yana değişmeyen lezzet. Türk kahvesinin İstanbul'daki adresi.</p>
+          <div class="cta">
+            <a class="btn btn--gold" href="#/turk-kahvesi" data-i18n="f5.b1">Türk Kahvesini Keşfet</a>
+            <a class="btn" href="#/incele" data-i18n="f5.b2">3D İncele</a>
+          </div>
+          <div class="hint" data-i18n="f5.hint">ya da tenekeye dokunun</div>
+        </div>
+      </div>
+
+      <div class="film__bar">
+        <div class="film__ticks" id="filmTicks">
+          <button data-go="0" class="is-on" data-i18n="t0">Ateş</button>
+          <button data-go="1" data-i18n="t1">Kavrum</button>
+          <button data-go="2" data-i18n="t2">Koku</button>
+          <button data-go="3" data-i18n="t3">Cezve</button>
+          <button data-go="4" data-i18n="t4">Fincan</button>
+          <button data-go="5" data-i18n="t5">1871</button>
+          <div class="film__prog" id="filmProg"></div>
+        </div>
+        <div class="film__scroll" id="filmScroll"><span data-i18n="scroll">Kaydırın</span><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap intro">
+      <div class="intro__img reveal"><img src="img/marka/kat-turk.webp" alt="Çizgili fincanda Türk kahvesi" loading="lazy"></div>
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="i.eye">Türkiye'nin kahvecisi</div>
+        <h2 class="h2" data-i18n="i.h">Tahmis Sokağı'ndan <span class="gold">dünyaya</span></h2>
+        <p class="lead" data-i18n="i.p1">1871'de Mehmet Efendi, babasından kalan Eminönü'ndeki küçük dükkânda çiğ kahveyi kavurup öğütmeye ve hazır satmaya başladı. O güne dek İstanbullular kahvelerini evde kavurup dövüyordu.</p>
+        <p class="lead" data-i18n="i.p2">Bugün aynı sokakta, aynı titizlikle hazırlanan kahve; altın tenekesiyle dünyanın dört bir yanındaki fincanlara ulaşıyor.</p>
+        <div class="stats">
+          <div><b>1871</b><span data-i18n="i.s1">Kuruluş</span></div>
+          <div><b>150+</b><span data-i18n="i.s2">Yıllık tecrübe</span></div>
+          <div><b>1</b><span data-i18n="i.s3">Değişmeyen adres</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--line">
+    <div class="wrap">
+      <div class="eyebrow reveal" data-i18n="d.eye">Keşfedin</div>
+      <h2 class="h2 reveal" style="margin-top:14px" data-i18n="d.h">Bir fincanın ardındaki dünya</h2>
+      <div class="doors">
+        <a class="door reveal" href="#/urunler"><img src="img/marka/kat-cekirdek.webp" alt="" loading="lazy"><span class="num">01</span><h3 data-i18n="d1.h">Ürünler</h3><p data-i18n="d1.p">Türk kahvesi, filtre, espresso, çekirdek ve aksesuar.</p><span class="more" data-i18n="more">Keşfet →</span></a>
+        <a class="door reveal" href="#/hikaye"><img src="img/sahne/kavrum.webp" alt="" loading="lazy"><span class="num">02</span><h3 data-i18n="d2.h">Hikâye</h3><p data-i18n="d2.p">Bir lakaptan bir markaya: 150 yılı aşan yolculuk.</p><span class="more" data-i18n="more">Keşfet →</span></a>
+        <a class="door reveal" href="#/rituel"><img src="img/sahne/cezve.webp" alt="" loading="lazy"><span class="num">03</span><h3 data-i18n="d3.h">Ritüel</h3><p data-i18n="d3.p">Cezvede, köpüğüyle: Türk kahvesi nasıl pişirilir?</p><span class="more" data-i18n="more">Keşfet →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--line">
+    <div class="wrap">
+      <div class="rail-head">
+        <div><div class="eyebrow" data-i18n="r.eye">Klasikler</div><h2 class="h2" style="margin-top:14px" data-i18n="r.h">Türk kahvesi ailesi</h2></div>
+        <a class="btn" href="#/urunler" data-i18n="r.all">Tüm ürünler</a>
+      </div>
+      <div class="rail" id="railTurk"></div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="quote__bg" style="background-image:url(img/sahne/eminonu.webp)"></div>
+    <div class="eyebrow" data-i18n="q.eye">Bir Türk atasözü</div>
+    <blockquote data-i18n="q.q">"Gönül ne kahve ister ne kahvehane; gönül sohbet ister, kahve bahane."</blockquote>
+    <cite data-i18n="q.c">Bir fincan, bir sohbet</cite>
+  </section>
+</section>
+
+<!-- ================= TÜRK KAHVESİ ================= -->
+<section class="page" data-page="turk-kahvesi">
+  <div class="page-head">
+    <div class="page-head__bg" style="background-image:url(img/sahne/eminonu.webp)"></div>
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="tk.eye">İmza ürün</div>
+      <h1 class="h1" style="margin-top:16px" data-i18n="tk.h">Türk Kahvesi<br><span class="gold it">altın tenekede</span></h1>
+      <p class="lead" data-i18n="tk.p">Eminönü'nde kavrulup ince ince öğütülen, köpüğüyle tanınan klasik. Dünyanın dört bir yanında Türk kahvesi denince akla gelen teneke.</p>
+    </div>
+  </div>
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap feature">
+      <div class="feature__visual reveal"><img src="img/sahne/teneke-500.webp" alt="Kurukahveci Mehmet Efendi Türk Kahvesi 500 g teneke"></div>
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="tk.sz">Boyutlar</div>
+        <h2 class="h2" style="margin-top:14px" data-i18n="tk.h2">Her sofraya bir boy</h2>
+        <div class="sizes" id="sizes"></div>
+        <p class="lead" data-i18n="tk.p2">Taze kavrulmuş çekirdekler, Türk kahvesine özgü pudra inceliğinde öğütülür ve aromasını korumak için hava almayan ambalaja konur.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
+          <a class="btn btn--gold" href="https://online.mehmetefendi.com/turk-kahvesi" target="_blank" rel="noopener" data-i18n="buy">Mağazada Satın Al</a>
+          <a class="btn" href="#/incele" data-i18n="f5.b2">3D İncele</a>
+          <a class="btn" href="#/rituel" data-i18n="tk.how">Nasıl pişirilir?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec--line">
+    <div class="wrap">
+      <div class="ratio">
+        <div><b>6–7 g</b><span data-i18n="ra.1">Fincan başına kahve</span></div>
+        <div><b>70 ml</b><span data-i18n="ra.2">Soğuk su</span></div>
+        <div><b>~3 dk</b><span data-i18n="ra.3">Kısık ateşte</span></div>
+        <div><b>1</b><span data-i18n="ra.4">Bol köpük</span></div>
+      </div>
+      <div class="rail-head" style="margin-top:90px">
+        <div><div class="eyebrow" data-i18n="r.eye">Klasikler</div><h2 class="h2" style="margin-top:14px" data-i18n="tk.rail">Türk kahvesi seçkisi</h2></div>
+      </div>
+      <div class="rail" id="railTurk2"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= ÜRÜNLER ================= -->
+<section class="page" data-page="urunler">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="u.eye">Koleksiyon</div>
+      <h1 class="h1" style="margin-top:16px" data-i18n="u.h">Ürünler</h1>
+      <p class="lead" data-i18n="u.p">Türk kahvesinden yöresel çekirdeklere, sanat edisyonu fincanlardan retro koleksiyona. Satın alma, resmî online mağazada tamamlanır.</p>
+    </div>
+  </div>
+  <section class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note" data-i18n="u.note">Fiyatlar online.mehmetefendi.com'dan 8 Aralık 2026'da alınmıştır, KDV dahildir; güncel fiyat ve stok için mağazayı ziyaret edin.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ================= HİKÂYE ================= -->
+<section class="page" data-page="hikaye">
+  <div class="page-head">
+    <div class="page-head__bg" style="background-image:url(img/sahne/kavrum.webp)"></div>
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="h.eye">1871'den bugüne</div>
+      <h1 class="h1" style="margin-top:16px" data-i18n="h.h">Bir lakaptan<br><span class="gold it">bir markaya</span></h1>
+      <p class="lead" data-i18n="h.p">Eminönü'nde, Mısır Çarşısı'nın hemen yanındaki Tahmis Sokağı'nda başlayan; dört kuşaktır aynı titizlikle sürdürülen bir hikâye.</p>
+    </div>
+  </div>
+  <section class="sec" style="padding-top:10px">
+    <div class="wrap timeline">
+      <article class="tl reveal"><div class="tl__year">1871</div><div>
+        <h3 data-i18n="h1.h">Tahmis Sokağı'nda bir dükkân</h3>
+        <p data-i18n="h1.p">Mehmet Efendi, babası Hasan Efendi'den kalan baharat ve kahve dükkânını devralır. Çiğ kahveyi kavurup öğüterek hazır satmaya başlar; "tahmis", kahvenin dövüldüğü yer demektir.</p>
+        <figure><img src="img/sahne/kavrum.webp" alt="" loading="lazy"><figcaption data-i18n="cap">Temsilî görsel</figcaption></figure>
+      </div></article>
+      <article class="tl reveal"><div class="tl__year">"Kuru"</div><div>
+        <h3 data-i18n="h2.h">Kurukahveci lakabı</h3>
+        <p data-i18n="h2.p">Kavrulup öğütülmüş, kullanıma hazır kahve İstanbullular arasında "kuru kahve" diye anılır. Mehmet Efendi de çarşıda "Kurukahveci" olarak tanınır; lakap zamanla markanın adı olur.</p>
+      </div></article>
+      <article class="tl reveal"><div class="tl__year">1930'lar</div><div>
+        <h3 data-i18n="h3.h">Oğullar, bina ve logo</h3>
+        <p data-i18n="h3.p">1931'de Mehmet Efendi'nin vefatıyla işi oğulları sürdürür. Soyadı Kanunu ile aile "Kurukahveci" soyadını alır. Tahmis'teki Art Deco merkez binası ve afiş sanatçısı İhap Hulusi'nin imzasını taşıyan, fincanını tutan adam logosu bu dönemin mirasıdır.</p>
+        <figure><img src="img/marka/logo.png" alt="Kurukahveci Mehmet Efendi logosu" loading="lazy" style="max-width:260px;background:#f3e8d3;padding:24px"></figure>
+      </div></article>
+      <article class="tl reveal"><div class="tl__year">Retro</div><div>
+        <h3 data-i18n="h4.h">"Kahve içen yorulmaz"</h3>
+        <p data-i18n="h4.p">Kahve sunan kadın, kamyonet, yerli mallar sergisi... Markanın eski reklam afişleri bugün Retro Koleksiyon'da tepsi, metal kutu ve levha olarak yaşıyor.</p>
+        <figure><img src="img/urun/retro-koleksiyon-metal-levha-kahve-icen-yorulmaz.webp" alt="" loading="lazy" style="max-width:340px"></figure>
+      </div></article>
+      <article class="tl reveal"><div class="tl__year">2013</div><div>
+        <h3 data-i18n="h5.h">Dünya mirası bir ritüel</h3>
+        <p data-i18n="h5.p">Türk kahvesi kültürü ve geleneği UNESCO İnsanlığın Somut Olmayan Kültürel Mirası listesine girer. 5 Aralık bugün Dünya Türk Kahvesi Günü olarak kutlanıyor.</p>
+      </div></article>
+      <article class="tl reveal"><div class="tl__year">2021</div><div>
+        <h3 data-i18n="h6.h">150. yıl</h3>
+        <p data-i18n="h6.p">"1871–2021: Kurukahveci Mehmet Efendi Mahdumları'nın 150 Yılı" kitabıyla bir buçuk asırlık yolculuk kayda geçer. Hikâye, Tahmis Sokağı'ndaki aynı kapıdan sürüyor.</p>
+        <figure><img src="img/urun/1871-2021-kurukahveci-mehmet-efendi-mahdumlarinin-150-yili1.webp" alt="" loading="lazy" style="max-width:300px"></figure>
+      </div></article>
+      <p class="note" data-i18n="h.note">Bu sayfadaki tarihçe kamuya açık kaynaklardan özetlenmiştir; yayına almadan önce marka arşiviyle doğrulanmalıdır.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ================= RİTÜEL ================= -->
+<section class="page" data-page="rituel">
+  <div class="page-head">
+    <div class="page-head__bg" style="background-image:url(img/sahne/cezve.webp)"></div>
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="rt.eye">Ritüel</div>
+      <h1 class="h1" style="margin-top:16px" data-i18n="rt.h">Cezvede<br><span class="gold it">Türk kahvesi</span></h1>
+      <p class="lead" data-i18n="rt.p">Az malzeme, biraz sabır, bol köpük. Klasik usulde bir fincan Türk kahvesi böyle pişer.</p>
+    </div>
+  </div>
+  <section class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <div class="steps">
+        <div class="step reveal"><b>01</b><h3 data-i18n="s1.h">Ölçün</h3><p data-i18n="s1.p">Her fincan için bir fincan soğuk su ve iki tatlı kaşığı (6–7 g) Türk kahvesi cezveye konur. Şekeri isterseniz şimdi ekleyin.</p></div>
+        <div class="step reveal"><b>02</b><h3 data-i18n="s2.h">Karıştırın</h3><p data-i18n="s2.p">Kahve suyla iyice karışana kadar birkaç kez karıştırın; ocağa koyduktan sonra bir daha karıştırmayın.</p></div>
+        <div class="step reveal"><b>03</b><h3 data-i18n="s3.h">Kısık ateş</h3><p data-i18n="s3.p">Cezveyi kısık ateşte yavaşça ısıtın. Acele köpüğü kaçırır; sabır köpüğü büyütür.</p></div>
+        <div class="step reveal"><b>04</b><h3 data-i18n="s4.h">Köpüğü paylaştırın</h3><p data-i18n="s4.p">Köpük kabarmaya başlayınca bir kısmını fincanlara alın, cezveyi kısa bir süre daha ateşte tutun.</p></div>
+        <div class="step reveal"><b>05</b><h3 data-i18n="s5.h">Servis</h3><p data-i18n="s5.p">Kabarınca ateşten alıp fincanlara yavaşça doldurun. Yanına bir bardak su ve lokum; telveyi dibe çökmeye bırakın.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec--line">
+    <div class="wrap split">
+      <img class="reveal" src="img/marka/kat-filtre.webp" alt="" loading="lazy" style="aspect-ratio:4/5">
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="rt2.eye">Ötesi</div>
+        <h2 class="h2" style="margin:14px 0 22px" data-i18n="rt2.h">Dökme, moka pot, espresso</h2>
+        <p class="lead" data-i18n="rt2.p">Mehmet Efendi'nin filtre kahveleri ve Espresso Blend serisi, Türk kahvesi tecrübesini farklı demleme yöntemlerine taşıyor. Yöresel çekirdekler: Colombia, Ethiopia, Brazil, Guatemala, Nicaragua, Venezuela.</p>
+        <div style="margin-top:30px"><a class="btn btn--gold" href="#/urunler?k=filtre" data-i18n="rt2.b">Filtre kahveleri gör</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= 3D İNCELE ================= -->
+<section class="page" data-page="incele">
+  <div class="viewer" id="viewer">
+    <div class="viewer__ui">
+      <div class="eyebrow" data-i18n="v.eye">3D İncele</div>
+      <h1 class="h2" data-i18n="v.h">Altın teneke</h1>
+      <p class="lead" data-i18n="v.p">Sürükleyerek çevirin, tekerlek ya da iki parmakla yakınlaştırın.</p>
+      <div style="margin-top:24px"><a class="btn btn--gold" href="https://online.mehmetefendi.com/turk-kahvesi-500g" target="_blank" rel="noopener" data-i18n="buy">Mağazada Satın Al</a></div>
+    </div>
+    <div class="viewer__spec">
+      <div><span data-i18n="v.s1">Ürün</span><b data-i18n="v.s1v">Türk Kahvesi</b></div>
+      <div><span data-i18n="v.s2">Net</span><b>500 g</b></div>
+      <div><span data-i18n="v.s3">Ambalaj</span><b data-i18n="v.s3v">Metal teneke</b></div>
+      <div><span data-i18n="v.s4">Fiyat</span><b>590,00 TL</b></div>
+    </div>
+    <div class="viewer__views" id="views">
+      <button data-v="front" class="is-on" data-i18n="v.front">Ön</button>
+      <button data-v="side" data-i18n="v.side">Yan</button>
+      <button data-v="back" data-i18n="v.back">Arka</button>
+      <button data-v="top" data-i18n="v.top">Üst</button>
+    </div>
+    <div class="viewer__help" data-i18n="v.help">Sürükle · Yakınlaştır</div>
+  </div>
+</section>
+
+<!-- ================= İLETİŞİM ================= -->
+<section class="page" data-page="iletisim">
+  <div class="page-head">
+    <div class="page-head__bg" style="background-image:url(img/sahne/eminonu.webp)"></div>
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="c.eye">İletişim</div>
+      <h1 class="h1" style="margin-top:16px" data-i18n="c.h">Tahmis'te<br><span class="gold it">bir kahve içelim</span></h1>
+    </div>
+  </div>
+  <section class="sec" style="padding-top:10px">
+    <div class="wrap contact">
+      <div>
+        <div class="info-row"><h4 data-i18n="c.adr">Adres</h4><p>Tahmis Sokağı, Eminönü<br>Fatih / İstanbul</p></div>
+        <div class="info-row"><h4 data-i18n="c.map">Yol tarifi</h4><a href="https://www.google.com/maps/search/?api=1&query=Kurukahveci+Mehmet+Efendi+Tahmis+Emin%C3%B6n%C3%BC" target="_blank" rel="noopener" data-i18n="c.mapl">Haritada aç →</a></div>
+        <div class="info-row"><h4 data-i18n="c.shop">Online mağaza</h4><a href="https://online.mehmetefendi.com/" target="_blank" rel="noopener">online.mehmetefendi.com →</a></div>
+        <div class="faq" style="margin-top:40px">
+          <details><summary data-i18n="fq1.q">Türk kahvesi ne kadar süre taze kalır?</summary><p data-i18n="fq1.a">Ambalaj açıldıktan sonra kahveyi ağzı sıkı kapalı, serin ve kuru bir yerde saklayın; aromasını en iyi ilk haftalarda verir.</p></details>
+          <details><summary data-i18n="fq2.q">Kargo ücreti var mı?</summary><p data-i18n="fq2.a">Online mağazada belirli tutarın üzerindeki siparişlerde kargo ücretsizdir; güncel koşullar mağazada yayımlanır.</p></details>
+          <details><summary data-i18n="fq3.q">Kafeinsiz Türk kahvesi var mı?</summary><p data-i18n="fq3.a">Evet, 50 g kafeinsiz Türk kahvesi ürünler sayfasında yer alıyor.</p></details>
+        </div>
+      </div>
+      <form class="f" id="form">
+        <label><span data-i18n="c.f1">Ad Soyad</span><input name="ad" required autocomplete="name"></label>
+        <label><span data-i18n="c.f2">E-posta</span><input name="eposta" type="email" required autocomplete="email"></label>
+        <label><span data-i18n="c.f3">Konu</span><select name="konu"><option data-i18n="c.o1">Sipariş</option><option data-i18n="c.o2">Kurumsal / toptan</option><option data-i18n="c.o3">Basın</option><option data-i18n="c.o4">Diğer</option></select></label>
+        <label><span data-i18n="c.f4">Mesaj</span><textarea name="mesaj" required></textarea></label>
+        <div><button class="btn btn--gold" type="submit" data-i18n="c.send">Gönder</button></div>
+        <p class="ok" id="formOk" data-i18n="c.ok">Teşekkürler. Bu konsept sürümde form bir sunucuya bağlı değildir; yayında e-posta adresine yönlendirilecek.</p>
+      </form>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><img src="img/marka/logo-krem.png" alt="Kurukahveci Mehmet Efendi" width="138" height="92"><p style="margin-top:18px;color:var(--muted);font-size:14px;max-width:320px" data-i18n="ft.p">1871'den beri Tahmis Sokağı'nda, Türk kahvesinin İstanbul'daki adresi.</p></div>
+      <div><h5 data-i18n="ft.h1">Keşfet</h5><ul><li><a href="#/turk-kahvesi" data-i18n="nav.turk">Türk Kahvesi</a></li><li><a href="#/urunler" data-i18n="nav.urunler">Ürünler</a></li><li><a href="#/hikaye" data-i18n="nav.hikaye">Hikâye</a></li><li><a href="#/rituel" data-i18n="nav.rituel">Ritüel</a></li></ul></div>
+      <div><h5 data-i18n="ft.h2">Kategoriler</h5><ul><li><a href="#/urunler?k=turk" data-i18n="k.turk">Türk Kahvesi</a></li><li><a href="#/urunler?k=filtre" data-i18n="k.filtre">Filtre Kahve</a></li><li><a href="#/urunler?k=espresso">Espresso</a></li><li><a href="#/urunler?k=cekirdek" data-i18n="k.cekirdek">Çekirdek Kahve</a></li><li><a href="#/urunler?k=aksesuar" data-i18n="k.aksesuar">Aksesuar</a></li></ul></div>
+      <div><h5 data-i18n="ft.h3">Mağaza</h5><ul><li><a href="https://online.mehmetefendi.com/" target="_blank" rel="noopener">online.mehmetefendi.com</a></li><li><a href="#/iletisim" data-i18n="nav.iletisim">İletişim</a></li></ul></div>
+    </div>
+    <div class="foot__base">
+      <span>© Kurukahveci Mehmet Efendi Mahdumları</span>
+      <span data-i18n="ft.c">Konsept tasarım çalışmasıdır; resmî site değildir. Ürün görselleri ve fiyatlar online.mehmetefendi.com'dan alınmıştır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/urunler.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script src="js/film.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="js/incele.js"></script>
+</body>
+</html>
