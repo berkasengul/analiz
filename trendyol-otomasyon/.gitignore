@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.pytest_cache/
+veri/tyoto.db
+veri/gonderilecek_urunler.json
+veri/fiyat_onerileri.csv
+veri/kar_raporu_*.csv
+veri/gunluk.log

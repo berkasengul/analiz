@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────
+# Trendyol Otomasyon — İşletme Ayarları
+# Rakamlar ÖRNEKTİR. Kendi satıcı panelinizdeki güncel komisyon,
+# kargo baremi ve hizmet bedeli değerleriyle güncelleyin.
+# Kural: SATIŞ FİYATI KDV DAHİL, diğer tüm masraflar KDV HARİÇ girilir.
+# ─────────────────────────────────────────────────────────────
+
+[vergi]
+urun_kdv = 0.10        # Hazır giyim KDV oranı (satışta kesilen)
+stopaj   = 0.01        # E-ticaret stopajı (KDV hariç satış üzerinden). Vergiden mahsup
+                       # edilir ama nakit akışına etki ettiği için ihtiyaten masraf sayıyoruz.
+
+[trendyol]
+kategori_id   = 563    # Giyim > Ev Giyim > Pijama > Pijama Takımı (çocuk ürünleri "Yaş Grubu = Çocuk" ile)
+komisyon      = 0.215  # Kategori komisyon oranı (KDV dahil satış fiyatı üzerinden, KDV hariç oran)
+hizmet_bedeli = 10.00  # Sipariş başına platform hizmet bedeli (KDV hariç) — panelden kontrol edin
+reklam_orani  = 0.00   # Satışın yüzde kaçını reklama harcıyorsunuz (örn. 0.05 = %5)
+
+[kargo]
+# Trendyol kargo baremi: sipariş tutarı (KDV dahil) bu limitin ALTINDAYSA bu ücret uygulanır.
+# Sıralı yazın. Son satırda ust_limit = 0 → "üstü / desi bazlı" ücret.
+iade_ucreti = 45.00    # İade gelen ürün için ödenen dönüş kargosu (KDV hariç)
+barem = [
+  { ust_limit = 150, ucret = 32.00 },
+  { ust_limit = 300, ucret = 58.00 },
+  { ust_limit = 0,   ucret = 75.00 },
+]
+
+[maliyet]
+paketleme  = 4.00      # Poşet, etiket, karton (KDV hariç, adet başına)
+iade_orani = 0.12      # Giden siparişlerin ne kadarı iade dönüyor (beden kaynaklı, çocuk giyimde %8-20 tipik)
+
+[fiyatlama]
+min_marj      = 0.10   # Taban: Net kâr / KDV hariç satış. Bunun altına ASLA inilmez.
+hedef_marj    = 0.25   # Rakip verisi yoksa hedeflenen marj
+adim          = 1.00   # Buybox'ı almak için rakibin kaç TL altına inilsin
+max_artis     = 0.05   # Tek çalıştırmada en fazla %5 zam (müşteri/algoritma şoku olmasın)
+pazar_konumu  = -0.03  # Benzer ürünlerin medyan fiyatına göre konum (-0.03 = medyanın %3 altı)
+yuvarlama     = "99"   # "99" → 249.99 | "90" → 249.90 | "yok"
+liste_carpani = 1.00   # Liste fiyatı = satış × çarpan. 1.00 önerilir: İndirimli Satışlar Yönetmeliği'ne göre
+                       # üstü çizili fiyat son 30 günün en düşük fiyatı olmalı; şişirilmiş "indirim" cezalıdır.

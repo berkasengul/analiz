@@ -1,0 +1,5816 @@
+{
+ "id": 563,
+ "name": "Pijama Takımı",
+ "displayName": "Pijama Takımı",
+ "categoryAttributes": [
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 635,
+    "name": "Ürün Detayı"
+   },
+   "attributeValues": [
+    {
+     "id": 10622264,
+     "name": "İkincil Kumaş"
+    },
+    {
+     "id": 10622246,
+     "name": "Parça Baskı"
+    },
+    {
+     "id": 10622068,
+     "name": "Manşet"
+    },
+    {
+     "id": 10622057,
+     "name": "Renk Bloklu"
+    },
+    {
+     "id": 10622050,
+     "name": "Mevcut Değil"
+    },
+    {
+     "id": 10616801,
+     "name": "Baby Overlok"
+    },
+    {
+     "id": 10615304,
+     "name": "İkincil  Desen"
+    },
+    {
+     "id": 10615303,
+     "name": "Ek Aksesuar"
+    },
+    {
+     "id": 10615302,
+     "name": "Patch"
+    },
+    {
+     "id": 10615301,
+     "name": "Kruvaze"
+    },
+    {
+     "id": 10577252,
+     "name": "Ayarlanabilir Bel"
+    },
+    {
+     "id": 1226279,
+     "name": "Biye"
+    },
+    {
+     "id": 1224428,
+     "name": "Bağlamalı"
+    },
+    {
+     "id": 1224406,
+     "name": "Kapüşonlu"
+    },
+    {
+     "id": 1224394,
+     "name": "Aksesuarlı"
+    },
+    {
+     "id": 1224382,
+     "name": "Volanlı"
+    },
+    {
+     "id": 1220867,
+     "name": "Taş Aksesuar"
+    },
+    {
+     "id": 1216281,
+     "name": "Metraj Baskı"
+    },
+    {
+     "id": 1216280,
+     "name": "Aplike Nakış"
+    },
+    {
+     "id": 1214209,
+     "name": "Doğal Düğme"
+    },
+    {
+     "id": 1214208,
+     "name": "Suni Süet"
+    },
+    {
+     "id": 1210991,
+     "name": "Suni Tüy"
+    },
+    {
+     "id": 1208676,
+     "name": "Suni Kürk"
+    },
+    {
+     "id": 1208675,
+     "name": "Suni Deri"
+    },
+    {
+     "id": 1203100,
+     "name": "Uyku Bandı"
+    },
+    {
+     "id": 1203099,
+     "name": "Otriş"
+    },
+    {
+     "id": 1203052,
+     "name": "Fiyonklu"
+    },
+    {
+     "id": 1199311,
+     "name": "Kaplı"
+    },
+    {
+     "id": 1197870,
+     "name": "Büzgülü"
+    },
+    {
+     "id": 1193894,
+     "name": "Piliseli"
+    },
+    {
+     "id": 1183412,
+     "name": "Lastik"
+    },
+    {
+     "id": 1183409,
+     "name": "Volanlı / Fırfırlı"
+    },
+    {
+     "id": 1183402,
+     "name": "Bağlama Detaylı"
+    },
+    {
+     "id": 666309,
+     "name": "Nakışlı"
+    },
+    {
+     "id": 666303,
+     "name": "Dantel"
+    },
+    {
+     "id": 666301,
+     "name": "Kurdele"
+    },
+    {
+     "id": 666296,
+     "name": "Vatkalı"
+    },
+    {
+     "id": 666294,
+     "name": "Dokuma Detaylı"
+    },
+    {
+     "id": 666261,
+     "name": "Panelli"
+    },
+    {
+     "id": 256034,
+     "name": "Lastikli"
+    },
+    {
+     "id": 256028,
+     "name": "Kürk yaka"
+    },
+    {
+     "id": 256023,
+     "name": "Yarım Patlı"
+    },
+    {
+     "id": 197194,
+     "name": "Örme Detaylı"
+    },
+    {
+     "id": 197193,
+     "name": "Frize"
+    },
+    {
+     "id": 197192,
+     "name": "Düğmeli"
+    },
+    {
+     "id": 197191,
+     "name": "Brodeli"
+    },
+    {
+     "id": 197190,
+     "name": "Yırtmaçlı"
+    },
+    {
+     "id": 197189,
+     "name": "Denim Kumaş"
+    },
+    {
+     "id": 197188,
+     "name": "Biyeli"
+    },
+    {
+     "id": 197187,
+     "name": "Püskül"
+    },
+    {
+     "id": 197186,
+     "name": "Fularlı"
+    },
+    {
+     "id": 197184,
+     "name": "Fermuar"
+    },
+    {
+     "id": 197183,
+     "name": "Tokalı"
+    },
+    {
+     "id": 197182,
+     "name": "Kuşaklı"
+    },
+    {
+     "id": 197181,
+     "name": "Cep Detaylı"
+    },
+    {
+     "id": 197180,
+     "name": "Dantel Detaylı"
+    },
+    {
+     "id": 197179,
+     "name": "Cut outlı"
+    },
+    {
+     "id": 197177,
+     "name": "Kemerli"
+    },
+    {
+     "id": 197176,
+     "name": "İncili"
+    },
+    {
+     "id": 197175,
+     "name": "Destroylu"
+    },
+    {
+     "id": 197174,
+     "name": "Zincirli"
+    },
+    {
+     "id": 197173,
+     "name": "Nervürlü"
+    },
+    {
+     "id": 197172,
+     "name": "Karyoka Dikişi"
+    },
+    {
+     "id": 197171,
+     "name": "Gipeli"
+    },
+    {
+     "id": 197170,
+     "name": "Şeritli"
+    },
+    {
+     "id": 197169,
+     "name": "Paça"
+    },
+    {
+     "id": 197168,
+     "name": "Astarlı"
+    },
+    {
+     "id": 197163,
+     "name": "Deri Detaylı"
+    },
+    {
+     "id": 197161,
+     "name": "Jakar Panelli"
+    },
+    {
+     "id": 197159,
+     "name": "Çıtçıtlı"
+    },
+    {
+     "id": 197157,
+     "name": "Fırfırlı"
+    },
+    {
+     "id": 197155,
+     "name": "Ponponlu"
+    },
+    {
+     "id": 197152,
+     "name": "Aplike"
+    },
+    {
+     "id": 197150,
+     "name": "Organzeli"
+    },
+    {
+     "id": 197147,
+     "name": "Payet"
+    },
+    {
+     "id": 197145,
+     "name": "Peluş Detaylı"
+    },
+    {
+     "id": 197140,
+     "name": "Stoperli"
+    },
+    {
+     "id": 197139,
+     "name": "Kedi Merdivenli"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 1186,
+    "name": "Kutu Durumu"
+   },
+   "attributeValues": [
+    {
+     "id": 24147634,
+     "name": "Kutusuz Kurdeleli"
+    },
+    {
+     "id": 10559446,
+     "name": "Kutu yok"
+    },
+    {
+     "id": 10559445,
+     "name": "Kutulu"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 342,
+    "name": "Ürün Tipi"
+   },
+   "attributeValues": [
+    {
+     "id": 256010,
+     "name": "2 in 1"
+    },
+    {
+     "id": 175939,
+     "name": "Düz"
+    },
+    {
+     "id": 175938,
+     "name": "Şardonlu"
+    },
+    {
+     "id": 175937,
+     "name": "Yıpratmalı"
+    },
+    {
+     "id": 175936,
+     "name": "Yırtıklı"
+    },
+    {
+     "id": 175935,
+     "name": "Baskılı"
+    },
+    {
+     "id": 175934,
+     "name": "İpliği Boyalı"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1299,
+    "name": "İkincil İthalatçı Adres Bilgisi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1296,
+    "name": "Üretici Adres Bilgisi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1294,
+    "name": "Üretici Mail Adresi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1244,
+    "name": "Paket Görseli (ön)"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1304,
+    "name": "Birincil İthalatçı Adres Bilgisi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 870,
+    "name": "Persona"
+   },
+   "attributeValues": [
+    {
+     "id": 10614152,
+     "name": "Ageless"
+    },
+    {
+     "id": 10614151,
+     "name": "Childish"
+    },
+    {
+     "id": 1214220,
+     "name": "Office"
+    },
+    {
+     "id": 1214219,
+     "name": "Smart"
+    },
+    {
+     "id": 1214218,
+     "name": "Feminine"
+    },
+    {
+     "id": 1178763,
+     "name": "None Persona"
+    },
+    {
+     "id": 902406,
+     "name": "Sexy"
+    },
+    {
+     "id": 902405,
+     "name": "Smart/Office"
+    },
+    {
+     "id": 902404,
+     "name": "Traditional"
+    },
+    {
+     "id": 902403,
+     "name": "Young"
+    },
+    {
+     "id": 902402,
+     "name": "Fashion Forward"
+    },
+    {
+     "id": 902401,
+     "name": "Cool & Comfort"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1000,
+    "name": "Yıkama Talimatı"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1300,
+    "name": "Üçüncül İthalatçı Adı"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1302,
+    "name": "Üçüncül İthalatçı Adres Bilgisi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1334,
+    "name": "Materyal Analiz Testi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1324,
+    "name": "Kullanım Talimatı"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 117,
+    "name": "Dokuma Tipi"
+   },
+   "attributeValues": [
+    {
+     "id": 10685289,
+     "name": "Viskon"
+    },
+    {
+     "id": 10682438,
+     "name": "Akrilik"
+    },
+    {
+     "id": 10624930,
+     "name": "Düz Dokuma"
+    },
+    {
+     "id": 10624661,
+     "name": "30/1 Openend"
+    },
+    {
+     "id": 10623298,
+     "name": "Ribana"
+    },
+    {
+     "id": 10623297,
+     "name": "Viskon Ribana"
+    },
+    {
+     "id": 10623296,
+     "name": "Çelik Örgü"
+    },
+    {
+     "id": 10623295,
+     "name": "Mikro Likralı İnterlok"
+    },
+    {
+     "id": 10623294,
+     "name": "Likralı Penye Süprem"
+    },
+    {
+     "id": 10623293,
+     "name": "Likralı 2 İplik Şardonsuz"
+    },
+    {
+     "id": 10623292,
+     "name": "Kesik Elyaf Süprem"
+    },
+    {
+     "id": 10623291,
+     "name": "30/2 penye süprem"
+    },
+    {
+     "id": 10623290,
+     "name": "30/2 openend süprem"
+    },
+    {
+     "id": 10623289,
+     "name": "24/1 openend süprem"
+    },
+    {
+     "id": 10622771,
+     "name": "Straw"
+    },
+    {
+     "id": 10621698,
+     "name": "Pointel"
+    },
+    {
+     "id": 10577246,
+     "name": "30/1 Süprem"
+    },
+    {
+     "id": 10577245,
+     "name": "24/1 Süprem"
+    },
+    {
+     "id": 10577244,
+     "name": "Rejenere Süprem"
+    },
+    {
+     "id": 10562140,
+     "name": "Pelerin"
+    },
+    {
+     "id": 1220637,
+     "name": "Modal Kumaş"
+    },
+    {
+     "id": 1218221,
+     "name": "Fitilli Scuba"
+    },
+    {
+     "id": 1216275,
+     "name": "Crinkle Saten"
+    },
+    {
+     "id": 1215263,
+     "name": "3 İplik Diagonel"
+    },
+    {
+     "id": 1214867,
+     "name": "20/1 flamlı süprem"
+    },
+    {
+     "id": 1203047,
+     "name": "Jarse"
+    },
+    {
+     "id": 1199818,
+     "name": "24/1 penye süprem"
+    },
+    {
+     "id": 1199316,
+     "name": "Jakar Saten"
+    },
+    {
+     "id": 1197962,
+     "name": "Müslin"
+    },
+    {
+     "id": 1197868,
+     "name": "İpliği boyalı"
+    },
+    {
+     "id": 1197852,
+     "name": "Viskon Süprem"
+    },
+    {
+     "id": 1193893,
+     "name": "Shally"
+    },
+    {
+     "id": 1186275,
+     "name": "Kumaş"
+    },
+    {
+     "id": 1185697,
+     "name": "Pilise"
+    },
+    {
+     "id": 1185609,
+     "name": "2 İplik Rejenere"
+    },
+    {
+     "id": 1184780,
+     "name": "Stretch"
+    },
+    {
+     "id": 1184466,
+     "name": "Wellsoft"
+    },
+    {
+     "id": 1183816,
+     "name": "Soft Micro"
+    },
+    {
+     "id": 1182919,
+     "name": "Tek Plaka"
+    },
+    {
+     "id": 1182889,
+     "name": "Parlak"
+    },
+    {
+     "id": 1181526,
+     "name": "30/1 penye süprem"
+    },
+    {
+     "id": 1181521,
+     "name": "2 iplik penye"
+    },
+    {
+     "id": 1181506,
+     "name": "30/1 openend süprem"
+    },
+    {
+     "id": 1178435,
+     "name": "Yumoş"
+    },
+    {
+     "id": 1178408,
+     "name": "Roder"
+    },
+    {
+     "id": 1178383,
+     "name": "Mesh"
+    },
+    {
+     "id": 1178377,
+     "name": "Keten"
+    },
+    {
+     "id": 1178376,
+     "name": "Kesik Elyaf"
+    },
+    {
+     "id": 1178361,
+     "name": "Gofre"
+    },
+    {
+     "id": 1178356,
+     "name": "Fitilli"
+    },
+    {
+     "id": 1178353,
+     "name": "Dokulu"
+    },
+    {
+     "id": 1178348,
+     "name": "Comfort"
+    },
+    {
+     "id": 1178086,
+     "name": "Havlu"
+    },
+    {
+     "id": 1178085,
+     "name": "Crinkle"
+    },
+    {
+     "id": 1178081,
+     "name": "Twill"
+    },
+    {
+     "id": 1178078,
+     "name": "Polar"
+    },
+    {
+     "id": 1178076,
+     "name": "Ottoman"
+    },
+    {
+     "id": 1178074,
+     "name": "Belmando"
+    },
+    {
+     "id": 1178073,
+     "name": "Terrycotton"
+    },
+    {
+     "id": 1178071,
+     "name": "Waffle"
+    },
+    {
+     "id": 1178069,
+     "name": "Süprem"
+    },
+    {
+     "id": 1178066,
+     "name": "Pike"
+    },
+    {
+     "id": 1178062,
+     "name": "Payet"
+    },
+    {
+     "id": 1178059,
+     "name": "Kaşkorse"
+    },
+    {
+     "id": 1178054,
+     "name": "Gauze"
+    },
+    {
+     "id": 1178053,
+     "name": "İnterlok"
+    },
+    {
+     "id": 1178052,
+     "name": "Plain"
+    },
+    {
+     "id": 1178051,
+     "name": "Dantel"
+    },
+    {
+     "id": 1178046,
+     "name": "Triko görünümlü"
+    },
+    {
+     "id": 1178045,
+     "name": "Brode"
+    },
+    {
+     "id": 1178044,
+     "name": "Double Face"
+    },
+    {
+     "id": 1178041,
+     "name": "Dobby"
+    },
+    {
+     "id": 1178040,
+     "name": "Selanik"
+    },
+    {
+     "id": 1178039,
+     "name": "Kadife"
+    },
+    {
+     "id": 1178037,
+     "name": "3 İplik"
+    },
+    {
+     "id": 1178033,
+     "name": "Vual"
+    },
+    {
+     "id": 1178032,
+     "name": "Poplin"
+    },
+    {
+     "id": 1178030,
+     "name": "Keten görünümlü"
+    },
+    {
+     "id": 1178026,
+     "name": "2 İplik"
+    },
+    {
+     "id": 1178023,
+     "name": "Saten"
+    },
+    {
+     "id": 1178021,
+     "name": "Flanel"
+    },
+    {
+     "id": 1178020,
+     "name": "Bürümcük"
+    },
+    {
+     "id": 1178015,
+     "name": "Flamlı Pamuk"
+    },
+    {
+     "id": 1670,
+     "name": "Örgü"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 636,
+    "name": "Teknik"
+   },
+   "attributeValues": [
+    {
+     "id": 1216278,
+     "name": "Mix Baskı"
+    },
+    {
+     "id": 1216277,
+     "name": "İpliği Boyalı"
+    },
+    {
+     "id": 1216276,
+     "name": "Parça"
+    },
+    {
+     "id": 1214605,
+     "name": "Solid"
+    },
+    {
+     "id": 1196873,
+     "name": "Kağıt ve Karton Bileşen İçeren"
+    },
+    {
+     "id": 1196872,
+     "name": "Bonded kumaş"
+    },
+    {
+     "id": 1196871,
+     "name": "Kaşe ve Kürk"
+    },
+    {
+     "id": 1196870,
+     "name": "Hazır Yaka"
+    },
+    {
+     "id": 1196869,
+     "name": "Havlı Kumaş"
+    },
+    {
+     "id": 1196868,
+     "name": "Polar"
+    },
+    {
+     "id": 1196867,
+     "name": "Yok"
+    },
+    {
+     "id": 1196866,
+     "name": "Çıkarılabilir Aksesuar"
+    },
+    {
+     "id": 1196865,
+     "name": "Kaz, Ördek ve Kuş Tüyü Dolgulu"
+    },
+    {
+     "id": 666290,
+     "name": "Su Bazlı Baskı"
+    },
+    {
+     "id": 666286,
+     "name": "Patch Nakış"
+    },
+    {
+     "id": 666281,
+     "name": "Reflektör"
+    },
+    {
+     "id": 666278,
+     "name": "Kapitone"
+    },
+    {
+     "id": 666274,
+     "name": "Aplike Nakış"
+    },
+    {
+     "id": 666270,
+     "name": "Dolum"
+    },
+    {
+     "id": 256013,
+     "name": "İnci Baskı"
+    },
+    {
+     "id": 197260,
+     "name": "Enzim Taş"
+    },
+    {
+     "id": 197251,
+     "name": "Asit/Kar/Random Yıkama"
+    },
+    {
+     "id": 197248,
+     "name": "Parça Boya"
+    },
+    {
+     "id": 197241,
+     "name": "Kanaviçe Nakış"
+    },
+    {
+     "id": 197230,
+     "name": "Parça Baskı"
+    },
+    {
+     "id": 197229,
+     "name": "Kaplama"
+    },
+    {
+     "id": 197228,
+     "name": "Sarma Nakış"
+    },
+    {
+     "id": 197227,
+     "name": "Su İtici"
+    },
+    {
+     "id": 197226,
+     "name": "Rinse"
+    },
+    {
+     "id": 197224,
+     "name": "Taş Baskı"
+    },
+    {
+     "id": 197223,
+     "name": "İnce Gauge"
+    },
+    {
+     "id": 197222,
+     "name": "Kalın Gauge"
+    },
+    {
+     "id": 197221,
+     "name": "Piliseli"
+    },
+    {
+     "id": 197220,
+     "name": "ZBK"
+    },
+    {
+     "id": 197219,
+     "name": "Eva Nakış"
+    },
+    {
+     "id": 197218,
+     "name": "Parça Şardon"
+    },
+    {
+     "id": 197217,
+     "name": "Transfer Baskı"
+    },
+    {
+     "id": 197216,
+     "name": "Yıkamalı"
+    },
+    {
+     "id": 197214,
+     "name": "Vinil Baskı"
+    },
+    {
+     "id": 197213,
+     "name": "Havlu Nakış"
+    },
+    {
+     "id": 197212,
+     "name": "Payet Nakış"
+    },
+    {
+     "id": 197210,
+     "name": "Metraj Baskı"
+    },
+    {
+     "id": 197208,
+     "name": "Orta Gauge"
+    },
+    {
+     "id": 197206,
+     "name": "Dijital Baskı"
+    },
+    {
+     "id": 197203,
+     "name": "Varak Baskı"
+    },
+    {
+     "id": 197201,
+     "name": "Mix Nakış"
+    },
+    {
+     "id": 197199,
+     "name": "Optik"
+    },
+    {
+     "id": 197197,
+     "name": "Flok Baskı"
+    },
+    {
+     "id": 197136,
+     "name": "BSN Baskı"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1198,
+    "name": "Üretici Adı"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 343,
+    "name": "Cinsiyet"
+   },
+   "attributeValues": [
+    {
+     "id": 4296,
+     "name": "Unisex"
+    },
+    {
+     "id": 4295,
+     "name": "Kadın / Kız"
+    },
+    {
+     "id": 4294,
+     "name": "Erkek"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 881,
+    "name": "Ortam"
+   },
+   "attributeValues": [
+    {
+     "id": 10591476,
+     "name": "Belirtilmemiş"
+    },
+    {
+     "id": 10578150,
+     "name": "İç Giyim"
+    },
+    {
+     "id": 10561802,
+     "name": "Retro"
+    },
+    {
+     "id": 10561801,
+     "name": "Lounge"
+    },
+    {
+     "id": 10561799,
+     "name": "Spor"
+    },
+    {
+     "id": 10561798,
+     "name": "Şık"
+    },
+    {
+     "id": 10561794,
+     "name": "Gece"
+    },
+    {
+     "id": 1214341,
+     "name": "Gündüz / Gece"
+    },
+    {
+     "id": 1214340,
+     "name": "Kokteyl"
+    },
+    {
+     "id": 1214339,
+     "name": "Mezuniyet/Balo"
+    },
+    {
+     "id": 1214338,
+     "name": "Homewear"
+    },
+    {
+     "id": 1185703,
+     "name": "Prom Braidsmaid"
+    },
+    {
+     "id": 1181804,
+     "name": "Daily"
+    },
+    {
+     "id": 1178627,
+     "name": "Lounge/Home"
+    },
+    {
+     "id": 1178157,
+     "name": "Günlük"
+    },
+    {
+     "id": 1178156,
+     "name": "Stylish/Night"
+    },
+    {
+     "id": 1178155,
+     "name": "Sportswear"
+    },
+    {
+     "id": 998415,
+     "name": "Şık/Gece"
+    },
+    {
+     "id": 998413,
+     "name": "Young"
+    },
+    {
+     "id": 998412,
+     "name": "Düğün/Nikah"
+    },
+    {
+     "id": 998410,
+     "name": "Casual/Günlük"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 33,
+    "name": "Desen"
+   },
+   "attributeValues": [
+    {
+     "id": 10624932,
+     "name": "Araba"
+    },
+    {
+     "id": 10623307,
+     "name": "Mistik"
+    },
+    {
+     "id": 1203046,
+     "name": "Solid"
+    },
+    {
+     "id": 1183547,
+     "name": "Yılbaşı"
+    },
+    {
+     "id": 1178340,
+     "name": "Zigzag"
+    },
+    {
+     "id": 1178336,
+     "name": "Tropikal"
+    },
+    {
+     "id": 1178331,
+     "name": "Mix"
+    },
+    {
+     "id": 1178121,
+     "name": "Timsah"
+    },
+    {
+     "id": 1178103,
+     "name": "Çini"
+    },
+    {
+     "id": 997327,
+     "name": "Retro"
+    },
+    {
+     "id": 997315,
+     "name": "Animal"
+    },
+    {
+     "id": 997300,
+     "name": "Soyut"
+    },
+    {
+     "id": 997295,
+     "name": "Kalp"
+    },
+    {
+     "id": 997284,
+     "name": "Galaksi"
+    },
+    {
+     "id": 902489,
+     "name": "Manzara"
+    },
+    {
+     "id": 261977,
+     "name": "Düz"
+    },
+    {
+     "id": 256011,
+     "name": "Lisanslı"
+    },
+    {
+     "id": 197058,
+     "name": "Kazayağı"
+    },
+    {
+     "id": 197057,
+     "name": "Etnik"
+    },
+    {
+     "id": 197055,
+     "name": "Renk Bloklu"
+    },
+    {
+     "id": 197054,
+     "name": "Baklava"
+    },
+    {
+     "id": 197052,
+     "name": "Varaklı"
+    },
+    {
+     "id": 197051,
+     "name": "Nope"
+    },
+    {
+     "id": 197048,
+     "name": "Degrade"
+    },
+    {
+     "id": 197047,
+     "name": "Ajurlu"
+    },
+    {
+     "id": 197046,
+     "name": "Slogan"
+    },
+    {
+     "id": 197045,
+     "name": "Şal Desen"
+    },
+    {
+     "id": 197044,
+     "name": "Saç Örgü"
+    },
+    {
+     "id": 197043,
+     "name": "Balık sırtı"
+    },
+    {
+     "id": 164721,
+     "name": "Kırçıllı"
+    },
+    {
+     "id": 22125,
+     "name": "Armürlü"
+    },
+    {
+     "id": 22124,
+     "name": "Hayvan Desenli"
+    },
+    {
+     "id": 19007,
+     "name": "Leopar"
+    },
+    {
+     "id": 7124,
+     "name": "Kamuflaj"
+    },
+    {
+     "id": 7123,
+     "name": "Dokulu"
+    },
+    {
+     "id": 1021,
+     "name": "Yazı Karekterli / Motto"
+    },
+    {
+     "id": 1011,
+     "name": "Desenli"
+    },
+    {
+     "id": 1008,
+     "name": "Nakışlı / İşlemeli"
+    },
+    {
+     "id": 1007,
+     "name": "Renkli"
+    },
+    {
+     "id": 1006,
+     "name": "Puantiyeli"
+    },
+    {
+     "id": 1004,
+     "name": "Batik"
+    },
+    {
+     "id": 1001,
+     "name": "Geometrik"
+    },
+    {
+     "id": 1000,
+     "name": "Ekose / Kareli"
+    },
+    {
+     "id": 999,
+     "name": "Çizgili"
+    },
+    {
+     "id": 998,
+     "name": "Çiçekli"
+    },
+    {
+     "id": 315,
+     "name": "Baskılı"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1373,
+    "name": "Hayvansal Menşeli Parça"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 66,
+    "name": "Paket İçeriği"
+   },
+   "attributeValues": [
+    {
+     "id": 1042670,
+     "name": "240'lı"
+    },
+    {
+     "id": 1042669,
+     "name": "250'li"
+    },
+    {
+     "id": 1042668,
+     "name": "200'lü"
+    },
+    {
+     "id": 1042667,
+     "name": "160'lı"
+    },
+    {
+     "id": 1042646,
+     "name": "1 - 9"
+    },
+    {
+     "id": 1042645,
+     "name": "10 - 49"
+    },
+    {
+     "id": 1042542,
+     "name": "1 - 39"
+    },
+    {
+     "id": 1019627,
+     "name": "2 - 49"
+    },
+    {
+     "id": 1019620,
+     "name": "3000"
+    },
+    {
+     "id": 1019571,
+     "name": "2000"
+    },
+    {
+     "id": 1017660,
+     "name": "50 ve üstü"
+    },
+    {
+     "id": 1015696,
+     "name": "1 - 19"
+    },
+    {
+     "id": 1015691,
+     "name": "101 - 119"
+    },
+    {
+     "id": 1015682,
+     "name": "1+"
+    },
+    {
+     "id": 18664,
+     "name": "20'li"
+    },
+    {
+     "id": 18661,
+     "name": "17'li"
+    },
+    {
+     "id": 18660,
+     "name": "15'li"
+    },
+    {
+     "id": 18659,
+     "name": "14'lü"
+    },
+    {
+     "id": 18658,
+     "name": "13'lü"
+    },
+    {
+     "id": 18657,
+     "name": "11'li"
+    },
+    {
+     "id": 18656,
+     "name": "9'lu"
+    },
+    {
+     "id": 18655,
+     "name": "7'li"
+    },
+    {
+     "id": 18654,
+     "name": "5'li"
+    },
+    {
+     "id": 18653,
+     "name": "2'li"
+    },
+    {
+     "id": 4019,
+     "name": "1 - 5"
+    },
+    {
+     "id": 3919,
+     "name": "2+"
+    },
+    {
+     "id": 3917,
+     "name": "16+"
+    },
+    {
+     "id": 3915,
+     "name": "10+"
+    },
+    {
+     "id": 1408,
+     "name": "4'lü"
+    },
+    {
+     "id": 1407,
+     "name": "200+"
+    },
+    {
+     "id": 1403,
+     "name": "60+"
+    },
+    {
+     "id": 1400,
+     "name": "Tekli"
+    },
+    {
+     "id": 1399,
+     "name": "10'lu"
+    },
+    {
+     "id": 1397,
+     "name": "12'li"
+    },
+    {
+     "id": 1396,
+     "name": "8'li"
+    },
+    {
+     "id": 1395,
+     "name": "6'lı"
+    },
+    {
+     "id": 1394,
+     "name": "3'lü"
+    },
+    {
+     "id": 1390,
+     "name": "50 -100"
+    },
+    {
+     "id": 1389,
+     "name": "25 - 50"
+    },
+    {
+     "id": 1388,
+     "name": "20 - 25"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1301,
+    "name": "Üçüncül İthalatçı Mail Adresi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1245,
+    "name": "Paket Görseli (arka)"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1333,
+    "name": "Kimyasal Analiz Testi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 1108,
+    "name": "Sezon"
+   },
+   "attributeValues": [
+    {
+     "id": 10616950,
+     "name": "İlkbahar / Sonbahar"
+    },
+    {
+     "id": 1210664,
+     "name": "Yaz"
+    },
+    {
+     "id": 1210663,
+     "name": "Tüm Sezonlar"
+    },
+    {
+     "id": 1210662,
+     "name": "Kış"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 1,
+    "name": "Bel"
+   },
+   "attributeValues": [
+    {
+     "id": 1200508,
+     "name": "123"
+    },
+    {
+     "id": 1200503,
+     "name": "139"
+    },
+    {
+     "id": 1200502,
+     "name": "118"
+    },
+    {
+     "id": 1200496,
+     "name": "155"
+    },
+    {
+     "id": 1200493,
+     "name": "124"
+    },
+    {
+     "id": 1200477,
+     "name": "154"
+    },
+    {
+     "id": 1200474,
+     "name": "169"
+    },
+    {
+     "id": 1200472,
+     "name": "141"
+    },
+    {
+     "id": 1200460,
+     "name": "161"
+    },
+    {
+     "id": 1200457,
+     "name": "156"
+    },
+    {
+     "id": 1200450,
+     "name": "159"
+    },
+    {
+     "id": 1200432,
+     "name": "167"
+    },
+    {
+     "id": 1200400,
+     "name": "158"
+    },
+    {
+     "id": 1200270,
+     "name": "108"
+    },
+    {
+     "id": 176080,
+     "name": "Lastikli"
+    },
+    {
+     "id": 142259,
+     "name": "Normal Bel"
+    },
+    {
+     "id": 3980,
+     "name": "Düşük Bel"
+    },
+    {
+     "id": 4,
+     "name": "Yüksek Bel"
+    },
+    {
+     "id": 3,
+     "name": "Süper Yüksek Bel"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 1192,
+    "name": "Menşei"
+   },
+   "attributeValues": [
+    {
+     "id": 10633877,
+     "name": "UM"
+    },
+    {
+     "id": 10633876,
+     "name": "KP"
+    },
+    {
+     "id": 10633875,
+     "name": "WF"
+    },
+    {
+     "id": 10633874,
+     "name": "TK"
+    },
+    {
+     "id": 10633873,
+     "name": "PN"
+    },
+    {
+     "id": 10633872,
+     "name": "HM"
+    },
+    {
+     "id": 10633871,
+     "name": "BV"
+    },
+    {
+     "id": 10633870,
+     "name": "AQ"
+    },
+    {
+     "id": 10633869,
+     "name": "XL"
+    },
+    {
+     "id": 10633868,
+     "name": "XC"
+    },
+    {
+     "id": 10633867,
+     "name": "XK"
+    },
+    {
+     "id": 10631416,
+     "name": "RS"
+    },
+    {
+     "id": 10619932,
+     "name": "KZ"
+    },
+    {
+     "id": 10617351,
+     "name": "DK"
+    },
+    {
+     "id": 10617350,
+     "name": "VI"
+    },
+    {
+     "id": 10617349,
+     "name": "GD"
+    },
+    {
+     "id": 10617348,
+     "name": "GS"
+    },
+    {
+     "id": 10617347,
+     "name": "HR"
+    },
+    {
+     "id": 10617346,
+     "name": "AU"
+    },
+    {
+     "id": 10617344,
+     "name": "TR"
+    },
+    {
+     "id": 10617343,
+     "name": "GI"
+    },
+    {
+     "id": 10617341,
+     "name": "UZ"
+    },
+    {
+     "id": 10617340,
+     "name": "SI"
+    },
+    {
+     "id": 10617339,
+     "name": "US"
+    },
+    {
+     "id": 10617337,
+     "name": "RW"
+    },
+    {
+     "id": 10617336,
+     "name": "CF"
+    },
+    {
+     "id": 10617335,
+     "name": "PK"
+    },
+    {
+     "id": 10617334,
+     "name": "YE"
+    },
+    {
+     "id": 10617333,
+     "name": "MU"
+    },
+    {
+     "id": 10617332,
+     "name": "DZ"
+    },
+    {
+     "id": 10617330,
+     "name": "PG"
+    },
+    {
+     "id": 10617329,
+     "name": "PW"
+    },
+    {
+     "id": 10617328,
+     "name": "MK"
+    },
+    {
+     "id": 10617327,
+     "name": "EG"
+    },
+    {
+     "id": 10617326,
+     "name": "CM"
+    },
+    {
+     "id": 10617325,
+     "name": "MA"
+    },
+    {
+     "id": 10617324,
+     "name": "LI"
+    },
+    {
+     "id": 10617323,
+     "name": "SL"
+    },
+    {
+     "id": 10617322,
+     "name": "FO"
+    },
+    {
+     "id": 10617321,
+     "name": "LV"
+    },
+    {
+     "id": 10617320,
+     "name": "BO"
+    },
+    {
+     "id": 10617319,
+     "name": "BH"
+    },
+    {
+     "id": 10617318,
+     "name": "NF"
+    },
+    {
+     "id": 10617317,
+     "name": "IT"
+    },
+    {
+     "id": 10617316,
+     "name": "ST"
+    },
+    {
+     "id": 10617315,
+     "name": "BE"
+    },
+    {
+     "id": 10617314,
+     "name": "HK"
+    },
+    {
+     "id": 10617313,
+     "name": "AG"
+    },
+    {
+     "id": 10617312,
+     "name": "MZ"
+    },
+    {
+     "id": 10617311,
+     "name": "SV"
+    },
+    {
+     "id": 10617310,
+     "name": "SD"
+    },
+    {
+     "id": 10617309,
+     "name": "TW"
+    },
+    {
+     "id": 10617308,
+     "name": "MW"
+    },
+    {
+     "id": 10617307,
+     "name": "BS"
+    },
+    {
+     "id": 10617306,
+     "name": "BG"
+    },
+    {
+     "id": 10617304,
+     "name": "GL"
+    },
+    {
+     "id": 10617303,
+     "name": "CX"
+    },
+    {
+     "id": 10617302,
+     "name": "TT"
+    },
+    {
+     "id": 10617301,
+     "name": "BJ"
+    },
+    {
+     "id": 10617300,
+     "name": "CN"
+    },
+    {
+     "id": 10617299,
+     "name": "BM"
+    },
+    {
+     "id": 10617297,
+     "name": "EE"
+    },
+    {
+     "id": 10617296,
+     "name": "NG"
+    },
+    {
+     "id": 10617295,
+     "name": "TJ"
+    },
+    {
+     "id": 10617294,
+     "name": "IQ"
+    },
+    {
+     "id": 10617293,
+     "name": "NC"
+    },
+    {
+     "id": 10617292,
+     "name": "PM"
+    },
+    {
+     "id": 10617291,
+     "name": "PY"
+    },
+    {
+     "id": 10617290,
+     "name": "ID"
+    },
+    {
+     "id": 10617289,
+     "name": "MO"
+    },
+    {
+     "id": 10617288,
+     "name": "AI"
+    },
+    {
+     "id": 10617287,
+     "name": "ME"
+    },
+    {
+     "id": 10617286,
+     "name": "TH"
+    },
+    {
+     "id": 10617285,
+     "name": "CV"
+    },
+    {
+     "id": 10617284,
+     "name": "AO"
+    },
+    {
+     "id": 10617283,
+     "name": "SR"
+    },
+    {
+     "id": 10617282,
+     "name": "CU"
+    },
+    {
+     "id": 10617281,
+     "name": "UG"
+    },
+    {
+     "id": 10617280,
+     "name": "CZ"
+    },
+    {
+     "id": 10617278,
+     "name": "MG"
+    },
+    {
+     "id": 10617277,
+     "name": "ER"
+    },
+    {
+     "id": 10617276,
+     "name": "CH"
+    },
+    {
+     "id": 10617275,
+     "name": "LC"
+    },
+    {
+     "id": 10617272,
+     "name": "NE"
+    },
+    {
+     "id": 10617271,
+     "name": "BB"
+    },
+    {
+     "id": 10617270,
+     "name": "GB"
+    },
+    {
+     "id": 10617269,
+     "name": "LB"
+    },
+    {
+     "id": 10617268,
+     "name": "BI"
+    },
+    {
+     "id": 10617267,
+     "name": "MP"
+    },
+    {
+     "id": 10617266,
+     "name": "KI"
+    },
+    {
+     "id": 10617265,
+     "name": "IR"
+    },
+    {
+     "id": 10617264,
+     "name": "JM"
+    },
+    {
+     "id": 10617263,
+     "name": "AR"
+    },
+    {
+     "id": 10617262,
+     "name": "ZM"
+    },
+    {
+     "id": 10617260,
+     "name": "LU"
+    },
+    {
+     "id": 10617259,
+     "name": "BR"
+    },
+    {
+     "id": 10617258,
+     "name": "OM"
+    },
+    {
+     "id": 10617257,
+     "name": "GM"
+    },
+    {
+     "id": 10617256,
+     "name": "CI"
+    },
+    {
+     "id": 10617254,
+     "name": "RO"
+    },
+    {
+     "id": 10617253,
+     "name": "ET"
+    },
+    {
+     "id": 10617252,
+     "name": "BY"
+    },
+    {
+     "id": 10617251,
+     "name": "VG"
+    },
+    {
+     "id": 10617250,
+     "name": "FI"
+    },
+    {
+     "id": 10617249,
+     "name": "NL"
+    },
+    {
+     "id": 10617248,
+     "name": "GR"
+    },
+    {
+     "id": 10617247,
+     "name": "IO"
+    },
+    {
+     "id": 10617246,
+     "name": "KH"
+    },
+    {
+     "id": 10617245,
+     "name": "KN"
+    },
+    {
+     "id": 10617244,
+     "name": "MS"
+    },
+    {
+     "id": 10617243,
+     "name": "MX"
+    },
+    {
+     "id": 10617241,
+     "name": "GA"
+    },
+    {
+     "id": 10617240,
+     "name": "KY"
+    },
+    {
+     "id": 10617239,
+     "name": "DE"
+    },
+    {
+     "id": 10617238,
+     "name": "FM"
+    },
+    {
+     "id": 10617237,
+     "name": "GW"
+    },
+    {
+     "id": 10617236,
+     "name": "BW"
+    },
+    {
+     "id": 10617235,
+     "name": "MN"
+    },
+    {
+     "id": 10617234,
+     "name": "SY"
+    },
+    {
+     "id": 10617233,
+     "name": "AL"
+    },
+    {
+     "id": 10617232,
+     "name": "DO"
+    },
+    {
+     "id": 10617231,
+     "name": "IE"
+    },
+    {
+     "id": 10617230,
+     "name": "SH"
+    },
+    {
+     "id": 10617229,
+     "name": "BN"
+    },
+    {
+     "id": 10617228,
+     "name": "CK"
+    },
+    {
+     "id": 10617227,
+     "name": "GN"
+    },
+    {
+     "id": 10617226,
+     "name": "TM"
+    },
+    {
+     "id": 10617225,
+     "name": "MR"
+    },
+    {
+     "id": 10617224,
+     "name": "RU"
+    },
+    {
+     "id": 10617223,
+     "name": "PE"
+    },
+    {
+     "id": 10617222,
+     "name": "SB"
+    },
+    {
+     "id": 10617221,
+     "name": "SK"
+    },
+    {
+     "id": 10617219,
+     "name": "QA"
+    },
+    {
+     "id": 10617218,
+     "name": "HT"
+    },
+    {
+     "id": 10617217,
+     "name": "NI"
+    },
+    {
+     "id": 10617216,
+     "name": "AS"
+    },
+    {
+     "id": 10617215,
+     "name": "BT"
+    },
+    {
+     "id": 10617214,
+     "name": "UA"
+    },
+    {
+     "id": 10617213,
+     "name": "AZ"
+    },
+    {
+     "id": 10617212,
+     "name": "KR"
+    },
+    {
+     "id": 10617211,
+     "name": "VU"
+    },
+    {
+     "id": 10617210,
+     "name": "BF"
+    },
+    {
+     "id": 10617208,
+     "name": "TD"
+    },
+    {
+     "id": 10617207,
+     "name": "KM"
+    },
+    {
+     "id": 10617206,
+     "name": "KK"
+    },
+    {
+     "id": 10617205,
+     "name": "SO"
+    },
+    {
+     "id": 10617204,
+     "name": "CD"
+    },
+    {
+     "id": 10617203,
+     "name": "AT"
+    },
+    {
+     "id": 10617202,
+     "name": "ES"
+    },
+    {
+     "id": 10617201,
+     "name": "WS"
+    },
+    {
+     "id": 10617200,
+     "name": "NZ"
+    },
+    {
+     "id": 10617199,
+     "name": "KE"
+    },
+    {
+     "id": 10617198,
+     "name": "IS"
+    },
+    {
+     "id": 10617197,
+     "name": "MM"
+    },
+    {
+     "id": 10617196,
+     "name": "TL"
+    },
+    {
+     "id": 10617195,
+     "name": "MV"
+    },
+    {
+     "id": 10617194,
+     "name": "UY"
+    },
+    {
+     "id": 10617193,
+     "name": "NP"
+    },
+    {
+     "id": 10617192,
+     "name": "CR"
+    },
+    {
+     "id": 10617191,
+     "name": "TZ"
+    },
+    {
+     "id": 10617190,
+     "name": "CL"
+    },
+    {
+     "id": 10617189,
+     "name": "AM"
+    },
+    {
+     "id": 10617188,
+     "name": "HN"
+    },
+    {
+     "id": 10617187,
+     "name": "BA"
+    },
+    {
+     "id": 10617186,
+     "name": "SN"
+    },
+    {
+     "id": 10617185,
+     "name": "ZW"
+    },
+    {
+     "id": 10617184,
+     "name": "CO"
+    },
+    {
+     "id": 10617183,
+     "name": "GE"
+    },
+    {
+     "id": 10617182,
+     "name": "LA"
+    },
+    {
+     "id": 10617181,
+     "name": "VE"
+    },
+    {
+     "id": 10617180,
+     "name": "CA"
+    },
+    {
+     "id": 10617179,
+     "name": "PH"
+    },
+    {
+     "id": 10617178,
+     "name": "EC"
+    },
+    {
+     "id": 10617176,
+     "name": "GQ"
+    },
+    {
+     "id": 10617173,
+     "name": "NR"
+    },
+    {
+     "id": 10617172,
+     "name": "DM"
+    },
+    {
+     "id": 10617171,
+     "name": "VA"
+    },
+    {
+     "id": 10617169,
+     "name": "FJ"
+    },
+    {
+     "id": 10617168,
+     "name": "BD"
+    },
+    {
+     "id": 10617167,
+     "name": "PL"
+    },
+    {
+     "id": 10617166,
+     "name": "GY"
+    },
+    {
+     "id": 10617165,
+     "name": "CG"
+    },
+    {
+     "id": 10617164,
+     "name": "LR"
+    },
+    {
+     "id": 10617163,
+     "name": "JP"
+    },
+    {
+     "id": 10617162,
+     "name": "SZ"
+    },
+    {
+     "id": 10617161,
+     "name": "JO"
+    },
+    {
+     "id": 10617160,
+     "name": "LT"
+    },
+    {
+     "id": 10617159,
+     "name": "CC"
+    },
+    {
+     "id": 10617158,
+     "name": "ZA"
+    },
+    {
+     "id": 10617157,
+     "name": "NA"
+    },
+    {
+     "id": 10617156,
+     "name": "SS"
+    },
+    {
+     "id": 10617155,
+     "name": "GU"
+    },
+    {
+     "id": 10617154,
+     "name": "FR"
+    },
+    {
+     "id": 10617153,
+     "name": "VC"
+    },
+    {
+     "id": 10617152,
+     "name": "KG"
+    },
+    {
+     "id": 10617151,
+     "name": "LK"
+    },
+    {
+     "id": 10617150,
+     "name": "TO"
+    },
+    {
+     "id": 10617149,
+     "name": "GH"
+    },
+    {
+     "id": 10617147,
+     "name": "MT"
+    },
+    {
+     "id": 10617146,
+     "name": "GT"
+    },
+    {
+     "id": 10617145,
+     "name": "PA"
+    },
+    {
+     "id": 10617144,
+     "name": "ML"
+    },
+    {
+     "id": 10617142,
+     "name": "PF"
+    },
+    {
+     "id": 10617141,
+     "name": "PT"
+    },
+    {
+     "id": 10617140,
+     "name": "AD"
+    },
+    {
+     "id": 10617138,
+     "name": "MH"
+    },
+    {
+     "id": 10617136,
+     "name": "SC"
+    },
+    {
+     "id": 10617135,
+     "name": "CY"
+    },
+    {
+     "id": 10617134,
+     "name": "TG"
+    },
+    {
+     "id": 10617133,
+     "name": "SE"
+    },
+    {
+     "id": 10617132,
+     "name": "SA"
+    },
+    {
+     "id": 10617131,
+     "name": "VN"
+    },
+    {
+     "id": 10617130,
+     "name": "LY"
+    },
+    {
+     "id": 10617129,
+     "name": "MD"
+    },
+    {
+     "id": 10617128,
+     "name": "LS"
+    },
+    {
+     "id": 10617127,
+     "name": "DJ"
+    },
+    {
+     "id": 10617125,
+     "name": "MY"
+    },
+    {
+     "id": 10617124,
+     "name": "SM"
+    },
+    {
+     "id": 10617123,
+     "name": "FK"
+    },
+    {
+     "id": 10617122,
+     "name": "KW"
+    },
+    {
+     "id": 10617121,
+     "name": "IL"
+    },
+    {
+     "id": 10617120,
+     "name": "BZ"
+    },
+    {
+     "id": 10617119,
+     "name": "SG"
+    },
+    {
+     "id": 10617118,
+     "name": "TN"
+    },
+    {
+     "id": 10617117,
+     "name": "IN"
+    },
+    {
+     "id": 10617115,
+     "name": "NO"
+    },
+    {
+     "id": 10617114,
+     "name": "HU"
+    },
+    {
+     "id": 10617113,
+     "name": "AE"
+    },
+    {
+     "id": 10617112,
+     "name": "TV"
+    },
+    {
+     "id": 10617111,
+     "name": "TF"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 892,
+    "name": "Sürdürülebilirlik Detayı"
+   },
+   "attributeValues": [
+    {
+     "id": 1178727,
+     "name": "Recycle"
+    },
+    {
+     "id": 1178725,
+     "name": "Organik"
+    },
+    {
+     "id": 1178088,
+     "name": "Hayır"
+    },
+    {
+     "id": 1178087,
+     "name": "Evet"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 987,
+    "name": "Materyal Bileşeni"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1305,
+    "name": "Birincil İthalatçı Mail Adresi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 14,
+    "name": "Materyal"
+   },
+   "attributeValues": [
+    {
+     "id": 10631413,
+     "name": "Viskoz"
+    },
+    {
+     "id": 1225813,
+     "name": "%100 Viskoz"
+    },
+    {
+     "id": 1215282,
+     "name": "Viskoz Karışımlı"
+    },
+    {
+     "id": 1184457,
+     "name": "Modal-Pamuk"
+    },
+    {
+     "id": 998020,
+     "name": "Keten Karışımlı"
+    },
+    {
+     "id": 998013,
+     "name": "Pamuk Polyester"
+    },
+    {
+     "id": 997994,
+     "name": "Poliamid Karışımlı"
+    },
+    {
+     "id": 997987,
+     "name": "Polyester Karışımlı"
+    },
+    {
+     "id": 997984,
+     "name": "Viskon Karışımlı"
+    },
+    {
+     "id": 284086,
+     "name": "Dokuma"
+    },
+    {
+     "id": 212262,
+     "name": "%100 Pamuk"
+    },
+    {
+     "id": 137106,
+     "name": "Polyester - Elastan"
+    },
+    {
+     "id": 16827,
+     "name": "Pamuk"
+    },
+    {
+     "id": 12284,
+     "name": "Spandeks"
+    },
+    {
+     "id": 12281,
+     "name": "Metalik İplik"
+    },
+    {
+     "id": 12280,
+     "name": "Lureks"
+    },
+    {
+     "id": 12278,
+     "name": "Fibre"
+    },
+    {
+     "id": 12277,
+     "name": "Elastan"
+    },
+    {
+     "id": 9331,
+     "name": "Asetat"
+    },
+    {
+     "id": 9330,
+     "name": "Poliüretan"
+    },
+    {
+     "id": 9329,
+     "name": "Liyosel"
+    },
+    {
+     "id": 9328,
+     "name": "Naylon"
+    },
+    {
+     "id": 3991,
+     "name": "Tekstil"
+    },
+    {
+     "id": 3985,
+     "name": "Süet"
+    },
+    {
+     "id": 3979,
+     "name": "Deri"
+    },
+    {
+     "id": 713,
+     "name": "Elyaf"
+    },
+    {
+     "id": 710,
+     "name": "Keten"
+    },
+    {
+     "id": 690,
+     "name": "Viskon"
+    },
+    {
+     "id": 681,
+     "name": "Pamuklu"
+    },
+    {
+     "id": 678,
+     "name": "Likra"
+    },
+    {
+     "id": 675,
+     "name": "Saten"
+    },
+    {
+     "id": 674,
+     "name": "Modal"
+    },
+    {
+     "id": 664,
+     "name": "İpek"
+    },
+    {
+     "id": 654,
+     "name": "Poliamid"
+    },
+    {
+     "id": 196,
+     "name": "Yünlü"
+    },
+    {
+     "id": 195,
+     "name": "Kadife"
+    },
+    {
+     "id": 99,
+     "name": "Polyester"
+    },
+    {
+     "id": 79,
+     "name": "Bambu"
+    },
+    {
+     "id": 77,
+     "name": "Akrilik"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1297,
+    "name": "İkincil İthalatçı Adı"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 179,
+    "name": "Kalıp"
+   },
+   "attributeValues": [
+    {
+     "id": 10630092,
+     "name": "Peplum"
+    },
+    {
+     "id": 10623280,
+     "name": "T-Shirt Elbise"
+    },
+    {
+     "id": 10623279,
+     "name": "Boxer"
+    },
+    {
+     "id": 10623086,
+     "name": "Baggy"
+    },
+    {
+     "id": 1256921,
+     "name": "Belirtilmemiş"
+    },
+    {
+     "id": 1178483,
+     "name": "Boxy"
+    },
+    {
+     "id": 666291,
+     "name": "Slim"
+    },
+    {
+     "id": 666280,
+     "name": "Loose"
+    },
+    {
+     "id": 256015,
+     "name": "String"
+    },
+    {
+     "id": 194590,
+     "name": "Bomber"
+    },
+    {
+     "id": 194582,
+     "name": "Bolero"
+    },
+    {
+     "id": 194568,
+     "name": "Relaxed"
+    },
+    {
+     "id": 22114,
+     "name": "Palazzo"
+    },
+    {
+     "id": 2043,
+     "name": "Regular"
+    },
+    {
+     "id": 2035,
+     "name": "Havuç/Şalvar"
+    },
+    {
+     "id": 2025,
+     "name": "Straplez"
+    },
+    {
+     "id": 2020,
+     "name": "Balconette"
+    },
+    {
+     "id": 2018,
+     "name": "Straight"
+    },
+    {
+     "id": 2006,
+     "name": "Bootcut"
+    },
+    {
+     "id": 2004,
+     "name": "Oversize"
+    },
+    {
+     "id": 2003,
+     "name": "Fitted"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 348,
+    "name": "Web Color"
+   },
+   "attributeValues": [
+    {
+     "id": 10620610,
+     "name": "Şeffaf"
+    },
+    {
+     "id": 686230,
+     "name": "Çok Renkli"
+    },
+    {
+     "id": 438536,
+     "name": "Inox"
+    },
+    {
+     "id": 420157,
+     "name": "Krem"
+    },
+    {
+     "id": 311371,
+     "name": "Parmak İzi Bırakmaz Koyu Inox"
+    },
+    {
+     "id": 307676,
+     "name": "Parmak İzi Bırakmaz Inox"
+    },
+    {
+     "id": 7015,
+     "name": "Haki"
+    },
+    {
+     "id": 7014,
+     "name": "Ekru"
+    },
+    {
+     "id": 7013,
+     "name": "Bordo"
+    },
+    {
+     "id": 7012,
+     "name": "Yeşil"
+    },
+    {
+     "id": 7011,
+     "name": "Turuncu"
+    },
+    {
+     "id": 7010,
+     "name": "Turkuaz"
+    },
+    {
+     "id": 7009,
+     "name": "Siyah"
+    },
+    {
+     "id": 7008,
+     "name": "Sarı"
+    },
+    {
+     "id": 7007,
+     "name": "Pembe"
+    },
+    {
+     "id": 7006,
+     "name": "Mor"
+    },
+    {
+     "id": 7005,
+     "name": "Metalik"
+    },
+    {
+     "id": 7004,
+     "name": "Mavi"
+    },
+    {
+     "id": 7003,
+     "name": "Lacivert"
+    },
+    {
+     "id": 7002,
+     "name": "Kırmızı"
+    },
+    {
+     "id": 7001,
+     "name": "Kahverengi"
+    },
+    {
+     "id": 7000,
+     "name": "Gümüş"
+    },
+    {
+     "id": 6999,
+     "name": "Gri"
+    },
+    {
+     "id": 6998,
+     "name": "Beyaz"
+    },
+    {
+     "id": 6997,
+     "name": "Bej"
+    },
+    {
+     "id": 6996,
+     "name": "Altın"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 47,
+    "name": "Renk"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": true,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 710,
+    "name": "Koleksiyon"
+   },
+   "attributeValues": [
+    {
+     "id": 10622900,
+     "name": "Ramadan"
+    },
+    {
+     "id": 10578143,
+     "name": "Casual / Günlük"
+    },
+    {
+     "id": 1193813,
+     "name": "Care"
+    },
+    {
+     "id": 1186175,
+     "name": "Halloween"
+    },
+    {
+     "id": 1186174,
+     "name": "Christmas"
+    },
+    {
+     "id": 1181047,
+     "name": "Tesettür Giyim"
+    },
+    {
+     "id": 1181046,
+     "name": "Hamile"
+    },
+    {
+     "id": 1178519,
+     "name": "Lisanslı"
+    },
+    {
+     "id": 861858,
+     "name": "Glam"
+    },
+    {
+     "id": 307704,
+     "name": "Unisex"
+    },
+    {
+     "id": 300036,
+     "name": "Büyük Beden"
+    },
+    {
+     "id": 259552,
+     "name": "Basic"
+    },
+    {
+     "id": 259551,
+     "name": "Eco-friendly"
+    },
+    {
+     "id": 259550,
+     "name": "Plaj Tekstil"
+    },
+    {
+     "id": 259549,
+     "name": "Petite"
+    },
+    {
+     "id": 259548,
+     "name": "Sportswear"
+    },
+    {
+     "id": 259547,
+     "name": "Homewear"
+    },
+    {
+     "id": 259546,
+     "name": "Design"
+    },
+    {
+     "id": 259545,
+     "name": "Loungewear"
+    },
+    {
+     "id": 259544,
+     "name": "İç Giyim"
+    },
+    {
+     "id": 259543,
+     "name": "Young"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 703,
+    "name": "Alt-Üst Takım"
+   },
+   "attributeValues": [
+    {
+     "id": 10622245,
+     "name": "Sabahlık-Pantolon"
+    },
+    {
+     "id": 10616803,
+     "name": "Atlet-Kapri"
+    },
+    {
+     "id": 10616802,
+     "name": "Gömlek-Jogger"
+    },
+    {
+     "id": 10614830,
+     "name": "Atlet-Jogger"
+    },
+    {
+     "id": 10614829,
+     "name": "T-shirt-Kapri"
+    },
+    {
+     "id": 10614828,
+     "name": "Hırka-Jogger"
+    },
+    {
+     "id": 10614827,
+     "name": "Sweatshirt-Jogger"
+    },
+    {
+     "id": 10614826,
+     "name": "T-shirt-Jogger"
+    },
+    {
+     "id": 10614720,
+     "name": "Bluz-Pantolon"
+    },
+    {
+     "id": 1202998,
+     "name": "Hırka-Tayt"
+    },
+    {
+     "id": 1178744,
+     "name": "Sweatshirt-Tayt"
+    },
+    {
+     "id": 1178218,
+     "name": "Hırkalı Pantolonlu"
+    },
+    {
+     "id": 1178215,
+     "name": "Hırkalı Şortlu"
+    },
+    {
+     "id": 1178203,
+     "name": "Bluz-Şort"
+    },
+    {
+     "id": 256052,
+     "name": "Sweatshirt-Şort"
+    },
+    {
+     "id": 256050,
+     "name": "Sweatshirt-Pantolon"
+    },
+    {
+     "id": 256049,
+     "name": "T-shirt-Pantolon"
+    },
+    {
+     "id": 256047,
+     "name": "Bluzlu Etekli"
+    },
+    {
+     "id": 256043,
+     "name": "Atlet-Pantolon"
+    },
+    {
+     "id": 256040,
+     "name": "Tunikli Pantolonlu"
+    },
+    {
+     "id": 256037,
+     "name": "Atlet-Tayt"
+    },
+    {
+     "id": 256036,
+     "name": "Atlet-Şort"
+    },
+    {
+     "id": 256032,
+     "name": "T-shirt-Şort"
+    },
+    {
+     "id": 256027,
+     "name": "Sweatshirt-Etek"
+    },
+    {
+     "id": 256021,
+     "name": "Gömlek-Pantolon"
+    },
+    {
+     "id": 256017,
+     "name": "Gömlek-Şort"
+    },
+    {
+     "id": 256009,
+     "name": "T-shirt-Tayt"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 124,
+    "name": "Ek Özellik"
+   },
+   "attributeValues": [
+    {
+     "id": 10624931,
+     "name": "Tüylenmez"
+    },
+    {
+     "id": 1201774,
+     "name": "Yıkamalı"
+    },
+    {
+     "id": 1201773,
+     "name": "Broderie"
+    },
+    {
+     "id": 1186463,
+     "name": "Saten"
+    },
+    {
+     "id": 1185701,
+     "name": "Seamless"
+    },
+    {
+     "id": 1178759,
+     "name": "Ek Özellik Mevcut Değil"
+    },
+    {
+     "id": 1178463,
+     "name": "Lisanslı"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 223,
+    "name": "Paça Boyu"
+   },
+   "attributeValues": [
+    {
+     "id": 2301,
+     "name": "Kısa"
+    },
+    {
+     "id": 2300,
+     "name": "Uzun"
+    },
+    {
+     "id": 2299,
+     "name": "Bermuda"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 338,
+    "name": "Beden"
+   },
+   "attributeValues": [
+    {
+     "id": 10622985,
+     "name": "77-88"
+    },
+    {
+     "id": 10622507,
+     "name": "12+"
+    },
+    {
+     "id": 10591240,
+     "name": "2-8 Yaş"
+    },
+    {
+     "id": 10559325,
+     "name": "13 Yaş"
+    },
+    {
+     "id": 10559322,
+     "name": "2-3 Yaş"
+    },
+    {
+     "id": 1216364,
+     "name": "102"
+    },
+    {
+     "id": 1216355,
+     "name": "110-116"
+    },
+    {
+     "id": 1216351,
+     "name": "106"
+    },
+    {
+     "id": 1215104,
+     "name": "158-164"
+    },
+    {
+     "id": 1214412,
+     "name": "60/62"
+    },
+    {
+     "id": 1196810,
+     "name": "110 - 116"
+    },
+    {
+     "id": 1196146,
+     "name": "122-128"
+    },
+    {
+     "id": 1196145,
+     "name": "134-140"
+    },
+    {
+     "id": 1196127,
+     "name": "146-152"
+    },
+    {
+     "id": 1186526,
+     "name": "3-4"
+    },
+    {
+     "id": 1185082,
+     "name": "5XL/6XL"
+    },
+    {
+     "id": 1182634,
+     "name": "L/XXL"
+    },
+    {
+     "id": 593426,
+     "name": "0-2 Ay"
+    },
+    {
+     "id": 415907,
+     "name": "3XL-4XL"
+    },
+    {
+     "id": 144860,
+     "name": "98"
+    },
+    {
+     "id": 144859,
+     "name": "104"
+    },
+    {
+     "id": 144271,
+     "name": "Standart"
+    },
+    {
+     "id": 112720,
+     "name": "0"
+    },
+    {
+     "id": 19817,
+     "name": "46/48"
+    },
+    {
+     "id": 19254,
+     "name": "2XL-3XL"
+    },
+    {
+     "id": 19252,
+     "name": "XL-3XL"
+    },
+    {
+     "id": 19167,
+     "name": "4XL-5XL"
+    },
+    {
+     "id": 18377,
+     "name": "XL/LNG"
+    },
+    {
+     "id": 18374,
+     "name": "3XL/LNG"
+    },
+    {
+     "id": 18357,
+     "name": "S/LNG"
+    },
+    {
+     "id": 18356,
+     "name": "M/LNG"
+    },
+    {
+     "id": 16793,
+     "name": "182"
+    },
+    {
+     "id": 13097,
+     "name": "3XL/4XL"
+    },
+    {
+     "id": 12746,
+     "name": "XXLLNG"
+    },
+    {
+     "id": 12409,
+     "name": "XXXLLNG"
+    },
+    {
+     "id": 11926,
+     "name": "12/24"
+    },
+    {
+     "id": 9640,
+     "name": "4-6 AY"
+    },
+    {
+     "id": 9590,
+     "name": "2-4 Ay"
+    },
+    {
+     "id": 9540,
+     "name": "1-2 AY"
+    },
+    {
+     "id": 8747,
+     "name": "74"
+    },
+    {
+     "id": 8505,
+     "name": "XS-S"
+    },
+    {
+     "id": 8247,
+     "name": "24-36 Ay"
+    },
+    {
+     "id": 8147,
+     "name": "9XL"
+    },
+    {
+     "id": 7447,
+     "name": "8XL"
+    },
+    {
+     "id": 7261,
+     "name": "44/46"
+    },
+    {
+     "id": 7254,
+     "name": "80C"
+    },
+    {
+     "id": 7253,
+     "name": "1-3 AY"
+    },
+    {
+     "id": 7117,
+     "name": "S/M"
+    },
+    {
+     "id": 7112,
+     "name": "L/XL"
+    },
+    {
+     "id": 7108,
+     "name": "9-11 Yaş"
+    },
+    {
+     "id": 7105,
+     "name": "9"
+    },
+    {
+     "id": 7101,
+     "name": "8"
+    },
+    {
+     "id": 7100,
+     "name": "7-8 Yaş"
+    },
+    {
+     "id": 7096,
+     "name": "7"
+    },
+    {
+     "id": 7093,
+     "name": "60"
+    },
+    {
+     "id": 7092,
+     "name": "6"
+    },
+    {
+     "id": 7088,
+     "name": "58"
+    },
+    {
+     "id": 7084,
+     "name": "5-6 Yaş"
+    },
+    {
+     "id": 7083,
+     "name": "56"
+    },
+    {
+     "id": 7080,
+     "name": "54"
+    },
+    {
+     "id": 7079,
+     "name": "52"
+    },
+    {
+     "id": 7074,
+     "name": "50"
+    },
+    {
+     "id": 7071,
+     "name": "5"
+    },
+    {
+     "id": 7069,
+     "name": "48"
+    },
+    {
+     "id": 7067,
+     "name": "40"
+    },
+    {
+     "id": 7066,
+     "name": "4"
+    },
+    {
+     "id": 7065,
+     "name": "3-6 Yaş"
+    },
+    {
+     "id": 7064,
+     "name": "3-4 Yaş"
+    },
+    {
+     "id": 7061,
+     "name": "3"
+    },
+    {
+     "id": 7055,
+     "name": "20"
+    },
+    {
+     "id": 7054,
+     "name": "2"
+    },
+    {
+     "id": 7046,
+     "name": "16"
+    },
+    {
+     "id": 7041,
+     "name": "15"
+    },
+    {
+     "id": 7039,
+     "name": "14"
+    },
+    {
+     "id": 7038,
+     "name": "13"
+    },
+    {
+     "id": 7034,
+     "name": "1-2"
+    },
+    {
+     "id": 7033,
+     "name": "12"
+    },
+    {
+     "id": 7032,
+     "name": "11"
+    },
+    {
+     "id": 7025,
+     "name": "100"
+    },
+    {
+     "id": 7022,
+     "name": "10"
+    },
+    {
+     "id": 7021,
+     "name": "1,5 - 2 Yaş"
+    },
+    {
+     "id": 7019,
+     "name": "1"
+    },
+    {
+     "id": 6994,
+     "name": "Yeni Doğan"
+    },
+    {
+     "id": 6991,
+     "name": "XXLSTD"
+    },
+    {
+     "id": 6975,
+     "name": "XS/S"
+    },
+    {
+     "id": 6973,
+     "name": "XS/L"
+    },
+    {
+     "id": 6964,
+     "name": "XS"
+    },
+    {
+     "id": 6962,
+     "name": "XLSTD"
+    },
+    {
+     "id": 6949,
+     "name": "XL/XXXL"
+    },
+    {
+     "id": 6940,
+     "name": "XL/2XL"
+    },
+    {
+     "id": 6934,
+     "name": "XL - 9 Yaş"
+    },
+    {
+     "id": 6933,
+     "name": "XL - 12 Yaş"
+    },
+    {
+     "id": 6932,
+     "name": "XL - 11 Yaş"
+    },
+    {
+     "id": 6931,
+     "name": "XL - 10 Yaş"
+    },
+    {
+     "id": 6875,
+     "name": "S/L"
+    },
+    {
+     "id": 6858,
+     "name": "S - 9 Yaş"
+    },
+    {
+     "id": 6857,
+     "name": "S - 12 Yaş"
+    },
+    {
+     "id": 6856,
+     "name": "S - 11 Yaş"
+    },
+    {
+     "id": 6855,
+     "name": "S - 10 Yaş"
+    },
+    {
+     "id": 6828,
+     "name": "Prematüre"
+    },
+    {
+     "id": 6802,
+     "name": "M/S"
+    },
+    {
+     "id": 6801,
+     "name": "M/L"
+    },
+    {
+     "id": 6788,
+     "name": "M - 9 Yaş"
+    },
+    {
+     "id": 6787,
+     "name": "M - 12 Yaş"
+    },
+    {
+     "id": 6786,
+     "name": "M - 11 Yaş"
+    },
+    {
+     "id": 6727,
+     "name": "L - 9 Yaş"
+    },
+    {
+     "id": 6725,
+     "name": "L - 11 Yaş"
+    },
+    {
+     "id": 6724,
+     "name": "L - 10 Yaş"
+    },
+    {
+     "id": 6703,
+     "name": "98-104 cm"
+    },
+    {
+     "id": 6698,
+     "name": "98 cm"
+    },
+    {
+     "id": 6684,
+     "name": "95C"
+    },
+    {
+     "id": 6683,
+     "name": "95B"
+    },
+    {
+     "id": 6676,
+     "name": "95"
+    },
+    {
+     "id": 6674,
+     "name": "92"
+    },
+    {
+     "id": 6673,
+     "name": "9-12 Yaş"
+    },
+    {
+     "id": 6672,
+     "name": "9 - 12 Ay"
+    },
+    {
+     "id": 6671,
+     "name": "9-12"
+    },
+    {
+     "id": 6669,
+     "name": "9-10 Yaş"
+    },
+    {
+     "id": 6663,
+     "name": "90D"
+    },
+    {
+     "id": 6662,
+     "name": "90C"
+    },
+    {
+     "id": 6661,
+     "name": "90B"
+    },
+    {
+     "id": 6650,
+     "name": "90 cm"
+    },
+    {
+     "id": 6649,
+     "name": "90"
+    },
+    {
+     "id": 6643,
+     "name": "9 Yaş"
+    },
+    {
+     "id": 6639,
+     "name": "9 Ay"
+    },
+    {
+     "id": 6629,
+     "name": "8-9 Yaş"
+    },
+    {
+     "id": 6626,
+     "name": "86-92 cm"
+    },
+    {
+     "id": 6624,
+     "name": "86"
+    },
+    {
+     "id": 6620,
+     "name": "85E"
+    },
+    {
+     "id": 6618,
+     "name": "85D"
+    },
+    {
+     "id": 6617,
+     "name": "85C"
+    },
+    {
+     "id": 6616,
+     "name": "85B"
+    },
+    {
+     "id": 6608,
+     "name": "85"
+    },
+    {
+     "id": 6599,
+     "name": "82 cm"
+    },
+    {
+     "id": 6591,
+     "name": "8-10 Yaş"
+    },
+    {
+     "id": 6590,
+     "name": "8-10"
+    },
+    {
+     "id": 6574,
+     "name": "80D"
+    },
+    {
+     "id": 6572,
+     "name": "80B"
+    },
+    {
+     "id": 6503,
+     "name": "80 cm"
+    },
+    {
+     "id": 6501,
+     "name": "80"
+    },
+    {
+     "id": 6497,
+     "name": "8/9"
+    },
+    {
+     "id": 6490,
+     "name": "8 Yaş"
+    },
+    {
+     "id": 6484,
+     "name": "7XL"
+    },
+    {
+     "id": 6480,
+     "name": "7-9 Yaş"
+    },
+    {
+     "id": 6476,
+     "name": "7-8"
+    },
+    {
+     "id": 6464,
+     "name": "75D"
+    },
+    {
+     "id": 6463,
+     "name": "75C"
+    },
+    {
+     "id": 6462,
+     "name": "75B"
+    },
+    {
+     "id": 6461,
+     "name": "75A"
+    },
+    {
+     "id": 6453,
+     "name": "75"
+    },
+    {
+     "id": 6449,
+     "name": "7-10 Yaş"
+    },
+    {
+     "id": 6437,
+     "name": "70D"
+    },
+    {
+     "id": 6436,
+     "name": "70C"
+    },
+    {
+     "id": 6434,
+     "name": "70B"
+    },
+    {
+     "id": 6433,
+     "name": "70A"
+    },
+    {
+     "id": 6408,
+     "name": "7 Yaş"
+    },
+    {
+     "id": 6403,
+     "name": "6XL"
+    },
+    {
+     "id": 6396,
+     "name": "6LNG"
+    },
+    {
+     "id": 6393,
+     "name": "6-9 AY"
+    },
+    {
+     "id": 6392,
+     "name": "6-9"
+    },
+    {
+     "id": 6387,
+     "name": "6-8 Yaş"
+    },
+    {
+     "id": 6386,
+     "name": "68 cm"
+    },
+    {
+     "id": 6384,
+     "name": "68"
+    },
+    {
+     "id": 6381,
+     "name": "6-7 Yaş"
+    },
+    {
+     "id": 6353,
+     "name": "64"
+    },
+    {
+     "id": 6342,
+     "name": "62 CM"
+    },
+    {
+     "id": 6341,
+     "name": "62"
+    },
+    {
+     "id": 6339,
+     "name": "6-18 Ay"
+    },
+    {
+     "id": 6336,
+     "name": "6-12 Ay"
+    },
+    {
+     "id": 6335,
+     "name": "6-12"
+    },
+    {
+     "id": 6326,
+     "name": "60-62"
+    },
+    {
+     "id": 6303,
+     "name": "6/7"
+    },
+    {
+     "id": 6295,
+     "name": "6 Yaş"
+    },
+    {
+     "id": 6290,
+     "name": "6 Ay"
+    },
+    {
+     "id": 6287,
+     "name": "5XL"
+    },
+    {
+     "id": 6262,
+     "name": "5-7 Yaş"
+    },
+    {
+     "id": 6246,
+     "name": "56-58"
+    },
+    {
+     "id": 6238,
+     "name": "56 CM"
+    },
+    {
+     "id": 6237,
+     "name": "5-6"
+    },
+    {
+     "id": 6180,
+     "name": "52-54"
+    },
+    {
+     "id": 6113,
+     "name": "5 Yaş"
+    },
+    {
+     "id": 6104,
+     "name": "4XL"
+    },
+    {
+     "id": 6068,
+     "name": "48-50"
+    },
+    {
+     "id": 6061,
+     "name": "48/50"
+    },
+    {
+     "id": 5998,
+     "name": "4-6 Yaş"
+    },
+    {
+     "id": 5993,
+     "name": "46"
+    },
+    {
+     "id": 5981,
+     "name": "4-5 Yaş"
+    },
+    {
+     "id": 5970,
+     "name": "4-5"
+    },
+    {
+     "id": 5969,
+     "name": "45"
+    },
+    {
+     "id": 5956,
+     "name": "44D"
+    },
+    {
+     "id": 5947,
+     "name": "44-46"
+    },
+    {
+     "id": 5921,
+     "name": "44"
+    },
+    {
+     "id": 5907,
+     "name": "43"
+    },
+    {
+     "id": 5885,
+     "name": "42-44"
+    },
+    {
+     "id": 5864,
+     "name": "42"
+    },
+    {
+     "id": 5859,
+     "name": "41-42"
+    },
+    {
+     "id": 5852,
+     "name": "41"
+    },
+    {
+     "id": 5813,
+     "name": "40/42"
+    },
+    {
+     "id": 5779,
+     "name": "4 Yaş"
+    },
+    {
+     "id": 5766,
+     "name": "3XLT"
+    },
+    {
+     "id": 5764,
+     "name": "3XL"
+    },
+    {
+     "id": 5743,
+     "name": "39-40"
+    },
+    {
+     "id": 5730,
+     "name": "39"
+    },
+    {
+     "id": 5712,
+     "name": "38-40"
+    },
+    {
+     "id": 5688,
+     "name": "38"
+    },
+    {
+     "id": 5683,
+     "name": "37-39"
+    },
+    {
+     "id": 5665,
+     "name": "37"
+    },
+    {
+     "id": 5639,
+     "name": "36-38"
+    },
+    {
+     "id": 5633,
+     "name": "36/38"
+    },
+    {
+     "id": 5628,
+     "name": "36/32"
+    },
+    {
+     "id": 5618,
+     "name": "3-6 AY"
+    },
+    {
+     "id": 5613,
+     "name": "36"
+    },
+    {
+     "id": 5586,
+     "name": "3-5 Yaş"
+    },
+    {
+     "id": 5560,
+     "name": "34-36"
+    },
+    {
+     "id": 5537,
+     "name": "3-4 Ay"
+    },
+    {
+     "id": 5536,
+     "name": "34"
+    },
+    {
+     "id": 5532,
+     "name": "33-35"
+    },
+    {
+     "id": 5490,
+     "name": "32/34"
+    },
+    {
+     "id": 5474,
+     "name": "32"
+    },
+    {
+     "id": 5388,
+     "name": "3 Yaş"
+    },
+    {
+     "id": 5383,
+     "name": "3 Ay"
+    },
+    {
+     "id": 5375,
+     "name": "2XS"
+    },
+    {
+     "id": 5370,
+     "name": "2XL/3XL"
+    },
+    {
+     "id": 5367,
+     "name": "2XL"
+    },
+    {
+     "id": 5284,
+     "name": "27"
+    },
+    {
+     "id": 5255,
+     "name": "26"
+    },
+    {
+     "id": 5224,
+     "name": "25"
+    },
+    {
+     "id": 5220,
+     "name": "24M"
+    },
+    {
+     "id": 5215,
+     "name": "24-32 Ay"
+    },
+    {
+     "id": 5212,
+     "name": "24-26"
+    },
+    {
+     "id": 5190,
+     "name": "2-4 Yaş"
+    },
+    {
+     "id": 5185,
+     "name": "24 Ay"
+    },
+    {
+     "id": 5183,
+     "name": "24"
+    },
+    {
+     "id": 5159,
+     "name": "2-3 Ay"
+    },
+    {
+     "id": 5158,
+     "name": "2-3"
+    },
+    {
+     "id": 5136,
+     "name": "2-2,5 Yaş"
+    },
+    {
+     "id": 5128,
+     "name": "22"
+    },
+    {
+     "id": 5117,
+     "name": "20STD"
+    },
+    {
+     "id": 5101,
+     "name": "20-22"
+    },
+    {
+     "id": 5049,
+     "name": "2 Yaş"
+    },
+    {
+     "id": 5009,
+     "name": "18-36 Ay"
+    },
+    {
+     "id": 5000,
+     "name": "18-24 AY"
+    },
+    {
+     "id": 4971,
+     "name": "18 Ay"
+    },
+    {
+     "id": 4970,
+     "name": "18"
+    },
+    {
+     "id": 4967,
+     "name": "176"
+    },
+    {
+     "id": 4954,
+     "name": "170-176 cm"
+    },
+    {
+     "id": 4953,
+     "name": "170/176 cm"
+    },
+    {
+     "id": 4946,
+     "name": "170"
+    },
+    {
+     "id": 4942,
+     "name": "17 Yaş"
+    },
+    {
+     "id": 4922,
+     "name": "164"
+    },
+    {
+     "id": 4857,
+     "name": "16 YAŞ"
+    },
+    {
+     "id": 4848,
+     "name": "158"
+    },
+    {
+     "id": 4830,
+     "name": "152 cm"
+    },
+    {
+     "id": 4829,
+     "name": "152"
+    },
+    {
+     "id": 4828,
+     "name": "15-18 Ay"
+    },
+    {
+     "id": 4827,
+     "name": "15-16 Yaş"
+    },
+    {
+     "id": 4798,
+     "name": "15 YAŞ"
+    },
+    {
+     "id": 4793,
+     "name": "15 Ay"
+    },
+    {
+     "id": 4784,
+     "name": "146-152 cm"
+    },
+    {
+     "id": 4779,
+     "name": "146"
+    },
+    {
+     "id": 4757,
+     "name": "14-15 Yaş"
+    },
+    {
+     "id": 4738,
+     "name": "140"
+    },
+    {
+     "id": 4736,
+     "name": "14/15"
+    },
+    {
+     "id": 4731,
+     "name": "14 Yaş"
+    },
+    {
+     "id": 4705,
+     "name": "13-14 Yaş"
+    },
+    {
+     "id": 4669,
+     "name": "128"
+    },
+    {
+     "id": 4646,
+     "name": "12-18 AY"
+    },
+    {
+     "id": 4643,
+     "name": "12-15 AY"
+    },
+    {
+     "id": 4640,
+     "name": "12-14 Yaş"
+    },
+    {
+     "id": 4639,
+     "name": "12-14"
+    },
+    {
+     "id": 4638,
+     "name": "12-13 Yaş"
+    },
+    {
+     "id": 4565,
+     "name": "12/13"
+    },
+    {
+     "id": 4559,
+     "name": "1-2 Yaş"
+    },
+    {
+     "id": 4558,
+     "name": "12 Yaş"
+    },
+    {
+     "id": 4553,
+     "name": "12 Ay"
+    },
+    {
+     "id": 4548,
+     "name": "116 cm"
+    },
+    {
+     "id": 4547,
+     "name": "116"
+    },
+    {
+     "id": 4540,
+     "name": "11-13 Yaş"
+    },
+    {
+     "id": 4539,
+     "name": "11-12 Yaş"
+    },
+    {
+     "id": 4520,
+     "name": "110 CM"
+    },
+    {
+     "id": 4519,
+     "name": "110"
+    },
+    {
+     "id": 4517,
+     "name": "1-1,5 Yaş"
+    },
+    {
+     "id": 4515,
+     "name": "11 Yaş"
+    },
+    {
+     "id": 4499,
+     "name": "105"
+    },
+    {
+     "id": 4483,
+     "name": "10-12 Yaş"
+    },
+    {
+     "id": 4481,
+     "name": "10-11 Yaş"
+    },
+    {
+     "id": 4470,
+     "name": "100B"
+    },
+    {
+     "id": 4401,
+     "name": "10/11"
+    },
+    {
+     "id": 4399,
+     "name": "10 Yaş"
+    },
+    {
+     "id": 4392,
+     "name": "1.5-2 Yaş"
+    },
+    {
+     "id": 4389,
+     "name": "1,5-2,5 Yaş"
+    },
+    {
+     "id": 4382,
+     "name": "1 Yaş"
+    },
+    {
+     "id": 4375,
+     "name": "0-6 Ay"
+    },
+    {
+     "id": 4372,
+     "name": "0-3 AY"
+    },
+    {
+     "id": 4367,
+     "name": "0-1 Yaş"
+    },
+    {
+     "id": 4366,
+     "name": "0-1 Ay"
+    },
+    {
+     "id": 3962,
+     "name": "XL"
+    },
+    {
+     "id": 3961,
+     "name": "S"
+    },
+    {
+     "id": 3960,
+     "name": "M"
+    },
+    {
+     "id": 3959,
+     "name": "L"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": true,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 191,
+    "name": "Kol Boyu"
+   },
+   "attributeValues": [
+    {
+     "id": 10591487,
+     "name": "Belirtilmemiş"
+    },
+    {
+     "id": 256016,
+     "name": "Omzu Açık"
+    },
+    {
+     "id": 256014,
+     "name": "Tek Kol"
+    },
+    {
+     "id": 2149,
+     "name": "Uzun"
+    },
+    {
+     "id": 2148,
+     "name": "Truvakar Kol"
+    },
+    {
+     "id": 2147,
+     "name": "Kolsuz"
+    },
+    {
+     "id": 2146,
+     "name": "Kısa"
+    },
+    {
+     "id": 2145,
+     "name": "İspanyol Kol"
+    },
+    {
+     "id": 2144,
+     "name": "Askılı"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 183,
+    "name": "Kapama Şekli"
+   },
+   "attributeValues": [
+    {
+     "id": 10623315,
+     "name": "Yarım Pat Fermuar"
+    },
+    {
+     "id": 10623314,
+     "name": "Yarım Pat Düğme"
+    },
+    {
+     "id": 10623312,
+     "name": "Full Fermuar Kapama"
+    },
+    {
+     "id": 10623311,
+     "name": "Full Düğme Kapama"
+    },
+    {
+     "id": 10623310,
+     "name": "Çıtçıt"
+    },
+    {
+     "id": 10623309,
+     "name": "Bağlama / Bağcık"
+    },
+    {
+     "id": 10623308,
+     "name": "Anvelop"
+    },
+    {
+     "id": 1178503,
+     "name": "Mono Kapama"
+    },
+    {
+     "id": 1178497,
+     "name": "Kruvaze"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1216,
+    "name": "Birincil İthalatçı Adı"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 48,
+    "name": "Boy"
+   },
+   "attributeValues": [
+    {
+     "id": 10623288,
+     "name": "Kısa / Mini"
+    },
+    {
+     "id": 10623286,
+     "name": "Normal Boy"
+    },
+    {
+     "id": 10591478,
+     "name": "Belirtilmemiş"
+    },
+    {
+     "id": 1200106,
+     "name": "Tam Boy"
+    },
+    {
+     "id": 1200105,
+     "name": "Şort Boy"
+    },
+    {
+     "id": 1193808,
+     "name": "Kapri"
+    },
+    {
+     "id": 1178317,
+     "name": "Super Crop"
+    },
+    {
+     "id": 1178012,
+     "name": "Extra Uzun"
+    },
+    {
+     "id": 1178011,
+     "name": "Diz Boyu"
+    },
+    {
+     "id": 1178010,
+     "name": "Süper Mini"
+    },
+    {
+     "id": 997267,
+     "name": "Kısa"
+    },
+    {
+     "id": 997252,
+     "name": "Uzun"
+    },
+    {
+     "id": 997246,
+     "name": "Crop"
+    },
+    {
+     "id": 997239,
+     "name": "Standart"
+    },
+    {
+     "id": 902439,
+     "name": "Regular"
+    },
+    {
+     "id": 902438,
+     "name": "Maxi"
+    },
+    {
+     "id": 899131,
+     "name": "Orijinal Boy"
+    },
+    {
+     "id": 4004,
+     "name": "Mini Boy"
+    },
+    {
+     "id": 1283,
+     "name": "Mini"
+    },
+    {
+     "id": 1282,
+     "name": "Midi"
+    },
+    {
+     "id": 1281,
+     "name": "Büyük"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 346,
+    "name": "Yaş Grubu"
+   },
+   "attributeValues": [
+    {
+     "id": 256115,
+     "name": "Bebek & Çocuk"
+    },
+    {
+     "id": 4293,
+     "name": "Yetişkin"
+    },
+    {
+     "id": 4292,
+     "name": "Genç"
+    },
+    {
+     "id": 4291,
+     "name": "Çocuk"
+    },
+    {
+     "id": 4290,
+     "name": "Bebek"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 12,
+    "name": "Kol Tipi"
+   },
+   "attributeValues": [
+    {
+     "id": 10623306,
+     "name": "Fırfır Kol"
+    },
+    {
+     "id": 1193810,
+     "name": "Kalın Askılı"
+    },
+    {
+     "id": 1193809,
+     "name": "İnce Askılı"
+    },
+    {
+     "id": 1178139,
+     "name": "Melek Kol"
+    },
+    {
+     "id": 997516,
+     "name": "İspanyol Kol"
+    },
+    {
+     "id": 997508,
+     "name": "Büzgülü/Fırfırlı Kol"
+    },
+    {
+     "id": 902445,
+     "name": "Balon Kol"
+    },
+    {
+     "id": 902444,
+     "name": "Mendil Kol"
+    },
+    {
+     "id": 902443,
+     "name": "Düşük Kol"
+    },
+    {
+     "id": 902442,
+     "name": "Standart Kol"
+    },
+    {
+     "id": 902441,
+     "name": "Flare Kol"
+    },
+    {
+     "id": 902440,
+     "name": "Ay Kol"
+    },
+    {
+     "id": 666277,
+     "name": "Takma Kol"
+    },
+    {
+     "id": 666260,
+     "name": "T Kol"
+    },
+    {
+     "id": 256024,
+     "name": "Yarasa Kol"
+    },
+    {
+     "id": 23532,
+     "name": "Reglan Kol"
+    },
+    {
+     "id": 7118,
+     "name": "Karpuz Kol"
+    },
+    {
+     "id": 2842,
+     "name": "Omzu açık"
+    },
+    {
+     "id": 2841,
+     "name": "Volanlı"
+    },
+    {
+     "id": 624,
+     "name": "Truvakar Kol"
+    },
+    {
+     "id": 623,
+     "name": "Katlamalı Kol"
+    },
+    {
+     "id": 69,
+     "name": "Uzun Kol"
+    },
+    {
+     "id": 67,
+     "name": "Tek Kol"
+    },
+    {
+     "id": 66,
+     "name": "Straplez"
+    },
+    {
+     "id": 65,
+     "name": "Kolsuz"
+    },
+    {
+     "id": 64,
+     "name": "Kısa Kol"
+    },
+    {
+     "id": 62,
+     "name": "Askılı"
+    },
+    {
+     "id": 61,
+     "name": "3/4 kol"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 18,
+    "name": "Parça Sayısı"
+   },
+   "attributeValues": [
+    {
+     "id": 10562186,
+     "name": "5"
+    },
+    {
+     "id": 10562178,
+     "name": "3"
+    },
+    {
+     "id": 10562174,
+     "name": "2"
+    },
+    {
+     "id": 10562164,
+     "name": "4"
+    },
+    {
+     "id": 10561792,
+     "name": "1"
+    },
+    {
+     "id": 1182692,
+     "name": "5 Parça"
+    },
+    {
+     "id": 1182691,
+     "name": "3 Parça"
+    },
+    {
+     "id": 25206,
+     "name": "4 Parça"
+    },
+    {
+     "id": 773,
+     "name": "2 Parça"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 17,
+    "name": "Paça Tipi"
+   },
+   "attributeValues": [
+    {
+     "id": 1178762,
+     "name": "Paçasız"
+    },
+    {
+     "id": 1178633,
+     "name": "High Leg"
+    },
+    {
+     "id": 666272,
+     "name": "Crop"
+    },
+    {
+     "id": 666263,
+     "name": "Açık Paça"
+    },
+    {
+     "id": 592983,
+     "name": "Manşetli Paça"
+    },
+    {
+     "id": 296099,
+     "name": "Lastiksiz Paça"
+    },
+    {
+     "id": 143602,
+     "name": "Çıt Çıt Kapama Paça"
+    },
+    {
+     "id": 142261,
+     "name": "Jogger"
+    },
+    {
+     "id": 142260,
+     "name": "Regular"
+    },
+    {
+     "id": 23658,
+     "name": "Süper Dar Paça"
+    },
+    {
+     "id": 22138,
+     "name": "Düz Paça"
+    },
+    {
+     "id": 22137,
+     "name": "Çizme Paça"
+    },
+    {
+     "id": 2862,
+     "name": "Duble Paça"
+    },
+    {
+     "id": 761,
+     "name": "Fermuarlı Paça"
+    },
+    {
+     "id": 760,
+     "name": "Lastikli Paça"
+    },
+    {
+     "id": 758,
+     "name": "Geniş Paça"
+    },
+    {
+     "id": 757,
+     "name": "Kısa Paça"
+    },
+    {
+     "id": 122,
+     "name": "ispanyol paça"
+    },
+    {
+     "id": 121,
+     "name": "Dar Paça"
+    },
+    {
+     "id": 120,
+     "name": "Boru Paça"
+    },
+    {
+     "id": 119,
+     "name": "Bol Paça"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": true,
+   "attribute": {
+    "id": 1298,
+    "name": "İkincil İthalatçı Mail Adresi"
+   },
+   "attributeValues": [],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 200,
+    "name": "Kumaş Tipi"
+   },
+   "attributeValues": [
+    {
+     "id": 10619094,
+     "name": "Belirtilmemiş"
+    },
+    {
+     "id": 10591721,
+     "name": "Peluş"
+    },
+    {
+     "id": 10591559,
+     "name": "Muslin"
+    },
+    {
+     "id": 10591557,
+     "name": "Muflon"
+    },
+    {
+     "id": 10591551,
+     "name": "Velur"
+    },
+    {
+     "id": 10591182,
+     "name": "Saten"
+    },
+    {
+     "id": 10578092,
+     "name": "Gabardin"
+    },
+    {
+     "id": 1186276,
+     "name": "Suni Deri"
+    },
+    {
+     "id": 2192,
+     "name": "Triko"
+    },
+    {
+     "id": 2191,
+     "name": "Örme"
+    },
+    {
+     "id": 2190,
+     "name": "Dokuma"
+    },
+    {
+     "id": 2189,
+     "name": "Denim"
+    }
+   ],
+   "categoryId": 563,
+   "required": true,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 22,
+    "name": "Yaka Tipi"
+   },
+   "attributeValues": [
+    {
+     "id": 10628122,
+     "name": "Askılı Straplez"
+    },
+    {
+     "id": 10624896,
+     "name": "Armut Yaka"
+    },
+    {
+     "id": 10623285,
+     "name": "Kürklü Yaka"
+    },
+    {
+     "id": 10623284,
+     "name": "Fular Yaka"
+    },
+    {
+     "id": 10623282,
+     "name": "Notch Yaka"
+    },
+    {
+     "id": 10623281,
+     "name": "Anahtar Deliği Yaka"
+    },
+    {
+     "id": 10620042,
+     "name": "Yuvarlak Yaka"
+    },
+    {
+     "id": 10617072,
+     "name": "Tek Omuz"
+    },
+    {
+     "id": 1216331,
+     "name": "Kaçık Yaka"
+    },
+    {
+     "id": 1209631,
+     "name": "Fermuarlı Yaka"
+    },
+    {
+     "id": 902493,
+     "name": "Düğmeli Yaka"
+    },
+    {
+     "id": 260637,
+     "name": "Apaş Yaka"
+    },
+    {
+     "id": 256019,
+     "name": "Kruvaze"
+    },
+    {
+     "id": 211947,
+     "name": "Simit Yaka"
+    },
+    {
+     "id": 211946,
+     "name": "Askılı Yaka"
+    },
+    {
+     "id": 194557,
+     "name": "Bomber Yaka"
+    },
+    {
+     "id": 175941,
+     "name": "Erkek Yaka"
+    },
+    {
+     "id": 175940,
+     "name": "Ceket Yaka"
+    },
+    {
+     "id": 165151,
+     "name": "Şerpa"
+    },
+    {
+     "id": 25199,
+     "name": "Jakarlı"
+    },
+    {
+     "id": 25177,
+     "name": "Apoletli Yaka"
+    },
+    {
+     "id": 23359,
+     "name": "Pis Yaka"
+    },
+    {
+     "id": 22144,
+     "name": "Tulum Yaka"
+    },
+    {
+     "id": 22143,
+     "name": "Kırlangıç Yaka"
+    },
+    {
+     "id": 22142,
+     "name": "Mono Yaka"
+    },
+    {
+     "id": 22141,
+     "name": "Alttan Biritli Yaka"
+    },
+    {
+     "id": 22140,
+     "name": "Balerin Yaka"
+    },
+    {
+     "id": 2870,
+     "name": "Geniş Yaka"
+    },
+    {
+     "id": 2864,
+     "name": "Sıfır Yaka"
+    },
+    {
+     "id": 2852,
+     "name": "Polo Yaka"
+    },
+    {
+     "id": 2846,
+     "name": "Havuz Yaka"
+    },
+    {
+     "id": 2845,
+     "name": "Madonna Yaka"
+    },
+    {
+     "id": 2840,
+     "name": "Dantel Yaka"
+    },
+    {
+     "id": 2839,
+     "name": "İspanyol Yaka"
+    },
+    {
+     "id": 2838,
+     "name": "Devrik Yaka"
+    },
+    {
+     "id": 808,
+     "name": "Kapüşonlu"
+    },
+    {
+     "id": 807,
+     "name": "Gömlek Yaka"
+    },
+    {
+     "id": 806,
+     "name": "Kapamasız"
+    },
+    {
+     "id": 803,
+     "name": "Oyuk Yaka"
+    },
+    {
+     "id": 802,
+     "name": "Sivri Yaka"
+    },
+    {
+     "id": 801,
+     "name": "Çentik Yaka"
+    },
+    {
+     "id": 800,
+     "name": "Resort Yaka"
+    },
+    {
+     "id": 798,
+     "name": "Smokin"
+    },
+    {
+     "id": 797,
+     "name": "Yarım İtalyan Yaka"
+    },
+    {
+     "id": 796,
+     "name": "İtalyan Yaka"
+    },
+    {
+     "id": 795,
+     "name": "Gizli Düğmeli Yaka"
+    },
+    {
+     "id": 793,
+     "name": "Ata Yaka"
+    },
+    {
+     "id": 792,
+     "name": "Yarım Balıkçı Yaka"
+    },
+    {
+     "id": 789,
+     "name": "Kolej Yaka"
+    },
+    {
+     "id": 788,
+     "name": "Klasik Yaka"
+    },
+    {
+     "id": 786,
+     "name": "Boğazlı"
+    },
+    {
+     "id": 785,
+     "name": "Choker Yaka"
+    },
+    {
+     "id": 784,
+     "name": "V Yaka"
+    },
+    {
+     "id": 783,
+     "name": "Halter Yaka"
+    },
+    {
+     "id": 782,
+     "name": "Carmen Yaka"
+    },
+    {
+     "id": 781,
+     "name": "Boyundan Bağlamalı"
+    },
+    {
+     "id": 780,
+     "name": "Asimetrik Yaka"
+    },
+    {
+     "id": 779,
+     "name": "Marine"
+    },
+    {
+     "id": 190,
+     "name": "U Yaka"
+    },
+    {
+     "id": 189,
+     "name": "Şal Yaka"
+    },
+    {
+     "id": 188,
+     "name": "Straplez"
+    },
+    {
+     "id": 186,
+     "name": "Kalp Yaka"
+    },
+    {
+     "id": 182,
+     "name": "Kayık Yaka"
+    },
+    {
+     "id": 181,
+     "name": "Kare Yaka"
+    },
+    {
+     "id": 180,
+     "name": "Hakim Yaka"
+    },
+    {
+     "id": 179,
+     "name": "Dik Yaka"
+    },
+    {
+     "id": 178,
+     "name": "Degaje Yaka"
+    },
+    {
+     "id": 177,
+     "name": "Bisiklet Yaka"
+    },
+    {
+     "id": 176,
+     "name": "Bebe Yaka"
+    },
+    {
+     "id": 175,
+     "name": "Balıkçı Yaka"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  },
+  {
+   "allowCustom": false,
+   "attribute": {
+    "id": 880,
+    "name": "Siluet"
+   },
+   "attributeValues": [
+    {
+     "id": 10623305,
+     "name": "Piliseli"
+    },
+    {
+     "id": 10623304,
+     "name": "Pileli"
+    },
+    {
+     "id": 10623303,
+     "name": "Peplum"
+    },
+    {
+     "id": 10623302,
+     "name": "Kruvaze / Anvelop"
+    },
+    {
+     "id": 10623301,
+     "name": "Destekli / Push Up"
+    },
+    {
+     "id": 10623300,
+     "name": "Bralet / Bralette"
+    },
+    {
+     "id": 10623299,
+     "name": "Beli Lastikli"
+    },
+    {
+     "id": 1200156,
+     "name": "Denim"
+    },
+    {
+     "id": 1200154,
+     "name": "Teddy"
+    },
+    {
+     "id": 1186462,
+     "name": "Şort Etek"
+    },
+    {
+     "id": 1178724,
+     "name": "Yuvarlak"
+    },
+    {
+     "id": 1178721,
+     "name": "Uzun"
+    },
+    {
+     "id": 1178709,
+     "name": "Straplez"
+    },
+    {
+     "id": 1178680,
+     "name": "Kare"
+    },
+    {
+     "id": 1178663,
+     "name": "Çarpraz Bağlama"
+    },
+    {
+     "id": 1178656,
+     "name": "Boxer"
+    },
+    {
+     "id": 1178194,
+     "name": "Kargo"
+    },
+    {
+     "id": 1155226,
+     "name": "Skater"
+    },
+    {
+     "id": 1155224,
+     "name": "Regular"
+    },
+    {
+     "id": 1155223,
+     "name": "Oversize"
+    },
+    {
+     "id": 1155222,
+     "name": "Jogger"
+    },
+    {
+     "id": 1155220,
+     "name": "Jegging"
+    },
+    {
+     "id": 1155219,
+     "name": "Flare"
+    },
+    {
+     "id": 1155216,
+     "name": "Culotte"
+    },
+    {
+     "id": 1005635,
+     "name": "Kalem"
+    },
+    {
+     "id": 1005634,
+     "name": "Gömlek Elbise"
+    },
+    {
+     "id": 998342,
+     "name": "T-shirt Elbise"
+    },
+    {
+     "id": 998341,
+     "name": "Asimetrik"
+    },
+    {
+     "id": 998336,
+     "name": "Straight"
+    },
+    {
+     "id": 998334,
+     "name": "Skinny"
+    },
+    {
+     "id": 998333,
+     "name": "Bomber"
+    },
+    {
+     "id": 998331,
+     "name": "Slim"
+    },
+    {
+     "id": 998330,
+     "name": "Smock"
+    },
+    {
+     "id": 998328,
+     "name": "Omzu Açık"
+    },
+    {
+     "id": 998327,
+     "name": "Basic"
+    },
+    {
+     "id": 998326,
+     "name": "Eteği Fırfırlı"
+    },
+    {
+     "id": 998325,
+     "name": "Şişme"
+    },
+    {
+     "id": 998322,
+     "name": "Relaxed"
+    },
+    {
+     "id": 998318,
+     "name": "Crop"
+    },
+    {
+     "id": 998316,
+     "name": "Balon"
+    },
+    {
+     "id": 998315,
+     "name": "Loose"
+    },
+    {
+     "id": 998311,
+     "name": "Havuç/Şalvar"
+    },
+    {
+     "id": 998306,
+     "name": "Wide Leg"
+    },
+    {
+     "id": 998304,
+     "name": "Kruvaze"
+    }
+   ],
+   "categoryId": 563,
+   "required": false,
+   "varianter": false,
+   "slicer": false,
+   "allowMultipleAttributeValues": false
+  }
+ ]
+}
