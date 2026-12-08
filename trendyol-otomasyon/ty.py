@@ -165,7 +165,7 @@ def kmt_fiyat_guncelle(a, ay):
     else:
         api = _api()
         mevcut = {u["barcode"]: (float(u["salePrice"]), u.get("productMainId", ""))
-                  for u in api.urunler(onayli=True) if u["barcode"] in varyantlar}
+                  for u in api.urunler() if u["barcode"] in varyantlar}
         buybox = api.buybox(mevcut.keys())
         for b, d in buybox.items():
             db.execute("INSERT INTO buybox (barkod, sira, fiyat, cok_saticili) VALUES (?,?,?,?)",
@@ -208,6 +208,23 @@ def kmt_fiyat_guncelle(a, ay):
         db.execute("INSERT INTO fiyat_degisimi (barkod, eski, yeni, sebep, uygulandi) VALUES (?,?,?,?,?)",
                    (o.barkod, o.eski_fiyat, o.yeni_fiyat, o.sebep, int(bool(a.uygula and not a.cevrimdisi))))
     db.commit()
+
+
+def kmt_magaza_indir(a, ay):
+    """Mağazadaki ürünleri, maliyet sütunu boş bir CSV olarak indirir."""
+    kalemler = list(_api().urunler())
+    yol = VERI / "magaza_urunleri.csv"
+    with open(yol, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["model_kodu", "barkod", "baslik", "beden", "satis_fiyati", "stok", "satista", "maliyet"])
+        for u in kalemler:
+            w.writerow([u["productMainId"], u["barcode"], u["title"], u["beden"],
+                        str(u["salePrice"]).replace(".", ","), u["quantity"], "evet" if u["onSale"] else "hayır", ""])
+    satista = [u for u in kalemler if u["onSale"] and u["quantity"] > 0]
+    modeller = {u["productMainId"] for u in kalemler}
+    print(f"{len(modeller)} model, {len(kalemler)} varyant indirildi → {yol}")
+    print(f"Şu an satışta ve stoğu olan: {len(satista)} varyant "
+          f"({len({u['productMainId'] for u in satista})} model)")
 
 
 def kmt_rapor(a, ay):
@@ -269,6 +286,8 @@ def main():
     k.add_argument("--uygula", action="store_true", help="Önerileri Trendyol'a gönder")
     k.add_argument("--cevrimdisi", action="store_true", help="API'ye bağlanma, CSV fiyatlarıyla dene")
     k.set_defaults(f=kmt_fiyat_guncelle)
+
+    alt.add_parser("magaza-indir", help="Mağazadaki ürünleri CSV'ye indir").set_defaults(f=kmt_magaza_indir)
 
     k = alt.add_parser("rapor", help="Siparişlerden model bazlı kâr raporu")
     k.add_argument("--gun", type=int, default=30)

@@ -81,17 +81,33 @@ class TrendyolAPI:
     def batch_durumu(self, batch_id: str) -> dict:
         return self._istek("GET", f"product/{self._satici}/products/batch-requests/{batch_id}")
 
-    def urunler(self, onayli: bool | None = True, boyut: int = 100, **filtre) -> Iterator[dict]:
-        """Mağazadaki tüm ürünleri sayfa sayfa gezer."""
-        sayfa = 0
+    def urunler(self, boyut: int = 100, **filtre) -> Iterator[dict]:
+        """Onaylı ürünleri (Product v2) varyant varyant gezer.
+
+        Her kayıt: {barcode, salePrice, listPrice, quantity, onSale, productMainId, title, beden}.
+        Not: v1 /products uç noktası Trendyol tarafından kapatıldı (HTTP 426).
+        """
+        sayfa, token = 0, None
         while True:
             params = {"page": sayfa, "size": boyut, **filtre}
-            if onayli is not None:
-                params["approved"] = str(onayli).lower()
-            d = self._istek("GET", f"product/{self._satici}/products", params=params)
-            yield from d.get("content", [])
+            if token:
+                params = {"nextPageToken": token, "size": boyut, **filtre}
+            d = self._istek("GET", f"product/{self._satici}/products/approved", params=params,
+                            headers={"storeFrontCode": "TR"})
+            for icerik in d.get("content", []):
+                for v in icerik.get("variants", []):
+                    beden = next((a.get("attributeValue") for a in v.get("attributes", [])
+                                  if a.get("attributeName") == "Beden"), "")
+                    yield {
+                        "barcode": v["barcode"], "salePrice": v.get("price", {}).get("salePrice", 0),
+                        "listPrice": v.get("price", {}).get("listPrice", 0),
+                        "quantity": v.get("stock", {}).get("quantity", 0), "onSale": v.get("onSale"),
+                        "productMainId": icerik.get("productMainId", ""), "title": icerik.get("title", ""),
+                        "beden": beden, "commission": v.get("commission"),
+                    }
             sayfa += 1
-            if sayfa >= d.get("totalPages", 0):
+            token = d.get("nextPageToken")
+            if sayfa >= d.get("totalPages", 0) and not (token and sayfa * boyut >= 10000):
                 break
 
     def fiyat_stok_guncelle(self, kalemler: list[dict]) -> list[str]:
