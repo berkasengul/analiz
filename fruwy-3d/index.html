@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fruwy | Freeze Dry Meyve Atıştırmalıkları</title>
+<meta name="description" content="Fruwy, freeze-dry teknolojisiyle meyvelerin besin değerinin %97'sini koruyan, katkısız, vegan ve glutensiz çıtır meyve atıştırmalıkları üretir. Sadef Gıda güvencesiyle.">
+<meta name="theme-color" content="#4fb5b4">
+<link rel="icon" href="assets/img/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Yükleme ekranı -->
+<div class="loader" id="loader">
+  <img src="assets/img/logo-white.png" alt="Fruwy" class="loader__logo">
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+  <p class="loader__txt">Meyveler donduruluyor… <b id="loaderPct">0</b>%</p>
+</div>
+
+<!-- Özel imleç -->
+<div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel">Sürükle</span></div>
+
+<!-- 3D sahne -->
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<!-- Üst menü -->
+<header class="header" id="header">
+  <a href="#top" class="header__logo" aria-label="Fruwy anasayfa">
+    <img src="assets/img/logo-white.png" alt="Fruwy" class="logo-w">
+    <img src="assets/img/logo-dark.png" alt="" class="logo-d">
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#showcase">Ürünlerimiz</a>
+    <a href="#process">Freeze Dry</a>
+    <a href="#about">Hakkımızda</a>
+    <a href="#faq">SSS</a>
+    <a href="#contact">İletişim</a>
+  </nav>
+  <div class="header__right">
+    <div class="lang"><a href="#" class="is-active">TR</a><span>/</span><a href="https://fruwy.com/en/">EN</a></div>
+    <a href="#products" class="btn btn--pill btn--sm">Sipariş Ver</a>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bgword" aria-hidden="true">fruwy</div>
+    <div class="container hero__inner">
+      <p class="eyebrow reveal-up"><span class="dot"></span>Freeze Dry Teknolojisi · Sadef Gıda</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Meyvenin</span></span>
+        <span class="line"><span>en <em>çıtır</em></span></span>
+        <span class="line"><span>hali.</span></span>
+      </h1>
+      <p class="hero__lead reveal-up">Taze meyveyi −40°C'de dondurup vakumda kurutuyoruz. Renk, aroma ve besin değerinin <b>%97'si</b> korunuyor; içine şeker, koruyucu ya da katkı girmiyor.</p>
+      <div class="hero__cta reveal-up">
+        <a href="#showcase" class="btn btn--light">Ürünleri Keşfet <i class="arr">→</i></a>
+        <a href="#process" class="btn btn--ghost">Nasıl üretiyoruz?</a>
+      </div>
+    </div>
+    <div class="hero__hint">
+      <div class="mouse"><span></span></div>
+      <p>Kaydır · Paketi fareyle çevir</p>
+    </div>
+    <ul class="hero__chips" aria-hidden="true">
+      <li>%100 Meyve</li><li>Glutensiz</li><li>Vegan</li><li>Şekersiz</li>
+    </ul>
+  </section>
+
+  <!-- ÜRÜN VİTRİNİ (scroll ile 3D paket değişir) -->
+  <section class="showcase" id="showcase">
+    <div class="showcase__sticky">
+      <div class="container showcase__inner">
+        <div class="showcase__text">
+          <div class="showcase__count"><b id="scIndex">01</b><span>/ 06</span></div>
+          <p class="showcase__en" id="scEn">mandarin</p>
+          <h2 class="showcase__name" id="scName">Mandalina</h2>
+          <p class="showcase__desc" id="scDesc"></p>
+          <ul class="tags" id="scTags">
+            <li>Glutensiz</li><li>Vegan</li><li>İlave şekersiz</li><li>GMO içermez</li>
+          </ul>
+          <a href="#products" class="btn btn--light">Ürünü İncele <i class="arr">→</i></a>
+        </div>
+        <ol class="showcase__dots" id="scDots"></ol>
+      </div>
+      <div class="showcase__progress"><span id="scProgress"></span></div>
+    </div>
+  </section>
+
+  <!-- FREEZE DRY SÜRECİ -->
+  <section class="process" id="process">
+    <div class="process__sticky">
+      <div class="container process__inner">
+        <div class="process__head">
+          <p class="eyebrow"><span class="dot"></span>Freeze Dry nasıl çalışır?</p>
+          <h2 class="h2">Isı yok.<br>Pişme yok.<br><em>Sadece meyve.</em></h2>
+        </div>
+        <div class="process__big" id="procBig">−40°C</div>
+        <div class="process__steps">
+          <article class="step is-active" data-step="0">
+            <span class="step__no">01</span>
+            <h3>Şok dondurma</h3>
+            <p>Dalından toplanan meyveler hasattan kısa süre sonra −40°C'de hızla dondurulur. Hücre yapısı olduğu gibi kilitlenir.</p>
+          </article>
+          <article class="step" data-step="1">
+            <span class="step__no">02</span>
+            <h3>Vakumda süblimasyon</h3>
+            <p>Düşük basınçlı vakum ortamında buz, sıvı hale geçmeden doğrudan buhara dönüşür. Meyve ısıyla pişmez, şeklini korur.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step__no">03</span>
+            <h3>Çıtır çıtır paket</h3>
+            <p>Suyun %98'i uzaklaşır; renk, aroma ve besin değerinin %97'si korunur. Kilitli pakette hafif, uzun ömürlü bir atıştırmalık.</p>
+          </article>
+        </div>
+        <div class="process__bar"><span id="procBar"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAKAMLAR -->
+  <section class="stats" id="stats">
+    <div class="container stats__grid">
+      <div class="stat"><b data-count="97" data-prefix="%">%0</b><p>Besin değeri ve vitamin korunur</p></div>
+      <div class="stat"><b data-count="98" data-prefix="%">%0</b><p>Su, ısı kullanılmadan uzaklaştırılır</p></div>
+      <div class="stat"><b data-count="0">0</b><p>İlave şeker, koruyucu ve renklendirici</p></div>
+      <div class="stat"><b data-count="100" data-prefix="%">%0</b><p>Bitkisel, vegan ve glutensiz içerik</p></div>
+    </div>
+  </section>
+
+  <!-- TÜM ÜRÜNLER -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span class="dot"></span>Ürünlerimiz</p>
+          <h2 class="h2 split">Her paket, bir bahçe.</h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="is-active" data-filter="all">Tümü</button>
+          <button data-filter="meyve">Meyve</button>
+          <button data-filter="sebze">Sebze</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- KULLANIM -->
+  <section class="uses" id="uses">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow eyebrow--dark"><span class="dot"></span>Sadece atıştırmalık değil</p>
+        <h2 class="h2 split">Her öğüne bir avuç Fruwy.</h2>
+      </div>
+    </div>
+    <div class="uses__track" id="usesTrack">
+      <article class="use" style="--c:#f6b928"><div class="use__img"><img src="assets/img/photo-p-mandalina.webp" alt="" loading="lazy"></div><h3>Yoğurt &amp; granola</h3><p>Kahvaltı kasesine renk ve çıtırlık katın.</p></article>
+      <article class="use" style="--c:#e23f42"><div class="use__img"><img src="assets/img/photo-ahududu.webp" alt="" loading="lazy"></div><h3>Smoothie</h3><p>Blender'a bir avuç; yoğun, doğal aroma.</p></article>
+      <article class="use" style="--c:#7bb33b"><div class="use__img"><img src="assets/img/photo-elma.webp" alt="" loading="lazy"></div><h3>Beslenme çantası</h3><p>Hafif, dökülmeyen, çocukların sevdiği atıştırmalık.</p></article>
+      <article class="use" style="--c:#c2416b"><div class="use__img"><img src="assets/img/photo-incir.webp" alt="" loading="lazy"></div><h3>Pasta süsleme</h3><p>Kremanın üzerinde rengini kaybetmeyen meyve.</p></article>
+      <article class="use" style="--c:#6b3a8f"><div class="use__img"><img src="assets/img/photo-bogurtlen.webp" alt="" loading="lazy"></div><h3>Çay &amp; infüzyon</h3><p>Demlenen çaya doğal meyve aroması.</p></article>
+      <article class="use" style="--c:#f68a3e"><div class="use__img"><img src="assets/img/photo-seftali.webp" alt="" loading="lazy"></div><h3>Yolda &amp; sporda</h3><p>Çantada taşıması kolay, enerji veren ara öğün.</p></article>
+    </div>
+  </section>
+
+  <!-- BANT -->
+  <section class="marquee" aria-label="Özellikler">
+    <div class="marquee__row"><div class="marquee__inner" id="mq1"></div></div>
+    <div class="marquee__row marquee__row--alt"><div class="marquee__inner" id="mq2"></div></div>
+  </section>
+
+  <!-- HAKKIMIZDA -->
+  <section class="about" id="about">
+    <div class="container about__grid">
+      <div class="about__visual" id="aboutVisual">
+        <img src="assets/img/pack-incir.webp" alt="Fruwy İncir" class="ab ab--1" data-depth="20">
+        <img src="assets/img/pack-mandalina.webp" alt="Fruwy Mandalina" class="ab ab--2" data-depth="40">
+        <img src="assets/img/pack-cilek.webp" alt="Fruwy Çilek" class="ab ab--3" data-depth="30">
+        <div class="about__badge"><b>%97</b><span>besin değeri<br>korunur</span></div>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow eyebrow--dark"><span class="dot"></span>Hakkımızda</p>
+        <h2 class="h2 split">Doğanın en saf hali: Fruwy</h2>
+        <p>Fruwy, yenilikçi gıda üreticisi <b>Sadef Gıda</b>'nın freeze-dry markasıdır. Meyveleri dalından toplandığı tazelikte korumayı hedefliyor; ileri dondurarak kurutma teknolojisiyle hafif, çıtır ve uzun ömürlü hale getiriyoruz.</p>
+        <p>Üretimin her aşamasında kalite, hijyen ve sürdürülebilirlik önceliğimiz. Pakete doğanın sunduğundan başka hiçbir şey koymuyoruz.</p>
+        <ul class="checks">
+          <li>Besin değerini ve vitaminleri koruyan üretim süreci</li>
+          <li>İlave şeker, koruyucu veya renklendirici içermeyen %100 doğal içerik</li>
+          <li>Uzun raf ömrü ve her an yanınızda taşıyabileceğiniz hafif form</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section class="faq" id="faq">
+    <div class="container faq__grid">
+      <div>
+        <p class="eyebrow eyebrow--dark"><span class="dot"></span>S.S.S</p>
+        <h2 class="h2 split">Merak edilenler</h2>
+        <p class="muted">Aklınıza takılan başka bir soru varsa bize yazın.</p>
+      </div>
+      <div class="acc" id="acc">
+        <details open><summary>Freeze-dry (dondurularak kurutma) tam olarak nedir?</summary><p>Meyvenin içindeki su donduruluyor, ardından düşük basınç altında doğrudan buharlaştırılıyor. Klasik kurutmanın aksine ısı kullanılmadığı için hücre yapısı korunur; meyve dalından koparıldığı günkü gibi çıtır, hafif ve besleyici kalır.</p></details>
+        <details><summary>İlave şeker, koruyucu veya katkı maddesi var mı?</summary><p>Hayır. Paketlerimizin içinde sadece meyvenin kendisi var. Şeker, renklendirici ya da kimyasal koruyucu eklemiyoruz.</p></details>
+        <details><summary>Besin değerleri kayboluyor mu?</summary><p>Isıl işlem uygulanmadığı için vitaminler, mineraller ve antioksidanlar %97 oranında korunur.</p></details>
+        <details><summary>Çocuklar için uygun mu?</summary><p>Evet. İlave şeker ve katkı içermediği için sağlıklı atıştırmalık alışkanlığına iyi bir alternatiftir. Küçük çocukların gözetim altında tüketmesini öneririz.</p></details>
+        <details><summary>Glutensiz ve vegan mı?</summary><p>Evet. Ürünlerimiz doğal olarak glutensizdir ve %100 bitkisel içerikli olduğu için vegan beslenmeye uygundur.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="cta__packs" id="ctaPacks" aria-hidden="true">
+      <img src="assets/img/pack-mango.webp" alt="" data-depth="25">
+      <img src="assets/img/pack-muz.webp" alt="" data-depth="45">
+      <img src="assets/img/pack-seftali.webp" alt="" data-depth="35">
+    </div>
+    <div class="container cta__inner">
+      <h2 class="cta__title split">Doğallığı keşfetmeye<br>hazır mısınız?</h2>
+      <p>Toptan satış, ihracat ve iş birlikleri için bize ulaşın.</p>
+      <div class="hero__cta">
+        <a href="mailto:fruwy@info.com" class="btn btn--dark">İletişime Geçin <i class="arr">→</i></a>
+        <a href="#products" class="btn btn--ghost-dark">Ürünleri Gör</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <img src="assets/img/logo-white.png" alt="Fruwy" class="footer__logo">
+      <p>Freeze-dry teknolojisiyle meyvenin en çıtır hali.<br>Sadef Gıda güvencesiyle.</p>
+    </div>
+    <div>
+      <h4>Keşfet</h4>
+      <a href="#showcase">Ürünlerimiz</a><a href="#process">Freeze Dry</a><a href="#about">Hakkımızda</a><a href="https://fruwy.com/blog/">Blog</a>
+    </div>
+    <div>
+      <h4>Destek</h4>
+      <a href="#faq">SSS</a><a href="#contact">İletişim</a><a href="mailto:fruwy@info.com">fruwy@info.com</a>
+    </div>
+    <div>
+      <h4>Sosyal Medya</h4>
+      <a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>©2026 Sadef Gıda, Tüm Hakları Saklıdır</span>
+    <span>Glutensiz · Vegan · Katkısız</span>
+  </div>
+</footer>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
