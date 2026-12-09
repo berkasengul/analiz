@@ -170,7 +170,7 @@ window.Pouch3D = (() => {
     const dots = (x, s, col, n, r, rad = .38, cy = .5) => { x.fillStyle = col; for (let i = 0; i < n; i++) { const a = Math.random() * 7, d = Math.random() * s * rad; x.beginPath(); x.arc(s / 2 + Math.cos(a) * d, s * cy + Math.sin(a) * d, r, 0, 7); x.fill(); } };
 
     const T = {
-      segment: mk((x, s) => { grad(x, s, ['#ffbb55', '#ff9324', '#f27a12']); x.strokeStyle = 'rgba(255,240,210,.28)'; x.lineWidth = 3; for (let i = 0; i < 10; i++) { x.beginPath(); x.moveTo(0, i * 28 + 8); x.bezierCurveTo(s * .3, i * 28 - 10, s * .7, i * 28 + 26, s, i * 28 + 8); x.stroke(); } }),
+      segment: mk((x, s) => { grad(x, s, ['#ffcf7a', '#ffa43a', '#ff8d1f', '#f7a548']); for (let i = 0; i < 340; i++) { const px = Math.random() * s, py = Math.random() * s; x.fillStyle = Math.random() > .45 ? 'rgba(255,236,190,.34)' : 'rgba(214,92,6,.2)'; x.beginPath(); x.ellipse(px, py, 1.6 + Math.random() * 2.4, 7 + Math.random() * 12, (Math.random() - .5) * .25, 0, 7); x.fill(); } x.strokeStyle = 'rgba(255,246,226,.5)'; x.lineWidth = 2; for (let i = 0; i < 5; i++) { const px = s * (.1 + i * .2); x.beginPath(); x.moveTo(px, 0); x.bezierCurveTo(px + 8, s * .35, px - 8, s * .65, px + 4, s); x.stroke(); } }),
       strawberry: mk((x, s) => { x.fillStyle = '#c8102e'; x.fillRect(0, 0, s, s); radial(x, s, [[0, '#fff3ee'], [.45, '#ff9aa6'], [.85, '#e0283f'], [1, 'rgba(200,16,46,0)']], .55); x.fillStyle = '#ffe28a'; for (let i = 0; i < 18; i++) { const a = i / 18 * 7; x.beginPath(); x.ellipse(s / 2 + Math.cos(a) * s * .4, s * .55 + Math.sin(a) * s * .4, 2.5, 4, a, 0, 7); x.fill(); } }),
       fig: mk((x, s) => { x.fillStyle = '#5a2a52'; x.fillRect(0, 0, s, s); radial(x, s, [[0, '#f7d6c4'], [.3, '#e2566e'], [.8, '#b8314e'], [.92, '#f2e3c8'], [1, '#5a2a52']]); dots(x, s, '#ffe9a8', 160, 1.6, .3); }),
       chunk: mk((x, s) => grad(x, s, ['#ffd84f', '#f6a80e'], false)),
@@ -196,7 +196,7 @@ window.Pouch3D = (() => {
 
     const heart = new THREE.Shape(); heart.moveTo(0, -0.42); heart.bezierCurveTo(0.42, -0.1, 0.42, 0.34, 0.16, 0.38); heart.bezierCurveTo(0.06, 0.4, 0, 0.34, 0, 0.32); heart.bezierCurveTo(0, 0.34, -0.06, 0.4, -0.16, 0.38); heart.bezierCurveTo(-0.42, 0.34, -0.42, -0.1, 0, -0.42);
     const figS = new THREE.Shape(); figS.moveTo(0, 0.46); figS.bezierCurveTo(0.2, 0.42, 0.42, 0.1, 0.4, -0.12); figS.bezierCurveTo(0.38, -0.36, 0.2, -0.44, 0, -0.44); figS.bezierCurveTo(-0.2, -0.44, -0.38, -0.36, -0.4, -0.12); figS.bezierCurveTo(-0.42, 0.1, -0.2, 0.42, 0, 0.46);
-    const segment = (() => { const g = new THREE.SphereGeometry(0.3, 40, 24).scale(1.55, 0.72, 0.62); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), tp = 1 - Math.pow(Math.abs(x) / 0.47, 2) * 0.22; p.setXYZ(i, x, (y * (y < 0 ? 0.45 : 1)) * tp - x * x * 1.5, z * tp); } g.computeVertexNormals(); g.center(); return g; })();
+    const segment = (() => { const g = new THREE.SphereGeometry(0.3, 56, 32).scale(1.3, 0.9, 0.74); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), s = x / 0.39, tp = 1 - s * s * 0.12; p.setXYZ(i, x * (1 - (y < 0 ? 0.08 : 0)), (y * (y < 0 ? 0.32 : 1)) * tp - s * s * 0.07, z * tp); } g.computeVertexNormals(); g.center(); return g; })();
 
     const G = {
       segment, strawberry: extr(heart, 0.05), fig: extr(figS, 0.05),
