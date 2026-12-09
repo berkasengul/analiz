@@ -1,34 +1,34 @@
-# Fruwy — 3D Anasayfa (v1)
+# Fruwy — Anasayfa v2 (sade anasayfa + 3D ürün vitrini)
 
-fruwy.com için hazırlanan yeni nesil, 3D animasyonlu ve fare/scroll etkileşimli anasayfa.
+fruwy.com'un mevcut sayfa düzeni korunarak yeniden tasarlanan anasayfa. Anasayfa sade tutuldu; 3D etkileşim ve geçişler **Ürünlerimizi Keşfedin** bölümünde.
 
 ## Nasıl açılır?
-- `index.html` dosyasına çift tıklamanız yeterli. Kurulum ve sunucu gerekmez, internet olmadan da çalışır (yalnızca Google Fonts için internet gerekir; yoksa sistem fontu kullanılır).
-- Yayına almak için klasörün tamamını hostinge yükleyin (Netlify, cPanel, WordPress tema klasörü vb.).
+`index.html` dosyasına çift tıklayın. Kurulum gerekmez, internetsiz de çalışır (Google Fonts yoksa sistem yazı tipi kullanılır). Yayına almak için klasörün tamamını hostinge yükleyin.
 
-## Bölümler
-1. **Hero:** Gerçek ürün görselinden üretilmiş 3D şişkin doypack paket. Fareyi oynatınca paket döner, sürükleyince elle çevrilir. Etrafında uçuşan freeze-dry meyve parçaları fareden kaçar.
-2. **Ürün vitrini (scroll):** Aşağı kaydırdıkça paket 360° döner ve sırayla Mandalina → Çilek → İncir → Mango → Muz → Şeftali olur. Arka plan rengi, meyve parçaları ve metinler de ürünle birlikte değişir. Paketin arka yüzü de tasarlandı.
-3. **Freeze Dry süreci:** Meyve parçaları kürede toplanır, buz partikülleri yağar, parçalar donar (−40°C), sonra vakumda buhar yükselir ve parçalar çözülerek "çıtır" hale gelir.
-4. **Rakamlar:** %97 besin değeri, %98 su, 0 katkı, %100 bitkisel (sayaç animasyonu).
-5. **Tüm ürünler:** 10 ürün, filtre (Meyve/Sebze), fareyle 3D eğilen kartlar.
-6. **Kullanım alanları:** Scroll ile yatay kayan kartlar.
-7. **Özellik bandı:** Scroll hızına göre hızlanan kayan yazılar.
-8. **Hakkımızda, SSS, İletişim (CTA), Footer.**
+## Sayfa düzeni (orijinal sitedeki sırayla)
+1. **Hero:** "Fruwy ile Sağlıklı Atıştırmalıklar" başlığı. Altında 6 ürünün gerçek 3D paketleri yan yana duruyor. Paketler hafifçe süzülüyor; fareyle üzerine gelince öne çıkıyor, tıklayınca o ürün vitrinde açılıyor.
+2. **Freeze Dry Üretim Süreci:** Fruwy'nin kendi infografiği ve 8 adımın metni.
+3. **Ürünlerimizi Keşfedin (3D vitrin):**
+   - Tüm Ürünler / Meyve / Sebze sekmeleri ve 16 ürünün küçük resimleri
+   - Gerçek ürün görselinden 3D paket: stüdyo ışığı, parlak yansıma, zip ve yan dikiş detayları
+   - Paket sürüklenerek 360° çevrilebiliyor; "Arkasını Gör" ile paketin arka yüzü görünüyor
+   - Ürün değişince paket döner, **ürüne özel arka plan** yumuşakça geçer, etrafındaki birkaç freeze-dry meyve parçası da değişir
+   - Net ağırlık rozeti (paket üzerinde yazan gramaj), içerik, ambalaj, özellikler, ürün sayfası bağlantısı
+4. **Galeri:** fruwy.com'daki 9 ürün fotoğrafı ve "Devamını Gör" butonu.
+5. **Doğallığı keşfetmeye hazır mısınız?:** sosyal medya, iletişim, kayan özellik bandı, footer.
 
-Mobil uyumludur: dokunmatik cihazlarda paket kendi kendine yavaşça döner, menü hamburger olur.
+## Ürünler (16)
+Mandalina 15 g · Çilek 15 g · Şeftali 20 g · İncir 30 g · Mango 20 g · Muz 30 g · Ahududu · Böğürtlen · Elma · Kayısı · Portakal · Ananas · Ejder Meyvesi · Cennet Hurması · Muz & Çilek · Sebze Mix (son 10'u 20 g).
+Açıklamalar fruwy.com ürün sayfalarından alındı. Gramajlar paket görsellerinden okundu.
 
-## Teknik
-- Three.js r158 (UMD), GSAP 3.12 + ScrollTrigger: hepsi `js/vendor` içinde, CDN'e bağımlı değil.
-- `js/textures.js`: 3D'de kullanılan paket görselleri gömülü (data URI). Bu sayede dosya çift tıklanarak açıldığında da WebGL çalışır.
-- `js/main.js`: tüm 3D sahne, scroll ve etkileşim kodu (Türkçe yorumlu).
-- `css/style.css`: tasarım ve responsive kurallar.
-- `onizleme/`: masaüstü ve mobil ekran görüntüleri.
+## Dosyalar
+- `js/products.js`: ürün verileri (isim, açıklama, gramaj, ürüne özel arka plan renkleri). Yeni ürün buradan eklenir.
+- `js/pouch3d.js`: 3D paket, stüdyo ışığı ve meyve parçaları.
+- `js/main.js`: sayfa, hero ve vitrin etkileşimleri.
+- `js/tex/`, `js/tex-sm/`: 3D paket dokuları (büyük/küçük). İlgili ürün seçilince yükleniyor.
+- `assets/img/`: küçük resimler, galeri, üretim infografiği, logolar.
+- `onizleme/`: ekran görüntüleri.
 
-## Yeni ürün eklemek
-`js/main.js` içindeki `PRODUCTS` (3D vitrin) ve `GRID` (ürün kartları) dizilerine ekleyin. 3D paket için şeffaf arka planlı PNG paket görseli gerekir; `textures.js` içine data URI olarak eklenir.
-
-## Sonraki adımlar
-- Ürün detay, Hakkımızda, SSS, İletişim, Blog alt sayfaları
-- İngilizce (EN) sürüm
-- WordPress/WooCommerce'e entegrasyon
+## Notlar
+- Ahududu, böğürtlen, elma, sebze mix, kayısı, portakal, ananas, ejder meyvesi, cennet hurması ve muz-çilek paketleri sitedeki fotoğraflardan dekupe edildi. Firmadan şeffaf arka planlı (PNG) orijinal paket dosyaları alınırsa daha da net olur.
+- Paketlerin gerçek ölçüleri (cm) bilinmiyor; gelirse vitrine eklenebilir.
