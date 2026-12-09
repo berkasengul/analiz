@@ -38,26 +38,25 @@
   <link rel="modulepreload" href="js/chat.js">
   <link rel="modulepreload" href="js/themes.js">
   <!-- SEO:END -->
-  <meta name="theme-color" content="#8fcdf7">
+  <meta name="theme-color" content="#f9a25c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..800;1,400..800&family=Sofia+Sans+Condensed:wght@500..800&family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Quicksand:wght@500..700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/plate.css">
   <link rel="stylesheet" href="css/runway.css">
 </head>
 <body>
-  <a class="skip" href="#vitrin">Takımlara geç</a>
+  <a class="skip" href="#koleksiyon">Ürün listesine geç</a>
 
-  <header class="hd site-header">
-    <div class="hd__in">
-      <nav class="hd__menu" aria-label="Ana menü">
-        <a href="#koleksiyon">Takımlar</a>
-        <a href="#masallar">Masallar</a>
-        <a href="#beden">Beden rehberi</a>
-        <a href="#magaza">Mağaza</a>
-      </nav>
-      <a class="logo" href="#" data-scroll="top" aria-label="SESA KIDS ana sayfa">
+  <header class="site-header">
+    <div class="marquee" aria-label="Duyurular">
+      <div class="marquee-track">
+        <span>Yeni sezon pijama takımları yayında</span><i></i><span>Kız ve erkek çocuk, 1–14 yaş</span>
+      </div>
+    </div>
+    <div class="nav-wrap">
+      <div class="nav">
+        <a class="logo" href="#" data-scroll="top" aria-label="SESA KIDS ana sayfa">
           <svg viewBox="0 0 330 72" aria-hidden="true">
             <g stroke-linecap="round" stroke-width="7" fill="none">
               <line x1="12" y1="10" x2="30" y2="20" stroke="var(--pink)"/>
@@ -69,71 +68,96 @@
             </g>
             <text x="165" y="52" text-anchor="middle" class="logo-text"><tspan fill="var(--blue)">SESA</tspan><tspan fill="var(--pink)" dx="16">KIDS</tspan></text>
           </svg>
-      </a>
-      <div class="hd__act actions">
-        <form class="search" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <input id="search" type="search" placeholder="Ara: dinozor, yılbaşı" aria-label="Ürün ara" list="product-list">
-          <datalist id="product-list"></datalist>
-        </form>
-        <button class="icon-btn" data-action="account" aria-label="Hesabım">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg>
-        </button>
-        <button class="icon-btn cart-btn" data-action="cart" aria-label="Sepet">
-          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-          <span class="badge" hidden>0</span>
-        </button>
+        </a>
+        <nav class="menu" aria-label="Ana menü">
+          <a href="#vitrin" data-scroll="vitrin">Vitrin</a>
+          <a href="#koleksiyon">Pijamalar</a>
+          <a href="#yeni">Yeni Sezon</a>
+          <a href="#iletisim">İletişim</a>
+        </nav>
+        <div class="actions">
+          <form class="search" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="search" type="search" placeholder="Ara: dinozor, yılbaşı…" aria-label="Ürün ara" list="product-list">
+            <datalist id="product-list"></datalist>
+          </form>
+          <button class="icon-btn" data-action="account" aria-label="Hesabım">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg>
+          </button>
+          <button class="icon-btn cart-btn" data-action="cart" aria-label="Sepet">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+            <span class="badge" hidden>0</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="vitrin" aria-label="Takım portreleri">
-      <div data-rw></div>
-    </section>
+    <section class="story" id="vitrin" aria-label="Pijama vitrini">
+      <div class="story-pin">
+        <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grain"></i></div>
+        <canvas class="sky" aria-hidden="true"></canvas>
+        <div class="dim" aria-hidden="true"></div>
+        <div class="names" aria-hidden="true"></div>
+        <div class="beam" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="models"></div>
+        <canvas class="models3d" aria-label="3D ürün görünümü: sürükleyerek çevirin, tıklayınca ürün açılır"></canvas>
+        <div class="tags3d"></div>
+        <button class="focus-back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M5 12l5-5M5 12l5 5"/></svg>Tam görünüm</button>
 
-    <section class="sec series" id="koleksiyon" aria-labelledby="koleksiyon-h">
-      <div class="sec__in">
-        <div class="series__head">
-          <div>
-            <h2 class="sec__h" id="koleksiyon-h">Bütün takımlar</h2>
-            <p class="sec__lead">13 desen, 1–14 yaş. Bir portreye dokunun: takım 3D açılır, yaşını seçip sepete eklersiniz.</p>
-          </div>
-          <div class="chips" role="group" aria-label="Filtre">
-            <button class="chip is-active" type="button" data-filter="all">Tümü</button>
-            <button class="chip" type="button" data-filter="kiz">Kız çocuk</button>
-            <button class="chip" type="button" data-filter="erkek">Erkek çocuk</button>
-          </div>
+        <div class="hud" aria-hidden="true">
+          <span class="hud-tl">SESA KIDS — YENİ SEZON</span>
+          <span class="hud-br">Kaydır · sürükleyip çevir</span>
         </div>
-        <div class="grid"></div>
+        <div class="intro">
+          <h1>Uyku vakti, <em>masal vakti.</em></h1>
+        </div>
+        <nav class="rail" aria-label="Takımlar"></nav>
+        <div class="panels"></div>
+        <div class="bar" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section class="sec tales" id="masallar" aria-labelledby="masallar-h">
-      <div class="sec__in">
-        <div class="tales__head">
-          <h2 class="sec__h" id="masallar-h">Her takımın bir uyku masalı var.</h2>
-          <p>Pijamayı giyen çocuk, o gecenin masalının kahramanı olur. Masalı yatmadan önce birlikte okuyabilir ya da sesli dinleyebilirsiniz.</p>
-        </div>
-        <ul class="tales__list" role="list"></ul>
-        <a class="tales__all" href="masal/">Bütün masallar</a>
+
+    <section class="world" id="koleksiyon">
+      <div data-rw aria-label="Pijama dünyası podyumu"></div>
+      <div class="photos-head">
+        <h3>Tüm takımlar</h3>
+        <p>Bir takıma dokunun, 3D vitrinde yakından inceleyin.</p>
       </div>
+      <div class="grid"></div>
     </section>
 
-    <section class="sec guide" id="beden" aria-labelledby="beden-h">
-      <div class="sec__in guide__in">
-        <div>
-          <h2 class="sec__h" id="beden-h">Beden rehberi</h2>
-          <p class="guide__note">Yaşa göre değil boya göre seçin. İki beden arasında kalırsanız büyük olanı alın; manşetli paçalar boyu toparlar.</p>
+    <section class="finale" id="yeni">
+      <div class="finale-sky" aria-hidden="true"></div>
+      <canvas class="finale3d" aria-label="Bu gecenin takımları: figüre tıklayınca ürün açılır"></canvas>
+      <button class="finale-pick" type="button" hidden><small>Bu gecenin takımı</small><b></b><span></span></button>
+      <div class="finale-copy">
+        <h2>Her gece<br><em>yeni bir masal.</em></h2>
+        <p>Çocuğunuzun en sevdiği deseni seçin, uyku vakti oyuna dönüşsün.</p>
+        <div class="finale-actions">
+          <button class="btn btn-white" data-goto="all">Tüm takımları gör</button>
+          <button class="btn btn-ghost" data-scroll="vitrin">Vitrine dön</button>
         </div>
-        <table class="guide__table">
-          <caption>Çocuğun boyu</caption>
-          <thead><tr><th scope="col">Yaş</th><th scope="col">Boy</th></tr></thead>
-          <tbody></tbody>
-        </table>
       </div>
     </section>
-
+    <section class="why" aria-label="Neden SESA KIDS">
+      <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 0 480 0 720 40 S 1200 90 1440 30 V80 H0Z"/></svg>
+      <canvas class="icons3d" aria-hidden="true"></canvas>
+      <div class="why-inner">
+        <div class="why-head">
+          <h2>Gece boyu <em>rahat</em>,<br>sabah <em>neşeli</em>.</h2>
+        </div>
+        <div class="why-cards">
+          <article class="why-card" data-icon="cloud"><div class="why-art"></div><b>Yumuşacık dokunuş</b><p>Tene yumuşak gelen kumaşlar, rahat ve bol kalıp.</p></article>
+          <article class="why-card" data-icon="star"><div class="why-art"></div><b>Sevimli desenler</b><p>Dinozorlar, kedicikler, çilekler, futbol ve yılbaşı desenleri.</p></article>
+          <article class="why-card" data-icon="heart"><div class="why-art"></div><b>1–14 yaş</b><p>Her yaşa uygun bedenler, manşetli paçalar.</p></article>
+        </div>
+      </div>
+    </section>
     <!-- FAQ:BEGIN -->
     <section class="faq" id="sss" aria-labelledby="sss-h">
       <div class="faq-inner">
@@ -156,6 +180,7 @@
     <section class="visit" id="magaza" aria-labelledby="magaza-h">
       <div class="visit-inner">
         <div class="visit-copy">
+          <span class="visit-kicker">Mağazamız</span>
           <h2 id="magaza-h">Gelin, <em>dokunun</em>, seçin.</h2>
           <p>Pijamalarımızın yumuşaklığını mağazamızda elinizle hissedin; bedeni çocuğunuzla birlikte deneyin. Siparişinizi mağazadan teslim almak isterseniz de bize yazmanız yeterli.</p>
           <ul class="visit-list">
@@ -164,7 +189,7 @@
           </ul>
           <div class="visit-actions">
             <a class="btn btn-ink visit-route" href="https://maps.google.com/?cid=9101212588312245310" target="_blank" rel="noopener">Yol tarifi al</a>
-            <a class="btn btn-line visit-wa" href="#" hidden target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+            <a class="btn visit-wa" href="#" hidden target="_blank" rel="noopener">WhatsApp'tan yaz</a>
           </div>
         </div>
         <div class="visit-map">
@@ -174,46 +199,45 @@
     </section>
   </main>
 
-  <footer class="ft site-footer" id="iletisim">
-    <div class="ft__in">
-      <div class="ft__brand">
-          <svg class="footer-logo" viewBox="0 0 330 72" aria-hidden="true">
-            <g stroke-linecap="round" stroke-width="7" fill="none">
-              <line x1="12" y1="10" x2="30" y2="20" stroke="var(--pink)"/>
-              <line x1="5" y1="37" x2="25" y2="37" stroke="var(--orange)"/>
-              <line x1="10" y1="63" x2="27" y2="51" stroke="var(--blue)"/>
-              <line x1="318" y1="10" x2="300" y2="20" stroke="var(--blue)"/>
-              <line x1="325" y1="37" x2="305" y2="37" stroke="var(--orange)"/>
-              <line x1="320" y1="63" x2="302" y2="53" stroke="var(--pink)"/>
-            </g>
-            <text x="165" y="52" text-anchor="middle" class="logo-text"><tspan fill="var(--blue)">SESA</tspan><tspan fill="var(--pink)" dx="16">KIDS</tspan></text>
-          </svg>
-        <p>Çocuklar için rengârenk, yumuşacık pijama takımları. Her takımın bir uyku masalı var.</p>
+  <footer class="site-footer" id="iletisim">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="footer-logo" viewBox="0 0 330 72" aria-hidden="true">
+          <g stroke-linecap="round" stroke-width="7" fill="none">
+            <line x1="12" y1="10" x2="30" y2="20" stroke="var(--pink)"/><line x1="5" y1="37" x2="25" y2="37" stroke="var(--orange)"/><line x1="10" y1="63" x2="27" y2="51" stroke="var(--blue)"/>
+            <line x1="318" y1="10" x2="300" y2="20" stroke="var(--blue)"/><line x1="325" y1="37" x2="305" y2="37" stroke="var(--orange)"/><line x1="320" y1="63" x2="302" y2="53" stroke="var(--pink)"/>
+          </g>
+          <text x="165" y="52" text-anchor="middle" class="logo-text"><tspan fill="var(--blue)">SESA</tspan><tspan fill="var(--pink)" dx="16">KIDS</tspan></text>
+        </svg>
+        <p>Çocuklar için rengârenk, yumuşacık pijama takımları.</p>
+        <a class="footer-url" href="https://www.sesakids.com.tr">www.sesakids.com.tr</a>
       </div>
-      <nav class="ft__col" aria-label="Mağaza">
+      <nav class="footer-col" aria-label="Mağaza">
         <b>Mağaza</b>
-        <a href="#koleksiyon">Bütün takımlar</a>
+        <a href="#vitrin" data-scroll="vitrin">Vitrin</a>
+        <a href="#koleksiyon">Pijamalar</a>
+        <a href="#yeni">Yeni sezon</a>
+        <a href="#magaza">Mağazamız</a>
         <a href="kiz-cocuk-pijama/">Kız çocuk pijama</a>
         <a href="erkek-cocuk-pijama/">Erkek çocuk pijama</a>
-        <a href="masal/">Uyku masalları</a>
-        <a href="#magaza">Mağazamız</a>
+        <a href="masal/">Uyku masalları 🌙</a>
       </nav>
-      <nav class="ft__col" aria-label="Yardım">
+      <nav class="footer-col" aria-label="Yardım">
         <b>Yardım</b>
-        <a href="#beden">Beden rehberi</a>
+        <a href="#sss" data-faq="beden">Beden rehberi</a>
         <a href="#sss" data-faq="kargo">Kargo ve iade</a>
         <a href="#sss">Sıkça sorulanlar</a>
       </nav>
       <form class="footer-news">
-        <b>Yeni desenler</b>
-        <p>Yeni takımlar ve masallar çıktığında e-postayla haber verelim.</p>
+        <b>Yeni masallardan haberdar ol</b>
+        <p>Yeni desenler çıktığında e-posta ile haber verelim.</p>
         <div class="news-row">
           <input id="news-email" type="email" required placeholder="E-posta adresiniz" aria-label="E-posta adresiniz">
-          <button>Kaydol</button>
+          <button class="btn btn-white">Kaydol</button>
         </div>
       </form>
     </div>
-    <p class="ft__legal"><span>© <span class="year"></span> SESA KIDS. Tüm hakları saklıdır.</span><a href="https://www.sesakids.com.tr">www.sesakids.com.tr</a></p>
+    <p class="footer-legal">© <span class="year"></span> SESA KIDS. Tüm hakları saklıdır.</p>
   </footer>
 
   <!-- Ürün detayı -->

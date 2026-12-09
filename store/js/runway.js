@@ -3,7 +3,6 @@
 // takımın yaşlarını, stoğunu ve detaylarını gösterir; "Yakından bak" penceresinde numaralı noktalar
 // takımın detaylarına bağlanır. Kardeş kombini (ör. erkek + kız yılbaşı) iki takımı birlikte ekler.
 import { formatPrice, stockOf, sizeLabel, SPOTS } from './products.js';
-import { STORIES, storyPath } from './stories.js';
 
 const TAU = Math.PI * 2;
 const K = 95; // yay sertliği
@@ -28,44 +27,44 @@ export function createRunway(root, all, hooks) {
 
   root.classList.add('rw', 'rw--js');
   root.innerHTML = `
-    <div class="rw__plate">
-      <h1 class="rw__h1"><span>Çocuk pijama takımları</span></h1>
-      <div class="rw__grid">
-        <div class="rw__left">
+    <div class="rw__grid">
+      <div class="rw__left">
+        <div class="rw__head">
+          <div class="rw__intro">
+            <p class="rw__kicker">Pijama dünyası</p>
+            <h2 class="rw__title">Podyumda bu gece.</h2>
+            <p class="rw__sub">Takımlar sırayla öne çıkıyor. Sürükleyin, bir çocuğa dokunun, yakından bakın.</p>
+          </div>
+          <div class="chips" role="group" aria-label="Filtre">
+            <button class="chip is-active" type="button" data-filter="all">Tümü</button>
+            <button class="chip" type="button" data-filter="kiz">Kız çocuk</button>
+            <button class="chip" type="button" data-filter="erkek">Erkek çocuk</button>
+          </div>
           <span class="rw__sr" aria-live="polite" aria-atomic="true" data-rw-live></span>
-          <div class="rw__stage" data-rw-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Takım portreleri: ok tuşları ya da kaydırarak takım değiştirin">
-            <div class="rw__floor" aria-hidden="true"></div>
-            <div class="rw__actors" data-rw-actors></div>
-            <span class="rw__sweep" aria-hidden="true"></span>
-            ${fine ? '<span class="rw__cursor" aria-hidden="true"><span class="rw__cursor-in"><span class="rw__cursor-label rw__cursor-drag">Sürükle</span><span class="rw__cursor-label rw__cursor-view">Yakından</span></span></span>' : ''}
-          </div>
-          <dl class="rw__caption" data-rw-caption></dl>
-          <div class="rw__lb" data-rw-lb role="dialog" aria-label="Yakından bak" aria-hidden="true">
-            <div class="rw__lb-stage" data-rw-lb-stage></div>
-            <div class="rw__lb-top">
-              <p class="rw__lb-cap"><span class="rw__lb-kicker" data-rw-lb-kicker></span><span class="rw__lb-name" data-rw-lb-name></span></p>
-              <button class="rw__lb-close" type="button" data-rw-lb-close aria-label="Kapat">${CLOSE}</button>
-            </div>
-            <p class="rw__lb-hint">Numaralara dokunun, takımın detayını görün</p>
-          </div>
         </div>
-        <aside class="rw__panel" data-rw-panel aria-label="Öndeki takım"></aside>
-      </div>
-    </div>
-    <div class="rw__strip">
-      <div class="rw__strip-head">
-        <div class="chips" role="group" aria-label="Filtre">
-          <button class="chip is-active" type="button" data-filter="all">Tümü</button>
-          <button class="chip" type="button" data-filter="kiz">Kız çocuk</button>
-          <button class="chip" type="button" data-filter="erkek">Erkek çocuk</button>
+        <div class="rw__stage" data-rw-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Pijama podyumu: ok tuşları ya da kaydırarak takım değiştirin">
+          <div class="rw__floor" aria-hidden="true"></div>
+          <div class="rw__actors" data-rw-actors></div>
+          <span class="rw__sweep" aria-hidden="true"></span>
+          ${fine ? '<span class="rw__cursor" aria-hidden="true"><span class="rw__cursor-in"><span class="rw__cursor-label rw__cursor-drag">Sürükle</span><span class="rw__cursor-label rw__cursor-view">Yakından</span></span></span>' : ''}
         </div>
         <div class="rw__controls">
           <button class="rw__icon" type="button" data-rw-prev aria-label="Önceki takım">${ARROW_L}</button>
+          <div class="rw__ticks" data-rw-ticks></div>
+          <span class="rw__walk" aria-hidden="true"><span class="rw__walk-line"></span></span>
           <button class="rw__icon rw__auto" type="button" data-rw-auto aria-pressed="false" aria-label="Otomatik geçiş">${PLAY}</button>
           <button class="rw__icon" type="button" data-rw-next aria-label="Sonraki takım">${ARROW_R}</button>
         </div>
+        <div class="rw__lb" data-rw-lb role="dialog" aria-label="Yakından bak" aria-hidden="true">
+          <div class="rw__lb-stage" data-rw-lb-stage></div>
+          <div class="rw__lb-top">
+            <p class="rw__lb-cap"><span class="rw__lb-kicker" data-rw-lb-kicker></span><span class="rw__lb-name" data-rw-lb-name></span></p>
+            <button class="rw__lb-close" type="button" data-rw-lb-close aria-label="Kapat">${CLOSE}</button>
+          </div>
+          <p class="rw__lb-hint">Numaralara dokunun, takımın detayını görün</p>
+        </div>
       </div>
-      <div class="rw__ticks" data-rw-ticks></div>
+      <aside class="rw__panel" data-rw-panel aria-label="Öndeki takım"></aside>
     </div>`;
 
   const $ = (s) => root.querySelector(s);
@@ -74,7 +73,6 @@ export function createRunway(root, all, hooks) {
   const ticksEl = $('[data-rw-ticks]');
   const panel = $('[data-rw-panel]');
   const live = $('[data-rw-live]');
-  const caption = $('[data-rw-caption]');
   const lb = $('[data-rw-lb]');
   const lbStage = $('[data-rw-lb-stage]');
   const autoBtn = $('[data-rw-auto]');
@@ -124,7 +122,7 @@ export function createRunway(root, all, hooks) {
       actors.appendChild(el);
       bodies.push(s);
     }
-    ticksEl.innerHTML = list.map((p, i) => `<button type="button" class="rw__tick" data-rw-tick="${i}" aria-current="false" aria-label="${esc(p.name)}" style="--wall:${p.wall}"><span class="rw__tick-img"><img src="${p.image}" alt="" loading="lazy" decoding="async"></span><span class="rw__tick-label"><b>${pad(i)}</b>${esc(p.name)}</span><span class="rw__tick-bar"></span></button>`).join('');
+    ticksEl.innerHTML = list.map((p, i) => `<button type="button" class="rw__tick" data-rw-tick="${i}" aria-current="false" aria-label="${pad(i)}: ${esc(p.name)}"><span class="rw__tick-bar"></span><span class="rw__tick-label">${pad(i)}<span class="rw__tick-name">&nbsp;&nbsp;${esc(p.name)}</span></span></button>`).join('');
     measure();
   }
 
@@ -221,8 +219,6 @@ export function createRunway(root, all, hooks) {
     if (!silent && !reduce) { stage.classList.remove('is-sweep'); void stage.offsetWidth; stage.classList.add('is-sweep'); }
     if (!silent) live.textContent = `${pad(index)}: ${list[index].name}`;
     ticksEl.querySelectorAll('.rw__tick').forEach((b, j) => { b.setAttribute('aria-current', String(j === index)); b.classList.toggle('is-past', j < index); });
-    const tk = ticksEl.children[index];
-    if (tk && ticksEl.scrollWidth > ticksEl.clientWidth) ticksEl.scrollTo({ left: tk.offsetLeft - (ticksEl.clientWidth - tk.offsetWidth) / 2, behavior: reduce || silent ? 'auto' : 'smooth' });
     renderPanel(silent);
     restartBar();
   }
@@ -261,41 +257,37 @@ export function createRunway(root, all, hooks) {
   }).join('');
   const noteOf = (p) => { const s = sel[p.id]; if (!s) return 'Yaş seçin'; const k = stockOf(p, s); return `${sizeLabel(s)} · ${k <= 2 ? `son ${k} adet` : 'stokta'}`; };
 
-  const ages = (p) => { const a = p.allSizes || p.sizes; return `${a[0].split('-')[0]}–${a[a.length - 1].split('-')[1]} yaş`; };
   function renderPanel(silent) {
     const p = list[index];
     const pair = p.pair && byId(p.pair);
     root.style.setProperty('--rw-acc', p.accent);
     root.style.setProperty('--rw-tint', p.tint);
-    root.style.setProperty('--rw-wall', p.wall || p.tint);
-    // Bütün sayfa (başlık, mağaza bölümü) öndeki takımın fon rengini giyer
-    document.documentElement.style.setProperty('--wall', p.wall || p.tint);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.wall || p.tint);
-    caption.innerHTML = [
-      ['Takım', genderTxt(p)], ['Renk', p.colorName], ['Kod', p.sku || p.id], ['Yaş', ages(p)], ['Kumaş', p.line === 'klasik' ? 'Klasik gömlek' : 'İnterlok'],
-    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     panel.innerHTML = `
       <div class="rw__p${silent ? '' : ' is-in'}">
-        <p class="rw__p-no">${pad(index)} <span>/ ${pad(n - 1)}</span></p>
-        <h2 class="rw__p-name">${esc(p.name)}</h2>
+        <p class="rw__p-kicker"><span>${pad(index)} / ${pad(n - 1)}</span><span>${genderTxt(p)} · ${esc(p.sku || p.id)}</span></p>
+        <h3 class="rw__p-name">${esc(p.name)}</h3>
         <p class="rw__p-color">${esc(p.colorName)}</p>
         <p class="rw__p-price">${formatPrice(p.price)}${p.gift ? '<span class="rw__gift">Göz bandı hediyeli</span>' : ''}</p>
         <div class="rw__sizes">
-          <div class="rw__sizes-head"><span>Yaş</span><span class="rw__sizes-note" data-rw-note>${noteOf(p)}</span></div>
+          <div class="rw__sizes-head"><span>Yaş / beden</span><span class="rw__sizes-note" data-rw-note>${noteOf(p)}</span></div>
           <div class="rw__pills" role="group" aria-label="Yaş seçimi">${sizeBtns(p)}</div>
         </div>
         <button type="button" class="rw__cta" data-rw-add><span class="rw__cta-add">Sepete ekle</span><span class="rw__cta-done">${CHECK}Sepete eklendi</span></button>
         <p class="rw__msg" data-rw-msg role="status" aria-live="polite"></p>
-        <ul class="rw__details" role="list" aria-label="Takımın detayları">${SPOTS.map((s, i) => `<li class="rw__item" data-rw-card="${i + 1}" title="${esc(s.text)}"><span class="rw__num">${i + 1}</span>${esc(s.label)}</li>`).join('')}</ul>
+        <div class="rw__details">
+          <p class="rw__label">Takımın detayları</p>
+          <ul role="list">${SPOTS.map((s, i) => `<li class="rw__item" data-rw-card="${i + 1}" style="--i:${i + 1}"><span class="rw__num">${i + 1}</span><span><b>${esc(s.label)}</b><small>${esc(s.text)}</small></span></li>`).join('')}</ul>
+        </div>
         ${pair ? `
         <div class="rw__pair" data-rw-pair>
-          <p class="rw__pair-note"><b>Kardeş kombini.</b> ${esc(pair.name)} aynı desende; ikisini birlikte ekleyin.</p>
+          <p class="rw__label">Kardeş kombini</p>
+          <p class="rw__pair-note">${esc(p.name)} ile ${esc(pair.name)} aynı desende. Kardeşler için ikisini birlikte ekleyin.</p>
           <div class="rw__pair-row">
-            ${[p, pair].map((x) => `<label class="rw__pair-item"><img src="${x.image}" alt="" loading="lazy"><span><b>${esc(x.name)}</b><select data-rw-pair-size="${x.id}" aria-label="${esc(x.name)} için yaş"><option value="">Yaş seç</option>${x.sizes.map((s) => `<option value="${s}"${sel[x.id] === s ? ' selected' : ''}${stockOf(x, s) <= 0 ? ' disabled' : ''}>${s} yaş</option>`).join('')}</select></span></label>`).join('')}
+            ${[p, pair].map((x) => `<div class="rw__pair-item"><img src="${x.image}" alt="" loading="lazy"><span><b>${esc(x.name)}</b><select data-rw-pair-size="${x.id}" aria-label="${esc(x.name)} için yaş"><option value="">Yaş seç</option>${x.sizes.map((s) => `<option value="${s}"${sel[x.id] === s ? ' selected' : ''}${stockOf(x, s) <= 0 ? ' disabled' : ''}>${s} yaş</option>`).join('')}</select></span></div>`).join('')}
           </div>
-          <button type="button" class="rw__cta rw__cta--ghost" data-rw-pair-add>İkisini birlikte ekle · ${formatPrice(p.price + pair.price)}</button>
+          <button type="button" class="rw__cta rw__cta--ghost" data-rw-pair-add>İkisini birlikte sepete ekle · ${formatPrice(p.price + pair.price)}</button>
         </div>` : ''}
-        <p class="rw__links"><button type="button" class="rw__more" data-rw-open>Ürün sayfası, 3D</button><a class="rw__more" href="${storyPath(p)}">Uyku masalı: ${esc((STORIES[p.id] || {}).title || 'Oku')}</a></p>
+        <button type="button" class="rw__more" data-rw-open>Ürün sayfası ve uyku masalı →</button>
       </div>`;
   }
 
@@ -405,6 +397,7 @@ export function createRunway(root, all, hooks) {
     if (q('[data-rw-prev]')) { prev(); return; }
     if ((b = q('[data-rw-tick]'))) { go(+b.dataset.rwTick); return; }
     if (q('[data-rw-auto]')) { if (!playing) engaged = false; play(!playing); return; }
+    if ((b = q('[data-filter]'))) { hooks.filter(b.dataset.filter); return; }
     if ((b = q('.rw__hit'))) {
       const s = bodies.find((x) => x.hit === b);
       const front = mod(Math.round(target), N);
@@ -580,6 +573,6 @@ export function createRunway(root, all, hooks) {
       closeLb();
       setList(all.filter(fn));
     },
-    show(id) { const i = list.findIndex((p) => p.id === id); if (i >= 0) go(i); return i >= 0; },
+    show(id) { const i = list.findIndex((p) => p.id === id); if (i >= 0) go(i); },
   };
 }

@@ -1,7 +1,8 @@
 import { PRODUCTS, HERO_COUNT, byId, formatPrice, sizeLabel, stockOf } from './products.js';
 import { renderModel, modelThumb, loadProductImage } from './garments.js';
+import { createStory } from './story.js';
 import { createRunway } from './runway.js';
-import { createViewer } from './scenes.js';
+import { createIcons, createFinale, createViewer } from './scenes.js';
 import { createBag } from './bag.js';
 import { createChat } from './chat.js';
 import { paintBackdrop } from './themes.js';
@@ -10,7 +11,6 @@ import { SITE } from './config.js';
 import { createAccount } from './account.js';
 import { createCelebration } from './celebrate.js';
 import { renderTale, narrator } from './tale.js';
-import { STORIES, storyPath } from './stories.js';
 // Tek dosyalık önizlemede ayrı masal sayfaları yok
 if (window.__spinSource) document.querySelectorAll('a[href="masal/"]').forEach((a) => a.remove());
 
@@ -37,6 +37,24 @@ const paint = (el, p) => {
   el.style.setProperty('--tint', p.tint);
 };
 const ageRange = (p) => `${p.sizes[0].split('-')[0]}–${p.sizes[p.sizes.length - 1].split('-')[1]} yaş`;
+
+/* ---------- Sinematik hikâye ---------- */
+const stage = $('.story');
+const story = createStory(stage, PRODUCTS.slice(0, HERO_COUNT), {
+  onOpen: (p) => openDetail(p.id),
+  // "Masalını oku": ürün sayfası masal kartı açık ve görünür şekilde açılır
+  onTale: (p) => {
+    openDetail(p.id);
+    setTimeout(() => {
+      const t = $('.tale');
+      if (t.hidden) return;
+      t.classList.add('is-open');
+      t.querySelector('.tale-more').textContent = 'Kısalt';
+      t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 380);
+  },
+  isBusy: () => !detail.hidden || cartEl.classList.contains('is-open'),
+});
 
 /* ---------- Menü, arama ---------- */
 $$('[data-scroll]').forEach((a) => a.addEventListener('click', (e) => {
@@ -82,7 +100,8 @@ const whenNear = (el, fn) => {
 };
 let lineup = null;
 let gridFilter = 'all';
-{
+whenNear($('.why'), () => createIcons($('.icons3d'), $$('.why-card')));
+whenNear($('[data-rw]'), () => {
   lineup = createRunway($('[data-rw]'), PRODUCTS, {
     room: (id, size) => cart.room(id, size),
     add: (id, size, quiet) => {
@@ -95,7 +114,8 @@ let gridFilter = 'all';
     open: (id) => openDetail(id),
   });
   if (gridFilter !== 'all') setFilter(gridFilter);
-}
+});
+whenNear($('.finale'), () => createFinale($('.finale3d'), PRODUCTS, { onOpen: (p) => openDetail(p.id), price: formatPrice }));
 // Ürün detayı görüntüleyicisi: sayfa sakinleşince (ya da ilk ürün açılınca) kurulur
 let viewer = null;
 function getViewer() {
@@ -133,35 +153,27 @@ $('.search').addEventListener('submit', (e) => {
   if (!hit) { toast('Aramanıza uygun pijama bulunamadı.'); return; }
   $('#search').blur();
   // Büyük vitrinde olmayan ürün doğrudan ürün sayfasında açılır
-  // Podyumdaysa öne getirilir ve ilk ekrana dönülür, değilse ürün sayfası açılır
-  if (lineup?.show(hit.id)) document.getElementById('vitrin').scrollIntoView({ behavior: 'smooth' }); else openDetail(hit.id);
+  if (PRODUCTS.indexOf(hit) < HERO_COUNT) story.setProduct(hit.id); else openDetail(hit.id);
 });
 
 /* ---------- Koleksiyon ---------- */
-const agesOf = (p) => { const a = p.allSizes || p.sizes; return `${a[0].split('-')[0]}–${a[a.length - 1].split('-')[1]} yaş`; };
 function renderGrid(filter = 'all') {
   const list = PRODUCTS.filter((p) => filter === 'all' || p.gender === filter);
   $('.grid').innerHTML = list.map((p) => `
-    <button class="pl" type="button" data-id="${p.id}" style="--w:${p.wall}">
-      <span class="pl__wall"><img src="${p.image}" alt="${p.name} pijama takımı" loading="lazy" decoding="async" width="400" height="840"></span>
-      <span class="pl__cap">
-        <strong class="pl__name">${p.name}</strong>
-        <span class="pl__meta"><span>${p.gender === 'erkek' ? 'Erkek' : 'Kız'}</span><span>${agesOf(p)}</span><span>${p.sku}</span></span>
-        <span class="pl__price">${formatPrice(p.price)}</span>
+    <button class="card" data-id="${p.id}" style="--accent:${p.accent};--tint:${p.tint}">
+      <span class="card-media"><img src="${modelThumb(p, 0.6)}" alt="${p.name} pijama takımı" loading="lazy" width="240" height="504"></span>
+      <span class="card-body">
+        <small>${p.code}</small>
+        <strong>${p.name}</strong>
+        <span class="card-foot">
+          <span class="price">${formatPrice(p.price)}</span>
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
       </span>
     </button>`).join('');
 }
-// Uyku masalları listesi (ilk altı) ve beden tablosu
-$('.tales__list').innerHTML = PRODUCTS.filter((p) => STORIES[p.id]).slice(0, 6).map((p) => `
-  <li><a class="tales__row" href="${storyPath(p)}">
-    <span class="tales__sw" style="--w:${p.wall}"><img src="${p.image}" alt="" loading="lazy" decoding="async"></span>
-    <span class="tales__t">${STORIES[p.id].title}</span>
-    <span class="tales__s">${p.name}</span>
-    <span class="tales__go">Oku</span>
-  </a></li>`).join('');
-$('.guide__table tbody').innerHTML = SITE.sizeGuide.map(([a, h]) => `<tr><td>${a} yaş</td><td>${h}</td></tr>`).join('');
 $('.grid').addEventListener('click', (e) => {
-  const c = e.target.closest(".pl");
+  const c = e.target.closest('.card');
   if (c) openDetail(c.dataset.id);
 });
 function setFilter(f) {
@@ -173,6 +185,10 @@ function setFilter(f) {
   lineup?.setFilter(fn);
 }
 $$('.chip').forEach((c) => c.addEventListener('click', () => setFilter(c.dataset.filter)));
+$('[data-goto="all"]').addEventListener('click', () => {
+  setFilter('all');
+  document.getElementById('koleksiyon').scrollIntoView({ behavior: 'smooth' });
+});
 renderGrid();
 
 /* ---------- Ürün detayı ---------- */
@@ -205,7 +221,6 @@ function fillDetail() {
   const i = PRODUCTS.indexOf(p);
   paint(detail, p);
   paintBackdrop($('.detail-bg'), p);
-  detail.style.setProperty('--wall-d', p.wall);
   $('.detail-index').textContent = `${i + 1} / ${N}`;
   $('.detail-code').textContent = p.code;
   $('#detail-name').textContent = p.name;
@@ -325,6 +340,8 @@ addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') step(-1);
   } else if (cartEl.classList.contains('is-open')) {
     if (e.key === 'Escape') toggleCart(false);
+  } else if (e.target === document.body && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    story.next(e.key === 'ArrowRight' ? 1 : -1);
   }
 });
 
