@@ -58,3 +58,33 @@ window.FRUWY_GALLERY = [
   ['ahududu', 'Ahududu'], ['bogurtlen', 'Böğürtlen'], ['elma', 'Elma'],
   ['mango', 'Mango'], ['muz', 'Muz'], ['ananas', 'Ananas'],
 ];
+
+/* ---------- v5: mağaza verileri ----------
+   price: ÖRNEK fiyatlardır. fruwy.com'da şu an tüm ürünler ₺0,00 görünüyor; gerçek fiyatlar gelince burada güncellenir.
+   pal:   [açık, canlı] — paketin rengiyle ZIT, cıvıl cıvıl arka plan (paket öne çıksın diye)
+   tag:   kısa tanıtım cümlesi */
+(() => {
+  const PRICE = { 15: 89.90, 20: 99.90, 30: 129.90 };
+  const PAL = {
+    mandalina: ['#ffe28c', '#ff8a2a'], cilek: ['#d4ffe9', '#3fd39b'], seftali: ['#ece0ff', '#a283ff'],
+    incir: ['#ffe0ec', '#ff7fb0'], mango: ['#dbe7ff', '#5b8cff'], muz: ['#fff6b0', '#ffcc12'],
+    ahududu: ['#f3ffc2', '#a6e22e'], bogurtlen: ['#ffe6cc', '#ffa457'], elma: ['#ffe0d8', '#ff6f5e'],
+    kayisi: ['#ffe9b3', '#ffad2e'], portakal: ['#ffe7b0', '#ff9416'], ananas: ['#ffe0f3', '#ff6fc8'],
+    ejder: ['#ffe0f1', '#ff3fa0'], hurma: ['#ffe2c4', '#ff8836'], muzcilek: ['#fbffc4', '#cdea2e'], sebze: ['#ffe1d6', '#ff7a55'],
+  };
+  const TAG = {
+    mandalina: 'Güneş gibi ferah, kıtır kıtır.', cilek: 'Yazın en tatlı hali, her mevsim.', seftali: 'Yumuşacık aroma, çıtır doku.',
+    incir: 'Bal tadında doğal bir mola.', mango: 'Tropik bir mola, cebinde.', muz: 'Hafif, tatlı ve enerjik.',
+    ahududu: 'Ekşi-tatlı, minik ve güçlü.', bogurtlen: 'Koyu renk, derin lezzet.', elma: 'Klasik lezzet, yeni çıtırlık.',
+    kayisi: 'Malatya güneşi her lokmada.', portakal: 'Narenciye ferahlığı, çıtır halde.', ananas: 'Tatlı-ekşi tropik çıtırlık.',
+    ejder: 'Egzotik renk, çıtır doku.', hurma: 'Sonbaharın tatlı hazinesi.', muzcilek: 'İki favori, tek pakette.', sebze: 'Bahçeden çıtır bir avuç.',
+  };
+  window.FRUWY_PRODUCTS.forEach(p => { p.price = PRICE[p.net]; p.pal = PAL[p.key]; p.tag = TAG[p.key]; });
+  window.FRUWY_BUNDLES = [
+    { id: 'tanisma', name: 'Tanışma Seti', desc: '5 farklı çeşit, 5 paket. Fruwy ile tanışmanın en lezzetli yolu.', keys: ['mandalina', 'cilek', 'mango', 'muz', 'seftali'], price: 449.90, pal: ['#fff0a8', '#ff9a3c'] },
+    { id: 'tropik', name: 'Tropik Kutu', desc: 'Mango, ananas, ejder meyvesi ve muz. Yaz her an.', keys: ['mango', 'ananas', 'ejder', 'muz'], price: 389.90, pal: ['#d9fff0', '#2fd1a5'] },
+    { id: 'aile', name: 'Aile Kutusu', desc: '10 çeşit, 10 paket. Evdeki herkesin favorisi içinde.', keys: ['mandalina', 'cilek', 'seftali', 'incir', 'mango', 'muz', 'ahududu', 'elma', 'kayisi', 'sebze'], price: 899.90, pal: ['#f1e3ff', '#b27dff'] },
+  ];
+  const sum = (b) => b.keys.reduce((s, k) => s + window.FRUWY_PRODUCTS.find(p => p.key === k).price, 0);
+  window.FRUWY_BUNDLES.forEach(b => { b.was = Math.round(sum(b) * 100) / 100; });
+})();
