@@ -17,6 +17,7 @@ window.FRUWY_UI = (() => {
   const INK = '#1b1430';
   const PALS = {
     hero: { c1: '#fff3a3', c2: '#ff8fc0', c3: '#ff7a2f', ink: INK },
+    home: { c1: '#fff8ec', c2: '#ffe6c4', c3: '#f0862c', ink: INK },
     shop: { c1: '#fffaf0', c2: '#ffd98f', c3: '#ff7a2f', ink: INK },
     bundle: { c1: '#e6fff4', c2: '#7fe3c0', c3: '#ff5c8a', ink: INK },
     about: { c1: '#f1e8ff', c2: '#b79cff', c3: '#ffcc12', ink: INK },
@@ -48,7 +49,7 @@ window.FRUWY_UI = (() => {
   $$('a', nav).forEach(a => a.addEventListener('click', () => nav.classList.remove('is-open')));
   const ann = ['500 ₺ üzeri siparişlerde ücretsiz kargo', 'Katkısız · Şeker ilavesiz · Vegan', 'Tanışma Seti ile 5 çeşidi birden deneyin', 'Sadef Gıda güvencesiyle'];
   const annHTML = ann.map(t => `<span>${t}</span>`).join('');
-  $('#ann').innerHTML = annHTML + annHTML + annHTML + annHTML;
+  if ($('#ann')) $('#ann').innerHTML = annHTML + annHTML + annHTML + annHTML;
   const mqEl = $('#mq');
   if (mqEl) { const b = ['%100 Doğal Meyve', 'Katkısız İçerik', 'Çıtır Çıtır', 'Vegan Dostu', 'Gluten İçermez', 'Sadef Gıda Güvencesi'].map(t => `<span>${t}</span>`).join(''); mqEl.innerHTML = b + b; }
 

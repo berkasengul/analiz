@@ -1,4 +1,4 @@
-# Fruwy — v6: sade kurumsal anasayfa + 3D ürünler sayfası
+# Fruwy — v7: premium turkuaz anasayfa + 3D ürünler sayfası
 
 fruwy.com için yeniden tasarlanan site: anasayfa (`index.html`) ve ürünler sayfası (`urunler.html`).
 v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsal bir düzene geçti; 3D ve ürün geçişleri ürünler sayfasında toplandı.
@@ -6,22 +6,24 @@ v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsa
 ## Nasıl açılır?
 `index.html` veya `urunler.html` dosyasına çift tıklayın. Kurulum gerekmez. İnternet yoksa da çalışır; o durumda Google Fonts yerine sistem yazı tipi kullanılır. Yayına almak için klasörün tamamını hostinge yükleyin.
 
-## Anasayfa (sade, kurumsal)
-- **3D yalnızca hero'da var:**
-  - 5 paket yan yana duruyor: mango, çilek, mandalina, muz, ejder meyvesi. Hafifçe süzülüyorlar ve fareyle birlikte hafifçe dönüyorlar.
-  - Ortadaki paket sürüklenerek çevrilebiliyor.
-  - Bir pakete tıklayınca ürünler sayfasında o ürün açılıyor.
-  - Sayfa kaydırması 3D'yi hareket ettirmiyor.
-- Diğer bölümlerde tek efekt, ekrana girerken hafifçe belirmek.
-- **Bölümler:**
-  1. Hero.
-  2. Avantaj şeridi.
-  3. **Ürünlerimiz:** Meyve, sebze ve paket set kısayolları; öne çıkan 8 ürün.
-  4. **Hakkımızda:** Fotoğraflar, metin ve rakamlar (%97, %98, 0, 16).
-  5. **Üretim süreci:** 8 adım kartı.
-  6. **Avantajlı paketler.**
-  7. **Galeri:** Fotoğrafa tıklayınca o ürün açılıyor.
-  8. İletişim (toptan, ihracat, iş birliği), kayan bant ve footer.
+## Anasayfa (v7: koyu turkuaz premium hero)
+- **Hero (verilen tasarım örneğine göre):**
+  - Koyu turkuaz zemin. Solda "Freeze Dry Teknolojisi" başlığı, "Meyvenin en *çıtır* hali." ("çıtır" sarı el yazısıyla), alt yazı ve sarı "Ürünleri keşfet" düğmesi.
+  - Sağda turuncu 3D podyum ve üzerinde 4 paket: mango, çilek, mandalina (önde, en büyük) ve muz.
+  - Podyumun önünde her ürünün 3D freeze-dry parçaları duruyor.
+- **Kaydırınca öndeki ürün bir alt satıra iner:**
+  - Mandalina paketi podyumdan kalkıyor, havada yumuşak bir yay çizip bir tur dönüyor ve aşağıdaki "Öne çıkan lezzet" bölümüne iniyor.
+  - Bu bölümde etrafında mandalina dilimleri toplanıyor, arkasında ışık halesi beliriyor. Paket burada sürüklenerek çevrilebiliyor.
+  - Sayfadaki tek kaydırma hareketi bu; diğer bölümler yalnızca belirerek geliyor.
+- **Menü:** Ürünlerimiz, Freeze Dry, Hakkımızda, SSS, İletişim; TR / EN; "Sipariş Ver" düğmesi ve sepet. EN bağlantısı şimdilik yer tutucu.
+- **Alt bölümler** krem zemin üzerinde:
+  1. Avantajlar.
+  2. Ürünlerimiz (8 ürün).
+  3. Hakkımızda.
+  4. Üretim süreci (8 adım).
+  5. Paketler.
+  6. Galeri.
+  7. Koyu turkuaz iletişim kartı ve footer.
 
 ## Ürünler sayfası (3D vitrin)
 - **Vitrin:**
@@ -50,7 +52,7 @@ v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsa
 ## Dosyalar
 - `index.html`: anasayfa.
 - `urunler.html`: ürünler sayfası.
-- `js/home.js`: anasayfa (hero 3D, öne çıkan ürünler, galeri).
+- `js/home.js`: anasayfa (3D podyum, kaydırınca inen mandalina paketi, ürünler, galeri).
 - `js/urunler.js`: ürünler sayfası (vitrin, ürün şeridi, renk geçişi, filtre ve sıralama).
 - `js/stage.js`: ortak 3D sahne bileşeni (paketler, hale, meyve parçaları, sürükleme, dönerek ürün değiştirme).
 - `js/shop.js`: sepet, ürün kartları, paket setleri, menü, renk paletleri.

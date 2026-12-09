@@ -12,25 +12,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-pal="hero">
+<body data-pal="home" class="theme-home">
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<canvas class="scene" id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="top" id="top-bar">
-  <div class="ann" aria-label="Duyurular"><div class="ann__in" id="ann"></div></div>
   <header class="hdr">
-    <a href="index.html" class="hdr__logo" aria-label="Fruwy anasayfa"><img src="assets/img/logo-dark.png" alt="Fruwy"></a>
+    <a href="index.html" class="hdr__logo" aria-label="Fruwy anasayfa"><img src="assets/img/logo-dark.png" alt="Fruwy" class="logo-d"><img src="assets/img/logo-white.png" alt="" class="logo-w"></a>
     <nav class="hdr__nav" id="nav">
-      <a href="index.html" class="is-active">Anasayfa</a>
-      <a href="urunler.html">Ürünler</a>
+      <a href="urunler.html">Ürünlerimiz</a>
+      <a href="index.html#surec">Freeze Dry</a>
       <a href="index.html#hakkimizda">Hakkımızda</a>
-      <a href="index.html#surec">Üretim</a>
-      <a href="https://fruwy.com/blog/">Blog</a>
+      <a href="https://fruwy.com/sss/">SSS</a>
       <a href="index.html#iletisim">İletişim</a>
     </nav>
     <div class="hdr__right">
+      <p class="lang"><b>TR</b> / <a href="#" title="English (yakında)">EN</a></p>
+      <a href="urunler.html" class="order">Sipariş Ver</a>
       <button class="cartbtn" data-open-cart aria-label="Sepeti aç">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        <span>Sepet</span><b id="cartCount">0</b>
+        <b id="cartCount">0</b>
       </button>
       <button class="burger" id="burger" aria-label="Menü"><span></span><span></span></button>
     </div>
@@ -38,27 +39,48 @@
 </div>
 
 <main>
-  <!-- HERO: tek 3D sahne. Paketler yan yana; sayfa kaydırması 3D'yi hareket ettirmez -->
-  <section class="hero" id="hero">
-    <div class="hero__head">
-      <p class="eyebrow rv"><span class="dot"></span>Freeze Dry · %100 Meyve &amp; Sebze</p>
-      <h1 class="hero__title rv">Meyvenin en <em>çıtır</em> hali.</h1>
-      <p class="hero__sub rv">Besin değerinin %97'si korunur. Katkısız, şeker ilavesiz, vegan. Sadef Gıda güvencesiyle.</p>
-      <div class="hero__cta rv">
-        <a href="urunler.html" class="btn">Ürünleri keşfet <i>→</i></a>
-        <a href="#hakkimizda" class="link">Biz kimiz?</a>
+  <!-- KOYU TURKUAZ BLOK: hero (podyum) + öne çıkan ürün.
+       Kaydırınca öndeki mandalina paketi podyumdan kalkıp aşağıdaki bölüme iner. -->
+  <div class="dark">
+    <section class="hero2" id="hero">
+      <div class="wrap hero2__grid">
+        <div class="hero2__copy">
+          <p class="hero2__eyebrow rv">Freeze Dry Teknolojisi</p>
+          <h1 class="hero2__title rv">Meyvenin<br>en <em>çıtır</em> hali.</h1>
+          <p class="hero2__sub rv">Dondurularak kurutulmuş meyveler.</p>
+          <a href="urunler.html" class="btn-y rv">Ürünleri keşfet</a>
+        </div>
+        <div class="hero2__stage" id="podStage">
+          <div class="podium" id="podium" aria-hidden="true"></div>
+          <a class="slot ps ps0" href="urunler.html?urun=mango" data-key="mango" data-ry="0.22" data-z="-0.9" aria-label="Mango"></a>
+          <a class="slot ps ps1" href="urunler.html?urun=cilek" data-key="cilek" data-ry="0.12" data-z="-0.45" aria-label="Çilek"></a>
+          <a class="slot ps ps3" href="urunler.html?urun=muz" data-key="muz" data-ry="-0.2" data-z="-0.9" aria-label="Muz"></a>
+          <a class="slot ps ps2" href="#one-cikan" data-key="mandalina" data-ry="-0.06" data-z="0.35" data-travel aria-label="Mandalina"></a>
+        </div>
       </div>
-    </div>
-    <div class="hero__row">
-      <a class="slot s0" href="urunler.html?urun=mango" data-static data-key="mango" data-ry="0.42" aria-label="Mango"></a><span class="hero__tag t0"></span>
-      <a class="slot s1" href="urunler.html?urun=cilek" data-static data-key="cilek" data-ry="0.3" aria-label="Çilek"></a><span class="hero__tag t1"></span>
-      <a class="slot s2 slot--main" href="urunler.html?urun=mandalina" data-key="mandalina" data-ry="-0.1" aria-label="Mandalina — sürükleyerek çevirin"></a>
-      <a class="slot s3" href="urunler.html?urun=muz" data-static data-key="muz" data-ry="-0.3" aria-label="Muz"></a><span class="hero__tag t3"></span>
-      <a class="slot s4" href="urunler.html?urun=ejder" data-static data-key="ejder" data-ry="-0.42" aria-label="Ejder Meyvesi"></a><span class="hero__tag t4"></span>
-      <div class="hero__sticker" aria-hidden="true"><b>16</b>çeşit<br>çıtır lezzet</div>
-    </div>
-    <p class="hero__hint" aria-hidden="true">Paketi sürükleyerek çevirin</p>
-  </section>
+      <a href="#one-cikan" class="hero2__scroll" aria-label="Aşağı kaydır"><span></span></a>
+    </section>
+
+    <section class="feat" id="one-cikan">
+      <div class="feat__word" aria-hidden="true">mandarin</div>
+      <div class="wrap feat__grid">
+        <div class="slot feat__slot" id="featSlot" data-key="mandalina" data-ry="0.34" aria-label="Mandalina paketini sürükleyerek çevirin"></div>
+        <div class="feat__copy">
+          <p class="feat__eyebrow rv"><span>01</span>Öne çıkan lezzet</p>
+          <h2 class="feat__name rv">Mandalina</h2>
+          <p class="feat__tag rv">Güneş gibi ferah, kıtır kıtır.</p>
+          <p class="feat__desc rv">Taze mandalinanın doğal tatlılığı ve ferah aroması, ileri freeze-dry teknolojisiyle işlenerek hafif, çıtır ve keyifli bir atıştırmalığa dönüşür. Kendine özgü aroması, canlı rengi ve besin değerleri büyük ölçüde korunur.</p>
+          <ul class="facts rv"><li>Net 15 g</li><li>%100 mandalina</li><li>Şeker ilavesiz</li><li>Vegan</li><li>Glutensiz</li></ul>
+          <div class="buy rv">
+            <p class="price" id="featPrice"></p>
+            <div class="qty"><button data-d="-1" aria-label="Azalt">−</button><output>1</output><button data-d="1" aria-label="Artır">+</button></div>
+            <button class="btn-y btn-y--sm" data-add="mandalina">Sepete ekle</button>
+          </div>
+          <a href="urunler.html?urun=mandalina" class="feat__more rv">Ürünü 3D incele <i>→</i></a>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <div class="usp">
     <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg><p>%100 doğal<span>Katkısız, koruyucusuz</span></p></div>
@@ -157,7 +179,7 @@
   </section>
 
   <!-- İLETİŞİM -->
-  <section class="cta" id="iletisim">
+  <section class="cta cta--dark" id="iletisim">
     <div class="wrap">
       <p class="eyebrow rv"><span class="dot"></span>Toptan · İhracat · İş birliği</p>
       <h2 class="cta__title rv">Doğallığı keşfetmeye <em>hazır mısınız?</em></h2>
