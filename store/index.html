@@ -44,6 +44,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Quicksand:wght@500..700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/runway.css">
+  <link rel="stylesheet" href="css/unfold.css">
 </head>
 <body>
   <a class="skip" href="#koleksiyon">Ürün listesine geç</a>
@@ -94,6 +95,22 @@
   </header>
 
   <main>
+    <section class="unfold" id="acilis" aria-label="Yumuşacık hediyeler">
+      <div class="unfold-pin">
+        <canvas class="unfold-cv" role="img" aria-label="Katlı iki pijama takımı kaydırdıkça açılıyor: pembe çilekli takım ve turkuaz oyun kolu desenli takım"></canvas>
+        <div class="unfold-copy">
+          <p class="unfold-eyebrow">Yılbaşı hediyeleri</p>
+          <h2>Yumuşacık <em>hediyeler</em></h2>
+          <p class="unfold-sub">Paketini açar gibi kaydırın, takımlar katından çıksın.</p>
+          <span class="unfold-hint" aria-hidden="true"><i></i>Kaydırın</span>
+          <a class="unfold-cta" href="#koleksiyon">Koleksiyonu keşfet</a>
+        </div>
+        <a class="unfold-tag" data-x=".555" data-y=".3" href="#koleksiyon">Çilekli takım <span>Koleksiyon</span></a>
+        <a class="unfold-tag" data-x=".81" data-y=".34" href="#urun=3010">Oyun Kolu Takımı <span>İncele</span></a>
+        <div class="unfold-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
     <section class="story" id="vitrin" aria-label="Pijama vitrini">
       <div class="story-pin">
         <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grain"></i></div>
@@ -331,6 +348,7 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
+  <script type="module" src="js/unfold.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
