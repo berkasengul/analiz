@@ -1,4 +1,4 @@
-# Fruwy — v7: premium turkuaz anasayfa + 3D ürünler sayfası
+# Fruwy — v8: kaydırınca oynayan film hero + 3D ürünler sayfası
 
 fruwy.com için yeniden tasarlanan site: anasayfa (`index.html`) ve ürünler sayfası (`urunler.html`).
 v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsal bir düzene geçti; 3D ve ürün geçişleri ürünler sayfasında toplandı.
@@ -6,15 +6,19 @@ v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsa
 ## Nasıl açılır?
 `index.html` veya `urunler.html` dosyasına çift tıklayın. Kurulum gerekmez. İnternet yoksa da çalışır; o durumda Google Fonts yerine sistem yazı tipi kullanılır. Yayına almak için klasörün tamamını hostinge yükleyin.
 
-## Anasayfa (v7: koyu turkuaz premium hero)
-- **Hero (verilen tasarım örneğine göre):**
-  - Koyu turkuaz zemin. Solda "Freeze Dry Teknolojisi" başlığı, "Meyvenin en *çıtır* hali." ("çıtır" sarı el yazısıyla), alt yazı ve sarı "Ürünleri keşfet" düğmesi.
-  - Sağda turuncu 3D podyum ve üzerinde 4 paket: mango, çilek, mandalina (önde, en büyük) ve muz.
-  - Podyumun önünde her ürünün 3D freeze-dry parçaları duruyor.
-- **Kaydırınca öndeki ürün bir alt satıra iner:**
-  - Mandalina paketi podyumdan kalkıyor, havada yumuşak bir yay çizip bir tur dönüyor ve aşağıdaki "Öne çıkan lezzet" bölümüne iniyor.
-  - Bu bölümde etrafında mandalina dilimleri toplanıyor, arkasında ışık halesi beliriyor. Paket burada sürüklenerek çevrilebiliyor.
-  - Sayfadaki tek kaydırma hareketi bu; diğer bölümler yalnızca belirerek geliyor.
+## Anasayfa (v8: kaydırınca oynayan film)
+- **Hero (verilen görsele göre):**
+  - Açık turkuaz stüdyo zemini, podyumlarda 4 paket: mango, çilek, mandalina, muz.
+  - Solda "Freeze Dry Teknolojisi", "Meyvenin en *çıtır* hali." ("çıtır" turuncu el yazısıyla), alt yazı ve koyu yeşil "Ürünleri keşfet" düğmesi.
+- **Kaydırınca paket açılıp kâseye döker:**
+  - Görselden Higgsfield ile üretilen 10 saniyelik video (Kling 3.0, başlangıç ve bitiş karesiyle).
+  - Video 121 karelik bir dizi olarak (`assets/film/000–120.webp`, ~5 MB) kaydırmaya bağlı oynar: aşağı kaydırınca mandalina paketi kalkar, döner ve dilimleri kâseye döker; yukarı kaydırınca geri sarar.
+  - Film bitince solda "Öne çıkan lezzet: Mandalina" bilgisi, fiyat, adet ve "Sepete ekle" belirir.
+  - Kareler önce seyrek (her 8. kare), sonra sıklaşarak yüklenir; ilk kare hemen görünür.
+  - Mobilde yazı üstte, film altta oynar.
+  - "Hareketi azalt" ayarı açık olan cihazlarda film oynamaz; başlangıç ve bitiş kareleri arasında geçiş yapılır.
+  - Videoyu değiştirmek için `assets/film/` klasöründeki kareleri aynı adlarla yenileri ile değiştirmek yeterli.
+  - Kaynak dosyalar `kaynak/` klasöründe: yazısız başlangıç karesi, bitiş karesi ve video.
 - **Menü:** Ürünlerimiz, Freeze Dry, Hakkımızda, SSS, İletişim; TR / EN; "Sipariş Ver" düğmesi ve sepet. EN bağlantısı şimdilik yer tutucu.
 - **Alt bölümler** krem zemin üzerinde:
   1. Avantajlar.
@@ -52,7 +56,8 @@ v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsa
 ## Dosyalar
 - `index.html`: anasayfa.
 - `urunler.html`: ürünler sayfası.
-- `js/home.js`: anasayfa (3D podyum, kaydırınca inen mandalina paketi, ürünler, galeri).
+- `js/home.js`: anasayfa (kaydırmaya bağlı film, ürünler, galeri).
+- `assets/film/`: hero filminin kareleri.
 - `js/urunler.js`: ürünler sayfası (vitrin, ürün şeridi, renk geçişi, filtre ve sıralama).
 - `js/stage.js`: ortak 3D sahne bileşeni (paketler, hale, meyve parçaları, sürükleme, dönerek ürün değiştirme).
 - `js/shop.js`: sepet, ürün kartları, paket setleri, menü, renk paletleri.

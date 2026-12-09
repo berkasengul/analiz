@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<link rel="preload" as="image" href="assets/film/000.webp">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fruwy | Freeze Dry Meyve ve Sebze Atıştırmalıkları</title>
@@ -12,9 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-pal="home" class="theme-home">
+<body data-pal="home" class="theme-home theme-film">
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-<canvas class="scene" id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="top" id="top-bar">
   <header class="hdr">
@@ -41,46 +41,37 @@
 <main>
   <!-- KOYU TURKUAZ BLOK: hero (podyum) + öne çıkan ürün.
        Kaydırınca öndeki mandalina paketi podyumdan kalkıp aşağıdaki bölüme iner. -->
-  <div class="dark">
-    <section class="hero2" id="hero">
-      <div class="wrap hero2__grid">
-        <div class="hero2__copy">
-          <p class="hero2__eyebrow rv">Freeze Dry Teknolojisi</p>
-          <h1 class="hero2__title rv">Meyvenin<br>en <em>çıtır</em> hali.</h1>
-          <p class="hero2__sub rv">Dondurularak kurutulmuş meyveler.</p>
-          <a href="urunler.html" class="btn-y rv">Ürünleri keşfet</a>
-        </div>
-        <div class="hero2__stage" id="podStage">
-          <div class="podium" id="podium" aria-hidden="true"></div>
-          <a class="slot ps ps0" href="urunler.html?urun=mango" data-key="mango" data-ry="0.22" data-z="-0.9" aria-label="Mango"></a>
-          <a class="slot ps ps1" href="urunler.html?urun=cilek" data-key="cilek" data-ry="0.12" data-z="-0.45" aria-label="Çilek"></a>
-          <a class="slot ps ps3" href="urunler.html?urun=muz" data-key="muz" data-ry="-0.2" data-z="-0.9" aria-label="Muz"></a>
-          <a class="slot ps ps2" href="#one-cikan" data-key="mandalina" data-ry="-0.06" data-z="0.35" data-travel aria-label="Mandalina"></a>
-        </div>
+  <section class="film" id="hero" aria-label="Fruwy freeze-dry meyveler">
+    <div class="film__pin">
+      <div class="film__media">
+        <img class="film__poster" src="assets/film/000.webp" alt="Turkuaz zeminde podyumlar üzerinde Fruwy mango, çilek, mandalina ve muz paketleri" fetchpriority="high">
+        <canvas class="film__cv" id="filmCv" aria-hidden="true"></canvas>
       </div>
-      <a href="#one-cikan" class="hero2__scroll" aria-label="Aşağı kaydır"><span></span></a>
-    </section>
-
-    <section class="feat" id="one-cikan">
-      <div class="feat__word" aria-hidden="true">mandarin</div>
-      <div class="wrap feat__grid">
-        <div class="slot feat__slot" id="featSlot" data-key="mandalina" data-ry="0.34" aria-label="Mandalina paketini sürükleyerek çevirin"></div>
-        <div class="feat__copy">
-          <p class="feat__eyebrow rv"><span>01</span>Öne çıkan lezzet</p>
-          <h2 class="feat__name rv">Mandalina</h2>
-          <p class="feat__tag rv">Güneş gibi ferah, kıtır kıtır.</p>
-          <p class="feat__desc rv">Taze mandalinanın doğal tatlılığı ve ferah aroması, ileri freeze-dry teknolojisiyle işlenerek hafif, çıtır ve keyifli bir atıştırmalığa dönüşür. Kendine özgü aroması, canlı rengi ve besin değerleri büyük ölçüde korunur.</p>
-          <ul class="facts rv"><li>Net 15 g</li><li>%100 mandalina</li><li>Şeker ilavesiz</li><li>Vegan</li><li>Glutensiz</li></ul>
-          <div class="buy rv">
+      <div class="wrap film__ui">
+        <div class="film__a" id="filmA">
+          <p class="film__eyebrow">Freeze Dry Teknolojisi</p>
+          <h1 class="film__title">Meyvenin en<br><em>çıtır</em> hali.</h1>
+          <p class="film__sub">Dondurularak kurutulmuş meyveler.</p>
+          <a href="urunler.html" class="btn-g">Ürünleri keşfet</a>
+        </div>
+        <div class="film__b" id="filmB">
+          <p class="film__kick"><span>01</span>Öne çıkan lezzet</p>
+          <h2 class="film__name">Mandalina</h2>
+          <p class="film__tag">Güneş gibi ferah, kıtır kıtır.</p>
+          <p class="film__desc">Taze mandalinanın doğal tatlılığı, freeze-dry ile hafif ve çıtır bir atıştırmalığa dönüşür. Aroması, rengi ve besin değerleri büyük ölçüde korunur.</p>
+          <ul class="facts"><li>Net 15 g</li><li>%100 mandalina</li><li>Şeker ilavesiz</li><li>Vegan</li></ul>
+          <div class="buy">
             <p class="price" id="featPrice"></p>
             <div class="qty"><button data-d="-1" aria-label="Azalt">−</button><output>1</output><button data-d="1" aria-label="Artır">+</button></div>
-            <button class="btn-y btn-y--sm" data-add="mandalina">Sepete ekle</button>
+            <button class="btn-g btn-g--sm" data-add="mandalina">Sepete ekle</button>
           </div>
-          <a href="urunler.html?urun=mandalina" class="feat__more rv">Ürünü 3D incele <i>→</i></a>
+          <a href="urunler.html?urun=mandalina" class="film__more">Ürünü 3D incele <i>→</i></a>
         </div>
       </div>
-    </section>
-  </div>
+      <a href="#one-cikan" class="film__scroll" id="filmScroll" aria-label="Aşağı kaydır"><span></span></a>
+    </div>
+    <span class="film__anchor" id="one-cikan"></span>
+  </section>
 
   <div class="usp">
     <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg><p>%100 doğal<span>Katkısız, koruyucusuz</span></p></div>
@@ -203,13 +194,9 @@
   <div class="ftr__big" aria-hidden="true">fruwy</div>
   <div class="wrap ftr__bottom"><span>©2026 Sadef Gıda. Tüm hakları saklıdır.</span><a href="#">Yukarı çık ↑</a></div>
 </footer>
-<script src="js/vendor/three.min.js"></script>
 <script src="js/vendor/gsap.min.js"></script>
-<script src="js/tex-sm/_logo.js"></script>
 <script src="js/products.js"></script>
-<script src="js/pouch3d.js"></script>
 <script src="js/shop.js"></script>
-<script src="js/stage.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>
