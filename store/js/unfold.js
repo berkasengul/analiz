@@ -1,4 +1,5 @@
-// Açılış: kaydırdıkça kurdele çözülür, kutu açılır, sonra çocuklar takımlarla (Higgsfield videoları, kare kare canvas)
+// Açılış: tek sahne, üç kesintisiz çekim (Higgsfield / Kling 3.0). Her çekim bir öncekinin son karesinden başlar.
+// a: kurdele çözülür, kutu açılır · b: çocuklar gelir, takımları kaldırır · c: saklanıp takımları giymiş çıkarlar
 const sec = document.querySelector('.unfold');
 if (sec) init(sec);
 
@@ -12,13 +13,15 @@ function init(sec) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 700px)').matches;
   const size = small ? 'm' : 'd';
-  // İki çekim: a = kutu açılışı, b = çocuklar. Kaydırma aralıkları (0–1).
+  const n = (k) => +sec.dataset[`n${k}`] || 61;
+  // Kaydırma aralıkları; aralardaki boşlukta önceki çekimin son karesi bekler (etiketler o an görünür)
   const CLIPS = [
-    { id: 'a', n: +sec.dataset.na || 61, from: 0, to: 0.42 },
-    { id: 'b', n: +sec.dataset.nb || 61, from: 0.6, to: 0.94 },
+    { id: 'a', n: n('a'), from: 0.02, to: 0.3 },
+    { id: 'b', n: n('b'), from: 0.36, to: 0.6 },
+    { id: 'c', n: n('c'), from: 0.68, to: 0.92 },
   ];
-  const MIX = [0.5, 0.6]; // a'nın son karesinden b'nin ilk karesine geçiş
-  const frames = { a: [], b: [] };
+  const STAGES = [[0.3, 'gift'], [0.36, 'box'], [0.6, 'lift'], [0.68, 'hold'], [0.92, 'wear'], [1.01, 'end']];
+  const frames = Object.fromEntries(CLIPS.map((c) => [c.id, []]));
   let state = null, box = null, raf = 0, lastKey = '';
 
   const src = (c, i) => `assets/acilis/${c}/${size}/${String(i + 1).padStart(3, '0')}.webp`;
@@ -29,18 +32,16 @@ function init(sec) {
     im.onerror = () => ok();
     im.src = src(c, i);
   });
-  async function loadAll(c, n) {
-    for (let i = 1; i < n - 1; i += 4) await Promise.all([0, 1, 2, 3].map((k) => i + k < n - 1 && load(c, i + k)));
+  async function loadClip({ id, n: count }) {
+    await load(id, count - 1);
+    for (let i = 1; i < count - 1; i += 4) await Promise.all([0, 1, 2, 3].map((k) => i + k < count - 1 && load(id, i + k)));
   }
 
   (async () => {
-    const [A, B] = CLIPS;
-    if (still) { await load('b', 0); paint(true); return; }
+    const last = CLIPS[CLIPS.length - 1];
+    if (still) { await load(last.id, last.n - 1); paint(true); return; }
     await load('a', 0); paint(true);
-    await Promise.all([load('a', A.n - 1), load('b', 0)]);
-    await loadAll('a', A.n); paint(true);
-    await load('b', B.n - 1);
-    await loadAll('b', B.n); paint(true);
+    for (const c of CLIPS) { if (c.id !== 'a') await load(c.id, 0); await loadClip(c); paint(true); }
   })();
 
   function layout() {
@@ -48,22 +49,20 @@ function init(sec) {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    let w, h, xa, xb, y;
+    let w, h, x, y;
     if (W / H >= 1.15) {
       const s = Math.max(W / SW, H / SH);
       w = SW * s; h = SH * s;
-      xa = xb = Math.min(0, Math.max(W - w, W * 0.64 - w * 0.68));
+      x = Math.min(0, Math.max(W - w, W * 0.64 - w * 0.68));
       y = (H - h) / 2;
     } else {
-      // Dikey ekran: alt %62'ye sahne; kutu sahnesi kutuya, çocuk sahnesi iki çocuğa ortalanır
+      // Dikey ekran: sahne alt %62'de, kutu ve çocuklar ortada; yazı üstte
       h = H * 0.62; w = h * SW / SH;
       if (w < W) { w = W; h = w * SH / SW; }
-      const at = (c) => Math.min(0, Math.max(W - w, W / 2 - w * c));
-      xa = at(0.7); xb = at(0.56);
+      x = Math.min(0, Math.max(W - w, W / 2 - w * 0.68));
       y = H - h;
     }
-    const x = xa;
-    box = { W, H, x, y, w, h, xa, xb };
+    box = { W, H, x, y, w, h };
     placeTags();
     paint(true);
   }
@@ -72,7 +71,7 @@ function init(sec) {
     if (!box) return;
     for (const t of tags) {
       const half = t.offsetWidth / 2 + 10;
-      const x = (t.dataset.on === 'end' ? box.xb : box.xa) + box.w * +t.dataset.x;
+      const x = box.x + box.w * +t.dataset.x;
       t.style.left = `${Math.min(box.W - half, Math.max(half, x))}px`;
       t.style.top = `${box.y + box.h * +t.dataset.y}px`;
     }
@@ -81,40 +80,32 @@ function init(sec) {
   const pick = (c, i) => { while (i > 0 && !frames[c][i]) i--; return frames[c][i]; };
 
   function frameAt(p) {
-    const [A, B] = CLIPS;
-    if (still) return { c: 'b', i: 0, mix: 0 };
-    if (p <= A.to) return { c: 'a', i: Math.round((p - A.from) / (A.to - A.from) * (A.n - 1)), mix: 0 };
-    if (p < MIX[0]) return { c: 'a', i: A.n - 1, mix: 0 };
-    if (p < MIX[1]) return { c: 'a', i: A.n - 1, mix: (p - MIX[0]) / (MIX[1] - MIX[0]) };
-    const v = Math.min(1, Math.max(0, (p - B.from) / (B.to - B.from)));
-    return { c: 'b', i: Math.round(v * (B.n - 1)), mix: 0 };
+    if (still) { const L = CLIPS[CLIPS.length - 1]; return { c: L.id, i: L.n - 1 }; }
+    let out = { c: 'a', i: 0 };
+    for (const c of CLIPS) {
+      if (p < c.from) break;
+      const v = Math.min(1, (p - c.from) / (c.to - c.from));
+      out = { c: c.id, i: Math.round(v * (c.n - 1)) };
+    }
+    return out;
   }
 
   function paint(force) {
     if (!box || !state) return;
-    const { c, i, mix } = state;
+    const { c, i } = state;
     const im = pick(c, i);
     if (!im) return;
-    const key = `${c}${i}${mix.toFixed(2)}${frames[c][i] ? 1 : 0}`;
+    const key = `${c}${i}${frames[c][i] ? 1 : 0}`;
     if (key === lastKey && !force) return;
     lastKey = key;
-    const { W, H, y, w, h, xa, xb } = box;
-    const x = c === 'b' ? xb : xa;
-    ctx.globalAlpha = 1;
+    const { W, H, x, y, w, h } = box;
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(im, x, y, w, h);
-    if (mix > 0) {
-      const nb = pick('b', 0);
-      if (nb) { ctx.globalAlpha = mix * mix * (3 - 2 * mix); ctx.drawImage(nb, xb, y, w, h); ctx.globalAlpha = 1; }
+    if (y > 0) {
+      const g = ctx.createLinearGradient(0, y, 0, y + 70);
+      g.addColorStop(0, BG); g.addColorStop(1, 'rgba(42,29,24,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, y, W, 70);
     }
-    if (y > 0) fade(y, 1);
-  }
-  function fade(edge, dirn) {
-    const d = 70 * dirn;
-    const g = ctx.createLinearGradient(0, edge, 0, edge + d);
-    g.addColorStop(0, BG); g.addColorStop(1, 'rgba(42,29,24,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, Math.min(edge, edge + d), box.W, Math.abs(d));
   }
 
   function onScroll() {
@@ -123,7 +114,7 @@ function init(sec) {
     const span = sec.offsetHeight - innerHeight;
     const p = still ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
     state = frameAt(p);
-    const stage = still ? 'kids' : p < 0.4 ? 'gift' : p < 0.52 ? 'box' : p < 0.9 ? 'kids' : 'end';
+    const stage = still ? 'end' : STAGES.find(([to]) => p < to)[1];
     if (sec.dataset.stage !== stage) sec.dataset.stage = stage;
     sec.classList.toggle('is-moving', p > 0.02);
     if (bar) bar.style.transform = `scaleX(${p})`;
