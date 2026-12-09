@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fruwy | Freeze Dry Meyve ve Sebze Atıştırmalıkları</title>
 <meta name="description" content="Fruwy, freeze-dry teknolojisiyle meyve ve sebzelerin besin değerinin %97'sini koruyan, katkısız, vegan ve glutensiz çıtır atıştırmalıklar üretir. Sadef Gıda güvencesiyle.">
-<meta name="theme-color" content="#fff8ef">
+<meta name="theme-color" content="#fff3e6">
 <link rel="icon" href="assets/img/logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,14 @@
 </head>
 <body>
 
+<!-- Hareketli arka plan lekeleri (tüm sayfa) -->
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
 <!-- ÜST MENÜ -->
 <header class="header" id="header">
   <a href="#top" class="header__logo" aria-label="Fruwy anasayfa"><img src="assets/img/logo-dark.png" alt="Fruwy"></a>
   <nav class="nav" id="nav">
-    <a href="#top">Fruwy</a>
+    <a href="#top" class="is-active">Fruwy</a>
     <a href="#urunler">Ürünlerimiz</a>
     <a href="#uretim">Hakkımızda</a>
     <a href="https://fruwy.com/blog/">Blog</a>
@@ -26,59 +29,74 @@
     <a href="https://fruwy.com/sss/">SSS</a>
   </nav>
   <div class="header__right">
-    <div class="lang"><a href="#" class="is-active">TR</a><span>/</span><a href="https://fruwy.com/en/">EN</a></div>
-    <a href="#urunler" class="btn btn--dark btn--sm">Sipariş Ver</a>
+    <div class="lang"><a href="#" class="is-active">TR</a><a href="https://fruwy.com/en/">EN</a></div>
+    <a href="#urunler" class="btn btn--orange btn--sm">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Sipariş Ver</a>
     <button class="burger" id="burger" aria-label="Menü"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- 1. HERO -->
-  <section class="hero">
-    <div class="hero__blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="container hero__head">
-      <p class="eyebrow fade">Sadef Gıda · Freeze Dry Teknolojisi</p>
-      <h1 class="hero__title fade">Fruwy ile <span>Sağlıklı</span> Atıştırmalıklar</h1>
-      <p class="hero__sub fade">Besin Değerini Koruyan Freeze Dry Teknolojisi</p>
+  <!-- 1. HERO: 3D podyum karuseli -->
+  <section class="hero panel" id="hero">
+    <div class="theme-bg" id="hbgA"></div>
+    <div class="theme-bg" id="hbgB"></div>
+    <div class="hero__word" id="hWord" aria-hidden="true">mandarin</div>
+
+    <div class="hero__head">
+      <p class="sticker"><span class="dot"></span>Sadef Gıda · Freeze Dry Teknolojisi</p>
+      <h1 class="hero__title">Fruwy ile <span class="script">Sağlıklı<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 4, 140 4, 296 12" /></svg></span> Atıştırmalıklar</h1>
+      <p class="hero__sub">Besin Değerini Koruyan Freeze Dry Teknolojisi</p>
+      <div class="hero__cta">
+        <a href="#urunler" class="btn btn--dark">Ürünlerimizi Keşfedin <i>→</i></a>
+        <a href="#iletisim" class="btn btn--light">İletişime Geçin</a>
+      </div>
     </div>
+
     <div class="hero__stage" id="heroStage">
       <canvas id="heroCanvas" aria-label="Fruwy ürün paketleri"></canvas>
       <div class="hero__fallback" id="heroFallback"></div>
-    </div>
-    <div class="container hero__foot">
-      <p class="fade">Freeze Dry teknolojisi ile taze meyve ve sebzeleri yüksek besin değerleriyle koruyor; uzun raf ömrü, katkısız içerik ve üstün lezzet anlayışımızla sağlıklı yaşamı destekliyoruz.</p>
-      <div class="hero__cta fade">
-        <a href="#iletisim" class="btn btn--dark">İletişime Geçin</a>
-        <a href="#urunler" class="btn btn--light">Ürünlerimizi Keşfedin <i>→</i></a>
+      <div class="hero__label" id="hLabel">
+        <button class="mini" id="hPrev" aria-label="Önceki">←</button>
+        <a href="#urunler" class="hero__now" id="hNow"><span class="swatch"></span><b>Mandalina</b><em>15 g</em><i>İncele →</i></a>
+        <button class="mini" id="hNext" aria-label="Sonraki">→</button>
       </div>
-      <ul class="hero__badges fade">
-        <li><b>%97</b> besin değeri korunur</li>
-        <li><b>0</b> katkı, şeker, koruyucu</li>
-        <li><b>16</b> çeşit meyve &amp; sebze</li>
-      </ul>
     </div>
   </section>
 
+  <!-- RAKAMLAR -->
+  <section class="stats">
+    <div class="container stats__row">
+      <div class="stat fade" style="--c:#ff7a2f"><b>%97</b><span>besin değeri<br>korunur</span></div>
+      <div class="stat fade" style="--c:#4fb5b4"><b>%98</b><span>su, ısı olmadan<br>uzaklaşır</span></div>
+      <div class="stat fade" style="--c:#e0403f"><b>0</b><span>şeker, koruyucu<br>ve katkı</span></div>
+      <div class="stat fade" style="--c:#9a45d4"><b>16</b><span>çeşit meyve<br>&amp; sebze</span></div>
+    </div>
+    <p class="container stats__text fade">Freeze Dry teknolojisi ile taze meyve ve sebzeleri yüksek besin değerleriyle koruyor; uzun raf ömrü, katkısız içerik ve üstün lezzet anlayışımızla sağlıklı yaşamı destekliyoruz.</p>
+  </section>
+
   <!-- 2. FREEZE DRY ÜRETİM -->
-  <section class="prod" id="uretim">
+  <section class="prod panel" id="uretim">
+    <div class="deco deco--a" aria-hidden="true"></div><div class="deco deco--b" aria-hidden="true"></div>
     <div class="container">
       <div class="sec-head">
-        <p class="eyebrow">Tarladan rafa</p>
-        <h2 class="h2">Freeze Dry Üretim Süreci</h2>
+        <p class="sticker"><span class="dot"></span>Tarladan rafa</p>
+        <h2 class="h2">Freeze Dry <span class="script">Üretim</span> Süreci</h2>
         <p class="lead">Meyve ve sebzelerimiz ısıl işlem görmeden, −40°C'de dondurulup vakumda kurutulur. Suyun %98'i uzaklaşırken besin değerinin %97'si korunur.</p>
       </div>
       <div class="prod__grid">
         <figure class="prod__img fade"><img src="assets/img/freeze-dry-production.webp" alt="Fruwy Freeze Dry üretim süreci" loading="lazy"></figure>
         <ol class="prod__steps">
-          <li class="fade"><b>1</b><p>Meyve ve sebzeler, hasat zamanında özenle toplanır.</p></li>
-          <li class="fade"><b>2</b><p>Sadef Gıda tesislerinde öncelikle yıkama işlemine alınır.</p></li>
-          <li class="fade"><b>3</b><p>IQF teknolojisi ile −40 derecede dondurulur.</p></li>
-          <li class="fade"><b>4</b><p>Freeze Dry makinelerine sevk edilir veya soğuk depoda muhafaza edilir.</p></li>
-          <li class="fade"><b>5</b><p>Tepsilere dizilir; uygun basınç ve sıcaklıkta kurutulur.</p></li>
-          <li class="fade"><b>6</b><p>Paketleme alanında sevkiyata hazır hale getirilir.</p></li>
-          <li class="fade"><b>7</b><p>Paketlenen ürünler size ulaştırılmak üzere araçlara yüklenir.</p></li>
-          <li class="fade"><b>8</b><p>Katkısız, tamamen doğal ürünlerimiz raflardaki yerini alır.</p></li>
+          <li class="fade" style="--c:#7bb33b"><b>1</b><p>Meyve ve sebzeler, hasat zamanında özenle toplanır.</p></li>
+          <li class="fade" style="--c:#4fb5b4"><b>2</b><p>Sadef Gıda tesislerinde öncelikle yıkama işlemine alınır.</p></li>
+          <li class="fade" style="--c:#5aa7e0"><b>3</b><p>IQF teknolojisi ile −40 derecede dondurulur.</p></li>
+          <li class="fade" style="--c:#8b93b4"><b>4</b><p>Freeze Dry makinelerine sevk edilir veya soğuk depoda muhafaza edilir.</p></li>
+          <li class="fade" style="--c:#9a45d4"><b>5</b><p>Tepsilere dizilir; uygun basınç ve sıcaklıkta kurutulur.</p></li>
+          <li class="fade" style="--c:#e8457a"><b>6</b><p>Paketleme alanında sevkiyata hazır hale getirilir.</p></li>
+          <li class="fade" style="--c:#f5853c"><b>7</b><p>Paketlenen ürünler size ulaştırılmak üzere araçlara yüklenir.</p></li>
+          <li class="fade" style="--c:#f4b326"><b>8</b><p>Katkısız, tamamen doğal ürünlerimiz raflardaki yerini alır.</p></li>
         </ol>
       </div>
     </div>
@@ -89,8 +107,8 @@
     <div class="container">
       <div class="sec-head sec-head--row">
         <div>
-          <p class="eyebrow">16 çeşit · %100 doğal</p>
-          <h2 class="h2">Ürünlerimizi Keşfedin</h2>
+          <p class="sticker"><span class="dot"></span>16 çeşit · %100 doğal</p>
+          <h2 class="h2">Ürünlerimizi <span class="script">Keşfedin</span></h2>
         </div>
         <div class="tabs" id="tabs" role="tablist">
           <button class="is-active" data-filter="all">Tüm Ürünler</button>
@@ -100,8 +118,8 @@
       </div>
 
       <div class="viewer" id="viewer">
-        <div class="viewer__bg" id="vbgA"></div>
-        <div class="viewer__bg" id="vbgB"></div>
+        <div class="theme-bg" id="vbgA"></div>
+        <div class="theme-bg" id="vbgB"></div>
         <div class="viewer__word" id="vWord" aria-hidden="true">mandarin</div>
 
         <div class="viewer__info">
@@ -117,11 +135,12 @@
           <ul class="chips"><li>Glutensiz</li><li>Vegan</li><li>Şeker ilavesiz</li><li>GMO içermez</li></ul>
           <div class="viewer__cta">
             <a href="#iletisim" class="btn btn--dark">Sipariş Ver</a>
-            <a href="#" class="btn btn--line" id="vLink" target="_blank" rel="noopener">Ürün Detayı</a>
+            <a href="#" class="btn btn--light" id="vLink" target="_blank" rel="noopener">Ürün Detayı</a>
           </div>
         </div>
 
         <div class="viewer__stage" id="vStage">
+          <div class="blob" aria-hidden="true"></div>
           <canvas id="viewerCanvas"></canvas>
           <div class="viewer__weight" id="vWeight"><b>15</b><span>gram</span></div>
           <div class="viewer__tools">
@@ -139,12 +158,13 @@
   </section>
 
   <!-- 4. GALERİ -->
-  <section class="gallery">
+  <section class="gallery panel">
+    <div class="deco deco--c" aria-hidden="true"></div>
     <div class="container">
       <div class="sec-head sec-head--row">
         <div>
-          <p class="eyebrow">Fruwy dünyası</p>
-          <h2 class="h2">Her paket, bir bahçe</h2>
+          <p class="sticker"><span class="dot"></span>Fruwy dünyası</p>
+          <h2 class="h2">Her paket, <span class="script">bir bahçe</span></h2>
         </div>
         <a href="https://fruwy.com/urunlerimiz/" class="btn btn--light">Devamını Gör <i>→</i></a>
       </div>
@@ -152,35 +172,64 @@
     </div>
   </section>
 
-  <!-- 5. CTA + İLETİŞİM -->
-  <section class="cta" id="iletisim">
-    <div class="container cta__grid">
+  <!-- 5. CTA -->
+  <section class="cta panel" id="iletisim">
+    <div class="cta__packs" aria-hidden="true">
+      <img src="assets/img/thumb/mango-lg.webp" alt="">
+      <img src="assets/img/thumb/cilek-lg.webp" alt="">
+      <img src="assets/img/thumb/muz-lg.webp" alt="">
+      <img src="assets/img/thumb/mandalina-lg.webp" alt="">
+    </div>
+    <div class="container cta__in">
+      <p class="sticker sticker--light"><span class="dot"></span>Toptan · İhracat · İş birliği</p>
       <h2 class="cta__title">Doğallığı keşfetmeye<br>hazır mısınız?</h2>
-      <div class="cta__cols">
-        <div>
-          <h4>Sosyal Medya</h4>
-          <div class="social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="LinkedIn">IN</a></div>
-        </div>
-        <div>
-          <h4>İletişim</h4>
-          <a href="mailto:fruwy@info.com" class="mail">fruwy@info.com</a>
-        </div>
+      <p class="cta__text">Ürünlerimiz, toptan satış ve iş birlikleri için bize yazın.</p>
+      <div class="hero__cta">
+        <a href="mailto:fruwy@info.com" class="btn btn--light">İletişime Geçin <i>→</i></a>
+        <a href="#urunler" class="btn btn--ghost">Ürünleri Gör</a>
       </div>
     </div>
-    <div class="marquee" aria-hidden="true"><div class="marquee__inner" id="mq"></div></div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__inner" id="mq"></div></div>
 </main>
 
 <footer class="footer">
-  <div class="container footer__in">
-    <img src="assets/img/logo-white.png" alt="Fruwy" class="footer__logo">
+  <svg class="footer__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80, 480 0, 720 30 S 1200 70, 1440 20 V80 H0 Z"/></svg>
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="assets/img/logo-white.png" alt="Fruwy" class="footer__logo">
+      <p>Freeze-dry teknolojisiyle meyve ve sebzenin en çıtır, en doğal hali. Sadef Gıda güvencesiyle.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.4L1.8 3h6.4l4.4 5.8L17.7 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.1 14.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H16l.6-4h-3.1V8.9c0-.6.4-.9.9-.9z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7h.1c.4-.8 1.4-1.9 3.2-1.9 3.4 0 4 2.2 4 5.1V21h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Keşfet</h4>
+      <a href="#urunler">Ürünlerimiz</a><a href="#uretim">Freeze Dry</a><a href="https://fruwy.com/hakkimizda/">Hakkımızda</a><a href="https://fruwy.com/blog/">Blog</a>
+    </div>
+    <div>
+      <h4>Popüler</h4>
+      <a href="#urunler" data-pick="mandalina">Mandalina</a><a href="#urunler" data-pick="cilek">Çilek</a><a href="#urunler" data-pick="incir">İncir</a><a href="#urunler" data-pick="sebze">Sebze Mix</a>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <a href="mailto:fruwy@info.com">fruwy@info.com</a><a href="https://fruwy.com/sss/">Sık Sorulan Sorular</a>
+      <span class="footer__tag">Glutensiz · Vegan · Katkısız</span>
+    </div>
+  </div>
+  <div class="footer__big" aria-hidden="true">fruwy</div>
+  <div class="container footer__bottom">
     <span>©2026 Sadef Gıda, Tüm Hakları Saklıdır</span>
+    <a href="#top">Yukarı çık ↑</a>
   </div>
 </footer>
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/tex-sm/_logo.js"></script>
 <script src="js/products.js"></script>
 <script src="js/pouch3d.js"></script>
