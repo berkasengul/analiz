@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fruwy | Freeze Dry Meyve ve Sebze Atıştırmalıkları · Online Sipariş</title>
-<meta name="description" content="Fruwy freeze-dry meyve ve sebze atıştırmalıkları: besin değerinin %97'si korunur, katkısız, şeker ilavesiz, vegan ve glutensiz. Online sipariş verin.">
+<title>Fruwy | Freeze Dry Meyve ve Sebze Atıştırmalıkları</title>
+<meta name="description" content="Fruwy freeze-dry meyve ve sebze atıştırmalıkları: besin değerinin %97'si korunur, katkısız, şeker ilavesiz, vegan ve glutensiz.">
 <meta name="theme-color" content="#ffd36b" id="themeColor">
 <link rel="icon" href="assets/img/logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,16 +14,16 @@
 </head>
 <body data-pal="hero">
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-<canvas class="scene" id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="top" id="top-bar">
   <div class="ann" aria-label="Duyurular"><div class="ann__in" id="ann"></div></div>
   <header class="hdr">
     <a href="index.html" class="hdr__logo" aria-label="Fruwy anasayfa"><img src="assets/img/logo-dark.png" alt="Fruwy"></a>
     <nav class="hdr__nav" id="nav">
-      <a href="urunler.html" data-nav="magaza">Mağaza</a>
-      <a href="index.html#paketler">Paketler</a>
+      <a href="index.html" class="is-active">Anasayfa</a>
+      <a href="urunler.html">Ürünler</a>
       <a href="index.html#hakkimizda">Hakkımızda</a>
+      <a href="index.html#surec">Üretim</a>
       <a href="https://fruwy.com/blog/">Blog</a>
       <a href="index.html#iletisim">İletişim</a>
     </nav>
@@ -38,61 +38,99 @@
 </div>
 
 <main>
-  <!-- 1 · HERO: ürünler yan yana; ortadaki paket kaydırınca aşağı iner -->
-  <section class="hero" id="hero" data-pal="hero">
+  <!-- HERO: tek 3D sahne. Paketler yan yana; sayfa kaydırması 3D'yi hareket ettirmez -->
+  <section class="hero" id="hero">
     <div class="hero__head">
       <p class="eyebrow rv"><span class="dot"></span>Freeze Dry · %100 Meyve &amp; Sebze</p>
       <h1 class="hero__title rv">Meyvenin en <em>çıtır</em> hali.</h1>
-      <p class="hero__sub rv">Besin değerinin %97'si korunur. Katkısız, şeker ilavesiz, vegan. Kapıya kadar gelsin.</p>
+      <p class="hero__sub rv">Besin değerinin %97'si korunur. Katkısız, şeker ilavesiz, vegan. Sadef Gıda güvencesiyle.</p>
       <div class="hero__cta rv">
-        <a href="#magaza" class="btn">Alışverişe başla <i>→</i></a>
-        <a href="#paketler" class="link">Avantajlı paketler</a>
+        <a href="urunler.html" class="btn">Ürünleri keşfet <i>→</i></a>
+        <a href="#hakkimizda" class="link">Biz kimiz?</a>
       </div>
     </div>
     <div class="hero__row">
-      <div class="slot s0" data-static data-key="mango" data-ry="0.42" data-go="#s-mango" aria-hidden="true"></div><div class="hero__tag t0">Mango<b>₺99,90</b></div>
-      <div class="slot s1" data-static data-key="cilek" data-ry="0.3" data-go="#s-cilek" aria-hidden="true"></div><div class="hero__tag t1">Çilek<b>₺89,90</b></div>
-      <div class="slot s2" data-slot data-drag data-key="mandalina" data-ry="-0.1" data-spread="1.05" data-n="6" data-go="#s-mandalina" aria-hidden="true"></div>
-      <div class="slot s3" data-static data-key="muz" data-ry="-0.3" data-go="#s-muz" aria-hidden="true"></div><div class="hero__tag t3">Muz<b>₺129,90</b></div>
-      <div class="slot s4" data-static data-key="ejder" data-ry="-0.42" data-go="#s-ejder" aria-hidden="true"></div><div class="hero__tag t4">Ejder Meyvesi<b>₺99,90</b></div>
+      <a class="slot s0" href="urunler.html?urun=mango" data-static data-key="mango" data-ry="0.42" aria-label="Mango"></a><span class="hero__tag t0"></span>
+      <a class="slot s1" href="urunler.html?urun=cilek" data-static data-key="cilek" data-ry="0.3" aria-label="Çilek"></a><span class="hero__tag t1"></span>
+      <a class="slot s2 slot--main" href="urunler.html?urun=mandalina" data-key="mandalina" data-ry="-0.1" aria-label="Mandalina — sürükleyerek çevirin"></a>
+      <a class="slot s3" href="urunler.html?urun=muz" data-static data-key="muz" data-ry="-0.3" aria-label="Muz"></a><span class="hero__tag t3"></span>
+      <a class="slot s4" href="urunler.html?urun=ejder" data-static data-key="ejder" data-ry="-0.42" aria-label="Ejder Meyvesi"></a><span class="hero__tag t4"></span>
       <div class="hero__sticker" aria-hidden="true"><b>16</b>çeşit<br>çıtır lezzet</div>
     </div>
+    <p class="hero__hint" aria-hidden="true">Paketi sürükleyerek çevirin</p>
   </section>
 
   <div class="usp">
-    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg><p style="margin:0">%100 doğal<span>Katkısız, koruyucusuz</span></p></div>
-    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/><path d="M4 4l16 16"/></svg><p style="margin:0">Şeker ilavesiz<span>Sadece meyvenin kendisi</span></p></div>
-    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg><p style="margin:0">Freeze dry<span>Besin değerinin %97'si korunur</span></p></div>
-    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><p style="margin:0">Hızlı kargo<span>500 ₺ üzeri ücretsiz</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg><p>%100 doğal<span>Katkısız, koruyucusuz</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/><path d="M4 4l16 16"/></svg><p>Şeker ilavesiz<span>Sadece meyvenin kendisi</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg><p>Freeze dry<span>Besin değerinin %97'si korunur</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><p>Hızlı kargo<span>500 ₺ üzeri ücretsiz</span></p></div>
   </div>
 
-  <!-- 2 · HER KAYDIRMADA YENİ ÜRÜN -->
-  <div class="stories__intro">
-    <p class="eyebrow rv"><span class="dot"></span>Kaydır, keşfet, sepete ekle</p>
-    <h2 class="h2 rv">Her kaydırmada <em>yeni bir lezzet</em></h2>
-  </div>
-  <div id="stories"></div>
-
-  <!-- 3 · MAĞAZA -->
-  <section class="shop" id="magaza" data-pal="shop">
-    <div class="slot slot--off" data-slot data-key="sebze" data-n="0" data-spread="0.6" aria-hidden="true"></div>
+  <!-- ÜRÜNLER -->
+  <section class="sec" id="urunler">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow rv"><span class="dot"></span>16 çeşit · Online sipariş</p>
-          <h2 class="h2 rv">Tüm <em>ürünler</em></h2>
+          <p class="eyebrow rv"><span class="dot"></span>Ürünlerimiz</p>
+          <h2 class="h2 rv">En çok sevilen <em>lezzetler</em></h2>
         </div>
-        <div class="tabs rv" id="tabs">
-          <button class="is-active" data-filter="all">Tümü</button><button data-filter="meyve">Meyve</button><button data-filter="sebze">Sebze</button>
-        </div>
+        <a href="urunler.html" class="btn btn--light rv">16 ürünün hepsi <i>→</i></a>
+      </div>
+      <div class="cats rv">
+        <a href="urunler.html#tumu" class="cat cat--meyve"><b>15</b><span>Meyve<small>Mandalinadan ejder meyvesine</small></span><i>→</i></a>
+        <a href="urunler.html?urun=sebze" class="cat cat--sebze"><b>01</b><span>Sebze<small>Mısır, bezelye, havuç</small></span><i>→</i></a>
+        <a href="urunler.html#paketler" class="cat cat--set"><b>03</b><span>Paket set<small>Daha fazla çeşit, daha avantajlı</small></span><i>→</i></a>
       </div>
       <div class="grid" id="grid"></div>
-      <div class="shop__more"><a href="urunler.html" class="btn btn--light">Mağazaya git <i>→</i></a></div>
     </div>
   </section>
 
-  <!-- 4 · PAKETLER -->
-  <section class="bundles" id="paketler" data-pal="bundle">
+  <!-- HAKKIMIZDA -->
+  <section class="sec" id="hakkimizda">
+    <div class="wrap about">
+      <div class="about__media rv" aria-hidden="true">
+        <img src="assets/img/gallery/mandalina.webp" alt="" class="m1" loading="lazy">
+        <img src="assets/img/gallery/ahududu.webp" alt="" class="m2" loading="lazy">
+        <img src="assets/img/gallery/mango.webp" alt="" class="m3" loading="lazy">
+        <span class="about__badge"><b>−40°C</b>ısıl işlem yok</span>
+      </div>
+      <div class="about__copy">
+        <p class="eyebrow rv"><span class="dot"></span>Hakkımızda</p>
+        <h2 class="h2 rv">Meyvenin kendisi. <em>Sadece suyu yok.</em></h2>
+        <p class="lead rv">Fruwy, Sadef Gıda'nın freeze-dry markasıdır. Meyve ve sebzelerimiz ısıl işlem görmeden −40°C'de dondurulup vakumda kurutulur. Suyun %98'i uzaklaşırken besin değerinin %97'si korunur. Ortaya katkısız, şeker ilavesiz ve çıtır çıtır bir atıştırmalık çıkar.</p>
+        <dl class="stats">
+          <div class="rv"><dt>%97</dt><dd>besin değeri korunur</dd></div>
+          <div class="rv"><dt>%98</dt><dd>su uzaklaştırılır</dd></div>
+          <div class="rv"><dt>0</dt><dd>şeker, koruyucu, katkı</dd></div>
+          <div class="rv"><dt>16</dt><dd>çeşit meyve ve sebze</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜRETİM SÜRECİ -->
+  <section class="sec" id="surec">
+    <div class="wrap">
+      <div class="sec-head sec-head--c">
+        <p class="eyebrow rv"><span class="dot"></span>Freeze Dry üretim süreci</p>
+        <h2 class="h2 rv">Tarladan paketinize <em>8 adım</em></h2>
+      </div>
+      <ol class="process">
+        <li class="rv"><span>01</span><h3>Hasat</h3><p>Meyve ve sebzeler, hasat zamanında özenle toplanır.</p></li>
+        <li class="rv"><span>02</span><h3>Yıkama</h3><p>Sadef Gıda tesislerinde öncelikle yıkama işlemine alınır.</p></li>
+        <li class="rv"><span>03</span><h3>IQF dondurma</h3><p>IQF teknolojisi ile −40 derecede dondurulur.</p></li>
+        <li class="rv"><span>04</span><h3>Muhafaza</h3><p>Freeze Dry makinelerine sevk edilir veya soğuk depoda muhafaza edilir.</p></li>
+        <li class="rv"><span>05</span><h3>Kurutma</h3><p>Tepsilere dizilir; uygun basınç ve sıcaklıkta kurutulur.</p></li>
+        <li class="rv"><span>06</span><h3>Paketleme</h3><p>Paketleme alanında sevkiyata hazır hale getirilir.</p></li>
+        <li class="rv"><span>07</span><h3>Sevkiyat</h3><p>Paketlenen ürünler size ulaştırılmak üzere araçlara yüklenir.</p></li>
+        <li class="rv"><span>08</span><h3>Raflarda</h3><p>Katkısız, tamamen doğal ürünlerimiz raflardaki yerini alır.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PAKETLER -->
+  <section class="sec" id="paketler">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -104,54 +142,40 @@
     </div>
   </section>
 
-  <!-- 5 · NEDEN FRUWY -->
-  <section class="about" id="hakkimizda" data-pal="about">
-    <div class="wrap about__grid">
-      <div>
-        <p class="eyebrow rv"><span class="dot"></span>Neden Fruwy?</p>
-        <h2 class="h2 rv">Meyvenin kendisi. <em>Sadece suyu yok.</em></h2>
-        <p class="lead rv">Meyve ve sebzelerimiz ısıl işlem görmeden −40°C'de dondurulup vakumda kurutulur. Suyun %98'i uzaklaşırken besin değerinin %97'si korunur.</p>
-        <dl class="stats">
-          <div class="rv"><dt>%97</dt><dd>besin değeri korunur</dd></div>
-          <div class="rv"><dt>%98</dt><dd>su, ısıl işlem olmadan uzaklaşır</dd></div>
-          <div class="rv"><dt>0</dt><dd>şeker ilavesi, koruyucu veya katkı</dd></div>
-          <div class="rv"><dt>16</dt><dd>çeşit meyve ve sebze</dd></div>
-        </dl>
+  <!-- GALERİ -->
+  <section class="sec" id="galeri">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow rv"><span class="dot"></span>Fruwy dünyası</p>
+          <h2 class="h2 rv">Renk renk, <em>paket paket</em></h2>
+        </div>
+        <a href="#" class="link rv">@fruwy</a>
       </div>
-      <ol class="steps">
-        <li class="rv"><span>01</span>Meyve ve sebzeler, hasat zamanında özenle toplanır.</li>
-        <li class="rv"><span>02</span>Sadef Gıda tesislerinde öncelikle yıkama işlemine alınır.</li>
-        <li class="rv"><span>03</span>IQF teknolojisi ile −40 derecede dondurulur.</li>
-        <li class="rv"><span>04</span>Freeze Dry makinelerine sevk edilir veya soğuk depoda muhafaza edilir.</li>
-        <li class="rv"><span>05</span>Tepsilere dizilir; uygun basınç ve sıcaklıkta kurutulur.</li>
-        <li class="rv"><span>06</span>Paketleme alanında sevkiyata hazır hale getirilir.</li>
-        <li class="rv"><span>07</span>Paketlenen ürünler size ulaştırılmak üzere araçlara yüklenir.</li>
-        <li class="rv"><span>08</span>Katkısız, tamamen doğal ürünlerimiz raflardaki yerini alır.</li>
-      </ol>
+      <div class="gallery" id="gallery"></div>
     </div>
   </section>
 
-  <!-- 6 · TOPTAN / İLETİŞİM -->
-  <section class="cta" id="iletisim" data-pal="cta">
+  <!-- İLETİŞİM -->
+  <section class="cta" id="iletisim">
     <div class="wrap">
       <p class="eyebrow rv"><span class="dot"></span>Toptan · İhracat · İş birliği</p>
       <h2 class="cta__title rv">Doğallığı keşfetmeye <em>hazır mısınız?</em></h2>
       <p class="lead rv">Toptan satış, ihracat ve iş birlikleri için bize yazın; size en kısa sürede dönüş yapalım.</p>
-      <div class="hero__cta rv"><a href="mailto:fruwy@info.com" class="btn">fruwy@info.com <i>→</i></a><a href="urunler.html" class="btn btn--light btn--plain">Mağazaya git</a></div>
+      <div class="hero__cta rv"><a href="mailto:fruwy@info.com" class="btn">fruwy@info.com <i>→</i></a><a href="urunler.html" class="btn btn--light btn--plain">Ürünler</a></div>
     </div>
   </section>
-  <div class="marquee" aria-hidden="true"><div class="marquee__in" id="mq"></div></div>
 </main>
-
+<div class="marquee" aria-hidden="true"><div class="marquee__in" id="mq"></div></div>
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
       <img src="assets/img/logo-dark.png" alt="Fruwy" class="ftr__logo">
       <p>Freeze-dry teknolojisiyle meyve ve sebzenin en çıtır, en doğal hali. Sadef Gıda güvencesiyle.</p>
     </div>
-    <div><h4>Alışveriş</h4><a href="urunler.html">Tüm ürünler</a><a href="index.html#paketler">Avantajlı paketler</a><a href="#" data-open-cart>Sepetim</a><a href="https://fruwy.com/sss/">Sık sorulan sorular</a></div>
-    <div><h4>Popüler</h4><a href="#" data-qv="mandalina">Mandalina</a><a href="#" data-qv="cilek">Çilek</a><a href="#" data-qv="mango">Mango</a><a href="#" data-qv="sebze">Sebze Mix</a></div>
-    <div><h4>İletişim</h4><a href="mailto:fruwy@info.com">fruwy@info.com</a><a href="index.html#iletisim">Toptan satış</a>
+    <div><h4>Alışveriş</h4><a href="urunler.html">Tüm ürünler</a><a href="urunler.html#paketler">Avantajlı paketler</a><a href="#" data-open-cart>Sepetim</a><a href="https://fruwy.com/sss/">Sık sorulan sorular</a></div>
+    <div><h4>Popüler</h4><a href="urunler.html?urun=mandalina">Mandalina</a><a href="urunler.html?urun=cilek">Çilek</a><a href="urunler.html?urun=mango">Mango</a><a href="urunler.html?urun=sebze">Sebze Mix</a></div>
+    <div><h4>Kurumsal</h4><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#surec">Üretim süreci</a><a href="mailto:fruwy@info.com">fruwy@info.com</a><a href="index.html#iletisim">Toptan satış</a>
       <p class="social"><a href="#">Instagram</a><a href="#">X</a><a href="#">Facebook</a><a href="#">LinkedIn</a></p></div>
   </div>
   <div class="ftr__big" aria-hidden="true">fruwy</div>
@@ -163,6 +187,7 @@
 <script src="js/products.js"></script>
 <script src="js/pouch3d.js"></script>
 <script src="js/shop.js"></script>
-<script src="js/main.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

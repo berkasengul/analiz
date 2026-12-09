@@ -1,65 +1,62 @@
-# Fruwy — Anasayfa + Mağaza v5 (satışa odaklı, renkli, kaydırmayla değişen ürünler)
+# Fruwy — v6: sade kurumsal anasayfa + 3D ürünler sayfası
 
-fruwy.com için yeniden tasarlanan anasayfa ve mağaza sayfası. v5'te site satın almaya odaklandı. Her bölümde bir ürün tanıtılıyor. Kaydırdıkça 3D paket bir alt satıra inip dönüyor ve sıradaki ürüne dönüşüyor. Sepet, hızlı bakış ve paket setleri eklendi.
+fruwy.com için yeniden tasarlanan site: anasayfa (`index.html`) ve ürünler sayfası (`urunler.html`).
+v6'da anasayfadaki kaydırmaya bağlı animasyonlar kaldırıldı. Sayfa kurumsal bir düzene geçti; 3D ve ürün geçişleri ürünler sayfasında toplandı.
 
 ## Nasıl açılır?
-`index.html` (anasayfa) veya `urunler.html` (mağaza) dosyasına çift tıklayın. Kurulum gerekmez. İnternet yoksa da çalışır; o durumda Google Fonts yerine sistem yazı tipi kullanılır. Yayına almak için klasörün tamamını hostinge yükleyin.
+`index.html` veya `urunler.html` dosyasına çift tıklayın. Kurulum gerekmez. İnternet yoksa da çalışır; o durumda Google Fonts yerine sistem yazı tipi kullanılır. Yayına almak için klasörün tamamını hostinge yükleyin.
 
-## Ne değişti (v5)
-- **Hero'da ürünler yan yana:**
-  - 5 paket yan yana duruyor: mango, çilek, mandalina (önde ve büyük), muz, ejder meyvesi.
-  - Bir pakete gelince adı ve fiyatı çıkıyor; tıklayınca o ürünün bölümüne iniyor.
-- **Kaydırınca öndeki ürün aşağı iner:** Ortadaki mandalina paketi kaydırmayla bir alt satıra iniyor. Her yeni bölüme geçerken bir tam tur dönüyor ve yan döndüğü anda sıradaki ürüne dönüşüyor: Mandalina → Çilek → Mango → Muz → Ejder Meyvesi → Sebze Mix. Etrafındaki 3D meyve parçaları da değişiyor.
-- **Her ürünün kendi canlı rengi:**
-  - Arka plan her üründe paketin karşıt rengine akıyor: turkuaz mandalinada turuncu, kırmızı çilekte nane yeşili, sarı mangoda mavi, mor muzda limon sarısı…
-  - Bu sayede paket zeminden ayrışıyor. Paketin arkasında beyaz bir hale ve kesik çizgili bir çember var.
-  - Zeminde hareketli dalga, yıldız ve halka desenleri var.
-- **Satın alma her yerde:**
-  - Her ürün bölümünde fiyat, adet seçici ve "Sepete ekle" düğmesi var.
-  - Eklenen paket sepete uçuyor ve sepet ikonu zıplıyor. Altta "sepete eklendi" bildirimi çıkıyor.
-- **Sepet:**
-  - Sağdan açılıyor. Adet artırma/azaltma, kaldırma ve ara toplam var.
-  - "Ücretsiz kargoya ₺… kaldı" çubuğu gösteriliyor. Sınır şimdilik 500 ₺.
-  - Sepet tarayıcıda saklanıyor; sayfa yenilenince kaybolmuyor.
-- **Hızlı bakış (3D):** Her üründe "Hızlı bak · 360° çevir" bağlantısı var. Açılan pencerede paket sürüklenerek çevrilebiliyor; açıklama, içerik, fiyat ve sepete ekleme de orada.
-- **Ürünler kısmı:** Anasayfada 16 ürünlük renkli kart ızgarası var; Tümü / Meyve / Sebze sekmeleriyle süzülüyor. Kartlarda "Çok satan" ve "Yeni" etiketleri, tek tıkla sepete ekleme ve hızlı bakış var.
-- **Avantajlı paketler:**
-  - 3 set: Tanışma Seti (5 paket), Tropik Kutu (4 paket), Aile Kutusu (10 paket).
-  - Her sette indirim yüzdesi ve üstü çizili eski fiyat görünüyor.
-- **Mağaza sayfası (`urunler.html`):**
-  - Tüm ürünler, filtre sekmeleri ve sıralama: önerilen, fiyat artan/azalan, A–Z.
-  - Paket setleri de bu sayfada.
-  - `urunler.html?urun=mango` gibi bir bağlantı, o ürünün hızlı bakışını doğrudan açıyor.
-- **Mobil:**
-  - Paket metnin üstünde duruyor. Yuvası ekrandan çıkana kadar onunla gidiyor, sonra hızla aşağı inip dönüyor; böylece okunan metnin üstüne binmiyor.
-  - Kartlarda tam genişlikte "Sepete ekle" düğmesi var.
+## Anasayfa (sade, kurumsal)
+- **3D yalnızca hero'da var:**
+  - 5 paket yan yana duruyor: mango, çilek, mandalina, muz, ejder meyvesi. Hafifçe süzülüyorlar ve fareyle birlikte hafifçe dönüyorlar.
+  - Ortadaki paket sürüklenerek çevrilebiliyor.
+  - Bir pakete tıklayınca ürünler sayfasında o ürün açılıyor.
+  - Sayfa kaydırması 3D'yi hareket ettirmiyor.
+- Diğer bölümlerde tek efekt, ekrana girerken hafifçe belirmek.
+- **Bölümler:**
+  1. Hero.
+  2. Avantaj şeridi.
+  3. **Ürünlerimiz:** Meyve, sebze ve paket set kısayolları; öne çıkan 8 ürün.
+  4. **Hakkımızda:** Fotoğraflar, metin ve rakamlar (%97, %98, 0, 16).
+  5. **Üretim süreci:** 8 adım kartı.
+  6. **Avantajlı paketler.**
+  7. **Galeri:** Fotoğrafa tıklayınca o ürün açılıyor.
+  8. İletişim (toptan, ihracat, iş birliği), kayan bant ve footer.
 
-## Sayfa düzeni (anasayfa)
-1. **Duyuru bandı ve menü:** Menüde Mağaza, Paketler, Hakkımızda, Blog, İletişim ve sepet var. Menü aşağı kaydırınca gizleniyor, yukarı kaydırınca geri geliyor. Sepete ekleme yapılınca hemen görünür oluyor.
-2. **Hero:** Yan yana 5 paket ve "Meyvenin en çıtır hali." başlığı. Altında 4 avantaj: %100 doğal, şeker ilavesiz, freeze dry, hızlı kargo.
-3. **Ürün hikâyeleri:** 6 ürün, her biri kendi renginde tam ekran bir bölüm. Bölümde dev ürün adı, açıklama, özellikler, fiyat ve sepete ekleme var.
-4. **Tüm ürünler:** 16 kart.
-5. **Avantajlı paketler.**
-6. **Neden Fruwy:** Rakamlar ve 8 adımlı freeze-dry süreci.
-7. **İletişim, kayan bant ve footer.**
+## Ürünler sayfası (3D vitrin)
+- **Vitrin:**
+  - Seçili ürün büyük 3D paket olarak duruyor. Etrafında o ürünün meyve parçaları uçuşuyor, arkasında dev İngilizce adı yazıyor.
+  - Sol tarafta ürünün açıklaması, özellikleri, fiyatı, adet seçimi ve "Sepete ekle" var.
+- **Ürün değişince:**
+  - Paket bir tur dönüyor ve yan döndüğü anda yeni ürüne dönüşüyor.
+  - Sayfanın zemin rengi o ürünün rengine geçiyor.
+  - Meyve parçaları değişiyor, yazılar kayarak yenileniyor.
+- **Ürün seçme yolları:**
+  - Alttaki 16 ürünlük şerit (Tümü / Meyve / Sebze).
+  - ← → okları ve klavye okları.
+  - Mobilde paketi yana kaydırmak.
+- **Arkasını gör:** Paketin arka yüzü gösteriliyor (içindekiler ve rozetler). Paket fareyle sürüklenerek de çevrilebiliyor.
+- **Bağlantılar:** `urunler.html?urun=mango` gibi bir bağlantı o ürünü doğrudan açıyor; seçili ürün adres çubuğuna yazılıyor.
+- **Tüm ürünler:**
+  - Filtre (Tümü / Meyve / Sebze) ve sıralama (önerilen, fiyat, A–Z) var.
+  - Karta tıklayınca sayfa yukarı çıkıyor ve ürün vitrinde dönerek açılıyor.
+- Altta avantajlı paketler var.
+
+## Sepet
+- Her sayfada sağ üstte sepet var. Sepete eklenen paket sepete uçuyor ve altta bildirim çıkıyor.
+- Sepet çekmecesinde adet değiştirme, kaldırma, ara toplam ve ücretsiz kargo çubuğu var.
+- Sepet tarayıcıda saklanıyor (`localStorage`, `fruwy-cart`).
 
 ## Dosyalar
-- `js/products.js`:
-  - Ürün verileri: isim, açıklama, gramaj, paket rengi.
-  - v5'te eklenen alanlar:
-    - `price`: fiyat.
-    - `pal`: zemin renkleri.
-    - `tag`: kısa slogan.
-    - `FRUWY_BUNDLES`: paket setleri.
-  - Fiyatlar ve setler bu dosyadan değiştirilir.
-- `js/shop.js`:
-  - Sepet, hızlı bakış, ürün kartları, paket setleri, menü ve mağaza sayfası.
-  - Renk temaları (`PALS`) ve ücretsiz kargo sınırı (`FREE_SHIP`) burada.
-- `js/main.js`: anasayfanın 3D sahnesi, kaydırmayla inen/dönen paket, akan renk teması.
-- `js/pouch3d.js`: 3D paket, stüdyo ışığı ve meyve parçaları.
-- `css/style.css`: tasarım.
 - `index.html`: anasayfa.
-- `urunler.html`: mağaza sayfası.
+- `urunler.html`: ürünler sayfası.
+- `js/home.js`: anasayfa (hero 3D, öne çıkan ürünler, galeri).
+- `js/urunler.js`: ürünler sayfası (vitrin, ürün şeridi, renk geçişi, filtre ve sıralama).
+- `js/stage.js`: ortak 3D sahne bileşeni (paketler, hale, meyve parçaları, sürükleme, dönerek ürün değiştirme).
+- `js/shop.js`: sepet, ürün kartları, paket setleri, menü, renk paletleri.
+- `js/products.js`: ürün verileri (isim, açıklama, gramaj, fiyat, renkler, slogan) ve paket setleri.
+- `js/pouch3d.js`: 3D paket modeli, stüdyo ışığı, meyve parçaları.
+- `css/style.css`: tasarım.
 - `js/tex/`, `js/tex-sm/`: 3D paket dokuları.
 - `assets/img/`: küçük resimler, galeri, logolar.
 - `onizleme/`: ekran görüntüleri.
