@@ -258,6 +258,23 @@ def kova_face(cut, color):
     return bg.crop((ix, 0, W - ix, H)).convert('RGB')
 
 
+def solid_face(im, radius=0.03):
+    """Poşet dokusunu opak yapar: fotoğraf kesimindeki boşlukları (alt köşe, yan kenar) en yakın
+    paket pikseliyle doldurur; dış hatta yalnızca hafif yuvarlatılmış köşe bırakır."""
+    a = np.asarray(im.convert('RGBA'))
+    W, H = im.size
+    m = nd.binary_erosion(a[..., 3] > 200, iterations=3)
+    idx = nd.distance_transform_edt(~m, return_distances=False, return_indices=True)
+    rgb = a[..., :3][idx[0], idx[1]]
+    S = 4
+    big = Image.new('L', (W * S, H * S), 0)
+    r = int(W * radius * S)
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, W * S - 1, H * S - 1), r, fill=255)
+    out = Image.fromarray(rgb.astype(np.uint8))
+    out.putalpha(big.resize((W, H), Image.LANCZOS))
+    return out
+
+
 def data_uri(im, q=84, fmt='WEBP'):
     b = io.BytesIO()
     im.save(b, fmt, quality=q, method=6)
@@ -372,7 +389,7 @@ def process_images(items):
                     front = cut.copy(); front = front.resize((1024, int(1024 / it['ar'])), Image.LANCZOS)
                     info = Image.open(raw_path(it['srcs'][it['ni']])) if it['ni'] >= 0 else None
                     back = back_face(front, info, it['col_hex'], it['b'], it['t'])
-                    tex = {'f': data_uri(front, 86), 'b': data_uri(back, 86)}
+                    tex = {'f': data_uri(solid_face(front), 86), 'b': data_uri(solid_face(back), 86)}
                 tex.update(k=it['k'], a=it['ar'], c=it['col_hex'])
                 with open(tpath, 'w') as fh:
                     fh.write(f'(window.SADEF_TEX=window.SADEF_TEX||{{}})[{json.dumps(it["id"])}]={json.dumps(tex)};\n')

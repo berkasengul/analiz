@@ -91,3 +91,16 @@ tools/catalog.json    son çekilen katalog (--pages bunu kullanır)
 - 3D, WebGL olmayan tarayıcılarda otomatik olarak paket fotoğrafına döner.
 - Hareket azaltma tercihi açık olan kullanıcılarda animasyonlar durur.
 - Besin değerleri paket görsellerinden gösterilir; güncel değerler için ambalaj esastır.
+
+## v3 eklemeleri
+
+- **Anasayfa podyumu**: `img/site/hero-podium.webp` sahnesinin üzerine 7 paket gerçek zamanlı 3D olarak oturur
+  (`SadefViewer.podium`, konumlar `tools/pages.py` → `PODIUM`, görsel pikseli cinsinden). Öndeki meyveler
+  `hero-fruit.webp` katmanıdır; 3D yüklenene kadar `hero-packs.webp` afişi görünür (`node tools/poster.js` üretir,
+  önce `python3 -m http.server 8765` çalışmalı).
+- **Poşet modeli**: ön/arka yaprak + yan dikişler + alt körük + kırışık normal haritası. Dokular opaktır
+  (`build.py` → `solid_face`; eski dokular için bir kez `python3 tools/fixtex.py`).
+- **Üzerine gelince çevirme**: kart ve kategori kutularında tek paylaşımlı WebGL tuvali (`SadefViewer.hoverer`),
+  fare kenara gittikçe paket arka yüzünü gösterir.
+- **Ürün sayfası sergisi**: cam panel, oklar, küçük resim rayı, kategori düğmeleri; geçişte paket tam tur döner,
+  adres `history.pushState` ile güncellenir, alt bölüm hedef sayfadan çekilir. Veri: `js/pst-data.js` (pages.py üretir).

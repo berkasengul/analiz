@@ -253,9 +253,9 @@
   }
 
   /* ---------- 3D görüntüleyici bağlama ---------- */
-  function bindViewer(scope, el) {
+  function bindViewer(scope, el, id) {
     if (!el || !window.SadefViewer) return null;
-    const v = window.SadefViewer.single(el, el.dataset.id);
+    const v = window.SadefViewer.single(el, id || el.dataset.id, { pad: 1.18 });
     const btns = $$('[data-face]', scope);
     if (!v) return null;
     btns.forEach((b) => b.addEventListener('click', () => { v[b.dataset.face](); if (b.dataset.face !== 'spin') mark(b.dataset.face); }));
@@ -266,30 +266,126 @@
     return v;
   }
 
-  /* ---------- ürün sayfası ---------- */
+  /* ---------- ürün sayfası: Genç Anadolu düzeninde sergi ----------
+     Oklar, küçük resimler ve kategori düğmeleri sayfayı yenilemeden ürünü değiştirir: paket gidilen
+     yöne tam tur döner, arka plan ürünün kendi sahnesine geçer, panel yeniden dolar, adres güncellenir.
+     Alttaki açıklama / benzer ürünler bölümü hedef sayfadan çekilip yerine konur. */
   const pdp = $('#pdp');
-  if (pdp) {
-    const p = byId[pdp.dataset.pid];
-    const stage = $('.pmedia__stage', pdp), photo = $('[data-photo]', pdp);
-    $$('.pmedia__thumbs button', pdp).forEach((b) => b.addEventListener('click', () => {
-      $$('.pmedia__thumbs button', pdp).forEach((x) => x.classList.toggle('is-on', x === b));
-      if (b.dataset.view === '3d') { stage.classList.remove('is-photo'); photo.hidden = true; }
-      else { photo.src = b.dataset.src; photo.hidden = false; stage.classList.add('is-photo'); }
-    }));
-    if (photo) photo.addEventListener('click', () => openZoom(photo.src, photo.alt));
+  let pv = null;                    // 3D görüntüleyici (init3d kurar)
+  const PST = window.SADEF_PST;
+  if (pdp && PST) {
+    const all = PST.items, idx = {};
+    all.forEach((x, i) => { idx[x.id] = i; });
+    const img = (id, f) => `${BASE}img/p/${id}/${f}.webp`;
+    let cur = idx[pdp.dataset.pid] ?? 0, group = 'tum', list = all.map((_, i) => i);
+    const pad = (n) => String(n).padStart(2, '0');
     const qi = $('[data-qty]', pdp), buyNow = $('[data-buynow]', pdp);
-    const setQ = (q) => { q = Math.max(1, Math.min(99, q | 0 || 1)); qi.value = q; if (buyNow) buyNow.href = `${SHOP}/cart/${p.v}:${q}`; };
-    if (qi) {
-      $('[data-qty-dec]', pdp).addEventListener('click', () => setQ(+qi.value - 1));
-      $('[data-qty-inc]', pdp).addEventListener('click', () => setQ(+qi.value + 1));
-      qi.addEventListener('change', () => setQ(+qi.value));
+    const setQ = (q) => { q = Math.max(1, Math.min(99, q | 0 || 1)); qi.value = q; buyNow.href = `${SHOP}/cart/${all[cur].v}:${q}`; };
+    $('[data-qty-dec]', pdp).addEventListener('click', () => setQ(+qi.value - 1));
+    $('[data-qty-inc]', pdp).addEventListener('click', () => setQ(+qi.value + 1));
+    qi.addEventListener('change', () => setQ(+qi.value));
+    const thumbs = $$('[data-thumbs] a', pdp), panel = $('[data-panel]', pdp), photo = $('[data-photo]', pdp), gl = $('#p3d', pdp);
+    const layers = $$('.pst__bgl', pdp);
+
+    function sideNames() {
+      const n = list.length, k = list.indexOf(cur), a = all[list[(k - 1 + n) % n]], b = all[list[(k + 1) % n]];
+      const pr = $('[data-prev]', pdp), nx = $('[data-next]', pdp);
+      pr.href = `${a.id}.html`; $('span', pr).textContent = a.t; nx.href = `${b.id}.html`; $('span', nx).textContent = b.t;
+      $('.pst__side', pdp).hidden = n < 2;
+      $('[data-pcount]', pdp).textContent = `${pad(k + 1)} / ${pad(n)}`;
+      thumbs.forEach((t) => { t.hidden = !list.includes(+t.dataset.i); t.classList.toggle('on', +t.dataset.i === cur); });
+      const on = thumbs[cur], box = $('[data-thumbs]', pdp);
+      if (on && !on.hidden) box.scrollTo({ top: on.offsetTop - box.clientHeight / 2 + on.offsetHeight / 2, left: on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
     }
-    const sb = $('[data-stickybuy]'), buy = $('.buy', pdp) || $('.pinfo__price', pdp);
+    function fill(x) {
+      pdp.dataset.pid = x.id;
+      pdp.style.setProperty('--c', x.bgl); pdp.style.setProperty('--cd', x.bgc);
+      $('[data-eye]', pdp).textContent = x.eye;
+      const nm = $('[data-name]', pdp); nm.textContent = x.t; nm.classList.toggle('long', x.t.length > 26);
+      $('[data-lead]', pdp).textContent = x.lead;
+      $('[data-facts]', pdp).innerHTML = x.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+      $('[data-price]', pdp).innerHTML = `<b>${x.p}</b>` + (x.c ? `<s>${x.c}</s><span class="badge badge--sale">-%${x.d}</span>` : '');
+      $$('[data-add]', pdp).forEach((b) => { b.dataset.add = x.id; });
+      $('[data-buy]', pdp).hidden = !x.av; $('[data-oos]', pdp).hidden = x.av;
+      const cl = $$('.crumbs a', panel), br = cl[cl.length - 1];
+      if (br && cl.length > 2) { br.textContent = x.b; br.href = `${BASE}magaza.html?marka=${x.b.toLowerCase()}`; }
+      setQ(1);
+      panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+      document.title = `${x.t} | ${x.b} — Sadef Gıda`;
+    }
+    function background(x) {
+      const nu = layers.find((l) => !l.classList.contains('is-on')) || layers[0], old = layers.find((l) => l !== nu);
+      const im = new Image();
+      im.onload = () => { nu.style.backgroundImage = `url(${im.src})`; nu.classList.add('is-on'); if (old) old.classList.remove('is-on'); };
+      im.src = img(x.id, 'bg');
+    }
+    function detail(x) {
+      fetch(`${x.id}.html`).then((r) => (r.ok ? r.text() : Promise.reject())).then((html) => {
+        if (all[cur].id !== x.id) return;
+        const nd = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-detail]');
+        if (!nd) return;
+        $('[data-detail]').innerHTML = nd.innerHTML;
+        bindCards($('[data-detail]'));
+        bindSticky();
+      }).catch(() => {});
+    }
+    function go(k, dir, push = true) {
+      if (k === cur) return;
+      const x = all[k], from = all[cur];
+      dir = dir || (k > cur ? 1 : -1);
+      cur = k; fill(x); background(x); sideNames();
+      if (x.d3) {
+        pdp.classList.remove('is-photo'); photo.hidden = true;
+        if (!pv && window.SadefViewer) pv = bindViewer(pdp, gl, x.id);
+        else if (pv) { if (from.d3) pv.flip(x.id, dir, x.bgl); else pv.load(x.id, x.bgl); }
+      } else {
+        photo.classList.remove('in'); photo.src = img(x.id, '0'); photo.alt = x.t; photo.hidden = false; void photo.offsetWidth; photo.classList.add('in');
+        pdp.classList.add('is-photo');
+      }
+      if (push) history.pushState({ pid: x.id }, '', `${x.id}.html`);
+      detail(x);
+    }
+    const step = (d) => { const n = list.length, k = list.indexOf(cur); go(list[((k < 0 ? 0 : k) + d + n) % n], d); };
+    $('[data-prev]', pdp).addEventListener('click', (e) => { e.preventDefault(); step(-1); });
+    $('[data-next]', pdp).addEventListener('click', (e) => { e.preventDefault(); step(1); });
+    thumbs.forEach((t) => {
+      t.addEventListener('click', (e) => { e.preventDefault(); go(+t.dataset.i); });
+      t.addEventListener('pointerenter', () => { const x = all[+t.dataset.i]; if (pv && x.d3) pv.preload([x.id]); new Image().src = img(x.id, 'bg'); });
+    });
+    $$('[data-dock] button', pdp).forEach((b) => b.addEventListener('click', () => {
+      group = b.dataset.g;
+      $$('[data-dock] button', pdp).forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-selected', String(o === b)); });
+      list = all.map((_, i) => i).filter((i) => group === 'tum' || all[i].g === group);
+      if (list.includes(cur)) sideNames(); else go(list[0], 1);
+    }));
+    addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (pdp.getBoundingClientRect().bottom < 120) return;
+      if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+    });
+    addEventListener('popstate', (e) => {
+      const id = (e.state && e.state.pid) || decodeURIComponent(location.pathname.split('/').pop().replace('.html', ''));
+      if (id in idx) go(idx[id], 0, false);
+    });
+    history.replaceState({ pid: all[cur].id }, '', location.href);
+    // dokunmatik: sahnenin boş yerinde yatay kaydırma ürünü değiştirir (paketi sürüklemek kanvasta kalır)
+    let sx = null;
+    const view = $('.pst__view', pdp);
+    view.addEventListener('touchstart', (e) => { sx = e.target.closest('canvas') ? null : e.touches[0].clientX; }, { passive: true });
+    view.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+    photo.addEventListener('click', () => openZoom(photo.src, photo.alt));
+    sideNames(); setQ(1);
+    pdp.classList.add('filled');
+  }
+  function bindSticky() {
+    const sb = $('[data-stickybuy]'), buy = $('[data-buy]');
     if (sb && buy && 'IntersectionObserver' in window) {
       sb.hidden = false;
       new IntersectionObserver(([e]) => sb.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(buy);
     }
   }
+  if (pdp) bindSticky();
+  document.addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) openZoom(z.dataset.zoom, $('img', z).alt); });
 
   /* ---------- kart ve kategori: 3D kare şeridiyle fareyle çevirme ---------- */
   const FR = 9, REST = 3;
@@ -307,26 +403,39 @@
     const ease = (to) => { cancelAnimationFrame(raf); const step = () => { if (cur === to) return; set(cur + Math.sign(to - cur)); raf = setTimeout(step, 45); }; step(); };
     return { load, set, ease, get loaded() { return loaded; } };
   }
-  $$('.card').forEach((c) => {
-    const sp = $('.card__spin', c), media = $('.card__media', c); if (!sp || !canHover) return;
-    const sc = scrubber(c, sp);
+  // masaüstü: fare kartın neresindeyse paket o kadar döner (kenarlarda arka yüz); tek paylaşımlı WebGL tuvali
+  const hv = () => (canHover && window.SadefViewer && window.SadefViewer.webgl ? window.SadefViewer.hoverer() : null);
+  function turnable(host, area, id, slot, fallback) {
+    let h = null;
+    area.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      h = hv();
+      if (h) h.attach(host, id, slot); else if (fallback) fallback.load();
+    });
+    area.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = area.getBoundingClientRect(), fx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      if (h) h.move(fx * 1.15);
+      else if (fallback && fallback.loaded) fallback.set(Math.round(((fx + 1) / 2) * (FR - 1)));
+    });
+    area.addEventListener('pointerleave', () => { if (h) h.leave(); else if (fallback) fallback.ease(REST); });
+  }
+  function bindCards(root) {
+    $$('.card', root).forEach((c) => {
+    const sp = $('.card__spin', c), media = $('.card__media', c); if (!sp) return;
     media.addEventListener('pointerenter', () => {
       const scene = $('.card__scene', c);
       if (scene && scene.dataset.scene) { scene.style.backgroundImage = `url(${scene.dataset.scene})`; delete scene.dataset.scene; }
-      sc.load();
     });
-    media.addEventListener('pointermove', (e) => { if (!sc.loaded) return; const r = media.getBoundingClientRect(); sc.set(Math.round(((e.clientX - r.left) / r.width) * (FR - 1))); });
-    media.addEventListener('pointerleave', () => sc.ease(REST));
-  });
-  // kategori kutuları: masaüstünde fareyle, dokunmatikte sayfa kaydıkça döner
+    if (canHover) turnable(c, media, c.dataset.id, $('.card__turn', c), scrubber(c, sp));
+    });
+  }
+  bindCards(document);
+  // kategori kutuları: masaüstünde fareyle çevrilir, dokunmatikte sayfa kaydıkça döner
   const cats = $$('.cat').map((c) => {
     const sp = $('.cat__spin', c); if (!sp) return null;
     const sc = scrubber(c, sp);
-    if (canHover) {
-      c.addEventListener('pointerenter', sc.load);
-      c.addEventListener('pointermove', (e) => { if (!sc.loaded) return; const r = c.getBoundingClientRect(); sc.set(Math.round(((e.clientX - r.left) / r.width) * (FR - 1))); });
-      c.addEventListener('pointerleave', () => sc.ease(REST));
-    }
+    if (canHover) turnable(c, c, c.dataset.id, $('.cat__turn', c), sc);
     return { c, sc };
   }).filter(Boolean);
   if (!canHover && cats.length && !reduce && 'IntersectionObserver' in window) {
@@ -340,54 +449,37 @@
     addEventListener('scroll', onS, { passive: true });
   }
 
-  /* ---------- anasayfa vitrini: ürün ürün, kendi sahnesiyle ---------- */
-  let show = null;
-  const showEl = $('[data-show]');
-  if (showEl && window.SADEF_SHOW) {
-    const list = window.SADEF_SHOW, DUR = 7000;
-    const layers = $$('[data-layer]', showEl), picks = $$('[data-pick]', showEl);
-    const now = $('[data-now]', showEl), fb = $('[data-fb]', showEl), stageEl = $('.show__stage', showEl);
-    let idx = 0, timer = 0, paused = false, inView = true;
-    showEl.style.setProperty('--dur', DUR + 'ms');
-    const photo = (k) => { const ph = $('.show__photo', layers[k]); if (ph && ph.dataset.bg) { ph.style.backgroundImage = `url(${ph.dataset.bg})`; delete ph.dataset.bg; } };
-    const schedule = () => { clearTimeout(timer); if (reduce || paused || !inView) return; timer = setTimeout(() => go(idx + 1), DUR); };
-    const restartBar = () => { const p = picks[idx]; p.classList.remove('is-on'); void p.offsetWidth; p.classList.add('is-on'); };
-    function go(n) {
-      n = (n + list.length) % list.length;
-      if (n === idx) { restartBar(); schedule(); return; }
-      idx = n; const it = list[n];
-      photo(n); photo((n + 1) % list.length);
-      layers.forEach((l, k) => l.classList.toggle('is-on', k === n));
-      picks.forEach((p, k) => p.classList.toggle('is-on', k === n));
-      $('[data-now-t]', now).textContent = it.t; $('[data-now-s]', now).textContent = it.s; $('[data-now-u]', now).href = it.u;
-      now.classList.remove('swap'); void now.offsetWidth; now.classList.add('swap');
-      $('[data-count-n]', showEl).textContent = String(n + 1).padStart(2, '0');
-      if (show.v) show.v.load(it.id, it.rim);
-      else if (fb) fb.src = fb.src.replace(/img\/p\/[^/]+\//, `img/p/${it.id}/`);
-      schedule();
-    }
-    picks.forEach((p, k) => p.addEventListener('click', () => go(k)));
-    const pause = (on) => { paused = on; showEl.classList.toggle('is-paused', on); if (on) clearTimeout(timer); else restartBar(), schedule(); };
-    stageEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pause(true); });
-    stageEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pause(false); });
-    stageEl.addEventListener('pointerdown', () => { clearTimeout(timer); showEl.classList.add('is-paused'); });
-    stageEl.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') pause(false); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) { restartBar(); schedule(); } else clearTimeout(timer); }).observe(showEl);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (inView) { restartBar(); schedule(); } });
-    show = { v: null, get id() { return list[idx].id; }, get rim() { return list[idx].rim; }, ids: list.map((x) => x.id) };
-    photo(1); schedule();
+  /* ---------- anasayfa podyumu: fotoğraftaki yerlerine oturan 3D paketler ---------- */
+  const podEl = $('[data-podium]');
+  let podium = null;
+  function initPodium() {
+    if (!podEl || !window.SadefViewer) return;
+    const spots = $$('[data-spot]', podEl);
+    const items = spots.map((a) => ({ id: a.dataset.id, cx: +a.dataset.cx, by: +a.dataset.by, h: +a.dataset.h }));
+    podium = window.SadefViewer.podium($('[data-gl]', podEl), items, {
+      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon,
+      onReady: () => requestAnimationFrame(() => podEl.classList.add('is-3d')),
+    });
+    if (!podium) return;
+    window.SADEF_PODIUM = podium;   // tools/render3d.js afiş görselini buradan alır
+    spots.forEach((a, i) => {
+      a.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = a.getBoundingClientRect();
+        podium.hover(i, (((e.clientX - r.left) / r.width) * 2 - 1) * 1.15);
+      });
+      a.addEventListener('pointerleave', () => podium.leave(i));
+      a.addEventListener('focus', () => podium.hover(i, 0));
+      a.addEventListener('blur', () => podium.leave(i));
+    });
   }
 
   /* ---------- 3D: defer edilen three.js yüklendikten sonra ---------- */
   function init3d() {
     if (!window.SadefViewer) return;
-    const p3 = $('#p3d'); if (p3) bindViewer(pdp, p3);
+    const p3 = $('#p3d'); if (p3 && p3.dataset.id && !pv) pv = bindViewer(pdp, p3);
     const t3 = $('#turn3d'); if (t3) bindViewer(t3.closest('.turn__stage'), t3);
-    const s3 = $('#show3d');
-    if (s3 && show) {
-      const v = window.SadefViewer.single(s3, show.id, { rim: show.rim, pad: 1.3, onReady: () => v && v.preload(show.ids) });
-      show.v = v;
-    }
+    initPodium();
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive' && window.SadefViewer) init3d();
   else document.addEventListener('DOMContentLoaded', init3d);
