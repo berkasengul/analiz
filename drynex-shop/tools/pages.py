@@ -10,6 +10,8 @@ Yayın adresi belli olduğunda: SITE_URL=https://www.ornek.com python3 tools/bui
 import datetime
 import html
 import json
+from html import unescape as html_unescape
+from html.parser import HTMLParser
 import os
 import re
 
@@ -262,7 +264,7 @@ def ftr_inner(base, big=True):
     </div>'''
 
 
-def footer(base, scripts=''):
+def footer_html(base):
     return f'''
 <footer class="ftr">
   <div class="wrap">
@@ -278,12 +280,88 @@ def footer(base, scripts=''):
     {ftr_inner(base)}
   </div>
 </footer>
-''' + tail(base, scripts)
+'''
 
 
-def page(title, desc, base, path, body, active='', extra_head='', scripts='', og_img=None, cls=''):
-    return (head(title, desc, base, path, extra_head, og_img) + f'<body class="{cls}">\n' + header(base, active)
-            + f'<main id="main">\n{body}\n</main>' + footer(base, scripts))
+def footer(base, scripts=''):
+    return footer_html(base) + tail(base, scripts)
+
+
+def slug(t):
+    t = t.replace('İ', 'i').lower().translate(str.maketrans('çğıöşüâî', 'cgiosuai'))
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:40]
+
+
+class _Top(HTMLParser):
+    """Gövdedeki en üst düzey öğelerin başlangıç konumlarını bulur (tam ekran bölümlere bölmek için)."""
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.depth, self.starts = 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if self.depth == 0:
+            self.starts.append((self.getpos(), dict(attrs)))
+        if tag not in self.VOID:
+            self.depth += 1
+
+    def handle_startendtag(self, tag, attrs):
+        if self.depth == 0:
+            self.starts.append((self.getpos(), dict(attrs)))
+
+    def handle_endtag(self, tag):
+        if tag not in self.VOID:
+            self.depth -= 1
+
+
+def top_blocks(html):
+    t = _Top(); t.feed(html); t.close()
+    if t.depth != 0:
+        raise ValueError('dengesiz HTML: bölümlere bölünemedi')
+    lines = html.split('\n')
+    off = [0]
+    for ln in lines:
+        off.append(off[-1] + len(ln) + 1)
+    pos = [off[l - 1] + c for (l, c), _ in t.starts]
+    return [(html[a:b].strip(), attrs) for a, b, (_, attrs) in zip(pos, pos[1:] + [len(html)], t.starts)]
+
+
+def ch_label(block, attrs):
+    if attrs.get('data-ch-t'):
+        return attrs['data-ch-t']
+    if attrs.get('aria-label'):
+        return attrs['aria-label']
+    m = re.search(r'<h[12][^>]*>(.*?)</h[12]>', block, re.S)
+    t = re.sub(r'<[^>]+>', ' ', m.group(1)) if m else 'Bölüm'
+    t = re.sub(r'\s+', ' ', html_unescape(t)).strip()
+    return t[:34] + ('…' if len(t) > 34 else '')
+
+
+def page(title, desc, base, path, body, active='', extra_head='', scripts='', og_img=None, cls='', fp=True):
+    """fp=True: her üst düzey bölüm (ve footer) tam ekran bir bölüm olur; tekerlek / dokunma / klavye ile
+    bölüm bölüm ilerlenir (js/fp.js). Ekrana sığmayan bölüm kendi içinde kayar, kenara gelince sonraki bölüme geçer."""
+    if not fp:
+        return (head(title, desc, base, path, extra_head, og_img) + f'<body class="{cls}">\n' + header(base, active)
+                + f'<main id="main">\n{body}\n</main>' + footer(base, scripts))
+    chs, outside, used = [], [], set()
+    for blk, attrs in top_blocks(body) + [(footer_html(base).strip(), {'data-ch': 'bulten', 'data-ch-t': 'Bülten', 'data-theme': 'dark', 'class': 'ftr'})]:
+        if 'data-fp-out' in attrs:
+            outside.append(blk); continue
+        name = attrs.get('data-ch') or attrs.get('id') or slug(ch_label(blk, attrs)) or 'bolum'
+        while name in used:
+            name += '-2'
+        used.add(name)
+        theme = attrs.get('data-theme') or ('dark' if re.match(r'<section class="pst\b', blk) else 'light')
+        chs.append((name, ch_label(blk, attrs), theme, blk, attrs.get('class', '').split(' ')[0]))
+    main = '\n'.join(f'<section class="ch ch--g ch--{c or "x"}" data-ch="{n}" data-theme="{th}" aria-label="{E(t)}"><div class="ch__in ch__in--flow"><div class="ch__body">\n{b}\n</div></div></section>'
+                     for n, t, th, b, c in chs)
+    dots = ''.join(f'<button data-fp-go="{k}" aria-label="{E(t)}"><span>{E(t)}</span></button>' for k, (_, t, _, _, _) in enumerate(chs))
+    fp_js = f'<script src="{base}js/fp.js" defer></script>\n'
+    return (head(title, desc, base, path, extra_head, og_img) + f'<body class="{cls} is-fp is-fpg">\n' + header(base, active)
+            + f'<main class="fpf" id="main" data-fp-fg>\n{main}\n</main>\n' + '\n'.join(outside)
+            + f'\n<nav class="fpdots" aria-label="Bölümler">{dots}</nav>\n<div class="fpcount" aria-hidden="true"><b data-fp-n>01</b><i></i><span>{len(chs):02d}</span></div>\n'
+            + tail(base, fp_js + scripts))
 
 
 # ------------------------------------------------------------------ parçalar
@@ -348,12 +426,14 @@ def crumbs(base, trail):
 # ------------------------------------------------------------------ anasayfa
 # Anasayfa tam ekran bölümlerden oluşur (js/fp.js). Arka planlar (.fpb) ve içerik (.fpf) iki ayrı
 # şeritte kayar; aradaki tek WebGL tuvalinde (stage3d) poşet bölümden bölüme yolculuk eder (js/home.js).
-# podyum görseli (1672×941) üzerinde her paketin orta x'i, taban y'si, genişliği ve yüksekliği (px)
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 545
-PODIUM = [('cilek', 846, 568, 206, 326), ('mango', 1086, 572, 210, 332), ('portakal-5li', 1328, 568, 206, 326),
-          ('elma', 968, 852, 190, 300), ('muz', 1212, 856, 190, 300)]
-PODIUM_FG = (641, 740, 1607, 880)   # önde duran meyvelerin kesim kutusu (img/site/hero-fruit.webp)
-CHAPTERS = [('anasayfa', 'Drynex', 'light'), ('meyveni-sec', 'Meyveni seç', 'dark'), ('paketi-cevir', 'Paketi çevir', 'light'),
+# kaide sahnesi (img/site/hero-stage.webp, 1672×941): her kaidenin orta x'i, üst yüzey y'si (paketin oturduğu yer)
+# ve paket yüksekliği (px). Ortadaki altın kaide seçili üründür; tıklanan ürün oraya döner (karusel).
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 490
+PODIUM = [('mango', 194, 682, 410), ('elma', 505, 655, 350), ('cilek', 829, 707, 450),
+          ('muz', 1164, 655, 350), ('portakal-5li', 1478, 682, 410)]
+PODIUM_LBL = [(205, 766), (497, 741), (838, 803), (1173, 741), (1472, 766)]   # etiketlerin orta noktası
+PODIUM_C = 2
+CHAPTERS = [('anasayfa', 'Meyveni seç', 'light'), ('yakindan', 'Yakından', 'dark'), ('paketi-cevir', 'Paketi çevir', 'light'),
             ('freeze-dry', 'Freeze dry', 'dark'), ('her-an', 'Her an yanında', 'light'), ('setler', 'Setler', 'light'),
             ('bulten', 'Bülten', 'dark')]
 SET_PICK = ['c-vitamini-seti', 'kirmizi-enerji-seti', 'sari-gunes-seti', 'tropikal-esinti-seti', 'detoks-seti', 'tadim-seti']
@@ -368,15 +448,20 @@ def fruit_dots(it):
 
 def home(items, by, base=''):
     img = lambda pid, f: f'{base}img/p/{pid}/{f}.webp'
-    # --- 1. podyum
-    spots = ''
-    for n, (pid, cx, by_, w, h) in enumerate(PODIUM):
+    # --- 1. kaideler
+    pct = lambda v, t: f'{v / t * 100:.3f}%'
+    hero_items, spots, lbls = [], '', ''
+    for n, (pid, cx, by_, h) in enumerate(PODIUM):
         it = by[pid]
-        st = f"left:{(cx - w / 2) / PODIUM_W * 100:.3f}%;top:{(by_ - h) / PODIUM_H * 100:.3f}%;width:{w / PODIUM_W * 100:.3f}%;height:{h / PODIUM_H * 100:.3f}%"
-        spots += (f'<a class="hero__spot{" hero__spot--low" if by_ > 700 else ""}" href="{base}urun/{pid}.html" style="{st}" data-spot="{n}" data-id="{pid}" data-cx="{cx}" data-by="{by_}" data-h="{h}">'
-                  f'<span class="hero__tag"><b>{E(FRUITS[it["fk"]][0])}</b><span>{E(it["sub"])} · {money(it["p"])}</span>{icon("arrow", 16)}</span></a>')
-    fx0, fy0, fx1, fy1 = PODIUM_FG
-    fg_style = f"left:{fx0 / PODIUM_W * 100:.3f}%;top:{fy0 / PODIUM_H * 100:.3f}%;width:{(fx1 - fx0) / PODIUM_W * 100:.3f}%"
+        hero_items.append({'id': pid, 'k': it['fk'], 't': FRUITS[it['fk']][0], 'p': money(it['p']), 'sub': it['sub']})
+        w = h * .66
+        st = f"left:{pct(cx - w / 2, PODIUM_W)};top:{pct(by_ - h, PODIUM_H)};width:{pct(w, PODIUM_W)};height:{pct(h, PODIUM_H)}"
+        spots += (f'<a class="hero__spot{" is-c" if n == PODIUM_C else ""}" href="{base}urun/{pid}.html" style="{st}" data-spot="{n}" data-id="{pid}" data-cx="{cx}" data-by="{by_}" data-h="{h}" '
+                  f'aria-label="{E(FRUITS[it["fk"]][0])}"></a>')
+        lx, ly = PODIUM_LBL[n]
+        lbls += (f'<p class="hero__lbl{" is-c" if n == PODIUM_C else ""}" data-lbl="{n}" style="left:{pct(lx, PODIUM_W)};top:{pct(ly, PODIUM_H)}">'
+                 f'<b>{E(FRUITS[it["fk"]][0])}</b><span>{money(it["p"])}</span></p>')
+    c0 = hero_items[PODIUM_C]
     # --- 2. meyveni seç
     fr_items = []
     for k in FRUIT_ORDER:
@@ -412,32 +497,31 @@ def home(items, by, base=''):
 <canvas class="stage3d" data-stage aria-hidden="true"></canvas>
 <main class="fpf" id="main" data-fp-fg>
 
-<section class="ch ch--hero" data-ch="anasayfa" data-theme="light" aria-label="Drynex">
-  <div class="hero" data-hero>
-    <div class="hero__view">
-      <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}">
-        <img class="hero__bg" src="{base}img/site/hero-podium.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}" fetchpriority="high">
-        <img class="hero__poster" src="{base}img/site/hero-packs.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}">
-        <div class="hero__gl" data-gl aria-hidden="true"></div>
-        <img class="hero__fg" src="{base}img/site/hero-fruit.webp" alt="" style="{fg_style}">
-        {spots}
-      </div>
+<section class="ch ch--hero" data-ch="anasayfa" data-theme="light" aria-label="Meyveni seç">
+  <div class="hero hero--ped" data-hero>
+    <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}">
+      <img class="hero__bg" src="{base}img/site/hero-stage.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}" fetchpriority="high">
+      <img class="hero__poster" src="{base}img/site/hero-packs.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}">
+      <div class="hero__gl" data-gl aria-hidden="true"></div>
+      {spots}
+      <h1 class="hero__title" style="top:{pct(118, PODIUM_H)}"><span class="ln"><span>Meyveni seç.</span></span></h1>
+      <p class="hero__sub">Tazeliği dondurduk, lezzeti hapsettik.</p>
+      {lbls}
+      <a class="hero__go" style="top:{pct(840, PODIUM_H)}" href="{base}urun/{c0['id']}.html" data-hero-go><span data-hero-go-t>Ürünü incele</span> {icon('arrow', 20)}</a>
+      <button class="hero__arr hero__arr--l" type="button" data-hero-step="-1" aria-label="Önceki meyve">{ARR_L}</button>
+      <button class="hero__arr hero__arr--r" type="button" data-hero-step="1" aria-label="Sonraki meyve">{ARR_R}</button>
     </div>
-    <div class="hero__copy">
-      <p class="hero__eye" data-r style="--d:0">Drynex · Freeze dried</p>
-      <h1 class="hero__h" data-r style="--d:1"><span class="ln"><span>Tazeliği dondurduk,</span></span><span class="ln"><em>lezzeti hapsettik.</em></span></h1>
-      <p class="hero__lead" data-r style="--d:3">Çilek, mango, elma, muz ve portakal; dondurularak kurutulup 20 gramlık paketlere giriyor. Şeker ilavesiz, katkısız, çıtır çıtır.</p>
-      <div class="hero__cta" data-r style="--d:4"><button class="btn hero__btn" type="button" data-fp-next>Meyveni seç {icon('arrow', 18)}</button><a class="hero__link" href="{base}magaza.html">Mağaza</a></div>
-      <p class="hero__hint" data-r style="--d:5">{icon('truck', 16)} {FREE_SHIP} ₺ üzeri ücretsiz kargo · İlk alışverişte %10 indirim</p>
-    </div>
+    <p class="sr">Drynex: tazeliği dondurduk, lezzeti hapsettik. Çilek, mango, elma, muz ve portakal; dondurularak kurutulmuş, şeker ilavesiz ve katkısız.</p>
+    <p class="hero__hint">{icon('truck', 16)} {FREE_SHIP} ₺ üzeri ücretsiz kargo · İlk alışverişte %10 indirim</p>
   </div>
+  <script type="application/json" data-hero-items>{json.dumps(hero_items, ensure_ascii=False)}</script>
   <button class="scrollcue" type="button" data-fp-next aria-label="Sonraki bölüm"><span>Kaydırın</span><i></i></button>
 </section>
 
-<section class="ch ch--mz" data-ch="meyveni-sec" data-theme="dark" aria-label="Meyveni seç">
+<section class="ch ch--mz" data-ch="yakindan" data-theme="dark" aria-label="Yakından bakın">
   <div class="ch__in mz">
     <div class="mz__txt">
-      <p class="eyebrow eyebrow--w" data-r style="--d:0">Meyveni seç · <b data-mz-n>01</b> / {len(mz_data):02d}</p>
+      <p class="eyebrow eyebrow--w" data-r style="--d:0">Yakından bakın · <b data-mz-n>01</b> / {len(mz_data):02d}</p>
       <h2 class="mz__name" data-r style="--d:1"><span data-mz-name>{E(FRUITS[k0][0])}</span></h2>
       <p class="mz__line" data-r style="--d:2" data-mz-line>{E(mz_data[0]['line'])}</p>
       <ul class="mz__facts" data-r style="--d:3">
@@ -546,7 +630,7 @@ def home(items, by, base=''):
                f'<script src="{base}js/fp.js" defer></script>\n<script src="{base}js/home.js" defer></script>\n')
     title = 'Drynex | Freeze dried, dondurularak kurutulmuş meyve'
     desc = 'Drynex: dondurularak kurutulmuş çilek, mango, elma, muz ve portakal. Şeker ilavesiz, katkısız; 20 gramlık paketler ve karışık setler.'
-    extra = (f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js"><link rel="preload" as="image" href="{base}img/site/hero-podium.webp">')
+    extra = (f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js"><link rel="preload" as="image" href="{base}img/site/hero-stage.webp">')
     return (head(title, desc, base, '', extra) + '<body class="pg-home is-fp">\n' + header(base) + body + tail(base, scripts))
 
 
@@ -560,7 +644,7 @@ def shop(items, cols, base=''):
     cards = '\n'.join(card(it, base, lazy=n > 8) for n, it in enumerate(sorted(items, key=rank)))
     first = pst_order(items)[0]
     body = showcase(first, items, base, shop=True) + f'''
-<section class="slist" id="liste">
+<section class="slist" id="liste" data-ch-t="Tüm ürünler">
   <div class="wrap" id="shop">
     <div class="slist__head">
       <div>
@@ -742,7 +826,7 @@ def showcase(it, items, base, shop=False):
     tag = 'h2' if shop else 'h1'
     more = f'{L}{pid}.html' if shop else '#detay'
     return f'''
-<section class="pst{'' if has3d(it) else ' is-photo'}" id="pdp" data-pid="{pid}" data-link="{L}"{' data-shop' if shop else ''} style="--c:{P['bgl']};--cd:{P['bgc']}" aria-label="Ürün sergisi">
+<section class="pst{'' if has3d(it) else ' is-photo'}" id="pdp" data-ch="sergi" data-pid="{pid}" data-link="{L}"{' data-shop' if shop else ''} style="--c:{P['bgl']};--cd:{P['bgc']}" aria-label="Ürün sergisi">
   {'<h1 class="sr-only">Mağaza — Drynex ürünleri</h1>' if shop else ''}
   <div class="pst__bg" aria-hidden="true"><span class="pst__bgl is-on" style="background-image:url({img('bg')})"></span><span class="pst__bgl"></span></div>
   <div class="pst__view">
@@ -803,9 +887,8 @@ def product(it, items, base='../'):
                    'url': canon_url or it.get('url', '')},
     }
     body = showcase(it, items, base) + f'''
-<div id="detay" data-detail>
-{inside(it, base)}
-<section class="sec sec--tight pinfo">
+{inside(it, base).replace('<section class="pin"', '<section data-ch="detay" data-detail="pin" class="pin"', 1)}
+<section class="sec sec--tight pinfo" data-ch="bilgi" data-detail="info">
   <div class="wrap pmore">
     <div>
       <p class="eyebrow">Ürün bilgisi</p><h2 class="h2">Açıklama ve <em>besin değerleri</em></h2>
@@ -825,17 +908,16 @@ def product(it, items, base='../'):
     </div>
   </div>
 </section>
-<section class="sec">
+<section class="sec" data-ch="benzer" data-detail="rel">
   <div class="wrap">
     <div class="sec__head"><div><p class="eyebrow">Bunları da sevebilirsiniz</p><h2 class="h2">Benzer ürünler</h2></div><a class="more" href="{base}magaza.html?c={it['col'][0]}">{COL_LABEL.get(it['col'][0], it['b'])} ürünleri {icon('arrow', 18)}</a></div>
     <div class="grid grid--4">{rel_html}</div>
   </div>
 </section>
-<div class="stickybuy" data-stickybuy hidden>
+<div data-fp-out data-detail="buy"><div class="stickybuy" data-stickybuy hidden>
   <img src="{thumb(it, base)}" alt="" style="background-image:url({img('bgb')})"><p><b>{E(it['t'])}</b><span>{money(it['p'])}</span></p>
   {f'<button class="btn btn--primary btn--sm" type="button" data-add="{pid}">Sepete ekle</button>' if it['av'] else ''}
-</div>
-</div>
+</div></div>
 '''
     scripts = (f'<script src="{base}js/pst-data.js"></script>\n<script src="{base}js/vendor/three.min.js" defer></script>\n'
                f'<script src="{base}js/viewer3d.js" defer></script>')

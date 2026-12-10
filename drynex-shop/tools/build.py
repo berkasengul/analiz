@@ -460,6 +460,12 @@ def site_assets():
             im = im.crop((0, int(rows[0]), im.width, int(rows[-1]) + 1))
             im = im.crop((0, 0, im.width, int(im.height * .94)))  # sağ alttaki üretim işaretini kırp
             save_webp(im, os.path.join(d, f'{n}.webp'), 1400, 80)
+    # anasayfa kaide sahnesi (mavi stüdyo, 5 kaide; 1672×941)
+    hs = P('tools', '.cache', 'src', 'hero-stage.webp')
+    if os.path.exists(hs):
+        im = Image.open(hs).convert('RGB')
+        im.save(os.path.join(d, 'hero-stage.webp'), 'WEBP', quality=88)
+        im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(os.path.join(d, 'hero-stage-s.webp'), 'WEBP', quality=82)
     print('site görselleri hazır')
 
 

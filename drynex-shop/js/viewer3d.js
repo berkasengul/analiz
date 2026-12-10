@@ -401,10 +401,13 @@ window.SadefViewer = (() => {
   }
 
   /* ==========================================================
-     PODYUM (anasayfa): fotoğraf sahnesinin üzerine birebir oturan 3D paketler
-     items: [{ id, cx, by, h }] → görsel pikseli cinsinden orta x, taban y, yükseklik
-     opts: { W, H, horizon, fov, onReady }
-     api: hover(i, fx) (fx: -1…1, kenarlara gittikçe paket arkasını döner), leave(i), snapshot()
+     PODYUM (anasayfa): fotoğraftaki kaidelerin üzerine birebir oturan 3D paketler
+     items: [{ id, cx, by, h }] → her kaidenin görsel pikseli cinsinden orta x'i, üst yüzey y'si ve paket yüksekliği;
+            başlangıçta i. ürün i. kaidededir.
+     opts: { W, H, horizon, fov, center, onReady, onMove(order) }
+     api: hover(slot, fx), leave(slot), select(itemIndex) → ürün ortadaki kaideye döner (karusel),
+          step(±1), itemAt(slot), snapshot()
+     Karusel: ürünler bir halka üzerinde kayar; uçtan çıkan ürün ekran dışından öbür uca girer.
      ========================================================== */
   /* Podyumdaki paketler sahne görselindeki gibi doygun görünsün: beyaz yansıma ve vernik parlaması
      baskı renklerini soldurmasın, baskının kendi rengi (emissive) daha çok taşınsın. */
@@ -422,24 +425,40 @@ window.SadefViewer = (() => {
   }
   function podium(el, items, o) {
     if (!webgl) { el.classList.add('v3d--off'); return null; }
-    const fov = o.fov || 24, IW = o.W, IH = o.H;
-    const S = stage(el, fov, '#e9dcff');
+    const fov = o.fov || 24, IW = o.W, IH = o.H, N = items.length, C = o.center == null ? (N >> 1) : o.center;
+    const S = stage(el, fov, o.rim || '#dfeeff');
     S.lights.back.intensity = 1.2; S.lights.back2.intensity = 0.9;
-    const warm = new THREE.DirectionalLight(0xfff1df, 0.9); warm.position.set(-7, 7, 5); S.scene.add(warm);
+    const warm = new THREE.DirectionalLight(0xffffff, 0.8); warm.position.set(-7, 7, 5); S.scene.add(warm);
     const F = (IH / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
     const shift = 2 * o.horizon / IH - 1;
-    const slots = items.map((it, i) => ({ it, i, g: new THREE.Group(), obj: null, ry: 0, v: 0, target: 0, hov: 0, hovT: 0 }));
+    const SL = items.map((it) => ({ cx: it.cx, by: it.by, h: it.h }));          // kaideler
+    const offR = { cx: IW + SL[N - 1].h * 0.9, by: SL[N - 1].by, h: SL[N - 1].h };    // ekranın sağ dışı
+    const offL = { cx: -SL[0].h * 0.9, by: SL[0].by, h: SL[0].h };
+    const slots = items.map((it, i) => ({ it, i, q: i, qt: i, g: new THREE.Group(), obj: null, ry: 0, v: 0, target: 0, hov: 0, hovT: 0, lean: 0 }));
     slots.forEach((s) => S.scene.add(s.g));
-    let ready = 0, still = false;
-    const place = (s) => {
-      const sz = s.obj.userData.size, z = sz.h * F / s.it.h;
-      s.g.position.set((s.it.cx - IW / 2) * z / F, (o.horizon - s.it.by) * z / F + sz.h / 2, -z);
-      s.base = s.g.position.y;
-      const sh = shadowMesh(sz.w * 1.25, Math.max(sz.d, 1.2) * 1.15, s.obj.userData.size.d > 2 ? 0.5 : 0.62);
-      sh.position.set(sz.w * 0.06, -sz.h / 2 + 0.02, -0.05); s.g.add(sh); s.sh = sh;
-    };
+    const mod = (x) => ((x % N) + N) % N;
+    const mix = (A, B, t) => ({ cx: lerp(A.cx, B.cx, t), by: lerp(A.by, B.by, t), h: lerp(A.h, B.h, t) });
+    // halka konumu → görsel konumu; kaideler arasında hafifçe zıplar
+    function at(q) {
+      const m = mod(q);
+      if (m <= N - 1) {
+        const k = Math.min(N - 2, Math.floor(m)), f = m - k;
+        const P = mix(SL[k], SL[k + 1], f); P.by -= Math.sin(Math.PI * f) * P.h * 0.12; return P;
+      }
+      const f = m - (N - 1);
+      return f < 0.5 ? mix(SL[N - 1], offR, f * 2) : mix(offL, SL[0], (f - 0.5) * 2);
+    }
+    function put(s) {
+      const P = at(s.q), sz = s.obj.userData.size, z = sz.h * F / P.h;
+      s.g.position.set((P.cx - IW / 2) * z / F, (o.horizon - P.by) * z / F + sz.h / 2, -z);
+    }
+    let ready = 0, still = false, sel = C;
     const loads = slots.map((s) => Promise.all([getTex(s.it.id), brandReady()]).then(([t, logo]) => {
-      s.obj = makeObject(t, S.env, S.renderer, logo); vivid(s.obj); s.g.add(s.obj); place(s); ready++;
+      s.obj = makeObject(t, S.env, S.renderer, logo); vivid(s.obj); s.g.add(s.obj);
+      const sz = s.obj.userData.size;
+      const sh = shadowMesh(sz.w * 1.2, Math.max(sz.d, 1.2) * 1.1, 0.5);
+      sh.position.set(0, -sz.h / 2 + 0.02, 0); s.g.add(sh); s.sh = sh;
+      put(s); ready++;
     }));
     Promise.all(loads).then(() => { el.classList.add('is-ready'); if (o.onReady) o.onReady(); }).catch(() => el.classList.add('v3d--off'));
 
@@ -449,6 +468,7 @@ window.SadefViewer = (() => {
       S.camera.projectionMatrixInverse.copy(S.camera.projectionMatrix).invert();
       S.renderer.render(S.scene, S.camera);
     };
+    const bySlot = (k) => slots.find((s) => mod(Math.round(s.qt)) === k);
     let t = 0, last = performance.now();
     (function loop(now) {
       requestAnimationFrame(loop);
@@ -456,21 +476,42 @@ window.SadefViewer = (() => {
       if (!S.visible || ready < slots.length || still) return;
       t += dt;
       slots.forEach((s, k) => {
+        const q0 = s.q;
+        s.q += (s.qt - s.q) * (1 - Math.exp(-dt * 4.2));
+        if (Math.abs(s.qt - s.q) < 1e-4) s.q = s.qt;
+        const vel = (s.q - q0) / Math.max(dt, 1e-3);
+        s.lean = lerp(s.lean, clamp(-vel * 0.32, -0.9, 0.9), 1 - Math.exp(-dt * 8));
         s.hov = lerp(s.hov, s.hovT, 1 - Math.pow(0.05, dt));
-        const sway = reduce ? 0 : Math.sin(t * 0.6 + k * 1.3) * 0.07 * (1 - s.hov);
+        const center = mod(Math.round(s.q)) === C && Math.abs(s.qt - s.q) < 0.05;
+        const sway = reduce ? 0 : Math.sin(t * 0.6 + k * 1.3) * (center ? 0.12 : 0.06) * (1 - s.hov);
         spring(s, s.target, dt, 1.7);
-        s.obj.rotation.y = s.ry + sway;
+        put(s);
+        s.obj.rotation.y = s.ry + sway + s.lean;
         s.obj.position.y = s.hov * s.obj.userData.size.h * 0.05;
         if (s.sh) s.sh.material.opacity = 1 - s.hov * 0.35;
       });
       render();
     })(last);
-    return {
-      hover(i, fx) { const s = slots[i]; if (!s) return; s.hovT = 1; s.target = clamp(fx, -1, 1) * Math.PI; },
-      leave(i) { const s = slots[i]; if (!s) return; s.hovT = 0; s.target = 0; },
-      snapshot() { still = true; slots.forEach((s) => { if (s.obj) { s.obj.rotation.y = 0; s.obj.position.y = 0; } }); render(); return S.canvas.toDataURL('image/png'); },
+    const api = {
+      hover(k, fx) { const s = bySlot(k); if (!s) return; s.hovT = 1; s.target = clamp(fx, -1, 1) * Math.PI; },
+      leave(k) { const s = bySlot(k); if (!s) return; s.hovT = 0; s.target = 0; },
+      // i. ürünü ortadaki kaideye getir: herkes aynı yöne, en kısa yoldan kayar
+      select(i) {
+        const s = slots[i]; if (!s) return;
+        let d = mod(Math.round(s.qt)) - C; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+        if (!d) return;
+        sel = i;
+        slots.forEach((x) => { x.qt -= d; x.hovT = 0; x.target = 0; });
+        if (o.onMove) o.onMove(api.order());
+      },
+      step(dir) { const s = bySlot(mod(C + dir)); if (s) api.select(s.i); },
+      itemAt(k) { const s = bySlot(k); return s ? s.i : -1; },
+      order() { return SL.map((_, k) => api.itemAt(k)); },
+      get selected() { return sel; },
+      snapshot() { still = true; slots.forEach((s) => { if (s.obj) { s.obj.rotation.y = 0; s.obj.position.y = 0; s.q = s.qt; put(s); } }); render(); return S.canvas.toDataURL('image/png'); },
       ready: () => Promise.all(loads),
     };
+    return api;
   }
 
   /* ==========================================================

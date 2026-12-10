@@ -13,8 +13,8 @@ Tekerlek, dokunma ya da klavye ile bölüm bölüm ilerler (`js/fp.js`). Arka pl
 
 | # | Bölüm | İçerik |
 |---|---|---|
-| 1 | Anasayfa | Taş podyumda 5 paket, fotoğraftaki yerlerine oturan gerçek 3D model (üzerine gelince döner) |
-| 2 | Meyveni seç | Seçilen meyvenin renginde sahne; poşet dönerek değişir, sürükleyerek çevrilir, sepete eklenir |
+| 1 | Meyveni seç | Mavi stüdyoda 5 kaide (`img/site/hero-stage.webp`); her kaidenin üstüne tam oturan gerçek 3D poşet. Oklar, kaydırma, ←/→ ya da yan poşete tıklama ile karusel döner: poşetler kaideden kaideye zıplayarak geçer, seçilen meyve altın kaideye gelir. Altta ad + fiyat ve “Ürünü incele” |
+| 2 | Yakından | Seçilen meyvenin renginde sahne (hero’daki seçimle eşleşir); poşet dönerek değişir, sürükleyerek çevrilir, sepete eklenir |
 | 3 | Paketi çevir | Aynı poşet sola geçer ve arka yüzünü gösterir; ön / arka / 360° düğmeleri |
 | 4 | Freeze dry | 3 adım, %97 sayacı, poşet küçülüp süzülür |
 | 5 | Her an yanında | Paketteki “Doğada, Yolda, İşte, Sporda, Sinemada, Okulda” ikonları + Drynex fotoğrafları |
@@ -22,6 +22,11 @@ Tekerlek, dokunma ya da klavye ile bölüm bölüm ilerler (`js/fp.js`). Arka pl
 | 7 | Bülten | %10 indirim bülteni, WhatsApp, alt bilgi |
 
 ## Diğer sayfalar
+
+Tüm sayfalar anasayfadaki gibi tam ekran bölümlerle ilerler: sayfa `tools/pages.py` içinde üst
+seviye bloklarına ayrılır, her blok bir bölüm olur, alt bilgi son bölümdür. Bir bölüm ekrana
+sığmıyorsa önce kendi içinde kayar, sonuna gelince sıradaki bölüme geçer (ürün listesi, iletişim
+formu vb.). Geçişte bölümler kart gibi küçülüp yer değiştirir; sağda bölüm noktaları vardır.
 
 | Dosya | İçerik |
 |---|---|
@@ -39,7 +44,7 @@ Sepet tarayıcıda tutulur (localStorage, `drynex-cart-v1`); 450 ₺ üzeri ücr
 python3 tools/build.py            # ürünler, dokular, görseller, sayfalar (kaynak: tools/.cache/src)
 python3 tools/build.py --pages    # yalnızca HTML
 node tools/render3d.js            # kartlardaki 3D render şeritleri (img/p/<ürün>/spin.webp, still.webp)
-python3 -m http.server 8765 &  node tools/poster.js   # podyum afişi (WebGL yokken)
+python3 -m http.server 8765 &  node tools/poster.js   # kaide afişi: 3D yüklenene kadar / WebGL yokken
 ```
 
 Poşet dokuları (`tex/<meyve>.js`) mağaza fotoğraflarından kesilir; arka yüz metni Drynex’in

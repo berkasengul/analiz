@@ -313,11 +313,14 @@
     function detail(x) {
       fetch(`${x.id}.html`).then((r) => (r.ok ? r.text() : Promise.reject())).then((html) => {
         if (all[cur].id !== x.id) return;
-        const nd = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-detail]');
-        if (!nd) return;
-        $('[data-detail]').innerHTML = nd.innerHTML;
-        bindCards($('[data-detail]'));
-        bindSticky(); bindPin($('[data-detail]')); $$('[data-reveal]', $('[data-detail]')).forEach((r) => r.classList.add('in'));
+        // detay birden çok tam ekran bölüme dağılmıştır: her parça kendi yerinde değişir
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        $$('[data-detail]', doc).forEach((nd) => {
+          const old = $(`[data-detail="${nd.dataset.detail}"]`); if (!old) return;
+          const nu = document.importNode(nd, true); old.replaceWith(nu);
+          bindCards(nu); bindPin(nu); $$('[data-reveal]', nu).forEach((r) => r.classList.add('in'));
+        });
+        bindSticky();
       }).catch(() => {});
     }
     function jump(k) {
@@ -478,29 +481,66 @@
     addEventListener('scroll', onS, { passive: true });
   }
 
-  /* ---------- anasayfa podyumu: fotoğraftaki yerlerine oturan 3D paketler ---------- */
+  /* ---------- anasayfa kaideleri: fotoğraftaki kaidelere oturan 3D paketler (karusel) ---------- */
   const podEl = $('[data-podium]');
   let podium = null;
   function initPodium() {
     if (!podEl || !window.SadefViewer) return;
-    const spots = $$('[data-spot]', podEl);
+    const spots = $$('[data-spot]', podEl), lbls = $$('[data-lbl]', podEl);
+    const HI = JSON.parse(($('[data-hero-items]') || {}).textContent || '[]');
+    const C = +podEl.dataset.center || 2, go = $('[data-hero-go]');
+    const root = (document.documentElement.dataset.base || '');
     const items = spots.map((a) => ({ id: a.dataset.id, cx: +a.dataset.cx, by: +a.dataset.by, h: +a.dataset.h }));
+    let lblT = 0;
+    const paint = (order) => {
+      spots.forEach((a, k) => {
+        const x = HI[order[k]]; if (!x) return;
+        a.href = root + 'urun/' + x.id + '.html';
+        a.setAttribute('aria-label', k === C ? x.t + ', ürünü incele' : x.t + ' seç');
+      });
+      const x = HI[order[C]]; if (go && x) go.href = root + 'urun/' + x.id + '.html';
+      podEl.classList.add('is-moving');
+      clearTimeout(lblT);
+      lblT = setTimeout(() => {
+        lbls.forEach((l, k) => { const y = HI[order[k]]; if (y) { l.querySelector('b').textContent = y.t; l.querySelector('span').textContent = y.p; } });
+        podEl.classList.remove('is-moving');
+      }, 560);
+      if (x) document.dispatchEvent(new CustomEvent('drynex:fruit', { detail: { k: x.k, id: x.id } }));
+    };
     podium = window.SadefViewer.podium($('[data-gl]', podEl), items, {
-      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon,
+      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon, center: C,
       onReady: () => requestAnimationFrame(() => podEl.classList.add('is-3d')),
+      onMove: paint,
     });
     if (!podium) return;
-    window.SADEF_PODIUM = podium;   // tools/render3d.js afiş görselini buradan alır
-    spots.forEach((a, i) => {
+    window.SADEF_PODIUM = podium;   // tools/poster.js afiş görselini buradan alır
+    spots.forEach((a, k) => {
       a.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         const r = a.getBoundingClientRect();
-        podium.hover(i, (((e.clientX - r.left) / r.width) * 2 - 1) * 1.15);
+        podium.hover(k, (((e.clientX - r.left) / r.width) * 2 - 1) * 1.15);
       });
-      a.addEventListener('pointerleave', () => podium.leave(i));
-      a.addEventListener('focus', () => podium.hover(i, 0));
-      a.addEventListener('blur', () => podium.leave(i));
+      a.addEventListener('pointerleave', () => podium.leave(k));
+      // yandaki paket önce ortadaki altın kaideye gelir; ortadaki ürün sayfasını açar
+      a.addEventListener('click', (e) => { if (k !== C) { e.preventDefault(); podium.select(podium.itemAt(k)); } });
     });
+    $$('[data-hero-step]').forEach((b) => b.addEventListener('click', () => podium.step(+b.dataset.heroStep)));
+    lbls.forEach((l, k) => l.addEventListener('click', () => { if (k !== C) podium.select(podium.itemAt(k)); }));
+    addEventListener('keydown', (e) => {
+      if (window.FP && window.FP.i !== 0) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') podium.step(1);
+      if (e.key === 'ArrowLeft') podium.step(-1);
+    });
+    // dokunmatik: yatay kaydırma ile meyve değiştir
+    let x0 = null, y0 = 0;
+    podEl.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    podEl.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) podium.step(dx < 0 ? 1 : -1);
+      x0 = null;
+    }, { passive: true });
   }
 
   /* ---------- 3D: defer edilen three.js yüklendikten sonra ---------- */
