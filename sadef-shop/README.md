@@ -104,3 +104,18 @@ tools/catalog.json    son çekilen katalog (--pages bunu kullanır)
   fare kenara gittikçe paket arka yüzünü gösterir.
 - **Ürün sayfası sergisi**: cam panel, oklar, küçük resim rayı, kategori düğmeleri; geçişte paket tam tur döner,
   adres `history.pushState` ile güncellenir, alt bölüm hedef sayfadan çekilir. Veri: `js/pst-data.js` (pages.py üretir).
+
+## v4 eklemeleri
+
+- Anasayfa sahnesi her ekran oranına sığar: sahne yüksekliği, paketlerin üstü header altında kalmayacak şekilde sınırlanır; geniş/kısa ekranlarda sahne sağa yaslanır, sol kenarı krem zemine erir.
+- Podyumdaki paketler daha canlı: yansıma ve vernik azaltıldı, baskı rengi güçlendirildi (`vivid()`), sahneye hafif doygunluk filtresi eklendi. Afiş `tools/poster.js` ile yeniden üretildi.
+- Üzerine gelince dönüş ağır çekimde: kritik sönümlü yay ve hız tavanı (`spring()` — js/viewer3d.js).
+- Ürün sergisi tek bileşen: `showcase()` (tools/pages.py). Ürün sayfası ve Mağaza aynı düzeni, okları, geçişleri ve kategori düğmelerini kullanır. Mağazada liste görünümü sergi altında durur; filtre/arama sergiyi de süzer.
+- Bilgi alanı kutusuz yeniden tasarlandı: başlık, kısa açıklama (cümle sınırında kısaltılır), etiketler, fiyat ve indirim, adet + Sepete ekle, alt bağlantılar. Yazı boyutları ekran yüksekliğine göre ölçeklenir.
+
+## v5 eklemeleri
+
+- Site tek tip açık temada: renk değişkenleri anasayfa sahnesinin krem / lavanta tonlarına çekildi (css/site.css başı), koyu zeminli bölümler için CSS sonundaki "AÇIK TEMA" katmanı.
+- Marka panelleri: kırmızı bulanık sahne yerine açık stüdyo zemini; Fruwy sıcak şeftali, Melmond lavanta-mavi; logolar marka renginde.
+- Kartlar, kategori kutuları ve ürün sergisi ürünün pastel rengini (`--c`) kullanır; sergide renk ürün değişince yumuşakça akar (`@property --c`).
+- Ürün detayı: "Paketin içinde" sütunu (`inside()` — tools/pages.py). `img/fruit/<meyve>.mp4` varsa görünür olunca oynayan video, yoksa ürünün meyve fotoğrafı ağır çekim yakınlaşmayla gösterilir. Meyve adları: catalog.json `fruit` alanı (ör. `mango`, `cilek`, `bogurtlen`).

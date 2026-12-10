@@ -207,6 +207,9 @@
       cards.forEach((c) => { if (!vis.includes(c)) { c.hidden = true; frag.appendChild(c); } });
       grid.appendChild(frag);
       $('[data-shop-count]').textContent = vis.length;
+      const filtered = st.marka.size + st.c.size + st.tag.size || words.length;
+      window.SADEF_SHOPLIST = filtered ? vis.map((c) => c.dataset.id) : null;
+      document.dispatchEvent(new CustomEvent('shop:list', { detail: window.SADEF_SHOPLIST }));
       $('[data-empty]').hidden = !!vis.length;
       // başlık
       const one = (s) => (s.size === 1 ? [...s][0] : null);
@@ -278,6 +281,7 @@
     all.forEach((x, i) => { idx[x.id] = i; });
     const img = (id, f) => `${BASE}img/p/${id}/${f}.webp`;
     let cur = idx[pdp.dataset.pid] ?? 0, group = 'tum', list = all.map((_, i) => i);
+    const L = pdp.dataset.link || '', isShop = 'shop' in pdp.dataset;
     const pad = (n) => String(n).padStart(2, '0');
     const qi = $('[data-qty]', pdp), buyNow = $('[data-buynow]', pdp);
     const setQ = (q) => { q = Math.max(1, Math.min(99, q | 0 || 1)); qi.value = q; buyNow.href = `${SHOP}/cart/${all[cur].v}:${q}`; };
@@ -290,9 +294,9 @@
     function sideNames() {
       const n = list.length, k = list.indexOf(cur), a = all[list[(k - 1 + n) % n]], b = all[list[(k + 1) % n]];
       const pr = $('[data-prev]', pdp), nx = $('[data-next]', pdp);
-      pr.href = `${a.id}.html`; $('span', pr).textContent = a.t; nx.href = `${b.id}.html`; $('span', nx).textContent = b.t;
+      pr.href = `${L}${a.id}.html`; $('b', pr).textContent = a.t; nx.href = `${L}${b.id}.html`; $('b', nx).textContent = b.t;
       $('.pst__side', pdp).hidden = n < 2;
-      $('[data-pcount]', pdp).textContent = `${pad(k + 1)} / ${pad(n)}`;
+      $('[data-pcount]', pdp).innerHTML = `<b>${pad(k + 1)}</b><span>/ ${pad(n)}</span>`;
       thumbs.forEach((t) => { t.hidden = !list.includes(+t.dataset.i); t.classList.toggle('on', +t.dataset.i === cur); });
       const on = thumbs[cur], box = $('[data-thumbs]', pdp);
       if (on && !on.hidden) box.scrollTo({ top: on.offsetTop - box.clientHeight / 2 + on.offsetHeight / 2, left: on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
@@ -303,15 +307,16 @@
       $('[data-eye]', pdp).textContent = x.eye;
       const nm = $('[data-name]', pdp); nm.textContent = x.t; nm.classList.toggle('long', x.t.length > 26);
       $('[data-lead]', pdp).textContent = x.lead;
-      $('[data-facts]', pdp).innerHTML = x.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-      $('[data-price]', pdp).innerHTML = `<b>${x.p}</b>` + (x.c ? `<s>${x.c}</s><span class="badge badge--sale">-%${x.d}</span>` : '');
+      $('[data-facts]', pdp).innerHTML = x.facts.map((a) => `<li>${esc(a)}</li>`).join('');
+      $('[data-price]', pdp).innerHTML = `<b>${x.p}</b>` + (x.c ? `<s>${x.c}</s><span class="pst__off">%${x.d} indirim</span>` : '');
+      if (isShop) $('[data-more]', pdp).href = `${L}${x.id}.html`;
       $$('[data-add]', pdp).forEach((b) => { b.dataset.add = x.id; });
       $('[data-buy]', pdp).hidden = !x.av; $('[data-oos]', pdp).hidden = x.av;
       const cl = $$('.crumbs a', panel), br = cl[cl.length - 1];
       if (br && cl.length > 2) { br.textContent = x.b; br.href = `${BASE}magaza.html?marka=${x.b.toLowerCase()}`; }
       setQ(1);
       panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
-      document.title = `${x.t} | ${x.b} — Sadef Gıda`;
+      if (!isShop) document.title = `${x.t} | ${x.b} — Sadef Gıda`;
     }
     function background(x) {
       const nu = layers.find((l) => !l.classList.contains('is-on')) || layers[0], old = layers.find((l) => l !== nu);
@@ -326,8 +331,15 @@
         if (!nd) return;
         $('[data-detail]').innerHTML = nd.innerHTML;
         bindCards($('[data-detail]'));
-        bindSticky();
+        bindSticky(); bindPin($('[data-detail]')); $$('[data-reveal]', $('[data-detail]')).forEach((r) => r.classList.add('in'));
       }).catch(() => {});
+    }
+    function jump(k) {
+      const x = all[k]; cur = k; fill(x); background(x); sideNames();
+      pdp.classList.toggle('is-photo', !x.d3); photo.hidden = x.d3;
+      gl.dataset.id = x.d3 ? x.id : '';
+      const fb = $('.v3d__fbimg', gl); if (fb && x.d3) fb.src = img(x.id, 'still');
+      if (!x.d3) { photo.src = img(x.id, '0'); photo.alt = x.t; }
     }
     function go(k, dir, push = true) {
       if (k === cur) return;
@@ -342,6 +354,7 @@
         photo.classList.remove('in'); photo.src = img(x.id, '0'); photo.alt = x.t; photo.hidden = false; void photo.offsetWidth; photo.classList.add('in');
         pdp.classList.add('is-photo');
       }
+      if (isShop) return;
       if (push) history.pushState({ pid: x.id }, '', `${x.id}.html`);
       detail(x);
     }
@@ -363,11 +376,30 @@
       if (pdp.getBoundingClientRect().bottom < 120) return;
       if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
     });
-    addEventListener('popstate', (e) => {
-      const id = (e.state && e.state.pid) || decodeURIComponent(location.pathname.split('/').pop().replace('.html', ''));
-      if (id in idx) go(idx[id], 0, false);
-    });
-    history.replaceState({ pid: all[cur].id }, '', location.href);
+    if (!isShop) {
+      addEventListener('popstate', (e) => {
+        const id = (e.state && e.state.pid) || decodeURIComponent(location.pathname.split('/').pop().replace('.html', ''));
+        if (id in idx) go(idx[id], 0, false);
+      });
+      history.replaceState({ pid: all[cur].id }, '', location.href);
+    } else {
+      // Mağaza: listedeki filtre / arama sergiyi de süzer (Fruwy, Melmond menüleri vb.)
+      const fromIds = (ids) => {
+        const set = new Set(ids);
+        const l = all.map((_, i) => i).filter((i) => set.has(all[i].id));
+        return l.length ? l : null;
+      };
+      const useList = (ids, first) => {
+        const l = ids ? fromIds(ids) : null;
+        group = 'tum';
+        $$('[data-dock] button', pdp).forEach((o) => o.classList.toggle('on', !l && o.dataset.g === 'tum'));
+        list = l || all.map((_, i) => i);
+        if (list.includes(cur)) { sideNames(); return; }
+        if (first) jump(list[0]); else go(list[0], 1);
+      };
+      document.addEventListener('shop:list', (e) => useList(e.detail, false));
+      if (window.SADEF_SHOPLIST) useList(window.SADEF_SHOPLIST, true);
+    }
     // dokunmatik: sahnenin boş yerinde yatay kaydırma ürünü değiştirir (paketi sürüklemek kanvasta kalır)
     let sx = null;
     const view = $('.pst__view', pdp);
@@ -385,6 +417,17 @@
     }
   }
   if (pdp) bindSticky();
+  /* ürün detayı: paketin içindeki meyvenin videosu yalnızca görünürken yüklenir ve oynar */
+  function bindPin(root) {
+    const vids = $$('video[data-video]', root || document);
+    if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.video; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.25 }) : null;
+    vids.forEach((v) => { if (io) io.observe(v); else { v.src = v.dataset.video; v.play().catch(() => {}); } });
+  }
+  bindPin();
   document.addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) openZoom(z.dataset.zoom, $('img', z).alt); });
 
   /* ---------- kart ve kategori: 3D kare şeridiyle fareyle çevirme ---------- */

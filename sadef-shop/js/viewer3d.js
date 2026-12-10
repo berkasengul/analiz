@@ -402,6 +402,20 @@ window.SadefViewer = (() => {
      opts: { W, H, horizon, fov, onReady }
      api: hover(i, fx) (fx: -1…1, kenarlara gittikçe paket arkasını döner), leave(i), snapshot()
      ========================================================== */
+  /* Podyumdaki paketler sahne görselindeki gibi doygun görünsün: beyaz yansıma ve vernik parlaması
+     baskı renklerini soldurmasın, baskının kendi rengi (emissive) daha çok taşınsın. */
+  function vivid(obj) {
+    obj.traverse((m) => {
+      const mats = m.material ? [].concat(m.material) : [];
+      mats.forEach((mt) => {
+        if (mt.userData.vivid) return; mt.userData.vivid = true;
+        if ('envMapIntensity' in mt) mt.envMapIntensity *= 0.4;
+        if ('clearcoat' in mt) mt.clearcoat *= 0.4;
+        if (mt.emissiveMap) mt.emissiveIntensity = Math.max(mt.emissiveIntensity, 0.34);
+        mt.needsUpdate = true;
+      });
+    });
+  }
   function podium(el, items, o) {
     if (!webgl) { el.classList.add('v3d--off'); return null; }
     const fov = o.fov || 24, IW = o.W, IH = o.H;
@@ -410,7 +424,7 @@ window.SadefViewer = (() => {
     const warm = new THREE.DirectionalLight(0xfff1df, 0.9); warm.position.set(-7, 7, 5); S.scene.add(warm);
     const F = (IH / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
     const shift = 2 * o.horizon / IH - 1;
-    const slots = items.map((it, i) => ({ it, i, g: new THREE.Group(), obj: null, ry: 0, target: 0, hov: 0, hovT: 0 }));
+    const slots = items.map((it, i) => ({ it, i, g: new THREE.Group(), obj: null, ry: 0, v: 0, target: 0, hov: 0, hovT: 0 }));
     slots.forEach((s) => S.scene.add(s.g));
     let ready = 0, still = false;
     const place = (s) => {
@@ -421,7 +435,7 @@ window.SadefViewer = (() => {
       sh.position.set(sz.w * 0.06, -sz.h / 2 + 0.02, -0.05); s.g.add(sh); s.sh = sh;
     };
     const loads = slots.map((s) => Promise.all([getTex(s.it.id), brandReady()]).then(([t, logo]) => {
-      s.obj = makeObject(t, S.env, S.renderer, logo); s.g.add(s.obj); place(s); ready++;
+      s.obj = makeObject(t, S.env, S.renderer, logo); vivid(s.obj); s.g.add(s.obj); place(s); ready++;
     }));
     Promise.all(loads).then(() => { el.classList.add('is-ready'); if (o.onReady) o.onReady(); }).catch(() => el.classList.add('v3d--off'));
 
@@ -438,9 +452,9 @@ window.SadefViewer = (() => {
       if (!S.visible || ready < slots.length || still) return;
       t += dt;
       slots.forEach((s, k) => {
-        s.hov = lerp(s.hov, s.hovT, 1 - Math.pow(0.002, dt));
+        s.hov = lerp(s.hov, s.hovT, 1 - Math.pow(0.05, dt));
         const sway = reduce ? 0 : Math.sin(t * 0.6 + k * 1.3) * 0.07 * (1 - s.hov);
-        s.ry = lerp(s.ry, s.target, 1 - Math.pow(0.003, dt));
+        spring(s, s.target, dt, 1.7);
         s.obj.rotation.y = s.ry + sway;
         s.obj.position.y = s.hov * s.obj.userData.size.h * 0.05;
         if (s.sh) s.sh.material.opacity = 1 - s.hov * 0.35;
@@ -460,6 +474,16 @@ window.SadefViewer = (() => {
      Sayfada tek bir WebGL tuvali vardır; fare hangi karttaysa oraya taşınır. Kamera, kartta duran
      still.webp render'ı ile birebir aynıdır: geçiş fark edilmez. fx: -1…1 → paket ±180° döner.
      ========================================================== */
+  /* Ağır çekim dönüş: kritik sönümlü yay. Fare ne kadar hızlı giderse gitsin paket yumuşakça hızlanır,
+     tavan hızı aşmaz ve hedefe yavaşça oturur (w küçüldükçe daha ağır). */
+  function spring(s, target, dt, w) {
+    for (let k = 0; k < 4; k++) {
+      const h = dt / 4;
+      s.v += (w * w * (target - s.ry) - 2 * w * s.v) * h;
+      s.v = clamp(s.v, -1.5, 1.5);
+      s.ry += s.v * h;
+    }
+  }
   let hov = null;
   function hoverer() {
     if (!webgl) return null;
@@ -467,11 +491,12 @@ window.SadefViewer = (() => {
     const box = document.createElement('div'); box.className = 'hv3d'; box.setAttribute('aria-hidden', 'true');
     document.body.appendChild(box);
     const S = stage(box, 20);
+    const sp = { ry: 0, v: 0 };
     let host = null, cur = null, obj = null, seq = 0, ry = 0, target = 0, on = false, raf = 0, last = 0;
     const frame = (now) => {
       raf = 0;
       const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      ry = lerp(ry, target, 1 - Math.pow(0.0025, dt));
+      spring(sp, target, dt, 1.9); ry = sp.ry;
       if (obj) {
         obj.rotation.y = ry;
         const sz = obj.userData.size;
@@ -479,7 +504,7 @@ window.SadefViewer = (() => {
         S.renderer.render(S.scene, S.camera);
         if (host && on) host.classList.add('is-3d');
       }
-      if (on || Math.abs(ry - target) > 0.004) raf = requestAnimationFrame(frame);
+      if (on || Math.abs(ry - target) > 0.004 || Math.abs(sp.v) > 0.004) raf = requestAnimationFrame(frame);
       else if (host) { host.classList.remove('is-3d'); last = 0; }
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -490,7 +515,7 @@ window.SadefViewer = (() => {
         S.renderer.setSize(Math.max(1, box.clientWidth), Math.max(1, box.clientHeight), false);
         S.camera.aspect = box.clientWidth / Math.max(1, box.clientHeight); S.camera.updateProjectionMatrix();
         if (id !== cur) {
-          cur = id; ry = target = 0; const my = ++seq;
+          cur = id; ry = target = sp.ry = sp.v = 0; const my = ++seq;
           if (obj) { S.scene.remove(obj); obj = null; }
           Promise.all([getTex(id), brandReady()]).then(([t, logo]) => {
             if (my !== seq) return;
