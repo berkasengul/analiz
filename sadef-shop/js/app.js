@@ -1,7 +1,7 @@
 /* ==========================================================
    SADEF GIDA — site davranışları
    sepet (localStorage → Shopify ödeme), arama, mağaza filtreleri,
-   ürün sayfası (3D / galeri / adet), anasayfa 3D sahnesi
+   ürün sayfası (3D / galeri / adet), anasayfa vitrini, kartlarda 3D çevirme
    ========================================================== */
 (() => {
   'use strict';
@@ -19,12 +19,9 @@
   const TR = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
   const norm = (s) => (s || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().replace(/[çğıöşüâîû]/g, (c) => TR[c]);
   const has3d = (p) => p.k !== 'set';
-  const thumb = (p) => `${BASE}img/p/${p.id}/${has3d(p) ? 'cut-s' : '0-s'}.webp`;
+  const thumb = (p) => `${BASE}img/p/${p.id}/${has3d(p) ? 'still' : '0-s'}.webp`;
+  const amb = (p) => `background-image:url(${BASE}img/p/${p.id}/bgb.webp)`;
   const url = (p) => `${BASE}urun/${p.id}.html`;
-  const tint = (hex) => {
-    const h = (hex || '#e9e1f0').slice(1), c = [248, 244, 238];
-    return '#' + [0, 2, 4].map((i, k) => Math.round(parseInt(h.substr(i, 2), 16) * 0.16 + c[k] * 0.84).toString(16).padStart(2, '0')).join('');
-  };
   const svg = (d, s = 18) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const IC = { check: '<path d="m5 12 4.5 4.5L19 7"/>', minus: '<path d="M6 12h12"/>', plus: '<path d="M12 6v12M6 12h12"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>' };
 
@@ -53,7 +50,7 @@
 
   /* header gölgesi */
   const hdr = $('[data-hdr]');
-  const onScroll = () => hdr && hdr.classList.toggle('is-stuck', scrollY > 8);
+  const onScroll = () => hdr && hdr.classList.toggle('is-stuck', scrollY > 30);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- bildirim ---------- */
@@ -106,7 +103,7 @@
     $('[data-cart-list]', cartEl).innerHTML = cart.map((l) => {
       const p = byId[l.id];
       return `<li class="citem" data-line="${p.id}">
-        <a class="citem__img" href="${url(p)}" style="--tint:${tint(p.col_hex)}"><img src="${thumb(p)}" alt=""${has3d(p) ? '' : ' class="cover"'}></a>
+        <a class="citem__img" href="${url(p)}" style="${amb(p)}"><img src="${thumb(p)}" alt=""${has3d(p) ? '' : ' class="cover"'}></a>
         <div><a class="citem__t" href="${url(p)}">${esc(p.t)}</a><span class="citem__b">${p.b}${p.sub ? ' · ' + esc(p.sub) : ''}</span>
           <div class="citem__row"><div class="qty qty--sm"><button type="button" data-dec aria-label="Azalt">${svg(IC.minus, 15)}</button><input type="number" min="0" max="99" value="${l.q}" aria-label="Adet" data-line-q><button type="button" data-inc aria-label="Arttır">${svg(IC.plus, 15)}</button></div>
           <button class="citem__rm" type="button" data-rm>Kaldır</button></div></div>
@@ -144,7 +141,7 @@
       const q = sInput.value.trim();
       if (!q) { sRes.innerHTML = ''; return; }
       const r = find(q);
-      sRes.innerHTML = r.length ? r.slice(0, 8).map((p) => `<a href="${url(p)}"><img src="${thumb(p)}" alt="" style="--tint:${tint(p.col_hex)}"><span><b>${esc(p.t)}</b><span>${p.b} · ${fmt(p.p)}</span></span></a>`).join('')
+      sRes.innerHTML = r.length ? r.slice(0, 8).map((p) => `<a href="${url(p)}"><img src="${thumb(p)}" alt="" style="${amb(p)}"><span><b>${esc(p.t)}</b><span>${p.b} · ${fmt(p.p)}</span></span></a>`).join('')
         + `<a class="search__all" href="${BASE}magaza.html?q=${encodeURIComponent(q)}">${r.length} sonucun tümünü gör ${svg(IC.arrow, 16)}</a>`
         : `<p class="search__empty">“${esc(q)}” için ürün bulunamadı.</p>`;
     });
@@ -294,25 +291,102 @@
     }
   }
 
+  /* ---------- kart ve kategori: 3D kare şeridiyle fareyle çevirme ---------- */
+  const FR = 9, REST = 3;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches;
+  function scrubber(host, sp, onLoad) {
+    let loaded = false, cur = REST, raf = 0;
+    const set = (k) => { cur = Math.max(0, Math.min(FR - 1, k)); sp.style.backgroundPosition = (cur / (FR - 1)) * 100 + '% 0'; };
+    const load = () => {
+      if (loaded) return; loaded = true;
+      const im = new Image();
+      im.onload = () => { sp.style.backgroundImage = `url(${sp.dataset.spin})`; sp.style.backgroundSize = FR * 100 + '% 100%'; set(cur); host.classList.add('is-spin'); if (onLoad) onLoad(); };
+      im.src = sp.dataset.spin;
+    };
+    const ease = (to) => { cancelAnimationFrame(raf); const step = () => { if (cur === to) return; set(cur + Math.sign(to - cur)); raf = setTimeout(step, 45); }; step(); };
+    return { load, set, ease, get loaded() { return loaded; } };
+  }
+  $$('.card').forEach((c) => {
+    const sp = $('.card__spin', c), media = $('.card__media', c); if (!sp || !canHover) return;
+    const sc = scrubber(c, sp);
+    media.addEventListener('pointerenter', () => {
+      const scene = $('.card__scene', c);
+      if (scene && scene.dataset.scene) { scene.style.backgroundImage = `url(${scene.dataset.scene})`; delete scene.dataset.scene; }
+      sc.load();
+    });
+    media.addEventListener('pointermove', (e) => { if (!sc.loaded) return; const r = media.getBoundingClientRect(); sc.set(Math.round(((e.clientX - r.left) / r.width) * (FR - 1))); });
+    media.addEventListener('pointerleave', () => sc.ease(REST));
+  });
+  // kategori kutuları: masaüstünde fareyle, dokunmatikte sayfa kaydıkça döner
+  const cats = $$('.cat').map((c) => {
+    const sp = $('.cat__spin', c); if (!sp) return null;
+    const sc = scrubber(c, sp);
+    if (canHover) {
+      c.addEventListener('pointerenter', sc.load);
+      c.addEventListener('pointermove', (e) => { if (!sc.loaded) return; const r = c.getBoundingClientRect(); sc.set(Math.round(((e.clientX - r.left) / r.width) * (FR - 1))); });
+      c.addEventListener('pointerleave', () => sc.ease(REST));
+    }
+    return { c, sc };
+  }).filter(Boolean);
+  if (!canHover && cats.length && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { cats.find((x) => x.c === e.target).sc.load(); io.unobserve(e.target); } }), { rootMargin: '200px' });
+    cats.forEach((x) => io.observe(x.c));
+    const onS = () => cats.forEach(({ c, sc }) => {
+      if (!sc.loaded) return;
+      const r = c.getBoundingClientRect(), t = 1 - (r.top + r.height / 2) / innerHeight;
+      if (t > -0.2 && t < 1.2) sc.set(Math.round(Math.max(0, Math.min(1, t)) * (FR - 1)));
+    });
+    addEventListener('scroll', onS, { passive: true });
+  }
+
+  /* ---------- anasayfa vitrini: ürün ürün, kendi sahnesiyle ---------- */
+  let show = null;
+  const showEl = $('[data-show]');
+  if (showEl && window.SADEF_SHOW) {
+    const list = window.SADEF_SHOW, DUR = 7000;
+    const layers = $$('[data-layer]', showEl), picks = $$('[data-pick]', showEl);
+    const now = $('[data-now]', showEl), fb = $('[data-fb]', showEl), stageEl = $('.show__stage', showEl);
+    let idx = 0, timer = 0, paused = false, inView = true;
+    showEl.style.setProperty('--dur', DUR + 'ms');
+    const photo = (k) => { const ph = $('.show__photo', layers[k]); if (ph && ph.dataset.bg) { ph.style.backgroundImage = `url(${ph.dataset.bg})`; delete ph.dataset.bg; } };
+    const schedule = () => { clearTimeout(timer); if (reduce || paused || !inView) return; timer = setTimeout(() => go(idx + 1), DUR); };
+    const restartBar = () => { const p = picks[idx]; p.classList.remove('is-on'); void p.offsetWidth; p.classList.add('is-on'); };
+    function go(n) {
+      n = (n + list.length) % list.length;
+      if (n === idx) { restartBar(); schedule(); return; }
+      idx = n; const it = list[n];
+      photo(n); photo((n + 1) % list.length);
+      layers.forEach((l, k) => l.classList.toggle('is-on', k === n));
+      picks.forEach((p, k) => p.classList.toggle('is-on', k === n));
+      $('[data-now-t]', now).textContent = it.t; $('[data-now-s]', now).textContent = it.s; $('[data-now-u]', now).href = it.u;
+      now.classList.remove('swap'); void now.offsetWidth; now.classList.add('swap');
+      $('[data-count-n]', showEl).textContent = String(n + 1).padStart(2, '0');
+      if (show.v) show.v.load(it.id, it.rim);
+      else if (fb) fb.src = fb.src.replace(/img\/p\/[^/]+\//, `img/p/${it.id}/`);
+      schedule();
+    }
+    picks.forEach((p, k) => p.addEventListener('click', () => go(k)));
+    const pause = (on) => { paused = on; showEl.classList.toggle('is-paused', on); if (on) clearTimeout(timer); else restartBar(), schedule(); };
+    stageEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pause(true); });
+    stageEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pause(false); });
+    stageEl.addEventListener('pointerdown', () => { clearTimeout(timer); showEl.classList.add('is-paused'); });
+    stageEl.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') pause(false); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) { restartBar(); schedule(); } else clearTimeout(timer); }).observe(showEl);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (inView) { restartBar(); schedule(); } });
+    show = { v: null, get id() { return list[idx].id; }, get rim() { return list[idx].rim; }, ids: list.map((x) => x.id) };
+    photo(1); schedule();
+  }
+
   /* ---------- 3D: defer edilen three.js yüklendikten sonra ---------- */
   function init3d() {
     if (!window.SadefViewer) return;
     const p3 = $('#p3d'); if (p3) bindViewer(pdp, p3);
     const t3 = $('#turn3d'); if (t3) bindViewer(t3.closest('.turn__stage'), t3);
-    const h3 = $('#hero3d');
-    if (h3 && window.SADEF_HERO) {
-      const label = $('[data-hero-label]'), names = window.SADEF_HERO_NAMES || {};
-      if (matchMedia('(hover: none)').matches) $('span', label).lastChild.textContent = ' Ürünü açmak için pakete dokunun';
-      const def = label.innerHTML;
-      const span = {
-        get w() { return innerWidth < 680 ? 13.4 : innerWidth < 1024 ? 13 : 13.4; },
-        get h() { return innerWidth < 680 ? 9.6 : 9.4; },
-      };
-      window.SadefViewer.hero(h3, window.SADEF_HERO, {
-        span,
-        onPick: (id) => { location.href = `${BASE}urun/${id}.html`; },
-        onHover: (id) => { label.innerHTML = id && names[id] ? `<span><b>${esc(names[id].t)}</b> · ${names[id].p}</span>` : def; },
-      });
+    const s3 = $('#show3d');
+    if (s3 && show) {
+      const v = window.SadefViewer.single(s3, show.id, { rim: show.rim, pad: 1.3, onReady: () => v && v.preload(show.ids) });
+      show.v = v;
     }
   }
   if (document.readyState === 'complete' || document.readyState === 'interactive' && window.SadefViewer) init3d();

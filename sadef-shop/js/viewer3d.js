@@ -1,9 +1,9 @@
 /* ==========================================================
    SADEF — 3D paket görüntüleyici
-   - Poşet (Fruwy doypack, Melmond draje/çubuk): gerçek ön yüz + besin değerli arka yüz
+   - Poşet (Fruwy doypack, Melmond draje/şerit): gerçek ön yüz + besin değerli arka yüz
    - Kova (Fruwy): ön fotoğraf silindire izdüşürülür, kapakta logo
-   SadefViewer.single(el, id)  → ürün sayfası (sürükleyerek çevir, ön/arka)
-   SadefViewer.hero(el, items) → anasayfa sahnesi (hafif süzülme, tıklayınca ürüne git)
+   SadefViewer.single(el, id, opts) → tek paket (sürükle-çevir, ön/arka, load() ile ürün değiştir)
+   SadefViewer.snapshot(ids, opts)  → şeffaf zeminli render (tools/render3d.js kullanır)
    Dokular tex/<ürün>.js içinde data URI olarak durur (dosyadan açınca da çalışsın diye).
    ========================================================== */
 window.SadefViewer = (() => {
@@ -12,6 +12,7 @@ window.SadefViewer = (() => {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => 1 - Math.pow(1 - clamp(t), 3);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const webgl = (() => { try { const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
@@ -29,30 +30,40 @@ window.SadefViewer = (() => {
       return Promise.all([loadImg(t.f), t.b ? loadImg(t.b) : null]).then(([f, b]) => Object.assign({}, t, { fi: f, bi: b }));
     }));
   }
-  const brandReady = loadScript(`${BASE}tex/_brand.js`).then(() => loadImg(window.SADEF_TEX._fruwy)).catch(() => null);
+  let brandP = null;
+  const brandReady = () => brandP || (brandP = loadScript(`${BASE}tex/_brand.js`).then(() => loadImg(window.SADEF_TEX._fruwy)).catch(() => null));
 
   /* ---------- renderer, stüdyo ışığı ---------- */
-  function createRenderer(canvas) {
-    const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  function createRenderer(canvas, keep) {
+    const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!keep });
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.NoToneMapping;
+    r.setClearColor(0x000000, 0);
     return r;
   }
+  // yumuşak kutu ışıklı stüdyo: folyoda uzun, temiz parlama çizgileri verir
   function studioEnv(renderer) {
     const pm = new THREE.PMREMGenerator(renderer), sc = new THREE.Scene();
-    sc.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x8a8580, side: THREE.BackSide })));
+    sc.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x55505a, side: THREE.BackSide })));
     const box = (w, h, x, y, z, i) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: THREE.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m);
     };
-    box(14, 5, 0, 12, 4, 5); box(4, 14, -12, 2, 6, 3.2); box(4, 14, 12, 2, 5, 2.4); box(12, 3, 0, -3, 13, 1.3);
-    const env = pm.fromScene(sc, 0.035).texture; pm.dispose(); return env;
+    box(16, 4, 0, 12, 5, 4.5);     // tepe softbox
+    box(2.6, 16, -10, 1, 8, 4.2);  // sol şerit — ön yüzde dikey parlama
+    box(1.8, 14, 11, 1, 6, 2.6);   // sağ şerit
+    box(14, 2.5, 0, -4, 13, 1.2);  // alt dolgu
+    box(6, 10, 0, 2, -13, 2.0);    // arka kontur
+    const env = pm.fromScene(sc, 0.02).texture; pm.dispose(); return env;
   }
-  function addLights(scene) {
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a99a, 0.95));
-    const key = new THREE.DirectionalLight(0xffffff, 1.35); key.position.set(3, 6, 8); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xfff3e6, 1.0); rim.position.set(-6, 3, -5); scene.add(rim);
+  function addLights(scene, rim) {
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xa898aa, 0.75));
+    const key = new THREE.DirectionalLight(0xffffff, 1.25); key.position.set(4, 6, 8); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xfff4ea, 0.35); fill.position.set(-6, 1, 6); scene.add(fill);
+    const back = new THREE.DirectionalLight(rim ? new THREE.Color(rim) : 0xfff0e0, rim ? 1.8 : 1.0); back.position.set(-5, 4, -6); scene.add(back);
+    const back2 = new THREE.DirectionalLight(rim ? new THREE.Color(rim) : 0xffffff, rim ? 1.3 : 0.7); back2.position.set(6, 2, -5); scene.add(back2);
+    return { back, back2 };
   }
   function tex(img, renderer) {
     const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace;
@@ -66,9 +77,9 @@ window.SadefViewer = (() => {
     const key = aspect.toFixed(3);
     if (geoCache[key]) return geoCache[key];
     const PW = PH * aspect;
-    const g = new THREE.PlaneGeometry(PW, PH, 90, 136);
+    const g = new THREE.PlaneGeometry(PW, PH, 110, 160);
     const pos = g.attributes.position, uv = g.attributes.uv;
-    const D = 0.5, seal = 0.024, top = 0.885;
+    const D = 0.52, seal = 0.024, top = 0.885;
     for (let i = 0; i < pos.count; i++) {
       const u = uv.getX(i), v = uv.getY(i);
       const inSeal = u < seal || u > 1 - seal;
@@ -79,7 +90,7 @@ window.SadefViewer = (() => {
       sy *= 1 - smooth(top - 0.06, top, v);
       let z = D * sx * sy;
       if (!inSeal) z += Math.exp(-Math.pow((v - 0.918) / 0.006, 2)) * 0.03;            // zip
-      z += 0.012 * Math.sin(u * 31 + v * 9) * Math.sin(v * 42) * sx * smooth(0.55, 0.85, v);  // kırışıklık
+      z += 0.009 * Math.sin(u * 23 + v * 7) * Math.sin(v * 31) * sx * smooth(0.6, 0.86, v);   // üstte hafif kırışıklık
       z -= 0.08 * sx * smooth(0.12, 0, v) * Math.pow(Math.abs(2 * uu - 1), 3);          // körük
       pos.setZ(i, z);
     }
@@ -88,9 +99,9 @@ window.SadefViewer = (() => {
   }
   function foilMaterial(map, env) {
     return new THREE.MeshPhysicalMaterial({
-      map, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.3,
-      color: 0xd8d8d8, roughness: 0.34, metalness: 0, clearcoat: 0.75, clearcoatRoughness: 0.22,
-      envMap: env, envMapIntensity: 0.85, alphaTest: 0.5,
+      map, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.16,
+      color: 0xf4f4f4, roughness: 0.4, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.28,
+      envMap: env, envMapIntensity: 0.6, alphaTest: 0.5,
     });
   }
   function makePouch(t, env, renderer) {
@@ -120,7 +131,7 @@ window.SadefViewer = (() => {
     const Y0 = -0.82, Y1 = 0.825;
     const prof = [[0.80, Y0], [0.83, -0.80], [0.95, 0.55], [0.975, 0.575], [1.0, 0.60], [1.0, 0.79], [0.985, 0.812], [0.96, Y1]]
       .map(([r, y]) => new THREE.Vector2(r, y));
-    const geo = new THREE.LatheGeometry(prof, 160).toNonIndexed();
+    const geo = new THREE.LatheGeometry(prof, 180).toNonIndexed();
     const pos = geo.attributes.position, uv = new Float32Array(pos.count * 2);
     for (let i = 0; i < pos.count; i += 3) {
       const front = pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2) >= 0;
@@ -134,8 +145,8 @@ window.SadefViewer = (() => {
     geo.computeVertexNormals();
     const map = tex(t.fi, renderer);
     const plastic = (m) => new THREE.MeshPhysicalMaterial({
-      map: m, emissiveMap: m, emissive: 0xffffff, emissiveIntensity: 0.28, color: 0xdedede,
-      roughness: 0.4, clearcoat: 0.55, clearcoatRoughness: 0.3, envMap: env, envMapIntensity: 0.7, side: THREE.DoubleSide,
+      map: m, emissiveMap: m, emissive: 0xffffff, emissiveIntensity: 0.16, color: 0xf2f2f2,
+      roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.2, envMap: env, envMapIntensity: 0.75, side: THREE.DoubleSide,
     });
     const body = new THREE.Mesh(geo, plastic(map));
     const lidTex = new THREE.CanvasTexture(lidCanvas(t.c, logo)); lidTex.colorSpace = THREE.SRGBColorSpace;
@@ -156,23 +167,23 @@ window.SadefViewer = (() => {
 
   function shadowMesh(w, h, alpha = 0.3) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, `rgba(30,15,40,${alpha})`); g.addColorStop(1, 'rgba(30,15,40,0)');
+    const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, `rgba(20,8,28,${alpha})`); g.addColorStop(1, 'rgba(20,8,28,0)');
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
     m.rotation.x = -Math.PI / 2; return m;
   }
 
   /* ---------- ortak sahne kurulumu ---------- */
-  function stage(el, fov = 24) {
+  function stage(el, fov, rim) {
     const canvas = document.createElement('canvas'); canvas.className = 'v3d__canvas'; el.appendChild(canvas);
     const renderer = createRenderer(canvas), env = studioEnv(renderer), scene = new THREE.Scene();
-    addLights(scene);
+    const lights = addLights(scene, rim);
     const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 200);
     let W = 1, H = 1, visible = true;
     const resize = () => { const r = el.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); };
     new ResizeObserver(resize).observe(el); resize();
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '120px' }).observe(el);
-    return { canvas, renderer, env, scene, camera, get W() { return W; }, get H() { return H; }, get visible() { return visible && !document.hidden; } };
+    return { canvas, renderer, env, scene, camera, lights, get visible() { return visible && !document.hidden; } };
   }
   const fitDistance = (camera, w, h, pad = 1.3) => {
     const vf = THREE.MathUtils.degToRad(camera.fov);
@@ -180,21 +191,25 @@ window.SadefViewer = (() => {
   };
 
   /* ==========================================================
-     TEK ÜRÜN (ürün sayfası)
+     TEK ÜRÜN (ürün sayfası, anasayfa vitrini)
+     opts: { pad, rim, ry, shadow, onReady }
+     api: front(), back(), spin(), side(), load(id, rim), preload(ids)
      ========================================================== */
-  function single(el, id) {
+  function single(el, id, opts = {}) {
     if (!webgl) { el.classList.add('v3d--off'); return null; }
-    const S = stage(el, 22);
+    const S = stage(el, 22, opts.rim);
     const root = new THREE.Group(); S.scene.add(root);
-    let obj = null, size = { w: 3, h: 5 };
+    const sh = opts.shadow === false ? null : shadowMesh(4.6, 1.4, 0.42); if (sh) root.add(sh);
+    let obj = null, size = { w: 3.3, h: 5 }, swap = null, loadSeq = 0;
     const st = { ry: 0, rx: 0, vy: 0, target: null, drag: false, idle: 0, t: 0, enter: 0 };
 
-    Promise.all([getTex(id), brandReady]).then(([t, logo]) => {
-      obj = makeObject(t, S.env, S.renderer, logo); size = obj.userData.size;
-      root.add(obj);
-      const sh = shadowMesh(size.w * 1.5, size.w * 0.5, 0.34); sh.position.y = -size.h / 2 - 0.02; root.add(sh);
-      el.classList.add('is-ready');
-    }).catch(() => el.classList.add('v3d--off'));
+    const build = (nid) => Promise.all([getTex(nid), brandReady()]).then(([t, logo]) => makeObject(t, S.env, S.renderer, logo));
+    const place = (o) => {
+      size = o.userData.size;
+      if (sh) { sh.scale.set(size.w / 3.1, 1, 1); }
+    };
+    build(id).then((o) => { if (obj || loadSeq) return; obj = o; place(o); root.add(o); el.classList.add('is-ready'); if (opts.onReady) opts.onReady(); })
+      .catch(() => el.classList.add('v3d--off'));
 
     // sürükleyerek çevirme
     let px = 0, py = 0;
@@ -209,10 +224,24 @@ window.SadefViewer = (() => {
 
     const nearest = (face) => { const k = Math.round((st.ry - face) / (Math.PI * 2)); return face + k * Math.PI * 2; };
     const api = {
+      el,
       front() { st.target = nearest(0); st.idle = 0; },
       back() { st.target = nearest(Math.PI); st.idle = 0; },
       spin() { st.target = st.ry + Math.PI * 2; st.idle = 0; },
       side() { return Math.cos(st.ry) >= 0 ? 'front' : 'back'; },
+      load(nid, rim) {
+        const seq = ++loadSeq;
+        return build(nid).then((o) => {
+          if (seq !== loadSeq) return;
+          if (!obj) { obj = o; place(o); root.add(o); el.classList.add('is-ready'); return; }   // ilk paket henüz gelmemişti
+          if (rim) { S.lights.back.color.set(rim); S.lights.back2.color.set(rim); }
+          if (swap) { root.remove(swap.old); obj = swap.nu; obj.scale.setScalar(1); }
+          st.ry = nearest(0); st.target = null; st.vy = 0;
+          swap = { old: obj, nu: o, t: 0 };
+          o.scale.setScalar(0.001); root.add(o);
+        });
+      },
+      preload(ids) { ids.forEach((i) => getTex(i)); },
     };
 
     let last = performance.now();
@@ -220,19 +249,33 @@ window.SadefViewer = (() => {
       requestAnimationFrame(loop);
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!S.visible || !obj) return;
-      st.t += dt; st.idle += dt; st.enter = Math.min(1, st.enter + dt * 1.4);
+      st.t += dt; st.idle += dt; st.enter = Math.min(1, st.enter + dt * 1.2);
       if (!st.drag) {
         if (st.target !== null) { st.ry = lerp(st.ry, st.target, 1 - Math.pow(0.004, dt)); if (Math.abs(st.ry - st.target) < 0.002) st.target = null; }
         else { st.vy *= Math.pow(0.04, dt); st.ry += st.vy; }
         st.rx = lerp(st.rx, 0, 1 - Math.pow(0.1, dt));
       }
-      const sway = reduce ? 0 : smooth(2.5, 4, st.idle) * Math.sin(st.t * 0.6) * 0.28;
-      obj.rotation.y = st.ry + sway; obj.rotation.x = st.rx;
-      obj.position.y = reduce ? 0 : Math.sin(st.t * 1.1) * 0.06;
-      const e = 1 - Math.pow(1 - st.enter, 3);
-      root.scale.setScalar(0.9 + 0.1 * e);
-      S.camera.position.set(0, size.h * 0.02, fitDistance(S.camera, size.w, size.h, 1.32));
-      S.camera.lookAt(0, -size.h * 0.02, 0);
+      const base = opts.ry || 0;
+      const sway = reduce ? 0 : smooth(2.5, 4, st.idle) * Math.sin(st.t * 0.55) * 0.3;
+      // ürün değişimi: eski paket dönerek küçülür, yenisi dönerek gelir
+      if (swap) {
+        swap.t += dt * (reduce ? 10 : 1.5);
+        const a = ease(swap.t * 2.2), b = ease((swap.t - 0.3) * 1.6);
+        if (swap.old) { swap.old.scale.setScalar(Math.max(0.001, 1 - a)); swap.old.rotation.y += dt * 8 * (1 - a); }
+        swap.nu.scale.setScalar(Math.max(0.001, b));
+        swap.nu.rotation.y = st.ry + base + (1 - b) * -2.4;
+        if (b >= 1) {
+          if (swap.old) root.remove(swap.old);
+          obj = swap.nu; place(obj); swap = null; st.idle = 0;
+        } else if (b > 0.3) place(swap.nu);
+      }
+      if (!swap) { obj.rotation.y = st.ry + base + sway; obj.rotation.x = st.rx; }
+      const fl = reduce ? 0 : Math.sin(st.t * 1.1) * 0.07;
+      root.children.forEach((c) => { if (c !== sh) c.position.y = fl; });
+      if (sh) { sh.position.y = -size.h / 2 - 0.05; sh.material.opacity = 1 - fl * 2; }
+      root.scale.setScalar(0.92 + 0.08 * ease(st.enter));
+      S.camera.position.set(0, 0.1, fitDistance(S.camera, 3.6, 5.3, opts.pad || 1.3));
+      S.camera.lookAt(0, -0.1, 0);
       S.renderer.render(S.scene, S.camera);
       el.dataset.side = api.side();
     })(last);
@@ -240,77 +283,28 @@ window.SadefViewer = (() => {
   }
 
   /* ==========================================================
-     ANASAYFA SAHNESİ
-     items: [{id, x, y, z, ry, s}]  (x,y: sahne birimi; paket yüksekliği 5)
+     RENDER (araç): şeffaf zeminli PNG kareleri
+     snapshot(['freeze-dried-mango'], { angles: [-.5, 0, .5], w: 480, h: 640 }) → { id: [dataURL, …] }
      ========================================================== */
-  function hero(el, items, opts = {}) {
-    if (!webgl) { el.classList.add('v3d--off'); return null; }
-    const S = stage(el, 22);
-    const group = new THREE.Group(); S.scene.add(group);
-    const objs = [];
-    const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9), m2 = { x: 0, y: 0, sx: 0, sy: 0 };
-    let hover = null;
-
-    Promise.all(items.map(it => getTex(it.id))).then(async (ts) => {
-      const logo = await brandReady;
-      ts.forEach((t, i) => {
-        const it = items[i], o = makeObject(t, S.env, S.renderer, logo);
-        const holder = new THREE.Group(); holder.add(o);
-        holder.position.set(it.x, it.y, it.z || 0); holder.scale.setScalar(it.s || 1);
-        const sh = shadowMesh(o.userData.size.w * 1.6, o.userData.size.w * 0.55, 0.28); sh.position.y = -o.userData.size.h / 2 - 0.05; holder.add(sh);
-        o.traverse(m => { m.userData.pick = i; });
-        group.add(holder);
-        objs.push({ it, o, holder, sh, h: 0, ph: i * 1.7, enter: -i * 0.12 });
-      });
-      el.classList.add('is-ready');
-    }).catch(() => el.classList.add('v3d--off'));
-
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-      m2.x = mouse.x; m2.y = mouse.y;
-    });
-    el.addEventListener('pointerleave', () => { mouse.set(9, 9); m2.x = m2.y = 0; });
-    el.addEventListener('click', (e) => {
-      if (!opts.onPick || !objs.length) return;
-      const r = el.getBoundingClientRect(), p = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-      ray.setFromCamera(p, S.camera);
-      const hit = ray.intersectObjects(group.children, true).find(h => h.object.userData.pick !== undefined);
-      if (hit) opts.onPick(items[hit.object.userData.pick].id);
-    });
-
-    let last = performance.now(), t = 0;
-    (function loop(now) {
-      requestAnimationFrame(loop);
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!S.visible || !objs.length) return;
-      t += dt;
-      // kamerayı sahne genişliğine göre uzaklaştır (dar ekranda paketler küçülür)
-      const span = opts.span || { w: 14, h: 8 };
-      S.camera.position.set(m2.sx * 0.6, 0.4 + m2.sy * 0.3, fitDistance(S.camera, span.w, span.h, 1.0));
-      S.camera.lookAt(0, 0, 0);
-      m2.sx = lerp(m2.sx, reduce ? 0 : m2.x, 0.05); m2.sy = lerp(m2.sy, reduce ? 0 : m2.y, 0.05);
-      // fareyle gösterilen paket
-      ray.setFromCamera(mouse, S.camera);
-      const hit = ray.intersectObjects(group.children, true).find(h => h.object.userData.pick !== undefined);
-      const nh = hit ? hit.object.userData.pick : null;
-      if (nh !== hover && opts.onHover) opts.onHover(nh === null ? null : items[nh].id);
-      hover = nh;
-      el.style.cursor = hover !== null ? 'pointer' : '';
-      objs.forEach((s, i) => {
-        s.enter = Math.min(1, s.enter + dt * 0.9);
-        const e = reduce ? 1 : 1 - Math.pow(1 - clamp(s.enter), 3);
-        s.h = lerp(s.h, hover === i ? 1 : 0, 0.1);
-        const fl = reduce ? 0 : Math.sin(t * 0.9 + s.ph) * 0.09;
-        s.o.position.y = fl + s.h * 0.3 - (1 - e) * 6;
-        s.o.rotation.y = lerp(s.it.ry || 0, 0, s.h) + Math.sin(t * 0.35 + s.ph) * (reduce ? 0 : 0.12) + m2.sx * 0.2;
-        s.o.rotation.z = (1 - e) * 0.3;
-        s.sh.material.opacity = e * (1 - s.h * 0.35);
-      });
-      S.renderer.render(S.scene, S.camera);
-    })(last);
-    return { el };
+  async function snapshot(ids, o = {}) {
+    const w = o.w || 480, h = o.h || 640, angles = o.angles || [0];
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    const renderer = createRenderer(canvas, true); renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+    const env = studioEnv(renderer), out = {};
+    const logo = await brandReady();
+    for (const id of ids) {
+      const t = await getTex(id);
+      const scene = new THREE.Scene(); addLights(scene, o.rim);
+      const obj = makeObject(t, env, renderer, logo); scene.add(obj);
+      const cam = new THREE.PerspectiveCamera(20, w / h, 0.1, 200);
+      const sz = obj.userData.size;
+      cam.position.set(0, o.cy == null ? 0.5 : o.cy, fitDistance(cam, sz.w + 0.5, sz.h + 0.3, o.pad || 1.04));
+      cam.lookAt(0, 0, 0);
+      out[id] = angles.map((a) => { obj.rotation.y = a; renderer.render(scene, cam); return canvas.toDataURL('image/png'); });
+    }
+    renderer.dispose();
+    return out;
   }
 
-  return { single, hero, webgl };
+  return { single, snapshot, webgl, getTex };
 })();

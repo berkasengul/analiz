@@ -369,7 +369,7 @@ def process_images(items):
                     f = kova_face(cut, it['col_hex']); f.thumbnail((1024, 1024), Image.LANCZOS)
                     tex = {'f': data_uri(f, 86)}
                 else:
-                    front = cut.copy(); front = front.resize((720, int(720 / it['ar'])), Image.LANCZOS)
+                    front = cut.copy(); front = front.resize((1024, int(1024 / it['ar'])), Image.LANCZOS)
                     info = Image.open(raw_path(it['srcs'][it['ni']])) if it['ni'] >= 0 else None
                     back = back_face(front, info, it['col_hex'], it['b'], it['t'])
                     tex = {'f': data_uri(front, 86), 'b': data_uri(back, 86)}
@@ -389,7 +389,7 @@ def process_images(items):
 
 
 def write_data(items, cols):
-    keep = ['id', 't', 'sub', 'b', 'k', 'fruit', 'p', 'c', 'v', 'av', 'col', 'tg', 'd', 'n', 'ni', 'ar', 'col_hex', 'created']
+    keep = ['id', 't', 'sub', 'b', 'k', 'fruit', 'p', 'c', 'v', 'av', 'col', 'tg', 'd', 'n', 'ni', 'ar', 'col_hex', 'created', 'bgc', 'bgl']
     out = [{k: it.get(k) for k in keep if it.get(k) not in (None, '', [])} for it in items]
     colout = {h: c['title'] for h, c in cols.items() if c['handles']}
     js = ('/* Otomatik üretildi: tools/build.py — elle düzenlemeyin. */\n'
@@ -409,6 +409,9 @@ def main():
         items = build_items(data)
         download_images(items)
         process_images(items)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import backdrop
+        backdrop.make_all(items, ROOT)
         write_data(items, data['collections'])
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import pages

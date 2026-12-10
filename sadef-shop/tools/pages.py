@@ -106,7 +106,7 @@ def has3d(it):
 
 def thumb(it, base, big=False):
     if has3d(it):
-        return f'{base}img/p/{it["id"]}/{"cut" if big else "cut-s"}.webp'
+        return f'{base}img/p/{it["id"]}/{"cut" if big else "still"}.webp'
     return f'{base}img/p/{it["id"]}/0{"" if big else "-s"}.webp'
 
 
@@ -173,7 +173,7 @@ def head(title, desc, base, path, extra='', og_img=None):
 <script>document.documentElement.classList.add('js')</script>
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="theme-color" content="#2a1238">
+<meta name="theme-color" content="#120a19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sadef Gıda">
 <meta property="og:title" content="{E(title)}">
@@ -195,26 +195,21 @@ def header(base, active=''):
         f'<a href="{base}{h}"{" aria-current=page" if active == h else ""}>{t}</a>' for h, t in NAV)
     mlinks = ''.join(f'<a href="{base}{h}">{t}</a>' for h, t in NAV)
     return f'''<a class="skip" href="#main">İçeriğe geç</a>
-<div class="announce"><div class="wrap announce__in">
-  <span>{icon('truck', 16)} {FREE_SHIP} ₺ ve üzeri siparişlerde ücretsiz kargo</span>
-  <span class="announce__x">{icon('snow', 16)} Hızlı ve ısı korumalı teslimat</span>
-  <span class="announce__x">{icon('gift', 16)} Bültene abone olun, ilk siparişinize 25 ₺ indirim</span>
-</div></div>
 <header class="hdr" data-hdr>
-  <div class="wrap hdr__in">
+  <div class="wrap"><div class="hdr__in">
     <button class="hdr__btn hdr__burger" type="button" data-menu aria-label="Menüyü aç">{icon('menu')}</button>
-    <a class="hdr__logo" href="{base}index.html" aria-label="Sadef Gıda anasayfa"><img src="{base}img/site/sadef-logo.webp" alt="Sadef Gıda" width="128" height="64"></a>
+    <a class="hdr__logo" href="{base}index.html" aria-label="Sadef Gıda anasayfa"><img src="{base}img/site/sadef-logo-light.webp" alt="Sadef Gıda" width="128" height="64"></a>
     <nav class="hdr__nav" aria-label="Ana menü">{links}</nav>
     <div class="hdr__act">
       <button class="hdr__btn" type="button" data-search aria-label="Ürün ara">{icon('search')}</button>
       <a class="hdr__btn hdr__acc" href="{SHOP}/account" aria-label="Hesabım" rel="noopener">{icon('user')}</a>
       <button class="hdr__btn hdr__cart" type="button" data-cart aria-label="Sepeti aç">{icon('bag')}<span class="hdr__count" data-count hidden>0</span></button>
     </div>
-  </div>
+  </div></div>
 </header>
 <div class="mnav" data-mnav hidden>
   <div class="mnav__panel" role="dialog" aria-modal="true" aria-label="Menü">
-    <div class="mnav__top"><img src="{base}img/site/sadef-logo.webp" alt="Sadef Gıda" width="110" height="55"><button class="hdr__btn" type="button" data-close aria-label="Kapat">{icon('close')}</button></div>
+    <div class="mnav__top"><img src="{base}img/site/sadef-logo-light.webp" alt="Sadef Gıda" width="110" height="55"><button class="hdr__btn" type="button" data-close aria-label="Kapat">{icon('close')}</button></div>
     <nav>{mlinks}<a href="{SHOP}/account" rel="noopener">Hesabım</a></nav>
     <div class="mnav__foot"><a href="{CONTACT['tel_href']}">{icon('phone', 18)} {CONTACT['tel']}</a><a href="mailto:{CONTACT['mail']}">{icon('mail', 18)} {CONTACT['mail']}</a></div>
   </div>
@@ -268,6 +263,7 @@ def footer(base, scripts=''):
         <a href="{base}iletisim.html">İletişim</a><a href="{SHOP}/pages/kampanyalar" rel="noopener">Kampanyalar</a><a href="{SHOP}/account" rel="noopener">Hesabım</a></nav>
       <nav class="ftr__col" aria-label="Yasal"><h3>Yasal</h3>{legal}</nav>
     </div>
+    <p class="ftr__big" aria-hidden="true">Sadef Gıda</p>
     <div class="ftr__bottom">
       <p>© {YEAR} Sadef Gıda. Tüm hakları saklıdır.</p>
       <p class="ftr__secure">{icon('shield', 16)} Ödemeler shop.sadefgida.com üzerinden Shopify güvenli ödeme altyapısıyla alınır.</p>
@@ -313,19 +309,26 @@ def card(it, base, lazy=True):
         badges += '<span class="badge badge--new">Yeni</span>'
     elif 'cok-satan' in it['tg']:
         badges += '<span class="badge">Çok satan</span>'
-    alt = ''
-    if has3d(it) and it['n'] > 1:
-        alt = f'<img class="card__alt" src="{base}img/p/{it["id"]}/1-s.webp" alt="" loading="lazy" decoding="async">'
+    pid = it['id']
     cls = 'card' + ('' if has3d(it) else ' card--photo')
     q = norm(' '.join([it['t'], it['sub'], it['b'], it['fruit'], kind_label(it)]))
-    href = f'{base}urun/{it["id"]}.html'
+    href = f'{base}urun/{pid}.html'
     sub = it['sub']
     price = f'<b>{money(it["p"])}</b>' + (f'<s>{money(it["c"])}</s>' if d else '')
-    add = (f'<button class="card__add" type="button" data-add="{it["id"]}" aria-label="{E(it["t"])} sepete ekle">{icon("plus", 18)}<span>Sepete ekle</span></button>'
+    add = (f'<button class="card__add" type="button" data-add="{pid}" aria-label="{E(it["t"])} sepete ekle">{icon("plus", 18)}<span>Sepete ekle</span></button>'
            if it['av'] else '<span class="card__oos">Tükendi</span>')
-    return f'''<article class="{cls}" data-id="{it['id']}" data-b="{it['b'].lower()}" data-col="{' '.join(it['col'])}" data-tg="{' '.join(tags_of(it))}" data-p="{it['p']}" data-d="{d}" data-new="{it['created']}" data-q="{E(q)}">
-  <a class="card__media" href="{href}" style="--tint:{tint(it.get('col_hex'))}" tabindex="-1" aria-hidden="true">
-    <img class="card__img" src="{thumb(it, base)}" alt="" {'loading="lazy" ' if lazy else ''}decoding="async">{alt}
+    lz = 'loading="lazy" ' if lazy else ''
+    if has3d(it):
+        # bulanık ortam rengi + üzerine gelince ürünün kendi meyve sahnesi; paket 3D render, fareyle döner
+        media = (f'<span class="card__amb" style="background-image:url({base}img/p/{pid}/bgb.webp)"></span>'
+                 f'<span class="card__scene" data-scene="{base}img/p/{pid}/bg-s.webp"></span>'
+                 f'<img class="card__img" src="{base}img/p/{pid}/still.webp" alt="" {lz}decoding="async" width="420" height="560">'
+                 f'<span class="card__spin" data-spin="{base}img/p/{pid}/spin.webp"></span>')
+    else:
+        media = f'<img class="card__img" src="{thumb(it, base)}" alt="" {lz}decoding="async">'
+    return f'''<article class="{cls}" data-id="{pid}" data-b="{it['b'].lower()}" data-col="{' '.join(it['col'])}" data-tg="{' '.join(tags_of(it))}" data-p="{it['p']}" data-d="{d}" data-new="{it['created']}" data-q="{E(q)}">
+  <a class="card__media" href="{href}" tabindex="-1" aria-hidden="true">
+    {media}
     <span class="card__badges">{badges}</span>
   </a>
   <div class="card__body">
@@ -356,15 +359,17 @@ def crumbs(base, trail):
 
 
 # ------------------------------------------------------------------ anasayfa
-HERO = [  # sahne: paket yüksekliği 5 birim
-    {'id': 'beyaz-cikolatali-freeze-dried-cilek-draje', 'x': -4.7, 'y': 0.55, 'z': -2.0, 'ry': 0.38, 's': 0.96},
-    {'id': 'freeze-dried-mango', 'x': -1.45, 'y': 0.75, 'z': 0.0, 'ry': 0.14, 's': 1.0},
-    {'id': 'bitter-cikolatali-freeze-dried-muz-draje', 'x': 1.85, 'y': 0.6, 'z': -0.9, 'ry': -0.18, 's': 0.96},
-    {'id': 'freeze-dried-dilim-cilek', 'x': 4.9, 'y': 0.5, 'z': -2.2, 'ry': -0.4, 's': 0.96},
-    {'id': 'freeze-dried-cilek-kova', 'x': -3.0, 'y': -1.45, 'z': 2.4, 'ry': 0.25, 's': 0.82},
-    {'id': 'freeze-dried-mango-kova', 'x': 0.35, 'y': -1.55, 'z': 3.0, 'ry': 0.0, 's': 0.82},
-    {'id': 'freeze-dried-portakal-kova', 'x': 3.55, 'y': -1.4, 'z': 2.2, 'ry': -0.25, 's': 0.82},
-]
+SHOWCASE = ['freeze-dried-mango', 'freeze-dried-cilek-kova', 'bitter-cikolatali-freeze-dried-cilek-draje',
+            'freeze-dried-ejder-meyvesi-kova', 'sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi', 'freeze-dried-muz',
+            'freeze-dried-sebze-mix']
+# kategori kutusu: koleksiyon → 3D sergilenecek temsilci ürün (None: koleksiyonun ilk 3D ürünü)
+CAT_HERO = {
+    'freeze-dried-meyve': 'freeze-dried-dilim-cilek', 'freeze-dried-cikolatali-drajeler': 'bitter-cikolatali-freeze-dried-cilek-draje',
+    'cikolatali-infuze-drajeler': None, 'freeze-dried-kovalar': 'freeze-dried-mango-kova',
+    'stick-cikolatalar': None, 'freeze-dried-sebzeler': 'freeze-dried-sebze-mix',
+}
+MARQUEE = [('%100', 'meyve'), ('Şeker', 'eklenmez'), (f'{FREE_SHIP} ₺ üzeri', 'ücretsiz kargo'), ('Isı korumalı', 'teslimat'),
+           ('Besin değerinin', '%97’si korunur'), ('Aydın’da', 'üretilir')]
 
 
 def home(items, by, base=''):
@@ -374,45 +379,66 @@ def home(items, by, base=''):
     sets = sorted([i for i in items if i['k'] == 'set'], key=lambda x: (x['b'] != 'Fruwy', -x['p']))
     fruwy = [i for i in items if i['b'] == 'Fruwy']
     melmond = [i for i in items if i['b'] == 'Melmond']
-    hero_json = json.dumps(HERO)
-    names = json.dumps({h['id']: {'t': by[h['id']]['t'], 'p': money(by[h['id']]['p'])} for h in HERO}, ensure_ascii=False)
-    fb = ''.join(f'<img src="{base}img/p/{h["id"]}/cut-s.webp" alt="" style="--x:{h["x"]};--y:{h["y"]};--s:{h["s"]}">' for h in HERO[:4])
-    cats = ''.join(f'''<a class="cat" href="{base}magaza.html?c={c}" data-reveal>
-      <img src="{base}img/site/{img}.webp" alt="{E(t)}" loading="lazy" width="720" height="936">
-      <span class="cat__txt"><b>{E(t)}</b><span>{E(line)}</span><em>{icon('arrow', 18)}</em></span></a>''' for c, t, img, line in CATEGORIES)
-    show = by['freeze-dried-mango']
+    show = [by[i] for i in SHOWCASE if i in by]
+    img = lambda pid, f: f'{base}img/p/{pid}/{f}.webp'
+    sdata = json.dumps([{'id': i['id'], 't': i['t'], 's': f"{i['b']} · {kind_label(i)} · {money(i['p'])}", 'rim': i.get('bgl', '#ffffff'),
+                         'u': f'{base}urun/{i["id"]}.html'} for i in show], ensure_ascii=False).replace('</', '<\\/')
+    layers = ''
+    for n, i in enumerate(show):
+        photo = (f'style="background-image:url({img(i["id"], "bg")})"' if n == 0 else f'data-bg="{img(i["id"], "bg")}"')
+        layers += (f'<div class="show__layer{" is-on" if n == 0 else ""}" data-layer="{n}">'
+                   f'<span class="show__amb" style="background-image:url({img(i["id"], "bgb")})"></span>'
+                   f'<span class="show__photo" {photo}></span></div>')
+    picks = ''.join(f'<button type="button" class="show__pick{" is-on" if n == 0 else ""}" data-pick="{n}" aria-label="{E(i["t"])}" '
+                    f'style="background-image:url({img(i["id"], "bgb")})"><img src="{img(i["id"], "still")}" alt="" width="105" height="140"><i></i></button>'
+                    for n, i in enumerate(show))
+    first = show[0]
+
+    def cat_rep(c):
+        pid = CAT_HERO.get(c)
+        if not pid or pid not in by:
+            pool = sorted([i for i in items if c in i['col'] and has3d(i)], key=rank)
+            pid = pool[0]['id'] if pool else None
+        return by.get(pid)
+    cats = ''
+    for c, t, _, line in CATEGORIES:
+        r = cat_rep(c)
+        if not r:
+            continue
+        cnt = sum(1 for i in items if c in i['col'])
+        cats += f'''<a class="cat" href="{base}magaza.html?c={c}" style="--c:{r.get('bgl') or r.get('col_hex') or '#c59cf0'}" data-reveal>
+      <span class="cat__n">{cnt} ürün</span>
+      <span class="cat__spin" data-spin="{img(r['id'], 'spin')}" style="background-image:url({img(r['id'], 'still')});background-size:contain;background-position:center"></span>
+      <span class="cat__txt"><span class="cat__t"><b>{E(t)}</b><span class="cat__l">{E(line)}</span></span><em>{icon('arrow', 20)}</em></span></a>'''
+    marquee = ''.join(f'<span>{a} <em>{b}</em> {icon("snow", 18)}</span>' for a, b in MARQUEE)
+    turn = by['freeze-dried-mango']
     body = f'''
-<section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <p class="eyebrow">Sadef Gıda · Aydın</p>
-      <h1 class="h1">Dondurularak kurutulmuş, <em>gerçek meyve.</em></h1>
-      <p class="lead">Fruwy'nin çıtır meyveleri ve Melmond'un çikolatalı drajeleri, Aydın'daki 112.000 m²'lik tesisimizde freeze-dry yöntemiyle, katkı maddesi eklenmeden üretilir.</p>
-      <div class="hero__cta"><a class="btn btn--primary" href="{base}magaza.html">Mağazayı keşfet {icon('arrow', 18)}</a><a class="btn btn--line" href="{base}freeze-dry.html">Freeze dry nedir?</a></div>
-      <ul class="hero__facts">
-        <li><b>%97</b><span>besin değeri korunur</span></li>
-        <li><b>%100</b><span>meyve, şeker eklenmez</span></li>
-        <li><b>60.000 m²</b><span>freeze-dry üretim alanı</span></li>
-      </ul>
+<section class="show" data-show>
+  <div class="show__bg" aria-hidden="true">{layers}</div>
+  <div class="wrap show__in">
+    <div class="show__copy">
+      <p class="eyebrow">Fruwy · Melmond · Sadef Gıda</p>
+      <h1 class="h1">Meyvenin <em>en saf</em> hali.</h1>
+      <p class="lead">Aydın'daki tesisimizde dondurularak kurutulan gerçek meyve. Şeker ve katkı maddesi eklemeden; rengi, aroması ve çıtırlığıyla pakete giriyor.</p>
+      <div class="show__cta"><a class="btn btn--primary" href="{base}magaza.html">Mağazayı keşfet {icon('arrow', 18)}</a><a class="btn btn--line" href="{base}freeze-dry.html">Freeze dry nedir?</a></div>
     </div>
-    <div class="hero__stage">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="v3d v3d--hero" id="hero3d" role="img" aria-label="Fruwy ve Melmond paketlerinin 3D görünümü">
-        <div class="v3d__fb" aria-hidden="true">{fb}</div>
+    <div class="show__stage">
+      <div class="v3d v3d--single" id="show3d" data-id="{first['id']}" role="img" aria-label="Ürün vitrini: paketi sürükleyerek çevirin">
+        <img class="v3d__fbimg" src="{img(first['id'], 'still')}" alt="" data-fb>
       </div>
-      <p class="hero__label" data-hero-label aria-live="polite"><span>{icon('cube', 16)} Paketin üzerine gelin, ürünü açmak için tıklayın</span></p>
+      <div class="show__now" data-now aria-live="polite">
+        <span class="show__now-t"><b data-now-t>{E(first['t'])}</b><span data-now-s>{first['b']} · {E(kind_label(first))} · {money(first['p'])}</span></span>
+        <a class="btn btn--primary" href="{base}urun/{first['id']}.html" data-now-u>İncele {icon('arrow', 18)}</a>
+      </div>
     </div>
+  </div>
+  <div class="wrap show__rail">
+    <div class="show__picks" role="group" aria-label="Vitrindeki ürünler">{picks}</div>
+    <div class="show__side"><p class="show__count"><b data-count-n>01</b> / {len(show):02d}</p><p class="show__hint">{icon('rotate', 16)} Paketi sürükleyip çevirin</p></div>
   </div>
 </section>
 
-<section class="perks" aria-label="Alışveriş avantajları">
-  <div class="wrap perks__in">
-    <div class="perk">{icon('truck')}<p><b>Ücretsiz kargo</b><span>{FREE_SHIP} ₺ ve üzeri siparişlerde</span></p></div>
-    <div class="perk">{icon('snow')}<p><b>Isı korumalı teslimat</b><span>Hızlı ve özenli paketleme</span></p></div>
-    <div class="perk">{icon('gift')}<p><b>Avantajlı paketler</b><span>Özenle kurgulanmış seçenekler</span></p></div>
-    <div class="perk">{icon('shield')}<p><b>Güvenli ödeme</b><span>Shopify altyapısıyla</span></p></div>
-  </div>
-</section>
+<div class="marquee" aria-hidden="true"><div class="marquee__track">{marquee}{marquee}</div></div>
 
 <section class="sec">
   <div class="wrap">
@@ -423,18 +449,19 @@ def home(items, by, base=''):
 
 {rail(best, base, 'En çok tercih edilenler', 'Çok satanlar', f'{base}magaza.html?tag=cok-satan')}
 
-<section class="sec sec--dark turn">
+<section class="sec turn">
   <div class="wrap turn__in">
     <div class="turn__stage">
-      <div class="v3d v3d--single" id="turn3d" data-id="{show['id']}" role="img" aria-label="{E(show['t'])} paketinin ön ve arka yüzü">
-        <img class="v3d__fbimg" src="{base}img/p/{show['id']}/cut.webp" alt="">
+      <span class="turn__bg" style="background-image:url({img(turn['id'], 'bg')})" aria-hidden="true"></span>
+      <div class="v3d v3d--single" id="turn3d" data-id="{turn['id']}" role="img" aria-label="{E(turn['t'])} paketinin ön ve arka yüzü">
+        <img class="v3d__fbimg" src="{img(turn['id'], 'still')}" alt="">
       </div>
       <div class="facebtns" role="group" aria-label="Paket yüzü">
         <button type="button" class="is-on" data-face="front">Ön yüz</button><button type="button" data-face="back">Arka yüz</button><button type="button" data-face="spin">{icon('rotate', 16)} 360°</button>
       </div>
     </div>
     <div class="turn__copy" data-reveal>
-      <p class="eyebrow eyebrow--gold">Paketi çevirin</p>
+      <p class="eyebrow">Paketi çevirin</p>
       <h2 class="h2">Ne yediğinizi<br><em>arka yüzden okuyun.</em></h2>
       <p class="lead">Her ürün sayfasında paketi 3D olarak çevirebilirsiniz. Ön yüzde ürünü, arka yüzde paketin üzerinde yazan besin değerleri tablosunu, içindekileri ve saklama koşullarını görürsünüz.</p>
       <ul class="ticks">
@@ -442,7 +469,7 @@ def home(items, by, base=''):
         <li>{icon('check', 18)} Sürükleyerek döndürün, tek dokunuşla arka yüze geçin</li>
         <li>{icon('check', 18)} Besin değerleri ayrıca ürün sayfasında görsel olarak yer alır</li>
       </ul>
-      <a class="btn btn--gold" href="{base}urun/{show['id']}.html">{E(show['t'])} sayfasına git {icon('arrow', 18)}</a>
+      <a class="btn btn--primary" href="{base}urun/{turn['id']}.html">{E(turn['t'])} {icon('arrow', 18)}</a>
     </div>
   </div>
 </section>
@@ -450,20 +477,22 @@ def home(items, by, base=''):
 <section class="sec brands">
   <div class="wrap brands__in">
     <a class="brand brand--fruwy" href="{base}magaza.html?marka=fruwy" data-reveal>
+      <span class="brand__bg" style="background-image:url({img('freeze-dried-dilim-cilek', 'bg-s')})"></span>
       <img class="brand__logo" src="{base}img/site/fruwy-logo.png" alt="Fruwy" width="160" height="81" loading="lazy">
       <p class="brand__line">{BRAND['Fruwy']['line']}</p>
       <p>{BRAND['Fruwy']['text']}</p>
       <span class="brand__go">{len(fruwy)} ürünü incele {icon('arrow', 18)}</span>
-      <img class="brand__img" src="{base}img/p/freeze-dried-dilim-cilek/cut-s.webp" alt="" loading="lazy">
-      <img class="brand__img brand__img--2" src="{base}img/p/freeze-dried-mango-kova/cut-s.webp" alt="" loading="lazy">
+      <img class="brand__img" src="{img('freeze-dried-dilim-cilek', 'still')}" alt="" loading="lazy">
+      <img class="brand__img brand__img--2" src="{img('freeze-dried-mango-kova', 'still')}" alt="" loading="lazy">
     </a>
     <a class="brand brand--melmond" href="{base}magaza.html?marka=melmond" data-reveal>
+      <span class="brand__bg" style="background-image:url({img('bitter-cikolatali-freeze-dried-cilek-draje', 'bg-s')})"></span>
       <img class="brand__logo" src="{base}img/site/melmond-logo.png" alt="Melmond" width="220" height="23" loading="lazy">
       <p class="brand__line">{BRAND['Melmond']['line']}</p>
       <p>{BRAND['Melmond']['text']}</p>
       <span class="brand__go">{len(melmond)} ürünü incele {icon('arrow', 18)}</span>
-      <img class="brand__img" src="{base}img/p/bitter-cikolatali-freeze-dried-cilek-draje/cut-s.webp" alt="" loading="lazy">
-      <img class="brand__img brand__img--2" src="{base}img/p/sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi/cut-s.webp" alt="" loading="lazy">
+      <img class="brand__img" src="{img('bitter-cikolatali-freeze-dried-cilek-draje', 'still')}" alt="" loading="lazy">
+      <img class="brand__img brand__img--2" src="{img('sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi', 'still')}" alt="" loading="lazy">
     </a>
   </div>
 </section>
@@ -488,35 +517,27 @@ def home(items, by, base=''):
   <img class="plant__bg" src="{base}img/site/fab-tesis.webp" alt="Sadef Gıda'nın Aydın Köşk'teki üretim tesisi" loading="lazy">
   <div class="wrap plant__in">
     <div class="plant__card" data-reveal>
-      <p class="eyebrow eyebrow--gold">Geleceğin fabrikası</p>
-      <h2 class="h2">Temiz Gıda,<br>Sağlıklı Gelecek.</h2>
+      <p class="eyebrow">Geleceğin fabrikası</p>
+      <h2 class="h2">Temiz Gıda,<br><em>Sağlıklı Gelecek.</em></h2>
       <dl class="stats">
         <div><dt>112.000 m²</dt><dd>toplam tesis alanı</dd></div>
         <div><dt>60.000 m²</dt><dd>dondurularak kurutma</dd></div>
         <div><dt>İlk</dt><dd>GFSI 2020 JII uyumlu tesis</dd></div>
         <div><dt>İlk</dt><dd>PEF teknolojili freeze-dry tesisi</dd></div>
       </dl>
-      <a class="btn btn--line-light" href="{base}hakkimizda.html">Sadef Gıda'yı tanıyın {icon('arrow', 18)}</a>
+      <a class="btn btn--line" href="{base}hakkimizda.html">Sadef Gıda'yı tanıyın {icon('arrow', 18)}</a>
     </div>
   </div>
 </section>
 
 {rail(sets, base, 'Avantajlı paketler', 'Daha fazlası, daha uygun', f'{base}magaza.html?tag=paket', 'Tüm paketler')}
-
-<section class="sec promo-sec">
-  <div class="wrap">
-    <a class="promo" href="{base}magaza.html?tag=indirim" data-reveal>
-      <img src="{base}img/site/kampanya.webp" alt="Fruwy lansmana özel indirim" loading="lazy" width="1600" height="581">
-    </a>
-  </div>
-</section>
 '''
     scripts = (f'<script src="{base}js/vendor/three.min.js" defer></script>\n<script src="{base}js/viewer3d.js" defer></script>\n'
-               f'<script>window.SADEF_HERO={hero_json};window.SADEF_HERO_NAMES={names};</script>')
+               f'<script>window.SADEF_SHOW={sdata};</script>')
     return page('Sadef Gıda | Fruwy ve Melmond freeze dried meyve ve çikolata',
                 'Dondurularak kurutulmuş %100 meyve (Fruwy) ve çikolatalı freeze dried drajeler (Melmond). 600 ₺ üzeri ücretsiz kargo, ısı korumalı teslimat.',
                 base, '', body, scripts=scripts, cls='pg-home',
-                extra_head=f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js">')
+                extra_head=f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js"><link rel="preload" as="image" href="{img(first["id"], "bg")}">')
 
 
 # ------------------------------------------------------------------ mağaza
@@ -598,7 +619,7 @@ def product(it, items, base='../'):
         thumbs += f'<button type="button"{on} data-view="img" data-src="{img(i)}" aria-label="Fotoğraf {i + 1}"><img src="{img(i, "-s")}" alt="" loading="lazy"></button>'
     if has3d(it):
         stage = f'''<div class="v3d v3d--single" id="p3d" data-id="{pid}" role="img" aria-label="{E(it['t'])} 3D paket görünümü">
-          <img class="v3d__fbimg" src="{img('cut')}" alt="">
+          <img class="v3d__fbimg" src="{img('still')}" alt="">
         </div>
         <img class="pmedia__photo" data-photo alt="{E(it['t'])}" hidden>
         <div class="facebtns" role="group" aria-label="Paket yüzü" data-facebtns>
@@ -647,10 +668,12 @@ def product(it, items, base='../'):
       <a class="btn btn--line btn--block" data-buynow href="{SHOP}/cart/{it['v']}:1" rel="noopener">Hemen satın al</a>'''
            if it['av'] else '<p class="oos">Bu ürün şu an stokta yok.</p>')
     body = f'''
+<div class="pscene">
+<span class="pscene__amb" style="background-image:url({img('bgb')})" aria-hidden="true"></span><span class="pscene__photo" style="background-image:url({img('bg')})" aria-hidden="true"></span>
 <div class="wrap">{crumbs(base, crumb_trail)}</div>
-<section class="pdp wrap" id="pdp" data-pid="{pid}" style="--tint:{tint(it.get('col_hex'), 0.78)}">
+<section class="pdp wrap" id="pdp" data-pid="{pid}">
   <div class="pmedia">
-    <div class="pmedia__stage{' pmedia__stage--3d' if has3d(it) else ''}">
+    <div class="pmedia__stage{' pmedia__stage--3d' if has3d(it) else ' pmedia__stage--photo'}">
       {stage}
     </div>
     <div class="pmedia__thumbs" role="group" aria-label="Görseller">{thumbs}</div>
@@ -668,7 +691,13 @@ def product(it, items, base='../'):
       <li>{icon('shield', 20)}<span><b>Güvenli ödeme</b> shop.sadefgida.com Shopify ödeme sayfası</span></li>
       <li>{icon('leaf', 20)}<span><b>{'Şeker ve katkı maddesi eklenmez' if it['b'] == 'Fruwy' else 'Gerçek freeze dried meyve'}</b> {'%100 meyve, dondurularak kurutulmuş' if it['b'] == 'Fruwy' else 'Seçkin çikolatayla kaplanmış'}</span></li>
     </ul>
-    <div class="accs">
+  </div>
+</section>
+</div>
+<section class="sec sec--tight">
+  <div class="wrap pmore">
+    <div data-reveal><p class="eyebrow">{it['b']} · {E(kind_label(it))}</p><h2 class="h2">Paketin <em>içinde</em><br>ne var?</h2><p class="lead">Açıklama, besin değerleri ve teslimat bilgisi. Besin değerleri tablosunu paketin arka yüzünde 3D olarak da görebilirsiniz.</p></div>
+    <div class="accs" data-reveal>
       <details class="acc" open><summary>Ürün açıklaması{icon('plus', 18)}</summary><div class="acc__body">{desc_html}</div></details>
       {nut}
       <details class="acc"><summary>Teslimat ve iade{icon('plus', 18)}</summary><div class="acc__body">
@@ -685,7 +714,7 @@ def product(it, items, base='../'):
   </div>
 </section>
 <div class="stickybuy" data-stickybuy hidden>
-  <img src="{thumb(it, base)}" alt=""><p><b>{E(it['t'])}</b><span>{money(it['p'])}</span></p>
+  <img src="{thumb(it, base)}" alt="" style="background-image:url({img('bgb')})"><p><b>{E(it['t'])}</b><span>{money(it['p'])}</span></p>
   {f'<button class="btn btn--primary btn--sm" type="button" data-add="{pid}">Sepete ekle</button>' if it['av'] else ''}
 </div>
 '''
@@ -913,7 +942,7 @@ def notfound(items, base=''):
     <p class="eyebrow">404</p>
     <h1 class="h1 h1--sm">Aradığınız sayfa bulunamadı.</h1>
     <p class="lead">Sayfa taşınmış ya da kaldırılmış olabilir. Ürünlerimize göz atmak ister misiniz?</p>
-    <div class="hero__cta"><a class="btn btn--primary" href="{base}magaza.html">Mağazaya git</a><a class="btn btn--line" href="{base}index.html">Anasayfa</a></div>
+    <div class="show__cta"><a class="btn btn--primary" href="{base}magaza.html">Mağazaya git</a><a class="btn btn--line" href="{base}index.html">Anasayfa</a></div>
     <div class="grid grid--4">{''.join(card(i, base) for i in picks)}</div>
   </div>
 </section>'''
