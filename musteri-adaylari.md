@@ -1,0 +1,37 @@
+# Web sitesi müşteri adayları: paketli gıda (Aralık 2026)
+
+Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu sitenin ne kadar zayıf olduğunu gösteriyor: **A** = site yok, bozuk ya da satış yapmıyor; **B** = hazır şablon, Sadef seviyesinde bir siteyle fark yaratılabilir; **C** = sitesi zaten iyi, öncelik düşük.
+
+## A: En sıcak adaylar
+
+| Firma | Ne satıyor | Sitenin durumu | İletişim |
+|---|---|---|---|
+| **Nutmaster** (Fatsa / Ordu) | Fındık ve fıstık ezmesi, kremalar (kavanoz) | nutmaster.com.tr: 2021 tarihli tek sayfalık Wix sitesi. 5 görsel var; ürün listesi, sepet ve fiyat yok. | +90 452 424 03 52 · Instagram @nutmastertr · Fatsa OSB, Mehmet Akif Beşik Sk. No:5 |
+| **Kral Pestil / Büyükbayraktar Gıda** (Gümüşhane, 1974'ten beri) | Pestil, köme, pestil tatlıları (kutu ve paket) | kralpestil.com yeni ve şık bir tanıtım sitesi, ama online satış yok. Ürünler Migros'ta satılıyor. | +90 456 242 23 78 · export@kralpestil.com |
+| **Pol's Freeze Fresh** (Ermenek / Karaman) | Freeze dry meyve poşetleri (Sadef ile birebir aynı ürün tipi) | pols.com.tr kurumsal bir site. Tüketiciye satış yapacak bir mağazası yok; polsfreezefresh.com adresi boşta, satışa çıkarılmış durumda. | +90 312 287 76 57 · 0850 216 76 57 · info@pols.com.tr · Instagram @polsgurme |
+| **Fındıkcım** | Fındık ezmesi (Trendyol markası) | findikcim.com.tr açılmıyor ("upstream request failed" hatası veriyor). | Trendyol mağazasından ya da Instagram'dan bulmak gerekiyor |
+| **Freezya** | Freeze dry meyve (idefix'te 6 ürün) | Kendi sitesi yok; freezya.com başka birine ait (bir oyun sitesi). | idefix mağaza sayfası; Instagram hesabı bulunamadı |
+
+## B: Şablon sitesi olanlar (yükseltme teklifi)
+
+| Firma | Ne satıyor | Sitenin durumu | İletişim |
+|---|---|---|---|
+| Doğa Pestil (Gümüşhane) | Pestil, köme | Hazır e-ticaret şablonu, kalabalık slider | Instagram @dogapestilcom |
+| Yöre Pestil / TAŞMAR Gıda (Gümüşhane) | Pestil, köme, kuruyemiş | Hazır şablon, iletişim bilgisi görünmüyor | yorepestil.com |
+| Drynex | Freeze dry meyve poşetleri | Hazır şablon, telif yılı 2023 | drynex.com.tr |
+| Evereat | Freeze dry meyve cipsi | Hazır şablon | Instagram @evereat_tr |
+| Freshbak Crispy (Bakioğlu Holding) | Freeze dry meyve | Eski tarz şablon | +90 232 864 22 00 · Instagram @freshbakcrispy |
+| Frovia | Freeze dry dondurma | Hazır şablon | info@frovia.com.tr · Instagram @frovia.tr |
+| Natuva (Trabzon) | Kokulu üzüm ürünleri, hediye kutuları | Şablon, telif yılı 2023 | Instagram @natuvakokuluzum |
+| Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir mağaza sitesinde | info@inovagida.com · e-ticaret@antepsan.com.tr |
+
+## C: Sitesi iyi olanlar (şimdilik geç)
+
+- **Dokuru:** dokuru.tr'de iyi bir mağaza ve ayrıca kurumsal bir site var.
+- **Gourmet Çelebi, Richnut, Pinduk:** Siteleri dolu ve aktif.
+
+## Öneri
+
+1. **Nutmaster:** Sitesi en zayıf aday; satış yapan bir mağazası yok. Sadef'teki altyapıya bir kavanoz 3D modeli eklenirse "fındık ezmesi vitrini" kurulabilir.
+2. **Pol's Freeze Fresh:** Ürün tipi Sadef ile aynı, poşet 3D modeli hazır. Bu yüzden en hızlı demo bu olur. Üstelik tüketici markasının bir sitesi yok.
+3. **Kral Pestil:** Tanıtım sitesi var ama online satış yok. "Siteye mağaza ekleyelim" teklifiyle yaklaşılabilir.
