@@ -170,30 +170,30 @@
   function closeZoom() { if (zoomEl) { zoomEl.remove(); zoomEl = null; } }
   $$('.nut').forEach((im) => im.addEventListener('click', () => openZoom(im.src, im.alt)));
 
-  /* ---------- mağaza ---------- */
-  const filters = $('[data-filters]'), scrim = $('[data-scrim]');
-  function closeFilters() { if (filters && filters.classList.contains('is-open')) { filters.classList.remove('is-open'); scrim.hidden = true; document.body.style.overflow = ''; } }
+  /* ---------- mağaza: üstte tek satır kategori düğmeleri, arama, sıralama ---------- */
+  function closeFilters() {}
   const shopEl = $('#shop');
   if (shopEl) {
     const grid = $('[data-grid]'), cards = $$('.card', grid), orig = cards.slice();
-    const st = { marka: new Set(), c: new Set(), tag: new Set(), q: '', sort: '' };
+    const pills = $$('[data-pills] button');
     const labels = {};
-    $$('input[type=checkbox]', filters).forEach((i) => { labels[i.name + ':' + i.value] = $('span', i.parentElement).textContent; });
+    pills.forEach((b) => { labels[b.dataset.f] = $('span', b).textContent; });
     const params = new URLSearchParams(location.search);
-    ['marka', 'c', 'tag'].forEach((k) => (params.get(k) || '').split(',').filter(Boolean).forEach((v) => st[k].add(v)));
-    st.q = params.get('q') || ''; st.sort = params.get('sort') || '';
+    const st = { f: '', q: params.get('q') || '', sort: params.get('sort') || '' };
+    ['marka', 'c', 'tag'].forEach((k) => { const v = (params.get(k) || '').split(',')[0]; if (v && !st.f && labels[k + ':' + v] !== undefined) st.f = k + ':' + v; });
     const qIn = $('[data-q]'), sortIn = $('[data-sort]');
     const sync = () => {
-      $$('input[type=checkbox]', filters).forEach((i) => { i.checked = st[i.name].has(i.value); });
+      pills.forEach((b) => { const on = b.dataset.f === st.f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
       qIn.value = st.q; sortIn.value = st.sort;
     };
     const title = $('[data-shop-title]');
     function apply(push = true) {
       const words = norm(st.q).split(/\s+/).filter(Boolean);
+      const [fk, fv] = st.f ? st.f.split(':') : ['', ''];
       const vis = cards.filter((c) => {
-        if (st.marka.size && !st.marka.has(c.dataset.b)) return false;
-        if (st.c.size && !c.dataset.col.split(' ').some((x) => st.c.has(x))) return false;
-        if (st.tag.size && !c.dataset.tg.split(' ').some((x) => st.tag.has(x))) return false;
+        if (fk === 'marka' && c.dataset.b !== fv) return false;
+        if (fk === 'c' && !c.dataset.col.split(' ').includes(fv)) return false;
+        if (fk === 'tag' && !c.dataset.tg.split(' ').includes(fv)) return false;
         return words.every((w) => c.dataset.q.includes(w));
       });
       const sorters = {
@@ -206,52 +206,30 @@
       ordered.forEach((c) => { c.hidden = false; frag.appendChild(c); });
       cards.forEach((c) => { if (!vis.includes(c)) { c.hidden = true; frag.appendChild(c); } });
       grid.appendChild(frag);
+      grid.classList.remove('is-in'); void grid.offsetWidth; grid.classList.add('is-in');
       $('[data-shop-count]').textContent = vis.length;
-      const filtered = st.marka.size + st.c.size + st.tag.size || words.length;
-      window.SADEF_SHOPLIST = filtered ? vis.map((c) => c.dataset.id) : null;
-      document.dispatchEvent(new CustomEvent('shop:list', { detail: window.SADEF_SHOPLIST }));
       $('[data-empty]').hidden = !!vis.length;
-      // başlık
-      const one = (s) => (s.size === 1 ? [...s][0] : null);
-      const m = one(st.marka), c = one(st.c), t = one(st.tag);
       let tt = 'Tüm ürünler';
       if (st.q) tt = `“${st.q}” için sonuçlar`;
-      else if (c && !st.tag.size) tt = labels['c:' + c] + (m ? ` · ${labels['marka:' + m]}` : '');
-      else if (t && !st.c.size) tt = labels['tag:' + t] + (m ? ` · ${labels['marka:' + m]}` : '');
-      else if (m && !st.c.size && !st.tag.size) tt = labels['marka:' + m] + ' ürünleri';
-      else if (st.marka.size + st.c.size + st.tag.size) tt = 'Filtrelenmiş ürünler';
+      else if (fk === 'marka') tt = labels[st.f] + ' ürünleri';
+      else if (st.f) tt = labels[st.f];
       title.textContent = tt;
-      $$('[data-brand-head]').forEach((h) => { h.hidden = !(m && h.dataset.brandHead === m); });
-      // seçili filtreler
-      const chips = [];
-      ['marka', 'c', 'tag'].forEach((k) => st[k].forEach((v) => chips.push(`<button type="button" class="chip" data-chip="${k}:${v}">${esc(labels[k + ':' + v] || v)} ${svg(IC.close, 14)}</button>`)));
-      if (st.q) chips.push(`<button type="button" class="chip" data-chip="q:">“${esc(st.q)}” ${svg(IC.close, 14)}</button>`);
-      if (chips.length > 1) chips.push('<button type="button" class="chip chip--clear" data-clear>Tümünü temizle</button>');
-      $('[data-chips]').innerHTML = chips.join('');
+      const filtered = st.f || words.length;
+      window.SADEF_SHOPLIST = filtered ? vis.map((c) => c.dataset.id) : null;
+      document.dispatchEvent(new CustomEvent('shop:list', { detail: window.SADEF_SHOPLIST }));
       if (push) {
         const p = new URLSearchParams();
-        ['marka', 'c', 'tag'].forEach((k) => { if (st[k].size) p.set(k, [...st[k]].join(',')); });
+        if (st.f) p.set(fk, fv);
         if (st.q) p.set('q', st.q); if (st.sort) p.set('sort', st.sort);
-        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
       }
       document.title = (tt === 'Tüm ürünler' ? 'Mağaza' : tt) + ' | Sadef Gıda';
     }
-    const clear = () => { st.marka.clear(); st.c.clear(); st.tag.clear(); st.q = ''; sync(); apply(); };
-    filters.addEventListener('change', (e) => {
-      const i = e.target; if (i.type !== 'checkbox') return;
-      st[i.name][i.checked ? 'add' : 'delete'](i.value); apply();
-    });
+    pills.forEach((b) => b.addEventListener('click', () => { st.f = b.dataset.f; sync(); apply(); }));
     let qt = 0;
     qIn.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { st.q = qIn.value.trim(); apply(); }, 160); });
     sortIn.addEventListener('change', () => { st.sort = sortIn.value; apply(); });
-    shopEl.addEventListener('click', (e) => {
-      const ch = e.target.closest('[data-chip]');
-      if (ch) { const [k, v] = ch.dataset.chip.split(':'); if (k === 'q') st.q = ''; else st[k].delete(v); sync(); apply(); }
-      if (e.target.closest('[data-clear]')) clear();
-    });
-    $$('[data-filters-open]').forEach((b) => b.addEventListener('click', () => { filters.classList.add('is-open'); scrim.hidden = false; document.body.style.overflow = 'hidden'; }));
-    $$('[data-filters-close]').forEach((b) => b.addEventListener('click', closeFilters));
-    scrim.addEventListener('click', closeFilters);
+    shopEl.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) { st.f = ''; st.q = ''; sync(); apply(); } });
     sync(); apply(false);
   }
 

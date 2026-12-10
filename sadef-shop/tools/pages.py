@@ -183,9 +183,8 @@ def head(title, desc, base, path, extra='', og_img=None):
 <meta property="og:image" content="{E(ogi)}">
 {canon}
 <link rel="icon" type="image/png" href="{base}img/site/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="{base}fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}css/site.css">
 {extra}
 </head>
@@ -392,6 +391,9 @@ def home(items, by, base=''):
     spots = ''
     for n, (pid, cx, by_, w, h) in enumerate(PODIUM):
         it = by[pid]
+        # paketler mockup'takinden biraz büyük: kovalar %10, poşetler (yan yana dayalı) %3
+        k = 1.1 if pid.endswith('kova') else 1.03
+        w, h = round(w * k), round(h * k)
         st = f"left:{(cx - w / 2) / PODIUM_W * 100:.3f}%;top:{(by_ - h) / PODIUM_H * 100:.3f}%;width:{w / PODIUM_W * 100:.3f}%;height:{h / PODIUM_H * 100:.3f}%"
         spots += (f'<a class="hero__spot{" hero__spot--low" if by_ > 700 else ""}" href="{base}urun/{pid}.html" style="{st}" data-spot="{n}" data-id="{pid}" data-cx="{cx}" data-by="{by_}" data-h="{h}">'
                   f'<span class="hero__tag"><b>{E(it["t"])}</b><span>{it["b"]} · {money(it["p"])}</span>{icon("arrow", 16)}</span></a>')
@@ -540,55 +542,38 @@ def home(items, by, base=''):
 # ------------------------------------------------------------------ mağaza
 def shop(items, cols, base=''):
     cnt = lambda pred: sum(1 for i in items if pred(i))
-    brand_f = ''.join(
-        f'<label class="chk"><input type="checkbox" name="marka" value="{b.lower()}"><span>{b}</span><em>{cnt(lambda i, b=b: i["b"] == b)}</em></label>'
-        for b in ('Fruwy', 'Melmond'))
-    col_f = ''.join(
-        f'<label class="chk"><input type="checkbox" name="c" value="{c}"><span>{E(COL_LABEL[c])}</span><em>{cnt(lambda i, c=c: c in i["col"])}</em></label>'
-        for c in FILTER_COLS if cnt(lambda i, c=c: c in i['col']))
-    tag_f = ''.join(
-        f'<label class="chk"><input type="checkbox" name="tag" value="{t}"><span>{l}</span><em>{cnt(lambda i, t=t: t in tags_of(i))}</em></label>'
-        for t, l in TAGS)
+    pills = [('', 'Tümü', len(items))]
+    pills += [(f'marka:{b.lower()}', b, cnt(lambda i, b=b: i['b'] == b)) for b in ('Fruwy', 'Melmond')]
+    pills += [(f'c:{c}', COL_LABEL[c], cnt(lambda i, c=c: c in i['col'])) for c in FILTER_COLS if cnt(lambda i, c=c: c in i['col'])]
+    pills += [(f'tag:{t}', l, cnt(lambda i, t=t: t in tags_of(i))) for t, l in TAGS if t in ('indirim', 'cok-satan', 'paket')]
+    pill_html = ''.join(f'<button type="button" data-f="{f}" class="{"on" if not f else ""}" aria-pressed="{"true" if not f else "false"}"><span>{E(l)}</span><small>{n}</small></button>' for f, l, n in pills)
     cards = '\n'.join(card(it, base, lazy=n > 8) for n, it in enumerate(sorted(items, key=rank)))
-    brand_heads = ''.join(f'''<div class="shead__brand" data-brand-head="{b.lower()}" hidden><img src="{base}img/site/{v['logo']}" alt="{b}" height="40"><p><b>{v['line']}</b> {v['text']}</p></div>''' for b, v in BRAND.items())
     first = pst_order(items)[0]
     body = showcase(first, items, base, shop=True) + f'''
-<section class="shead shead--list" id="liste">
-  <div class="wrap">
-    <div class="shead__row">
-      <div><p class="eyebrow">Liste görünümü</p><h2 class="h1 h1--sm" data-shop-title>Tüm ürünler</h2><p class="shead__count"><span data-shop-count>{len(items)}</span> ürün</p></div>
-      {brand_heads}
+<section class="slist" id="liste">
+  <div class="wrap" id="shop">
+    <div class="slist__head">
+      <div>
+        <p class="eyebrow">Mağaza</p>
+        <h2 class="slist__title" data-shop-title>Tüm ürünler</h2>
+        <p class="slist__count"><span data-shop-count>{len(items)}</span> ürün</p>
+      </div>
+      <div class="slist__tools">
+        <label class="slist__q">{icon('search', 18)}<input type="search" placeholder="Ürün ara" data-q aria-label="Ürünlerde ara"></label>
+        <label class="slist__sort"><span class="sr">Sırala</span>
+          <select data-sort aria-label="Sıralama">
+            <option value="">Önerilen</option><option value="price-asc">Fiyat: artan</option><option value="price-desc">Fiyat: azalan</option>
+            <option value="disc">En yüksek indirim</option><option value="new">En yeniler</option><option value="name">A–Z</option>
+          </select></label>
+      </div>
     </div>
-  </div>
-</section>
-<section class="shop wrap" id="shop">
-  <aside class="filters" data-filters aria-label="Filtreler">
-    <div class="filters__top"><h2>Filtrele</h2><button class="hdr__btn" type="button" data-filters-close aria-label="Filtreleri kapat">{icon('close')}</button></div>
-    <div class="filters__body">
-      <fieldset><legend>Marka</legend>{brand_f}</fieldset>
-      <fieldset><legend>Kategori</legend>{col_f}</fieldset>
-      <fieldset><legend>Öne çıkanlar</legend>{tag_f}</fieldset>
-    </div>
-    <div class="filters__foot"><button class="btn btn--line" type="button" data-clear>Temizle</button><button class="btn btn--primary" type="button" data-filters-close>Sonuçları gör</button></div>
-  </aside>
-  <div class="shop__main">
-    <div class="toolbar">
-      <button class="btn btn--line btn--sm toolbar__f" type="button" data-filters-open>{icon('filter', 18)} Filtrele</button>
-      <label class="toolbar__q">{icon('search', 18)}<input type="search" placeholder="Ürünlerde ara" data-q aria-label="Ürünlerde ara"></label>
-      <label class="toolbar__sort"><span>Sırala</span>
-        <select data-sort aria-label="Sıralama">
-          <option value="">Önerilen</option><option value="price-asc">Fiyat: düşükten yükseğe</option><option value="price-desc">Fiyat: yüksekten düşüğe</option>
-          <option value="disc">En yüksek indirim</option><option value="new">En yeniler</option><option value="name">Ada göre (A–Z)</option>
-        </select></label>
-    </div>
-    <div class="chips" data-chips></div>
-    <div class="grid" data-grid>
+    <div class="slist__pills" role="group" aria-label="Kategori" data-pills>{pill_html}</div>
+    <div class="grid grid--shop" data-grid>
 {cards}
     </div>
-    <div class="empty" data-empty hidden>{icon('search', 36)}<p>Bu seçimle eşleşen ürün bulunamadı.</p><button class="btn btn--line" type="button" data-clear>Filtreleri temizle</button></div>
+    <div class="empty" data-empty hidden>{icon('search', 36)}<p>Bu seçimle eşleşen ürün bulunamadı.</p><button class="btn btn--line" type="button" data-clear>Tüm ürünleri göster</button></div>
   </div>
 </section>
-<div class="scrim" data-scrim hidden></div>
 '''
     return page('Mağaza | Sadef Gıda — Fruwy ve Melmond ürünleri',
                 'Freeze dried meyveler, kovalar, çikolatalı drajeler, meyve şeritleri ve avantajlı paketler. Tüm Fruwy ve Melmond ürünleri.',

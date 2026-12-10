@@ -2,6 +2,15 @@
    SADEF GIDA — mağaza sitesi
    Gece moru zemin, altın vurgu; her ürün kendi meyve sahnesiyle
    ========================================================== */
+/* General Sans — Indian Type Foundry, Fontshare ücretsiz ticari lisans (ITF FFL); siteyle birlikte barındırılır */
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-300.woff2) format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-400.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-400i.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-500.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-500i.woff2) format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-600.woff2) format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url(../fonts/general-sans-700.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
 :root {
   --bg: #fbf3ec;
   --bg-2: #f6ebe6;
@@ -23,8 +32,8 @@
   --r-sm: 14px;
   --wrap: 1320px;
   --pad: clamp(18px, 4vw, 44px);
-  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'General Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --shadow: 0 30px 60px -30px rgba(60, 20, 80, .35);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --spring: cubic-bezier(.3, 1.4, .4, 1);
@@ -191,7 +200,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
    ANASAYFA — podyum fotoğrafı + üzerine oturan 3D paketler
    ========================================================== */
 .show__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.annc { position: relative; z-index: 41; height: 40px; display: grid; place-items: center; background: #2b0d3d; color: var(--ink); font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+.annc { position: relative; z-index: 41; height: 40px; display: grid; place-items: center; background: #2b0d3d; color: #fff; font-size: 14px; font-weight: 500; letter-spacing: .01em; }
 .annc p { display: flex; align-items: center; gap: 10px; margin: 0; }
 .annc svg { color: var(--gold); }
 .pg-home .hdr { top: 40px; transition: padding .4s var(--ease), top .4s var(--ease); }
@@ -210,7 +219,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
 .hero__view { position: absolute; inset: 0; }
 /* Sahne: genişliğe göre kaplar ama paketlerin üstü (görselde y≈222) hiçbir zaman header'ın altında kalmaz.
    Kısa/geniş ekranlarda sahne küçülür, sağa yaslanır; sol kenarı krem zemine yumuşakça erir. */
-.hero__stage { --sh: min(56.28cqw, calc((100cqh - var(--hdr) - 34px) * 1.309)); position: absolute; right: 0; bottom: 0; height: var(--sh); width: calc(var(--sh) * 1.77683);
+.hero__stage { --sh: min(56.28cqw, calc((100cqh - 118px) * 1.394)); position: absolute; right: 0; bottom: calc(34px - var(--sh) * .0648); height: var(--sh); width: calc(var(--sh) * 1.77683);
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
 .hero__bg, .hero__poster, .hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__bg { object-fit: cover; }
@@ -225,7 +234,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
 .hero__tag { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 8px); display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 9px 12px 9px 16px; border-radius: 999px; background: rgba(255, 252, 250, .82); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 18px 40px -18px rgba(60, 20, 80, .5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #2b0d3d; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .45s var(--spring); }
 .hero__tag b { font: 500 15px/1.2 var(--serif); }
 .hero__tag span { color: #6e5a7d; }
-.hero__tag svg { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: #5b1a8c; color: var(--ink); }
+.hero__tag svg { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: #5b1a8c; color: #fff; }
 .hero__spot--low .hero__tag { bottom: auto; top: calc(100% + 8px); transform: translate(-50%, -8px); }
 .hero__spot:hover .hero__tag, .hero__spot:focus-visible .hero__tag { opacity: 1; transform: translate(-50%, 0); }
 .hero__copy { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--hdr) + 10px) 0 54px max(var(--pad), 4.6cqw); max-width: none; margin: 0; pointer-events: none; }
@@ -236,12 +245,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
 .hero__h em { display: block; font-style: italic; color: #6a1fa0; }
 .hero__lead { margin: clamp(16px, 3cqh, 32px) 0 0; font-size: clamp(16px, min(1.3cqw, 2.6cqh), 22px); line-height: 1.5; color: #4d3a5b; max-width: min(34cqw, 560px); }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.4vw, 38px); margin-top: clamp(22px, 4.4cqh, 48px); }
-.hero__btn { background: #5b1a8c; color: var(--ink); height: clamp(50px, min(3.6cqw, 7.4cqh), 62px); padding: 0 clamp(24px, 2.2cqw, 34px); font-size: clamp(15px, min(1.15cqw, 2.3cqh), 19px); box-shadow: 0 20px 40px -18px rgba(91, 26, 140, .7); }
+.hero__btn { background: #5b1a8c; color: #fff; height: clamp(50px, min(3.6cqw, 7.4cqh), 62px); padding: 0 clamp(24px, 2.2cqw, 34px); font-size: clamp(15px, min(1.15cqw, 2.3cqh), 19px); box-shadow: 0 20px 40px -18px rgba(91, 26, 140, .7); }
 .hero__btn:hover { background: #46106f; }
 .hero__link { font-weight: 600; font-size: clamp(15px, min(1.15cqw, 2.3cqh), 19px); color: #5b1a8c; text-decoration: underline; text-decoration-color: rgba(91, 26, 140, .25); text-underline-offset: 6px; transition: text-decoration-color .3s; }
 .hero__link:hover { text-decoration-color: currentColor; }
 .hero__hint { display: flex; align-items: center; gap: 8px; margin-top: clamp(16px, 3.4cqh, 36px); font-size: 13px; color: #7a668a; }
-.brands--top { position: relative; z-index: 5; margin-top: -44px; border-radius: 44px 44px 0 0; background: var(--bg); box-shadow: 0 -30px 60px -30px rgba(18, 10, 25, .55); }
+.brands--top { position: relative; z-index: 5; margin-top: -34px; border-radius: 44px 44px 0 0; background: var(--bg); box-shadow: 0 -30px 60px -30px rgba(18, 10, 25, .55); }
 
 .facebtns { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(16, 8, 22, .55); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 3; }
 .facebtns button { height: 40px; padding: 0 17px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; transition: background .25s, color .25s; white-space: nowrap; }
@@ -319,7 +328,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
 @media (hover: hover) { .card--photo:hover .card__img { transform: scale(1.04); } }
 .card__badges { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
 .badge { display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; background: rgba(255, 255, 255, .92); color: #1d1026; }
-.badge--sale { background: var(--sale); color: var(--ink); }
+.badge--sale { background: var(--sale); color: #fff; }
 .badge--new { background: var(--gold); color: #1d1026; }
 .card__body { padding: 16px 6px 0; display: flex; flex-direction: column; flex: 1; }
 .card__brand { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
@@ -513,7 +522,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
    ÜRÜN SAYFASI — ürünün kendi sahnesi tüm üst bölümü kaplar
    ========================================================== */
 .shop__main { min-width: 0; }
-.save { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--sale); padding: 4px 11px; border-radius: 999px; }
+.save { font-size: 13px; font-weight: 700; color: #fff; background: var(--sale); padding: 4px 11px; border-radius: 999px; }
 .buy { display: flex; gap: 12px; margin-top: 30px; margin-bottom: 12px; }
 .oos { margin-top: 28px; padding: 16px 20px; border-radius: var(--r-sm); background: var(--glass-2); color: var(--soft); }
 .assure { display: grid; gap: 16px; margin: 28px 0 4px; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -1023,3 +1032,62 @@ main > section.brands--top { background: linear-gradient(180deg, #fbf3ec, #f8ecf
 .pst__info .crumbs, .pst__info .crumbs a, .pst__info .crumbs [aria-current] { color: rgba(255, 247, 239, .72); }
 .pst__eye { color: #f3d595; }
 .pst__count b { color: #f6dea6; }
+
+/* ==========================================================
+   TİPOGRAFİ — tek aile: General Sans. Başlıklar sıkı ve dolgun,
+   vurgu sözcükleri italik + marka renk geçişi
+   ========================================================== */
+body { font-feature-settings: "ss01", "kern"; letter-spacing: .005em; }
+.h1, .h2, .hero__h, .pst__name, .pin__h, .ftr__h, .cat__txt b, .acc summary, .cart__top h2, .mnav nav a, .search__form input { font-weight: 600; letter-spacing: -.035em; }
+.hero__h { font-weight: 600; letter-spacing: -.045em; line-height: .95; }
+.h1 em, .h2 em, .pin__h em, .hero__h em, .brand > .brand__line, .marquee__track em { font-style: italic; font-weight: 500; }
+.hero__h em { background: linear-gradient(100deg, #6a1fa0, #c2368f 70%, #e8456b); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.card__title, .citem__t, .search__res b { font-weight: 500; letter-spacing: -.01em; }
+.pst__price b, .cart__sum b, .stats dt, .band b, .steps b, .pillars h3, .prose h3, .h3 { font-weight: 600; letter-spacing: -.03em; }
+.pst__lead, .pin__lead { font-family: var(--sans); }
+.brand > .brand__line { letter-spacing: -.03em; }
+
+/* ==========================================================
+   MAĞAZA LİSTESİ — kenar filtre yok: üstte başlık, arama ve sıralama,
+   tek satır kategori düğmeleri, ferah 4 sütun
+   ========================================================== */
+.slist { position: relative; padding: clamp(70px, 8vw, 120px) 0 clamp(90px, 9vw, 140px);
+  background: radial-gradient(50% 60% at 100% 0%, rgba(214, 178, 240, .5), transparent 70%), radial-gradient(45% 50% at 0% 30%, rgba(255, 210, 186, .5), transparent 70%); }
+.slist__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+.slist__title { font: 600 clamp(40px, 5vw, 76px)/1 var(--sans); letter-spacing: -.045em; color: var(--ink); }
+.slist__count { margin-top: 12px; color: var(--muted); font-weight: 500; }
+.slist__tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.slist__q, .slist__sort select { height: 52px; border-radius: 999px; background-color: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 16px 34px -24px rgba(60, 20, 80, .5); transition: box-shadow .3s, border-color .3s; }
+.slist__q { display: flex; align-items: center; gap: 10px; width: min(340px, 100%); padding: 0 20px; color: var(--muted); }
+.slist__q:focus-within, .slist__sort select:focus { border-color: #b48ad6; box-shadow: 0 0 0 4px rgba(106, 31, 160, .1), 0 16px 34px -24px rgba(60, 20, 80, .5); outline: none; }
+.slist__q input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--ink); font: 500 15px var(--sans); }
+.slist__q input::placeholder { color: #a897b3; }
+.slist__sort select { appearance: none; -webkit-appearance: none; padding: 0 46px 0 20px; font: 500 15px var(--sans); color: var(--ink); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232b0d3d' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 20px center; }
+.slist__pills { display: flex; gap: 6px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 6px; margin: 0 0 36px; border-radius: 999px;
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 18px 40px -28px rgba(60, 20, 80, .5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.slist__pills::-webkit-scrollbar { display: none; }
+.slist__pills button { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 18px; border-radius: 999px; font: 500 14.5px var(--sans); color: var(--soft); white-space: nowrap; transition: background .3s, color .3s, box-shadow .3s; }
+.slist__pills button small { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(91, 26, 140, .08); color: var(--plum); transition: background .3s, color .3s; }
+.slist__pills button:hover { background: rgba(43, 13, 61, .06); color: var(--ink); }
+.slist__pills button.on { background: linear-gradient(120deg, #5b1a8c, #8a2fa8); color: #fff; box-shadow: 0 10px 24px -12px rgba(91, 26, 140, .85); }
+.slist__pills button.on small { background: rgba(255, 255, 255, .2); color: #fff; }
+.grid--shop { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 22px; }
+.grid--shop .card__media { aspect-ratio: 1 / 1.18; }
+.grid.is-in > .card:not([hidden]) { animation: cardin .7s var(--ease) both; }
+.grid.is-in > .card:nth-child(2) { animation-delay: .04s; } .grid.is-in > .card:nth-child(3) { animation-delay: .08s; } .grid.is-in > .card:nth-child(4) { animation-delay: .12s; }
+.grid.is-in > .card:nth-child(5) { animation-delay: .16s; } .grid.is-in > .card:nth-child(6) { animation-delay: .2s; } .grid.is-in > .card:nth-child(7) { animation-delay: .24s; } .grid.is-in > .card:nth-child(n + 8) { animation-delay: .28s; }
+@keyframes cardin { from { opacity: 0; transform: translateY(18px); } }
+.slist .empty { padding: 60px 20px; }
+@media (max-width: 1100px) { .grid--shop { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .grid--shop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
+  .slist__tools { width: 100%; }
+  .slist__q { flex: 1; width: auto; }
+  .slist__pills { border-radius: 26px; margin-bottom: 26px; }
+}
+.hero__h em, .h1 em, .h2 em, .pin__h em { padding-bottom: .14em; margin-bottom: -.14em; }
+.slist__tools { flex-wrap: nowrap; align-items: center; }
+.slist__sort select { min-width: 170px; }
+.slist__pills { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); padding-right: 40px; }
+@media (max-width: 760px) { .slist__tools { flex-wrap: wrap; } .slist__sort, .slist__sort select { width: 100%; } }
