@@ -1,0 +1,1631 @@
+{
+"items": [
+{
+"id": "antep-fistik-ezmeli-rulo-pestil",
+"t": "Antep Fıstık Ezmeli Rulo Pestil",
+"col": [
+"rulo-pestil"
+],
+"b": "Pestil & Köme",
+"k": "box",
+"kl": "Karton kutu · 300 g",
+"fruit": "Antep fıstığı",
+"p": 429.9,
+"tg": [
+"cok-satan"
+],
+"d": [
+"İncecik dut pestili, bol Antep fıstığı ezmesiyle sarılarak rulo yapılır. Kral Pestil’in en çok tercih edilen lezzeti.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-084",
+"i-003-013",
+"i-002-010"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "antep-fistik-ezmeli-rulo-pestil",
+"v": 1,
+"n": 3,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 0.7582,
+"col_hex": "#134679",
+"bgc": "#33251b",
+"bgl": "#f7d5bb"
+},
+{
+"id": "findik-ezmeli-rulo-pestil",
+"t": "Fındık Ezmeli Rulo Pestili",
+"col": [
+"rulo-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 300 g",
+"fruit": "Fındık",
+"p": 349.9,
+"tg": [],
+"d": [
+"Karadeniz fındığından hazırlanan ezme, dut pestiliyle sarılır; dışı yumuşak, içi bol fındıklı bir rulo.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-003-012",
+"i-002-010"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findik-ezmeli-rulo-pestil",
+"v": 2,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 1.4824,
+"col_hex": "#7a4a2a",
+"bgc": "#33251b",
+"bgl": "#f7d5bb"
+},
+{
+"id": "findik-ezmeli-kadayifli-rulo-pestil",
+"t": "Fındık Ezmeli Kadayıflı Rulo Pestil",
+"col": [
+"rulo-pestil"
+],
+"b": "Pestil & Köme",
+"k": "box",
+"kl": "Şeffaf kutu · 300 g",
+"fruit": "Fındık",
+"p": 379.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Fındık ezmeli rulo pestil, çıtır tel kadayıfa sarılarak tamamlanır: pestilin yumuşaklığı ve kadayıfın çıtırlığı bir arada.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-079",
+"i-003-014",
+"i-002-010"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "findik-ezmeli-kadayifli-rulo-pestil",
+"v": 3,
+"n": 3,
+"facts": [],
+"ar": 0.7614,
+"col_hex": "#dfdfdf",
+"bgc": "#33251b",
+"bgl": "#f7d5bb"
+},
+{
+"id": "antep-fistik-ezmeli-muska-pestil",
+"t": "Antep Fıstık Ezmeli Muska Pestil",
+"col": [
+"muska-pestil"
+],
+"b": "Pestil & Köme",
+"k": "box",
+"kl": "Karton kutu · 300 g",
+"fruit": "Antep fıstığı",
+"p": 429.9,
+"tg": [],
+"d": [
+"Dut pestili üçgen muska biçiminde katlanır, içi Antep fıstığı ezmesiyle doldurulur. Tek lokmalık, çay yanına yakışan bir ikram.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-086",
+"i-005-019",
+"i-004-015"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "antep-fistik-ezmeli-muska-pestil",
+"v": 4,
+"n": 3,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 0.7672,
+"col_hex": "#345f88",
+"bgc": "#331d18",
+"bgl": "#f7c1b3"
+},
+{
+"id": "findik-ezmeli-muska-pestili",
+"t": "Fındık Ezmeli Muska Pestili",
+"col": [
+"muska-pestil"
+],
+"b": "Pestil & Köme",
+"k": "box",
+"kl": "Şeffaf kutu · 300 g",
+"fruit": "Fındık",
+"p": 349.9,
+"tg": [],
+"d": [
+"Fındık ezmesiyle doldurulmuş üçgen muska pestil; yumuşak dokulu, tam kıvamında tatlı.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-078",
+"i-005-018",
+"i-004-015"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findik-ezmeli-muska-pestili",
+"v": 5,
+"n": 3,
+"facts": [],
+"ar": 0.7649,
+"col_hex": "#d0d0d0",
+"bgc": "#331d18",
+"bgl": "#f7c1b3"
+},
+{
+"id": "cevizli-dut-kome",
+"t": "Cevizli Dut Köme",
+"col": [
+"kome"
+],
+"b": "Pestil & Köme",
+"k": "box",
+"kl": "Karton kutu · 300 g",
+"fruit": "Ceviz",
+"p": 379.9,
+"tg": [
+"cok-satan"
+],
+"d": [
+"İpe dizilen iri ceviz içleri, koyulaştırılmış dut pekmezine defalarca batırılıp kurutulur. Gümüşhane’nin imza lezzeti.",
+"El yapımıdır; katkı ve koruyucu içermez. 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-085",
+"i-007-026",
+"i-006-023"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "cevizli-dut-kome",
+"v": 6,
+"n": 3,
+"facts": [],
+"ar": 0.7639,
+"col_hex": "#215181",
+"bgc": "#332722",
+"bgl": "#f7d9cd"
+},
+{
+"id": "pikolali-cevizli-dut-kome",
+"t": "Pikolalı Cevizli Dut Köme",
+"col": [
+"kome"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 300 g",
+"fruit": "Ceviz",
+"p": 399.9,
+"tg": [],
+"d": [
+"Cevizli dut kömenin üzeri pikola (fındık kırığı) ile kaplanır; her lokmada ceviz, dut ve fındık bir arada.",
+"El yapımıdır; katkı ve koruyucu içermez."
+],
+"srcs": [
+"i-007-027",
+"i-006-023"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "pikolali-cevizli-dut-kome",
+"v": 7,
+"n": 2,
+"facts": [],
+"ar": 1.5302,
+"col_hex": "#7a4a2a",
+"bgc": "#332722",
+"bgl": "#f7d9cd"
+},
+{
+"id": "findikli-balli-dut-pestili",
+"t": "Fındıklı Ballı Dut Pestili",
+"col": [
+"balli-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 350 g",
+"fruit": "Fındık",
+"p": 369.9,
+"tg": [],
+"d": [
+"Dut pestili, bal ve fındıkla katlanıp rulo yapılır, dilimlenerek sunulur. Doğal tatlılığını baldan alır.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-009-033",
+"i-008-030"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findikli-balli-dut-pestili",
+"v": 8,
+"n": 2,
+"facts": [],
+"ar": 1.4804,
+"col_hex": "#7a4a2a",
+"bgc": "#332011",
+"bgl": "#f7c9a2"
+},
+{
+"id": "antep-fistikli-balli-dut-pestili",
+"t": "Antep Fıstıklı Ballı Dut Pestili",
+"col": [
+"balli-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 350 g",
+"fruit": "Antep fıstığı",
+"p": 429.9,
+"tg": [],
+"d": [
+"Bal ve Antep fıstığıyla katlanan dut pestili, rulo yapılıp dilimlenir. Renkli kesitiyle sofraların gözdesi.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-009-034",
+"i-008-030"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "antep-fistikli-balli-dut-pestili",
+"v": 9,
+"n": 2,
+"facts": [],
+"ar": 1.4509,
+"col_hex": "#7a4a2a",
+"bgc": "#332011",
+"bgl": "#f7c9a2"
+},
+{
+"id": "findikli-cokopestil",
+"t": "Fındıklı Çokopestil",
+"col": [
+"balli-pestil"
+],
+"b": "Pestil & Köme",
+"k": "box",
+"kl": "Karton kutu · 300 g",
+"fruit": "Fındık",
+"p": 369.9,
+"tg": [
+"cok-satan"
+],
+"d": [
+"Dut pestili hamuru top yapılır ve kavrulmuş fındık kırığına bulanır. El yapımı, katkısız, koruyucusuz.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-018-077",
+"i-009-035",
+"i-008-030"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findikli-cokopestil",
+"v": 10,
+"n": 3,
+"facts": [],
+"ar": 0.7639,
+"col_hex": "#4f7296",
+"bgc": "#332011",
+"bgl": "#f7c9a2"
+},
+{
+"id": "findikli-dut-pestili",
+"t": "Fındıklı Dut Pestili",
+"col": [
+"yaprak-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 300 g",
+"fruit": "Fındık",
+"p": 349.9,
+"tg": [],
+"d": [
+"Kat kat serilen dut pestili arasına bütün fındıklar yerleştirilir.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-011-037",
+"i-010-036"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findikli-dut-pestili",
+"v": 11,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 1.6037,
+"col_hex": "#7a4a2a",
+"bgc": "#33241d",
+"bgl": "#f7d2bf"
+},
+{
+"id": "antep-fistikli-dut-pestili",
+"t": "Antep Fıstıklı Dut Pestili",
+"col": [
+"yaprak-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 300 g",
+"fruit": "Antep fıstığı",
+"p": 429.9,
+"tg": [],
+"d": [
+"Kat kat dut pestili, Antep fıstığıyla zenginleştirilir.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-011-038",
+"i-010-036"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "antep-fistikli-dut-pestili",
+"v": 12,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 1.6535,
+"col_hex": "#7a4a2a",
+"bgc": "#33241d",
+"bgl": "#f7d2bf"
+},
+{
+"id": "cevizli-dut-pestili",
+"t": "Cevizli Dut Pestili",
+"col": [
+"yaprak-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 300 g",
+"fruit": "Ceviz",
+"p": 369.9,
+"tg": [],
+"d": [
+"Kat kat dut pestili arasına iri ceviz içleri serilir.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-011-039",
+"i-010-036"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "cevizli-dut-pestili",
+"v": 13,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 1.5851,
+"col_hex": "#7a4a2a",
+"bgc": "#33241d",
+"bgl": "#f7d2bf"
+},
+{
+"id": "sade-dut-pestili",
+"t": "Sade Dut Pestili",
+"col": [
+"yaprak-pestil"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Kutu · 300 g",
+"fruit": "",
+"p": 299.9,
+"tg": [],
+"d": [
+"Yalnızca dut: geleneksel, ince yaprak pestil. Kahvaltıda, yolda, çay yanında.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-011-040",
+"i-010-036"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "sade-dut-pestili",
+"v": 14,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 1.6602,
+"col_hex": "#7a4a2a",
+"bgc": "#33241d",
+"bgl": "#f7d2bf"
+},
+{
+"id": "antep-fistik-ezmeli-muska-pestil-50-g",
+"t": "Antep Fıstık Ezmeli Muska Pestil 50 g",
+"col": [
+"atistirmalik"
+],
+"b": "Pestil & Köme",
+"k": "pouch",
+"kl": "Paket · 50 g",
+"fruit": "Antep fıstığı",
+"p": 69.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Antep fıstığı ezmeli muska pestil, tek kişilik 50 g pakette: çantada, okulda, sporda yanınızda.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-018-081",
+"i-005-019"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "antep-fistik-ezmeli-muska-pestil-50-g",
+"v": 15,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 0.4981,
+"col_hex": "#0b2c56",
+"bgc": "#333225",
+"bgl": "#f7f6d5"
+},
+{
+"id": "findik-ezmeli-muska-pestil-50-g",
+"t": "Fındık Ezmeli Muska Pestil 50 g",
+"col": [
+"atistirmalik"
+],
+"b": "Pestil & Köme",
+"k": "pouch",
+"kl": "Paket · 50 g",
+"fruit": "Fındık",
+"p": 59.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Fındık ezmeli muska pestil, tek kişilik 50 g pakette.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-018-080",
+"i-005-018"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "findik-ezmeli-muska-pestil-50-g",
+"v": 16,
+"n": 2,
+"facts": [],
+"ar": 0.4942,
+"col_hex": "#183355",
+"bgc": "#332e25",
+"bgl": "#f7ead5"
+},
+{
+"id": "findik-ezmeli-rulo-pestil-50-g",
+"t": "Fındık Ezmeli Rulo Pestil 50 g",
+"col": [
+"atistirmalik"
+],
+"b": "Pestil & Köme",
+"k": "pouch",
+"kl": "Paket · 50 g",
+"fruit": "Fındık",
+"p": 59.9,
+"tg": [],
+"d": [
+"Fındık ezmeli rulo pestil, tek kişilik 50 g pakette.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-018-082",
+"i-003-012"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findik-ezmeli-rulo-pestil-50-g",
+"v": 17,
+"n": 2,
+"facts": [],
+"ar": 0.4102,
+"col_hex": "#1e3b5a",
+"bgc": "#332e25",
+"bgl": "#f7ead5"
+},
+{
+"id": "antep-fistik-ezmeli-rulo-pestil-50-g",
+"t": "Antep Fıstık Ezmeli Rulo Pestil 50 g",
+"col": [
+"atistirmalik"
+],
+"b": "Pestil & Köme",
+"k": "pouch",
+"kl": "Paket · 50 g",
+"fruit": "Antep fıstığı",
+"p": 69.9,
+"tg": [],
+"d": [
+"Antep fıstığı ezmeli rulo pestil, tek kişilik 50 g pakette.",
+"Doğal bir enerji kaynağıdır: karbonhidrat bakımından zengindir; demir, potasyum, kalsiyum ve lif içerir. Çayın yanında, yolda, sporda ya da tatlı ihtiyacında hafif bir alternatif."
+],
+"srcs": [
+"i-018-083",
+"i-003-013"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "antep-fistik-ezmeli-rulo-pestil-50-g",
+"v": 18,
+"n": 2,
+"facts": [
+"Glutensiz",
+"Şeker ilavesiz"
+],
+"ar": 0.4102,
+"col_hex": "#092d54",
+"bgc": "#333125",
+"bgl": "#f7f3d5"
+},
+{
+"id": "nar-aromali-antep-fistikli-sultan-lokum",
+"t": "Nar Aromalı Antep Fıstıklı Sultan Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Antep fıstığı",
+"p": 349.9,
+"tg": [
+"cok-satan"
+],
+"d": [
+"Nar aromalı lokum, bol Antep fıstığıyla rulo yapılır.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-012-043",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "nar-aromali-antep-fistikli-sultan-lokum",
+"v": 19,
+"n": 2,
+"facts": [],
+"ar": 1.6079,
+"col_hex": "#84172c",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "beyaz-cikolatali-antep-fistikli-sultan-lokum",
+"t": "Beyaz Çikolatalı Antep Fıstıklı Sultan Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Antep fıstığı",
+"p": 349.9,
+"tg": [],
+"d": [
+"Antep fıstıklı sultan lokum, beyaz çikolatayla buluşur.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-012-044",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "beyaz-cikolatali-antep-fistikli-sultan-lokum",
+"v": 20,
+"n": 2,
+"facts": [],
+"ar": 1.6115,
+"col_hex": "#55772c",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "beyaz-cikolatali-findikli-sultan-lokum",
+"t": "Beyaz Çikolatalı Fındıklı Sultan Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Fındık",
+"p": 299.9,
+"tg": [],
+"d": [
+"Fındıklı sultan lokum, beyaz çikolatayla sarılır.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-045",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "beyaz-cikolatali-findikli-sultan-lokum",
+"v": 21,
+"n": 2,
+"facts": [],
+"ar": 1.6115,
+"col_hex": "#113d69",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "gul-kapli-nar-aromali-antep-fistikli-sultan-lokum",
+"t": "Gül Kaplı Nar Aromalı Antep Fıstıklı Sultan Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Antep fıstığı",
+"p": 369.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Nar aromalı Antep fıstıklı lokum, gül yapraklarıyla kaplanır.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-046",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "gul-kapli-nar-aromali-antep-fistikli-sultan-lokum",
+"v": 22,
+"n": 2,
+"facts": [],
+"ar": 1.6115,
+"col_hex": "#9e3c61",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "pudra-sekerli-kus-lokum",
+"t": "Pudra Şekerli Kuş Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "",
+"p": 249.9,
+"tg": [],
+"d": [
+"Renkli, küçük kesim kuş lokumu; pudra şekeriyle.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-047",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "pudra-sekerli-kus-lokum",
+"v": 23,
+"n": 2,
+"facts": [],
+"ar": 1.6079,
+"col_hex": "#3c5d92",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "gul-aromali-hindistan-cevizli-sultan-lokum",
+"t": "Gül Aromalı Hindistan Cevizli Sultan Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Hindistan cevizi",
+"p": 299.9,
+"tg": [],
+"d": [
+"Gül aromalı lokum, hindistan ceviziyle rulo yapılır.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-048",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "gul-aromali-hindistan-cevizli-sultan-lokum",
+"v": 24,
+"n": 2,
+"facts": [],
+"ar": 1.6079,
+"col_hex": "#772861",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "gul-aromali-pudra-sekerli-lokum",
+"t": "Gül Aromalı Pudra Şekerli Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "",
+"p": 249.9,
+"tg": [],
+"d": [
+"Gül aromalı klasik lokum, pudra şekeriyle.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-049",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "gul-aromali-pudra-sekerli-lokum",
+"v": 25,
+"n": 2,
+"facts": [],
+"ar": 1.6079,
+"col_hex": "#c4627d",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "kadayifli-cikolatali-antep-fistikli-sultan-lokum",
+"t": "Kadayıflı Çikolatalı Antep Fıstıklı Sultan Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Antep fıstığı",
+"p": 379.9,
+"tg": [],
+"d": [
+"Çikolatalı, Antep fıstıklı lokum tel kadayıfa sarılır.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-050",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "kadayifli-cikolatali-antep-fistikli-sultan-lokum",
+"v": 26,
+"n": 2,
+"facts": [],
+"ar": 1.6115,
+"col_hex": "#4b2501",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "pudra-sekerli-sade-lokum",
+"t": "Pudra Şekerli Sade Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "",
+"p": 229.9,
+"tg": [],
+"d": [
+"Klasik sade lokum, pudra şekeriyle.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-051",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "pudra-sekerli-sade-lokum",
+"v": 27,
+"n": 2,
+"facts": [],
+"ar": 1.6115,
+"col_hex": "#e86c42",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "zeresk-kapli-nar-aromali-antep-fistikli-parmak-lokum",
+"t": "Zereşk Kaplı Nar Aromalı Antep Fıstıklı Parmak Lokum",
+"col": [
+"lokum"
+],
+"b": "Lokum",
+"k": "box",
+"kl": "Lokum kutusu",
+"fruit": "Antep fıstığı",
+"p": 369.9,
+"tg": [],
+"d": [
+"Nar aromalı, Antep fıstıklı parmak lokum, zereşkle kaplanır.",
+"Kral Lokumları, geçmişin tatlı mirasını bugünün incelikleriyle buluşturur. Antep fıstığı, fındık ve ceviz; kimi zaman çikolatayla, kimi zaman hindistan ceviziyle, kimi zaman gül yapraklarıyla buluşur."
+],
+"srcs": [
+"i-013-052",
+"i-012-042"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "zeresk-kapli-nar-aromali-antep-fistikli-parmak-lokum",
+"v": 28,
+"n": 2,
+"facts": [],
+"ar": 1.6115,
+"col_hex": "#902945",
+"bgc": "#33261a",
+"bgl": "#f7d6b9"
+},
+{
+"id": "dut-pekmezi",
+"t": "Dut Pekmezi",
+"sub": "400 g",
+"col": [
+"pekmez-marmelat"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 400 g",
+"fruit": "Dut",
+"p": 189.9,
+"tg": [
+"cok-satan"
+],
+"d": [
+"Olgun dutlardan, geleneksel yöntemle kaynatılarak hazırlanan koyu kıvamlı pekmez. Kahvaltıda tahinle, kışın bir kaşık sağlık.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-016-062"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "dut-pekmezi",
+"v": 29,
+"n": 1,
+"facts": [],
+"ar": 0.6859,
+"col_hex": "#3e3024",
+"bgc": "#332d25",
+"bgl": "#f7e9d5"
+},
+{
+"id": "harnup-pekmezi",
+"t": "Harnup Pekmezi",
+"sub": "400 g",
+"col": [
+"pekmez-marmelat"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 400 g",
+"fruit": "Harnup",
+"p": 189.9,
+"tg": [],
+"d": [
+"Keçiboynuzundan (harnup) hazırlanan, kendine has aromalı koyu pekmez.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-016-064"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "harnup-pekmezi",
+"v": 30,
+"n": 1,
+"facts": [],
+"ar": 0.7323,
+"col_hex": "#b9a284",
+"bgc": "#332d25",
+"bgl": "#f7ead5"
+},
+{
+"id": "uzum-pekmezi",
+"t": "Üzüm Pekmezi",
+"sub": "400 g",
+"col": [
+"pekmez-marmelat"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 400 g",
+"fruit": "Üzüm",
+"p": 179.9,
+"tg": [],
+"d": [
+"Üzümden kaynatılarak hazırlanan geleneksel pekmez; kahvaltıların vazgeçilmezi.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-016-066"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "uzum-pekmezi",
+"v": 31,
+"n": 1,
+"facts": [],
+"ar": 0.7296,
+"col_hex": "#c0ab8e",
+"bgc": "#332d25",
+"bgl": "#f7ead5"
+},
+{
+"id": "seker-ilavesiz-kusburnu-marmeladi",
+"t": "Şeker İlavesiz Kuşburnu Marmeladı",
+"sub": "380 g",
+"col": [
+"pekmez-marmelat"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 380 g",
+"fruit": "Kuşburnu",
+"p": 199.9,
+"tg": [],
+"d": [
+"Şekerini yalnızca meyveden alan kuşburnu marmeladı. Ekşimsi, yoğun ve doğal.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-016-063"
+],
+"sf": true,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "seker-ilavesiz-kusburnu-marmeladi",
+"v": 32,
+"n": 1,
+"facts": [
+"Şeker ilavesiz"
+],
+"ar": 0.7402,
+"col_hex": "#d9c5a7",
+"bgc": "#332e25",
+"bgl": "#f7ebd5"
+},
+{
+"id": "kusburnu-marmeladi",
+"t": "Kuşburnu Marmeladı",
+"sub": "380 g",
+"col": [
+"pekmez-marmelat"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 380 g",
+"fruit": "Kuşburnu",
+"p": 179.9,
+"tg": [],
+"d": [
+"Kuşburnu meyvesinden hazırlanan, ekşi-tatlı dengesiyle klasik marmelat.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-016-065"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "kusburnu-marmeladi",
+"v": 33,
+"n": 1,
+"facts": [],
+"ar": 0.7253,
+"col_hex": "#b09d82",
+"bgc": "#332e25",
+"bgl": "#f7ead5"
+},
+{
+"id": "kizilcik-marmeladi",
+"t": "Kızılcık Marmeladı",
+"sub": "380 g",
+"col": [
+"pekmez-marmelat"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 380 g",
+"fruit": "Kızılcık",
+"p": 179.9,
+"tg": [],
+"d": [
+"Kızılcığın ferah ekşiliği, marmelat kıvamında. Kahvaltıda ve tatlılarda.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-016-067"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "kizilcik-marmeladi",
+"v": 34,
+"n": 1,
+"facts": [],
+"ar": 0.7635,
+"col_hex": "#c7b493",
+"bgc": "#332e25",
+"bgl": "#f7ebd5"
+},
+{
+"id": "findik-ezmesi",
+"t": "Fındık Ezmesi",
+"sub": "200 g",
+"col": [
+"ezme-tahin"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 200 g",
+"fruit": "Fındık",
+"p": 229.9,
+"tg": [],
+"d": [
+"Kavrulmuş fındıktan hazırlanan, pürüzsüz kıvamlı fındık ezmesi.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-017-068"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "findik-ezmesi",
+"v": 35,
+"n": 1,
+"facts": [],
+"ar": 0.8535,
+"col_hex": "#cbb596",
+"bgc": "#332e25",
+"bgl": "#f7ead5"
+},
+{
+"id": "sekersiz-findik-ezmesi",
+"t": "Şekersiz Fındık Ezmesi",
+"sub": "200 g",
+"col": [
+"ezme-tahin"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 200 g",
+"fruit": "Fındık",
+"p": 249.9,
+"tg": [],
+"d": [
+"Yalnızca kavrulmuş fındık: şeker ilavesiz, %100 fındık ezmesi.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-017-073"
+],
+"sf": true,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "sekersiz-findik-ezmesi",
+"v": 36,
+"n": 1,
+"facts": [
+"Şeker ilavesiz"
+],
+"ar": 0.8842,
+"col_hex": "#794523",
+"bgc": "#332c25",
+"bgl": "#f7e5d5"
+},
+{
+"id": "yer-fistigi-ezmesi",
+"t": "Yer Fıstığı Ezmesi",
+"sub": "200 g",
+"col": [
+"ezme-tahin"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 200 g",
+"fruit": "Yer fıstığı",
+"p": 149.9,
+"tg": [],
+"d": [
+"Kavrulmuş yer fıstığından, kremamsı kıvamda ezme.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-017-074"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "yer-fistigi-ezmesi",
+"v": 37,
+"n": 1,
+"facts": [],
+"ar": 0.9052,
+"col_hex": "#6d5549",
+"bgc": "#332c25",
+"bgl": "#f7e6d5"
+},
+{
+"id": "sekersiz-yer-fistigi-ezmesi",
+"t": "Şekersiz Yer Fıstığı Ezmesi",
+"sub": "200 g",
+"col": [
+"ezme-tahin"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 200 g",
+"fruit": "Yer fıstığı",
+"p": 159.9,
+"tg": [],
+"d": [
+"Şeker ilavesiz, %100 yer fıstığı ezmesi.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-017-069"
+],
+"sf": true,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "sekersiz-yer-fistigi-ezmesi",
+"v": 38,
+"n": 1,
+"facts": [
+"Şeker ilavesiz"
+],
+"ar": 0.8917,
+"col_hex": "#cdb69a",
+"bgc": "#332d25",
+"bgl": "#f7ead5"
+},
+{
+"id": "tahin",
+"t": "Tahin",
+"sub": "200 g",
+"col": [
+"ezme-tahin"
+],
+"b": "Kahvaltılık",
+"k": "jar",
+"kl": "Cam kavanoz · 200 g",
+"fruit": "Susam",
+"p": 139.9,
+"tg": [],
+"d": [
+"Kavrulmuş susamdan çekilen %100 tahin. Pekmezle buluşunca kahvaltının klasiği.",
+"Gümüşhane’de, Kral Pestil’in kendi tesislerinde üretilir. Serin ve kuru yerde, güneş görmeyen ortamda saklayınız."
+],
+"srcs": [
+"i-017-070"
+],
+"sf": false,
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "tahin",
+"v": 39,
+"n": 1,
+"facts": [],
+"ar": 0.8816,
+"col_hex": "#d1bea0",
+"bgc": "#332e25",
+"bgl": "#f7ebd5"
+},
+{
+"id": "mor-reyhan-suyu",
+"t": "Mor Reyhan Suyu",
+"sub": "250 ml",
+"col": [
+"icecek"
+],
+"b": "İçecek",
+"k": "bottle",
+"kl": "Cam şişe · 250 ml",
+"fruit": "Mor reyhan",
+"p": 59.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Mor reyhan yapraklarından hazırlanan, ferahlatıcı ve hafif aromatik içecek.",
+"Soğuk servis edin. Açıldıktan sonra buzdolabında saklayınız."
+],
+"srcs": [
+"i-017-071"
+],
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "mor-reyhan-suyu",
+"v": 40,
+"n": 1,
+"facts": [],
+"ar": 0.4257,
+"col_hex": "#6d0c0c",
+"bgc": "#332825",
+"bgl": "#f7dbd5"
+},
+{
+"id": "kusburnu-nektari",
+"t": "Kuşburnu Nektarı",
+"sub": "250 ml",
+"col": [
+"icecek"
+],
+"b": "İçecek",
+"k": "bottle",
+"kl": "Cam şişe · 250 ml",
+"fruit": "Kuşburnu",
+"p": 59.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Kuşburnu meyvesinden hazırlanan, ekşimsi ve ferah nektar.",
+"Soğuk servis edin. Açıldıktan sonra buzdolabında saklayınız."
+],
+"srcs": [
+"i-017-072"
+],
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "kusburnu-nektari",
+"v": 41,
+"n": 1,
+"facts": [],
+"ar": 0.4992,
+"col_hex": "#e9dbd9",
+"bgc": "#332c25",
+"bgl": "#f7e6d5"
+},
+{
+"id": "hediyelik-muska-pestil-kutusu",
+"t": "Hediyelik Muska Pestil Kutusu",
+"col": [
+"hediyelik"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Hediye kutusu",
+"fruit": "Antep fıstığı",
+"p": 649.9,
+"tg": [
+"yeni"
+],
+"d": [
+"Desenli hediye kutusunda Antep fıstık ezmeli muska pestil. Bayram, ziyaret ve kurumsal hediyeler için.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-075",
+"i-004-015"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2025-12-01",
+"ni": -1,
+"handle": "hediyelik-muska-pestil-kutusu",
+"v": 42,
+"n": 2,
+"facts": [],
+"ar": 1.2578,
+"col_hex": "#7a4a2a",
+"bgc": "#331d18",
+"bgl": "#f7c1b3"
+},
+{
+"id": "hediyelik-pestil-kutusu",
+"t": "Hediyelik Pestil Kutusu",
+"col": [
+"hediyelik"
+],
+"b": "Pestil & Köme",
+"k": "photo",
+"kl": "Hediye kutusu",
+"fruit": "Ceviz",
+"p": 599.9,
+"tg": [],
+"d": [
+"Desenli hediye kutusunda cevizli dut pestili. Gümüşhane’den sevdiklerinize.",
+"Olgun Gümüşhane dutlarının suyu kaynatılır, koyulaştırılır ve ince tabakalar halinde serilip güneşte, sabırla kurutulur. Kral Pestil 1974’ten beri ailemizin reçetesiyle üretilir."
+],
+"srcs": [
+"i-018-076",
+"i-010-036"
+],
+"sub": "",
+"c": 0,
+"av": true,
+"created": "2024-01-01",
+"ni": -1,
+"handle": "hediyelik-pestil-kutusu",
+"v": 43,
+"n": 2,
+"facts": [],
+"ar": 0.944,
+"col_hex": "#7a4a2a",
+"bgc": "#33241d",
+"bgl": "#f7d2bf"
+}
+],
+"collections": {
+"rulo-pestil": {
+"title": "Rulo Pestil",
+"handles": [
+"antep-fistik-ezmeli-rulo-pestil",
+"findik-ezmeli-rulo-pestil",
+"findik-ezmeli-kadayifli-rulo-pestil"
+]
+},
+"muska-pestil": {
+"title": "Muska Pestil",
+"handles": [
+"antep-fistik-ezmeli-muska-pestil",
+"findik-ezmeli-muska-pestili"
+]
+},
+"kome": {
+"title": "Köme",
+"handles": [
+"cevizli-dut-kome",
+"pikolali-cevizli-dut-kome"
+]
+},
+"balli-pestil": {
+"title": "Ballı Pestil",
+"handles": [
+"findikli-balli-dut-pestili",
+"antep-fistikli-balli-dut-pestili",
+"findikli-cokopestil"
+]
+},
+"yaprak-pestil": {
+"title": "Yaprak Pestil",
+"handles": [
+"findikli-dut-pestili",
+"antep-fistikli-dut-pestili",
+"cevizli-dut-pestili",
+"sade-dut-pestili"
+]
+},
+"atistirmalik": {
+"title": "50 g Atıştırmalık",
+"handles": [
+"antep-fistik-ezmeli-muska-pestil-50-g",
+"findik-ezmeli-muska-pestil-50-g",
+"findik-ezmeli-rulo-pestil-50-g",
+"antep-fistik-ezmeli-rulo-pestil-50-g"
+]
+},
+"lokum": {
+"title": "Lokum",
+"handles": [
+"nar-aromali-antep-fistikli-sultan-lokum",
+"beyaz-cikolatali-antep-fistikli-sultan-lokum",
+"beyaz-cikolatali-findikli-sultan-lokum",
+"gul-kapli-nar-aromali-antep-fistikli-sultan-lokum",
+"pudra-sekerli-kus-lokum",
+"gul-aromali-hindistan-cevizli-sultan-lokum",
+"gul-aromali-pudra-sekerli-lokum",
+"kadayifli-cikolatali-antep-fistikli-sultan-lokum",
+"pudra-sekerli-sade-lokum",
+"zeresk-kapli-nar-aromali-antep-fistikli-parmak-lokum"
+]
+},
+"pekmez-marmelat": {
+"title": "Pekmez & Marmelat",
+"handles": [
+"dut-pekmezi",
+"harnup-pekmezi",
+"uzum-pekmezi",
+"seker-ilavesiz-kusburnu-marmeladi",
+"kusburnu-marmeladi",
+"kizilcik-marmeladi"
+]
+},
+"ezme-tahin": {
+"title": "Ezme & Tahin",
+"handles": [
+"findik-ezmesi",
+"sekersiz-findik-ezmesi",
+"yer-fistigi-ezmesi",
+"sekersiz-yer-fistigi-ezmesi",
+"tahin"
+]
+},
+"icecek": {
+"title": "İçecek",
+"handles": [
+"mor-reyhan-suyu",
+"kusburnu-nektari"
+]
+},
+"hediyelik": {
+"title": "Hediyelik",
+"handles": [
+"hediyelik-muska-pestil-kutusu",
+"hediyelik-pestil-kutusu"
+]
+}
+}
+}
