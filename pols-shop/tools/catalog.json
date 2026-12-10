@@ -1,0 +1,1095 @@
+{
+"items": [
+{
+"id": "freeze-fresh-cilek-tozu",
+"handle": "pols-freeze-fresh-cilek-tozu",
+"t": "Çilek Tozu",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Çilek",
+"p": 349.9,
+"c": 0,
+"v": 11758,
+"av": true,
+"col": [
+"meyve-tozu"
+],
+"tg": [
+"yeni",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh çilek tozu, dondurularak kurutulmuş çileknin ince öğütülmesiyle elde edilir. İçinde çilekden başka bir şey yoktur.",
+"Smoothie, yoğurt, pasta ve tatlılarda doğal renk ve aroma için kullanılır. İlave şeker, koruyucu ve renklendirici içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 2,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/cilek-tozu-1.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/cilek-tozu-arka.jpg"
+],
+"created": "2024-07-01",
+"ni": 1,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-cilek-tozu/",
+"ar": 0.7135,
+"col_hex": "#d96f94",
+"bgc": "#331315",
+"bgl": "#f7a6ad"
+},
+{
+"id": "freeze-fresh-portakal-tozu",
+"handle": "pols-freeze-fresh-portakal-tozu",
+"t": "Portakal Tozu",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Portakal",
+"p": 329.9,
+"c": 0,
+"v": 11755,
+"av": true,
+"col": [
+"meyve-tozu"
+],
+"tg": [
+"yeni",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh portakal tozu, dondurularak kurutulmuş portakalnin ince öğütülmesiyle elde edilir. İçinde portakalden başka bir şey yoktur.",
+"Smoothie, yoğurt, pasta ve tatlılarda doğal renk ve aroma için kullanılır. İlave şeker, koruyucu ve renklendirici içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 2,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/portakal-tozu-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/portakal-tozu-arka.jpg"
+],
+"created": "2024-07-01",
+"ni": 1,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-portakal-tozu/",
+"ar": 0.715,
+"col_hex": "#da8d22",
+"bgc": "#331e05",
+"bgl": "#f7c283"
+},
+{
+"id": "freeze-fresh-lime-tozu",
+"handle": "pols-freeze-fresh-lime-tozu",
+"t": "Lime Tozu",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Lime",
+"p": 329.9,
+"c": 0,
+"v": 11751,
+"av": true,
+"col": [
+"meyve-tozu"
+],
+"tg": [
+"yeni",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh lime tozu, dondurularak kurutulmuş limenin ince öğütülmesiyle elde edilir. İçinde limeden başka bir şey yoktur.",
+"Smoothie, yoğurt, pasta ve tatlılarda doğal renk ve aroma için kullanılır. İlave şeker, koruyucu ve renklendirici içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 2,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/lime-tozu-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/lime-tozu-arka.jpg"
+],
+"created": "2024-07-01",
+"ni": 1,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-lime-tozu/",
+"ar": 0.7135,
+"col_hex": "#60b048",
+"bgc": "#223305",
+"bgl": "#cdf783"
+},
+{
+"id": "freeze-fresh-fruit-mix",
+"handle": "pols-freeze-fresh-fruit-mix",
+"t": "Fruit Mix",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Mix",
+"fruit": "Fruit Mix",
+"p": 169.9,
+"c": 0,
+"v": 11748,
+"av": true,
+"col": [
+"mix"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh fruit mix, freeze dry teknolojisiyle dondurularak kurutulmuş, çıtır çıtır bir atıştırmalıktır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur. İlave şeker ve katkı maddesi içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/fruit-mix-1.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/fruit-mix-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/fruit-mix-arka-1.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-fruit-mix/",
+"ar": 0.715,
+"col_hex": "#ffe54f",
+"bgc": "#331314",
+"bgl": "#f7a6a9"
+},
+{
+"id": "freeze-fresh-berry-mix",
+"handle": "pols-freeze-fresh-berry-mix",
+"t": "Berry Mix",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Mix",
+"fruit": "Berry Mix",
+"p": 174.9,
+"c": 0,
+"v": 11745,
+"av": true,
+"col": [
+"mix"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh berry mix, freeze dry teknolojisiyle dondurularak kurutulmuş, çıtır çıtır bir atıştırmalıktır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur. İlave şeker ve katkı maddesi içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/berry-mix-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/berry-mix-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/berry-mix-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-berry-mix/",
+"ar": 0.72,
+"col_hex": "#d55085",
+"bgc": "#33251f",
+"bgl": "#f7d4c6"
+},
+{
+"id": "freeze-fresh-muz",
+"handle": "pols-freeze-fresh-muz",
+"t": "Muz",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Tropikal seri",
+"fruit": "Muz",
+"p": 149.9,
+"c": 0,
+"v": 11742,
+"av": true,
+"col": [
+"tropikal-seri",
+"meyveler"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh muz, freeze dry teknolojisiyle dondurularak kurutulmuş, çıtır çıtır bir atıştırmalıktır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur. İlave şeker ve katkı maddesi içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-muz-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-muz-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-muz-arka-1.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-muz/",
+"ar": 0.715,
+"col_hex": "#87c5cb",
+"bgc": "#332305",
+"bgl": "#f7d083"
+},
+{
+"id": "freeze-fresh-ananas",
+"handle": "pols-freeze-fresh-ananas",
+"t": "Ananas",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Tropikal seri",
+"fruit": "Ananas",
+"p": 169.9,
+"c": 0,
+"v": 11738,
+"av": true,
+"col": [
+"tropikal-seri",
+"meyveler"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh ananas, freeze dry teknolojisiyle dondurularak kurutulmuş, çıtır çıtır bir atıştırmalıktır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur. İlave şeker ve katkı maddesi içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-ananas-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-ananas-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-ananas-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-ananas/",
+"ar": 0.724,
+"col_hex": "#c49661",
+"bgc": "#26331c",
+"bgl": "#d8f7be"
+},
+{
+"id": "freeze-fresh-mango",
+"handle": "pols-freeze-fresh-mango",
+"t": "Mango",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Tropikal seri",
+"fruit": "Mango",
+"p": 169.9,
+"c": 199.9,
+"v": 11733,
+"av": true,
+"col": [
+"tropikal-seri",
+"meyveler"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh mango, freeze dry teknolojisiyle dondurularak kurutulmuş, çıtır çıtır bir atıştırmalıktır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur. İlave şeker ve katkı maddesi içermez."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-mango-1.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-mango-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2024/07/tropikal-mango-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-mango/",
+"ar": 0.7179,
+"col_hex": "#dec138",
+"bgc": "#332305",
+"bgl": "#f7cf83"
+},
+{
+"id": "magic-ball-cilekli-elma-toplari",
+"handle": "pols-freeze-fresh-magic-ball-cilekli-elma-toplari",
+"t": "Magic Ball Çilekli Elma Topları",
+"sub": "",
+"b": "Magic Ball",
+"k": "pouch",
+"kl": "Meyve topu",
+"fruit": "Çilek",
+"p": 129.9,
+"c": 0,
+"v": 6990,
+"av": true,
+"col": [
+"magic-ball"
+],
+"tg": [
+"yeni",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh Magic Ball çilekli elma topları, kontrollü tarım çerçevesinde yetiştirilen elmaların Pol’s üretim tesisinde doğal çilek tozları ile karıştırılarak lokmalar haline getirilmesi ile üretilen atıştırmalık meyve toplarıdır. Her yaş kesimi tarafından günün her anı severek tüketilen besleyici ve vitamin dolu Pol’s Freeze Fresh Magic Ball çilekli elma topları atıştırmalık alışkanlıkları konusunda ezberleri bozacak niteliklere sahiptir. Üretiminde elma ve çilekten başka herhangi bir ürün ya da katkı maddesi kullanılmaz.",
+"Pol’s Freeze Fresh Magic Ball Çilekli Elma Topu Özellikleri",
+"Freeze dry teknolojisinin lokmalar üzerindeki mükemmel yansıması Pol’s Freeze Fresh Magic Ball çilekli elma topu hijyenik ortamlarda üretilir. Gün içerisinde istenilen zamanda ve istenilen her yerde güvenle tüketilen Pol’s Freeze Fresh Magic Ball çilekli elma topu özellikleri;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Gluten ve GDO içermez.",
+"Vegan beslenmeye uygundur.",
+"Yüksek vitamin ve enerji deposudur.",
+"16 g’lık bariyerli özel ambalajında tüketiciye sunulur.",
+"Doğal meyvelerden üretilir.",
+"Pol’s Freeze Fresh Magic Ball Çilekli Elma Topu Üretimi",
+"Kontrollü tarım çerçevesinde bilinçli çiftçiler tarafından doğal yöntemlerle yetiştirilen elma ve çileklerin uyumu Pol’s Freeze Fresh Magic Ball çilekli elma topunda sağlanır. Pol’s Freeze Fresh Magic Ball çilekli elma topu üretiminde elma ve çilekten başka herhangi bir ürün ya da katkı maddesi kullanılmaz. Küp formundaki elma parçacıkları ve çilek tozlarının harmanlanması sonucu elde edilen karışım minik lokmalık toplara dönüştürülür ve freeze dry fırınlarında belirli sıcaklık altında kurutulur. Ortaya çıkan mükemmel forma sahip bu meyve topları hem sağlıklı hem vitamin dolu hem de muhteşem lezzete sahiptir.",
+"Pol’s Freeze Fresh Magic Ball Çilekli Elma Topları Tüketimi",
+"Yediden yetmişe herkesin ilk denemelerinden sonra devamlı atıştırmalık olarak tercih edecekleri alternatif Pol’s Freeze Fresh Magic Ball çilekli elma topları. Doğrudan günün her anı tüketilebilen Pol’s Freeze Fresh Magic Ball çilekli elma topları çay, kahve veya herhangi bir içeceğe eşlik edebilir. Toz haline getirilerek veya bütün top halindeki formu ile pasta, kurabiye, yoğurt, tahıl gevrekleri veya müsli gibi yiyecekleri tatlandırma ve zenginleştirme vazifesini de optimum seviyede yerine getirir."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Lokmalık meyve atıştırmalığıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/cilekli-elma-topu.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/cilekli-elma-topu-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/cilekli-elma-topu-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-magic-ball-cilekli-elma-toplari/",
+"ar": 0.658,
+"col_hex": "#37c8c2",
+"bgc": "#332205",
+"bgl": "#f7ce83"
+},
+{
+"id": "magic-ball-ahududulu-elma-toplari",
+"handle": "pols-freeze-fresh-magic-ball-ahududulu-elmali-toplari",
+"t": "Magic Ball Ahududulu Elma Topları",
+"sub": "",
+"b": "Magic Ball",
+"k": "pouch",
+"kl": "Meyve topu",
+"fruit": "Ahududu",
+"p": 129.9,
+"c": 0,
+"v": 6984,
+"av": true,
+"col": [
+"magic-ball"
+],
+"tg": [
+"yeni",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh Magic Ball ahududulu elma topları, Pol’s tarafından dünya çapında üretimi sağlanan kontrollü tarım uygulamalarıyla yetiştirilen meyvelerden hazırlanan lokmalık atıştırmalıklardır. Özel şekli, lezzeti ve kokusu ile damak çatlatan Pol’s Freeze Fresh Magic Ball ahududulu elma topları her yaş kesimi tarafından günün her anı beğenilerek tüketilir. İçeriğinde kendine has şekerden başka herhangi bir tatlandırıcı içermeden üretimi sağlanan yeni nesil atıştırmalık Pol’s Freeze Fresh Magic Ball ahududulu elma toplarına olan ilgi ve talep her geçen gün artmaya devam etmektedir. Pol’s çatısı altında uzman gıda mühendisleri ve gurmeleri tarafından özenle hazırlanmış tarif üzerine hijyenik ortamlarda üretilir.",
+"Pol’s Freeze Fresh Magic Ball Ahududulu Elma Topu Özellikleri",
+"Freeze dry ve IQF yönteminin önemli bir türevi olan Pol’s Freeze Fresh Magic Ball ahududulu elma topu yeni nesil atıştırmalıklar arasında yerini alır. İstenilen her yere pratik bir şekilde taşınabilen doğrudan tüketime hazır Pol’s Freeze Fresh Magic Ball ahududulu elma topu özellikleri;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Gluten ve GDO içermez.",
+"Vegan beslenmeye uygundur.",
+"Bariyerli özel ambalajında uzun süre muhafaza edilebilir.",
+"Yüksek vitamin ve enerji deposudur.",
+"Tamamen doğal yöntemlerle üretilmiş meyvelerden hazırlanır.",
+"Pol’s Freeze Fresh Magic Ball Ahududulu Elma Topu Üretimi",
+"Pol’s Freeze Fresh Magic Ball ahududulu elma topu üretimi için gerekli olan tek şey iki temel hammaddedir. Bunlardan biri freeze dry teknolojisi ile üretilen ahududu tozu ve elma küpleridir. Her iki meyvenin de kontrollü tarım çerçevesinde yetiştirilmiş olması Pol’s Freeze Fresh Magic Ball ahududulu elma topunun kalitesine yansır. Bu iki malzemenin bir araya getirilmesi ile elde edilen karışım lokmalık toplar formunda şekillendirilir ve freeze dry fırınlarına transfer edilir. sağlıklı, doğal ve besleyici atıştırmalık haline getirilen Pol’s Freeze Fresh Magic Ball ahududulu elma topu son aşamada bariyerli özel ambalajlarında paketlenerek tüketicilerine sunulur.",
+"Pol’s Freeze Fresh Magic Ball Ahududulu Elma Topları Tüketimi",
+"Mükemmel dış görüntüsü ve muhteşem lezzeti ile yediden yetmişe herkesin beğenisini kazanan Pol’s Freeze Fresh Magic Ball ahududulu elma topları çay kahve ya da çeşitli içeceklerle birlikte veya tek başına doğrudan tüketilebilir. Toz formuna dönüştürülerek ya da bütün halinde çeşitli yiyecek veya içeceklere karıştırılabilir. Pasta, kurabiye, tahıl gevrekleri veya yoğurt gibi yiyecekleri renklendirmede, tatlandırma da Pol’s Freeze Fresh Magic Ball ahududulu elma topları sağlıklı, doğal ve pratik bir alternatiftir."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Lokmalık meyve atıştırmalığıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/ahududulu-elma-topu-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/ahududulu-elma-topu-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/ahududulu-elma-topu-arka-1.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-magic-ball-ahududulu-elmali-toplari/",
+"ar": 0.7156,
+"col_hex": "#d8779e",
+"bgc": "#33231d",
+"bgl": "#f7cfc1"
+},
+{
+"id": "magic-ball-bogurtlenli-elma-toplari",
+"handle": "pols-freeze-fresh-magic-ball-bogurtlenli-ve-elmali-meyve-toplari",
+"t": "Magic Ball Böğürtlenli Elma Topları",
+"sub": "",
+"b": "Magic Ball",
+"k": "pouch",
+"kl": "Meyve topu",
+"fruit": "Böğürtlen",
+"p": 129.9,
+"c": 0,
+"v": 6978,
+"av": true,
+"col": [
+"magic-ball"
+],
+"tg": [
+"yeni",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh Magic Ball böğürtlenli elma topu, küp formundaki elmaların ve freeze dry teknolojisi ile üretilen doğal böğürtlen tozlarının mix edilerek toplar haline getirilmesi ile hazırlanmış atıştırmalık lokmalardır. Herhangi bir katkı maddesi içermeyen Pol’s Freeze Fresh Magic Ball böğürtlenli elma topu yediden yetmişe her kesim tarafından günün her anı rahatlıkla tüketilebilir. doğal meyvelerden hazırlanan Pol’s Freeze Fresh Magic Ball böğürtlenli elma topu rutin atıştırmalık alışkanlıklarını değiştirecek potansiyele sahip son derece lezzetli ve sağlıklı bir alternatiftir. Pol’s çatısı altında uzman gıda mühendisleri  tarafından özenle hazırlanır",
+"Pol’s Freeze Fresh Magic Ball Böğürtlenli Elma Topları Özellikleri Nelerdir?",
+"Freeze dry ve IQF teknolojisinin damak çatlatan varyantı Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları kimsenin hayır diyemeyeceği özel atıştırmalık lokmalardır. Geleceğin vazgeçilmezleri arasında şimdiden yerini alan Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları ;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Gluten ve GDO içermez.",
+"Freeze dried böğürtlen tozu ve elma küplerinden hazırlanan lokmalık atıştırmalıktır.",
+"20 g’lık bariyerli özel ambalajında tüketicilerine sunulur.",
+"Ambalajı açılmadan serin ve kuru yerde uzun süre muhafaza edilebilir.",
+"Tatlandırıcı, koruyucu, renklendirici gibi herhangi bir katkı maddesi içermez.",
+"Kontrollü tarım çerçevesinde yetiştirilen meyvelerden üretilir.",
+"Vegan beslenmeye uygundur.",
+"Pol’s Freeze Fresh Magic Ball Böğürtlenli Elma Topu Üretimi Nasıl Sağlanır?",
+"Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları tamamen kendi coğrafyasında kontrollü tarım çerçevesinde yetiştirilmiş böğürtlen ve elma meyvelerinden üretilir. Çıtır hale getirilen Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları yeterli miktarlarda bariyerli özel ambalajlarına doldurularak paketlenir ve tüketicilerine sunulur.",
+"Pol’s Freeze Fresh Magic Ball Böğürtlenli Elma Topları Nasıl Tüketilir?",
+"Günün her anında her yaş grubu tarafından tüketilen Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları çay ya da kahve ile ikram edilebilen lezzetli lokmalardır. Ayrıca pasta, yoğurt, müsli, çeşitli tahıl gevrekleri gibi farklı gıdalara eklenerek de kullanılabilir. Herhangi bir katkı maddesi veya şeker içermediği için son derece sağlıklı olan Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları yeni nesil atıştırmalıklar arasında en çok tercih edilenler arasındadır ve bu ürüne karşı duyulan güven, ilgi ve talep giderek artmaktadır. Sürdürülebilir sağlıklı gıda üretim ve tüketim bazında Pol’s tarafından tüketicileri ile buluşturulan sağlıklı, hafif ve besleyici Pol’s Freeze Fresh Magic Ball böğürtlenli elma topları ile atıştırmalık keyfi katlanarak devam eder."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Lokmalık meyve atıştırmalığıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/bogurtlenli-elma-topu.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/bogurtlenli-elma-topu-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/bogurtlenli-elma-topu-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-magic-ball-bogurtlenli-ve-elmali-meyve-toplari/",
+"ar": 0.6559,
+"col_hex": "#36c7c1",
+"bgc": "#052c33",
+"bgl": "#83e7f7"
+},
+{
+"id": "freeze-fresh-incir",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-incir",
+"t": "İncir",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "İncir",
+"p": 154.9,
+"c": 0,
+"v": 6951,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş incir, freeze dry teknolojisi sayesinde mevsiminde toplanmış yeterli olgunluğa ulaşmış incirlerin çıtır çıtır atıştırmalıklara dönüştürülmüş formudur. Zengin vitamin değerleri ve katkısız doğal içeriği sayesinde her yaş kesimi tarafından beğenilerek doğrudan tüketilebilir ya da çeşitli yiyecek veya içeceklere karıştırılarak da kullanılabilir. Freeze dry teknolojisi sayesinde Pol’s Freeze Fresh dondurularak kurutulmuş incir tadı, kokusu, rengi ve besin değerleri açısından taze haline en yakın durumda tüketicilerine sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş İncir Özellikleri",
+"Hijyenik ortamlarda el değmeden freeze dry teknolojisi ile yüksek kalitede üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş incir özellikleri;",
+"Gluten, ilave şeker veya türevlerini içermez.",
+"Tatlandırıcı, renklendirici, koruyucu gibi herhangi bir katkı maddesi içermez.",
+"Bariyerli özel ambalajı açılmadan uzun süre muhafaza edilebilir.",
+"Zengin vitamin değerlerine sahiptir.",
+"Yüksek enerji ve lif kaynağıdır.",
+"Beyaz incirden üretilir ve 20×20 mm’lik küpler halinde doğranmış formdadır.",
+"Vegan beslenmeye uygundur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş İncir Üretimi ve Freeze Dry Teknolojisi",
+"Başlarda sağlıklı ve uzun süre dayanabilen NASA’nın uzay yolculukları esnasında astronot gıdası üretme amacıyla geliştirilen freeze dry teknolojisi Pol’s Freeze Fresh dondurularak kurutulmuş incir üretiminde kullanılan özel bir yöntemdir. Mevsiminde hasat edilen doğal incir meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş İncir Tüketimi",
+"Kontrollü tarım çerçevesinde bilinçli çiftçiler tarafından yetiştirilen ve özenle hasadı sağlanan beyaz incirler freeze dry teknolojisi ile sağlıklı ve çıtır çıtır atıştırmalıklara evrilir. Pol’s çatısı altında uzman gıda mühendisleri tarafından üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş incir yediden yetmişe her kesim tarafından doğrudan günün her anı tüketilebilir. Ayrıca Pol’s Freeze Fresh dondurularak kurutulmuş incir yoğurt, müsli ve tahıl gevrekleri gibi farklı yiyecek ve içeceklere eklenerek kullanılabilir."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/incir-on-1.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/incir-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/incir-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-incir/",
+"ar": 0.7143,
+"col_hex": "#e3e62a",
+"bgc": "#223305",
+"bgl": "#ccf783"
+},
+{
+"id": "freeze-fresh-kivi",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-kivi",
+"t": "Kivi",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Kivi",
+"p": 154.9,
+"c": 0,
+"v": 6945,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş kivi, tamamen kontrollü tarım çerçevesinde yetişen kivi meyvesinden freeze dry teknolojisi ile üretilen sağlıklı ve doğal meyve atıştırmalığıdır. Herhangi bir katkı maddesi içermemesi yüksek antioksidan ve besin değerlerine sahip olması dolayısıyla her kesim tarafından günün her anı rahatlıkla tüketilir. Üretiminde kullanılan teknoloji sayesinde tadı, kokusu, rengi, besin değerleri ve fiziksel dokusu büyük oranda korunan Pol’s Freeze Fresh dondurularak kurutulmuş kivi atıştırmalık alışkanlıklarını bozacak sağlıklı ve doğal meyvelerdir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Kivi Özellikleri",
+"Freeze dry teknolojisi ile kontrollü tarım çerçevesinde sözleşmeli çiftçiler tarafından yetiştirilen kivi muhteşem meyve atıştırmalığına dönüştürülür. Pol’s tarafından yüksek kalitede üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş kivi özellikleri;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Yüksek vitamin kaynağıdır.",
+"Antioksidan özelliğine sahiptir.",
+"Vegan beslenmeye uygundur.",
+"Tadı, kokusu, rengi ve fiziksel yapısı korunarak üretilir.",
+"20×20 mm’lik küpler halinde doğranmış küp kivilerden tek ve ana malzemesidir.",
+"Gluten ve GDO içermez.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Kivi Üretimi ve Freeze Dry Teknolojisi",
+"NASA’nın astronotların uzay yolculukları boyunca tüketebilecekleri sağlıklı ve uzun süre dayanabilecek gıdaların üretiminde kullanılan freeze dry teknolojisi günümüzde çeşitli sebze ve meyvelerin rutin yaşam içerisinde dört mevsim tüketilebilecek forma getirilmesi amacıyla kullanılır. Mevsiminde hasat edilen doğal kivi meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Kivi Tüketimi",
+"Freeze dry mucizesi olan Pol’s Freeze Fresh dondurularak kurutulmuş kivi her yaş kesiminin atıştırmalık alışkanlığını değiştirme potansiyeline sahip sağlıklı ve kaliteli meyve kurularıdır. Geleneksel kurutma yöntemlerinden çok daha sağlıklı ve dayanıklı olan Pol’s Freeze Fresh dondurularak kurutulmuş kivi günün her anı doğrudan tüketilebilir. Yoğurt, süt, pasta, meye suyu, aromatik sular ve dondurma gibi çok çeşitli gıdalara eklenerek de kullanılabilir. Her hali ile yoğun lezzet ve vitamin deposu olan Pol’s Freeze Fresh dondurularak kurutulmuş kivi yeni nesil atıştırmalık olarak vazgeçilmeziniz olmaya hazır."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/kivi-on-1.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/kivi-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/kivi-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-kivi/",
+"ar": 0.7133,
+"col_hex": "#249b38",
+"bgc": "#223305",
+"bgl": "#cdf783"
+},
+{
+"id": "freeze-fresh-visne",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-visne",
+"t": "Vişne",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Vişne",
+"p": 159.9,
+"c": 0,
+"v": 6939,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş vişne, freeze dry teknolojisi ile üretilen doğrudan atıştırmalık olarak tüketilebildiği gibi çeşitli yiyeceklerin içerisine eklenerek de kullanılabilen meyvedir. Freeze dry teknolojisi sayesinde tadı, kokusu, rengi ve besin değerleri korunan Pol’s Freeze Fresh dondurularak kurutulmuş vişne herhangi bir katkı maddesi ve şeker içermez. Kontrollü tarım uygulamalarıyla yetiştirilen, tam mevsiminde yeterli olgunluğa gelmiş vişnelerden elde edilen atıştırmalık alışkanlıklarını değiştirecek potansiyelde olan Pol’s Freeze Fresh dondurularak kurutulmuş vişne yediden yetmişe her kesim tarafından günün her anı tüketilebilir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Vişne Özellikleri",
+"Pol’s bünyesinde çalışan uzman gıda mühendisleri tarafından üretilen ve damakları şenlendiren Pol’s Freeze Fresh dondurularak kurutulmuş vişne özellikleri;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"İçeriği çekirdeksiz yıkanmış, ayıklanmış vişnelerden oluşur.",
+"Yüksek antioksidan ve lif kaynağıdır.",
+"Çekirdeksiz ve bütün halinde hazırlanan vişneler tek ve ana malzemesini oluşturur.",
+"Gluten ve GDO içermez.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Vişne Üretimi ve Freeze Dry Teknolojisi",
+"Sağlıklı ve uzun süre dayanabilen astronot gıdası üretmek amacıyla geliştirilen freeze dry teknolojisi ile üretilen Pol’s Freeze Fresh dondurularak kurutulmuş vişne günün her anı her yaş kesimi tarafından sevilerek tüketilen meyve atıştırmalığıdır. Pol’s Freeze Fresh dondurularak kurutulmuş vişne üretiminde mevsiminde hasat edilen doğal vişne meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Vişne Tüketimi",
+"Çocuk, genç, yetişkin, ileri yaş düzeyi tüm kesim tarafından dört mevsim günün her anı meyve atıştırmalığı olarak tüketilen Pol’s Freeze Fresh dondurularak kurutulmuş vişne hem sağlıklı hem de lezzetli bir atıştırmalık alternatifidir. Bunun yanı sıra çeşitli tahıl gevrekleri, müsli, yoğurt, süt, pasta, dondurma gibi çeşitli gıdaları tatlandırmak ve zenginleştirmek içinde kullanılabilir. Herhangi bir katkı maddesi içermemesi, kendi doğal şekerinden başka şeker içermemesi dolayısıyla Pol’s Freeze Fresh dondurularak kurutulmuş vişne vazgeçilmez meyve atıştırmalığıdır."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/visne-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/visne-copy-1.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/visne-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-visne/",
+"ar": 0.7115,
+"col_hex": "#d41439",
+"bgc": "#332621",
+"bgl": "#f7d8ca"
+},
+{
+"id": "freeze-fresh-misir",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-misir",
+"t": "Mısır",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Sebze",
+"fruit": "Mısır",
+"p": 129.9,
+"c": 0,
+"v": 6933,
+"av": true,
+"col": [
+"sebze"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş mısır, astronot gıdası üretmek amacıyla NASA tarafından geliştirilen freeze dry teknolojisi ile doğal meyvelerden üretilen katkısız, sağlıklı ve uzun süre dayanabilen atıştırmalık meyvedir. Çocukların, gençlerin, yetişkinlerin ve ileri yaş kesiminin günün her anında rahatlıkla tüketebildiği Pol’s Freeze Fresh dondurularak kurutulmuş mısır atıştırmalık alışkanlıklarını bozacak lezzetli ve besleyici üründür.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Mısır Özellikleri",
+"Dört mevsim taze meyve tadında çıtır, gevrek tadı ile Pol’s Freeze Fresh dondurularak kurutulmuş mısır freeze dry teknolojisi sayesinde tüketicilere sunulur. Pol’s tarafından gıda kalitesi standartları çerçevesinde üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş mısır özellikleri;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Doğal ve yerli mısırlardan üretilir.",
+"Bariyerli özel ambalajında tüketicilerine sunulur.",
+"Doğal vitamin ve lif kaynağıdır.",
+"Mısırın kendine has tadı, kokusu, tane formu ve besin değerleri korunur.",
+"Tane mısır formunda üretimi sağlanır.",
+"Gluten ve GDO içermez.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Mısır Üretimi ve Freeze Dry Teknolojisi",
+"Ermenek’te sürdürülebilir kontrollü tarım ve sürdürülebilir sağlıklı gıda üretim ve tüketim bazında inovatif yaklaşımlar sergileyen Pol’s freeze dry teknolojisi sayesinde beslenme alışkanlıklarına yeni ve sağlıklı alternatifler sunmaktadır. Pol’s Freeze Fresh dondurularak kurutulmuş mısır üretiminde kullanılan freeze dry teknolojisi  NASA’nın özel olarak astronot gıdası üretme amacıyla geliştirilmiş özel bir yöntemdir. Doğal mısırlar Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Mısır Tüketimi",
+"Günümüzde sağlıklı, kaliteli ve doğal gıda arayışlarının artmasına paralel olarak Pol’s Freeze Fresh meyvelere olan ilgi de artmaktadır. Freeze dry teknolojisinin muhteşem ürünü olan Pol’s Freeze Fresh dondurularak kurutulmuş mısır yediden yetmişe her kesim tarafından günün her anı rahatlıkla tüketilebilir. Pratik ve koruyucu ambalajı ile her zaman ve her yere taşınabilir. Dört mevsim erişimi mümkün olan Pol’s Freeze Fresh dondurularak kurutulmuş mısır doğrudan atıştırmalık olarak veya müsli, tahıl gevrekleri, protein içerikli gıdalar, garnitür gibi çok çeşitli ürünlere eklenerek de tüketilebilir."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/misir-25g-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/misir-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/misir-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-misir/",
+"ar": 0.7273,
+"col_hex": "#fedb01",
+"bgc": "#233305",
+"bgl": "#d0f783"
+},
+{
+"id": "freeze-fresh-bogurtlen",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-bogurtlen",
+"t": "Böğürtlen",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Böğürtlen",
+"p": 164.9,
+"c": 0,
+"v": 6920,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen, NASA tarafından astronot gıdası üretme amacıyla geliştirilen freeze dry teknolojisi ile üretilen tadı, kokusu, aroması, fiziksel dokusu ve besin değerleri büyük oranda korunmuş uzun süre dayanabilen sağlıklı meyve alternatifidir. Her yaş kesimi tarafından günün her anında rahatlıkla tüketilebilen Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen farklı yiyecek ve içecekleri zenginleştirmek amacıyla da kullanılabilir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Böğürtlen Özellikleri",
+"Freeze dry teknolojisi ile doğal meyvelerden üretilen Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen atıştırmalık ezberlerini bozacak lezzeti ve besin değerleri tüketicilerine sunulur. Pol’s tarafından üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen özellikleri,",
+"Gluten, ilave şeker veya türevlerini içermez.",
+"Tatlandırıcı, koruyucu veya herhangi bir katkı maddesi içermez.",
+"Yüksek vitamin ve lif kaynağıdır.",
+"Antioksidan özelliğe sahiptir.",
+"Bağışıklık sistemini güçlendirir.",
+"Bariyerli özel ambalajında serin ve kuru yerde uzun süre saklanabilir.",
+"Bütün böğürtlen formunda üretimi sağlanır.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Böğürtlen Üretimi ve Freeze Dry Teknolojisi",
+"İlk olarak astronotların uzay yolculukları boyunca sağlıklı ve uzun süre dayanabilen gıda üretimini gerçekleştirebilmek amacıyla geliştirilen freeze dry teknolojisi Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen üretimin de kullanılmaktadır. Mevsiminde hasat edilen doğal böğürtlen meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Böğürtlen Nasıl Tüketilir?",
+"Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen çocuk, genç veya ileri yaşta her kesim tarafından günün her anında rahatlıkla tüketilebilir. Ayrıca çeşitli pasta, kokteyl, müsli, tahıl gevrekleri veya farklı yiyecekleri zenginleştirilmek ve tatlandırmak amacıyla da kullanılan Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen son derece sağlıklı ve doğal alternatiftir. Vegan beslenmeye uygun yeni nesil atıştırmalık Pol’s Freeze Fresh dondurularak kurutulmuş böğürtlen sürdürülebilir sağlıklı gıda üretim ve tüketim bazında üretilmiş Pol’s Freeze Fresh meyve opsiyonudur."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/bogurtlen-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/bogurtlen-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/bogurtlen-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-bogurtlen/",
+"ar": 0.7123,
+"col_hex": "#cb41a7",
+"bgc": "#331518",
+"bgl": "#f7acb4"
+},
+{
+"id": "freeze-fresh-ahududu",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-ahududu",
+"t": "Ahududu",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Ahududu",
+"p": 164.9,
+"c": 0,
+"v": 6914,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş ahududu, freeze dry teknolojisi ile üretilen fiziksel formu, rengi, aroması ve besin değerleri bakımından taze haline en yakın meyve cipsi alternatifidir. Her yaş kesimi tarafından rahatlıkla ve büyük bir keyifle tüketilen Pol’s Freeze Fresh dondurularak kurutulmuş ahududu çeşitli yiyeceklere eklenerek de kullanılabilir. Pol’s tarafından üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş ahududu yüksek vitamin ve enerji deposudur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Ahududu Özellikleri",
+"Kontrollü tarım çerçevesinde yetiştirilen ve tam mevsiminde özenle toplanarak Pol’s üretim tesisinde freeze dry teknolojisi ile üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş ahududu özellikleri;",
+"İlave şeker içermez.",
+"Tatlandırıcı, renklendirici veya koruyucu gibi katkı maddeleri içermez.",
+"Doğal ahududu meyvesinden üretilir.",
+"Vegan beslenmeye uygundur.",
+"Yüksek vitamin ve lif deposudur.",
+"Yüksek antioksidan içerir.",
+"Bütün ahududu formunda özel bariyerli ambalajında tüketicilerine sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Ahududu Üretimi ve Freeze Dry Teknolojisi",
+"NASA’nın astronot gıdası üretimi amacıyla kullanılan freeze dry teknolojisi günümüzde sağlıklı meyve ve sebzelerin üretiminde de kullanılan yöntemdir. Mevsiminde hasat edilen doğal ahududu meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Ahududu Nasıl Tüketilir?",
+"Pol’s Freeze Fresh dondurularak kurutulmuş ahududu çocuk, genç, ileri yaş her kesim tarafından dört mevsim, günün her anı tüketilebilir. Pol’s Freeze Fresh dondurularak kurutulmuş ahududu doğrudan sağlıklı meyve atıştırmalığı olarak veya yoğurt, dondurma, süt, pasta gibi yiyeceklere eklenerek tüketilebilir. İçerdiği besin değerleri, kaliteli dış görünümü ve enfes lezzeti ile Pol’s Freeze Fresh dondurularak kurutulmuş ahududu atıştırmalık ezberlerinizi bozacak sağlıklı meyvelerdir."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/ahududu-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/ahududu-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/ahududu-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-ahududu/",
+"ar": 0.7138,
+"col_hex": "#f37eb8",
+"bgc": "#33131a",
+"bgl": "#f7a7b8"
+},
+{
+"id": "freeze-fresh-portakal",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-portakal",
+"t": "Portakal",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Portakal",
+"p": 149.9,
+"c": 174.9,
+"v": 6896,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş portakal, freeze dry teknolojisi ile kontrollü tarım çerçevesinde yetiştirilen doğal portakallardan üretilen sağlıklı ve besleyici meyvedir. Pol’s Freeze Fresh dondurularak kurutulmuş portakal dört mevsim günün her anı her yaş kesimi tarafından sevilerek tüketilir. Bariyerli özel ambalajı ile pratik bir şekilde taşınabilir ve uzun süre muhafaza edilebilir. Üretiminde kullanılan freeze dry teknolojisi sayesinde meyvelerin tadı, kokusu, rengi ve besin değerleri büyük oranda korunur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Portakal Özellikleri",
+"Çeşitli ürünlerin tatlandırılması ve zenginleştirilmesi amacıyla kullanılan ya da sağlıklı birer atıştırmalık tüketmek isteyenler için eşsiz bir alternatif olan Pol’s Freeze Fresh dondurularak kurutulmuş portakal freeze dry teknolojisinin tüketicilere sunmuş olduğu sağlıklı meyve opsiyonudur. Pol’s Freeze Fresh dondurularak kurutulmuş portakal özellikleri;",
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Yüksek enerji, besin, mineral ve vitamin deposudur, bağışıklığı destekler.",
+"Doğrudan tüketilebildiği gibi çeşitli yiyeceklere ilave edilerek de tüketilebilir.",
+"Dilim formunda üretimi sağlanır ve özel bariyerli ambalajında tüketicilerine sunulur.",
+"Gluten ve GDO içermez.",
+"Freeze Dry Teknolojisi ile Pol’s Freeze Fresh Dondurularak Kurutulmuş Portakal Üretimi",
+"Freeze dry teknolojisi ilk olarak astronotların gıda problemine çözümler sunmak amacıyla geliştirilen özel bir yöntemdir. Meyve ve sebzelerin ilk günkü tazeliklerinde kalmalarını sağlayan freeze dry teknolojisi ile Pol’s Freeze Fresh dondurularak kurutulmuş portakal üretimi; mevsiminde hasat edilen doğal portakal meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Portakal Tüketimi",
+"Freeze dry teknolojisi sayesinde dondurulan ve kurutulan Pol’s Freeze Fresh dondurularak kurutulmuş portakal taze halindeki tüm kendine has niteliklerini içerisinde barındırdığından yüksek vitamin ve lif kaynağıdır. Günün her anı taze meyve ihtiyacının karşılanması bakımından Pol’s Freeze Fresh dondurularak kurutulmuş portakal yediden yetmişe her kesim için mükemmel bir alternatiftir. Hafif ve sağlıklı meyve cipsleri olarak doğrudan tüketilen Pol’s Freeze Fresh dondurularak kurutulmuş portakalı; müsli, pasta, yoğurt, smoothie, dondurma gibi çeşitli yiyeceklerinize ve içeceklerinize de ekleyebilirsiniz."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/portakal-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/portakal-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/portakal-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-portakal/",
+"ar": 0.7133,
+"col_hex": "#fe883c",
+"bgc": "#331e05",
+"bgl": "#f7c283"
+},
+{
+"id": "freeze-fresh-elma",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-elma",
+"t": "Elma",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Elma",
+"p": 139.9,
+"c": 0,
+"v": 6889,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş elma, kontrollü tarım çerçevesinde yetiştirilen elmaların Pol’s üretim tesislerinde IQF teknolojisi ile dondurulduktan sonra freeze dry teknolojisi ile kurutulması ile elde edilen sağlıklı atıştırmalık meyvedir. Yediden yetmişe tüm kesim tarafından doğrudan tüketilebildiği gibi çeşitli özel tarifler içerisine eklenerek de tüketilebilen Pol’s Freeze Fresh dondurularak kurutulmuş elma herhangi bir katkı maddesi içermez ve freeze dry teknolojisi ile fiziksel dokusu, rengi, tadı ve besin değerleri korunmuş haldedir. Pol’s  Freeze Fresh dondurularak kurutulmuş elmayı pasta müsli ya da çeşitli gevreklere karıştırarak tüketebilirsiniz.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Elma Özellikleri",
+"Freeze dry teknolojisi ile yüksek kalitede üretimi sağlanan Pol’s Freeze Fresh dondurularak kurutulmuş elma damakları şenlendirir ve son derece sağlıklıdır. Pol’s Freeze Fresh dondurularak kurutulmuş elma özellikleri;",
+"Kontrollü tarım çerçevesinde yetiştirilen elma meyvesinden üretilir.",
+"Vegan beslenmeye uygundur.",
+"Meyvenin kendi bünyesinde yer alan doğal şeker dışında herhangi bir şeker ilavesi yapılmadan üretilir.",
+"Gluten ve koruyucu, renklendirici gibi katkı maddeleri içermez.",
+"Bariyerli özel ambalajında serin ve kuru yerde uzun süre saklanabilir.",
+"Yüksek vitamin, mineral ve lif kaynağıdır.",
+"Dilim halinde hazırlanmış elmalardan üretilir ve özel bariyerli ambalajında tüketicilerine sunulur.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Elma Üretimi ve Freeze Dry Teknolojisi",
+"NASA’nın astronotların uzay yolculukları esnasında tüketebilecekleri sağlıklı ve uzun süre dayanabilen gıdaların üretimi için geliştirilen freeze dry teknolojisi günümüzde sürdürülebilir sağlıklı gıda üretim ve tüketim bazında kullanılmaktadır. Bu muhteşem teknoloji sayesinde kontrollü tarım çerçevesinde yetiştirilen doğal meyvelerin tadı, kokusu, rengi ve besin değerleri yüksek oranda korunur. . Pol’s Freeze Fresh dondurularak kurutulmuş elma üretimi, Pol’s üretim tesisinde IQF(Individual Quick Freezing) teknolojisi ile dondurulması ve freeze dry kabinlerinde kurutulmasıyla gerçekleştirilir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Elma Kullanımı",
+"Sporcular, çocuklar, anneler, çalışanlar ve ileri yaş kesimi tarafından sevilerek tüketilen Pol’s Freeze Fresh dondurularak kurutulmuş elma yüksek vitamin ve lif kaynağıdır. Pratik bir şekilde açılıp kapanabilen bariyerli özel ambalajında tüketicilere sunulan bu ürün kolaylıkla taşınabilir. Doğrudan meyve atıştırmalığı olarak tüketilebildiği gibi pasta, kek, müsli, tahıl gevrekleri ile karıştırılarak da kullanılabilir. Taze haline en yakın formu ile optimum kalitede üretimi sağlanan Pol’s  Freeze Fresh dondurularak kurutulmuş elma vazgeçilmez atıştırmalığınız olacak!"
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/elma-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/elma-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/elma-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-elma/",
+"ar": 0.7292,
+"col_hex": "#9be101",
+"bgc": "#243305",
+"bgl": "#d2f783"
+},
+{
+"id": "freeze-fresh-cilek",
+"handle": "pols-freeze-fresh-dondurularak-kurutulmus-cilek",
+"t": "Çilek",
+"sub": "",
+"b": "Freeze Fresh",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Çilek",
+"p": 154.9,
+"c": 189.9,
+"v": 6883,
+"av": true,
+"col": [
+"meyveler"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Pol’s Freeze Fresh dondurularak kurutulmuş çilek, freeze dry teknolojisi kullanılarak kontrollü tarım çerçevesinde yetiştirilen yeterli olgunluğa gelmiş çileklerden üretilen sağlıklı, besleyici, pratik ve hafif atıştırmalıktır. 15 gr. lık bariyerli özel paketlerde tüketiciye sunulan Pol’s Freeze Fresh dondurularak kurutulmuş çilek üretiminde herhangi bir katkı maddesi kullanılmaz. Günün her anı her yaş kesimi tarafından doğrudan tüketilebildiği gibi tahıl gevreklerini, yoğurtları ve kokteylleri tatlandırma ve zenginleştirme amacıyla da kullanılabilir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Çilek Özellikleri",
+"Modern freeze dry teknolojisi ile üretilen Pol’s Freeze Fresh dondurularak kurutulmuş çilek içerisinde yer alan meyveler yüksek oranda fiziksel doku ve kendine has nitelikleri bakımından korunmuş haldedir. Pol’s Freeze Fresh dondurularak kurutulmuş çilek özellikleri;",
+"Çileğin kendine has tadı, kokusu, rengi ve besin değerleri büyük oranda korunur.",
+"Doğal meyvelerden üretilir.",
+"Vegan beslenmeye uygundur.",
+"Gluten, ilave ve rafine şeker içermez.",
+"Antioksidan açısından zengindir ve doğal lif kaynağıdır.",
+"Serin ve kuru yerde ambalajı açılmadan uzun süre saklanabilir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Çilek Üretimi ve Freeze Dry Teknolojisi",
+"Başlangıçta astronotlar için sağlıklı ve uzun süre dayanabilen gıdaların üretilebilmesi amacıyla NASA tarafından geliştirilen freeze dry teknolojisi ile günümüzde rutin yaşam içerisinde gönül rahatlığı ile tüketilebilecek sebze ve meyvelerin üretimi sağlanmaktadır. Freeze dry teknolojisi meyvelerin renklerinin, tatlarının, kokularının ve besin değerlerinin neredeyse tamamını koruma altına alır. Mevsiminde hasat edilen doğal çilek meyveleri Pol’s üretim tesisine transfer edildikten sonra, ilk olarak IQF teknolojisi ile dondurulur sonrasında freeze dry kabinlerinde kalite standartları çerçevesinde kurutulur. Freeze dry yöntemi ile kurutulan meyveler özel bariyerli ambalajlarına konularak tüketiciye sunulur. Bu nefis Pol’s Freeze Fresh atıştırmalıkları geniş kullanım alanının yanı sıra uzun raf ömrü ile son derece cezbedicidir.",
+"Pol’s Freeze Fresh Dondurularak Kurutulmuş Çilek Kullanımı",
+"15 gramlık özel bariyerli ambalajlarında tüketicilerine sunulan Pol’s Freeze Fresh dondurularak kurutulmuş çilek doğrudan günün her anında her yaş kesimi tarafından tüketilebilir. Aynı zamanda muhteşem tadı, canlı rengi, kaliteli fiziksel formu ve yüksek besin değerleri ile Pol’s Freeze Fresh dondurularak kurutulmuş çilek çeşitli tariflerinizi renklendirmek, zenginleştirmek ve tatlandırmak için kullanabileceğiniz pratik bir alternatiftir. Pol’s Freeze Fresh dondurularak kurutulmuş çilek pasta, dondurma, smoothie, müsli, yoğurt, süt, koktely ve daha pek çok ürüne eklenerek de tüketilebilir."
+],
+"facts": [
+"İlave şeker içermez.",
+"Koruyucu, renklendirici ve tatlandırıcı içermez.",
+"Vegan tüketime uygundur.",
+"Antioksidan kaynağıdır.",
+"Gluten ve GDO içermez."
+],
+"n": 3,
+"srcs": [
+"https://www.pols.com.tr/wp-content/uploads/2022/10/cilek-on.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/cilek-copy.jpg",
+"https://www.pols.com.tr/wp-content/uploads/2022/10/cilek-arka.jpg"
+],
+"created": "2022-10-01",
+"ni": 2,
+"url": "https://www.pols.com.tr/pols-freeze-fresh-dondurularak-kurutulmus-cilek/",
+"ar": 0.7153,
+"col_hex": "#ef261a",
+"bgc": "#331315",
+"bgl": "#f7a6ad"
+}
+],
+"collections": {
+"meyveler": {
+"title": "Meyveler",
+"handles": [
+"pols-freeze-fresh-muz",
+"pols-freeze-fresh-ananas",
+"pols-freeze-fresh-mango",
+"pols-freeze-fresh-dondurularak-kurutulmus-incir",
+"pols-freeze-fresh-dondurularak-kurutulmus-kivi",
+"pols-freeze-fresh-dondurularak-kurutulmus-visne",
+"pols-freeze-fresh-dondurularak-kurutulmus-bogurtlen",
+"pols-freeze-fresh-dondurularak-kurutulmus-ahududu",
+"pols-freeze-fresh-dondurularak-kurutulmus-portakal",
+"pols-freeze-fresh-dondurularak-kurutulmus-elma",
+"pols-freeze-fresh-dondurularak-kurutulmus-cilek"
+]
+},
+"tropikal-seri": {
+"title": "Tropikal Seri",
+"handles": [
+"pols-freeze-fresh-muz",
+"pols-freeze-fresh-ananas",
+"pols-freeze-fresh-mango"
+]
+},
+"mix": {
+"title": "Mix",
+"handles": [
+"pols-freeze-fresh-fruit-mix",
+"pols-freeze-fresh-berry-mix"
+]
+},
+"magic-ball": {
+"title": "Magic Ball",
+"handles": [
+"pols-freeze-fresh-magic-ball-cilekli-elma-toplari",
+"pols-freeze-fresh-magic-ball-ahududulu-elmali-toplari",
+"pols-freeze-fresh-magic-ball-bogurtlenli-ve-elmali-meyve-toplari"
+]
+},
+"meyve-tozu": {
+"title": "Meyve Tozu",
+"handles": [
+"pols-freeze-fresh-cilek-tozu",
+"pols-freeze-fresh-portakal-tozu",
+"pols-freeze-fresh-lime-tozu"
+]
+},
+"sebze": {
+"title": "Sebze",
+"handles": [
+"pols-freeze-fresh-dondurularak-kurutulmus-misir"
+]
+}
+}
+}
