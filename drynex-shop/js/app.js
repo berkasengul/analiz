@@ -509,7 +509,12 @@
     };
     podium = window.SadefViewer.podium($('[data-gl]', podEl), items, {
       W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon, center: C,
-      onReady: () => requestAnimationFrame(() => podEl.classList.add('is-3d')),
+      onReady: () => requestAnimationFrame(() => {
+        podEl.classList.add('is-3d');
+        // 3D olduğunu belli et: ortadaki paket bir tur döner, yörünge ve ipucu birkaç saniye görünür
+        setTimeout(() => { podEl.classList.add('is-hint'); podium.spin(C); }, 900);
+        setTimeout(() => podEl.classList.remove('is-hint'), 4600);
+      }),
       onMove: paint,
     });
     if (!podium) return;

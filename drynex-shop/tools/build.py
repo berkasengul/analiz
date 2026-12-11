@@ -466,6 +466,13 @@ def site_assets():
         im = Image.open(hs).convert('RGB')
         im.save(os.path.join(d, 'hero-stage.webp'), 'WEBP', quality=88)
         im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(os.path.join(d, 'hero-stage-s.webp'), 'WEBP', quality=82)
+        # kenarlardan genişletilmiş hâli: geniş/kısa/uzun ekranlarda boş şerit kalmaz (tools/stage_ext.py)
+        from stage_ext import extend
+        extend(im).save(os.path.join(d, 'hero-stage-x.webp'), 'WEBP', quality=84)
+    # menü meyve ikonları (poşet dokularından; tex/ yazıldıktan sonra)
+    if all(os.path.exists(P('tex', f'{k}.js')) for k in ('cilek', 'mango', 'elma', 'muz', 'portakal')):
+        from fruit_icons import make as fruit_icons
+        fruit_icons(P())
     print('site görselleri hazır')
 
 

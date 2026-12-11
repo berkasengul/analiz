@@ -128,7 +128,7 @@
   const POSE = {
     'yakindan': { d: { x: .34, y: .02, s: .6, ry: -.28, sway: .22 }, m: { x: 0, y: .4, s: .32, ry: -.2, sway: .22 } },
     'paketi-cevir': { d: { x: -.4, y: -.08, s: .64, ry: Math.PI - .32, sway: .12 }, m: { x: 0, y: .4, s: .3, ry: Math.PI - .25, sway: .12 } },
-    'freeze-dry': { d: { x: .5, y: .16, s: .5, ry: -.3, rz: .12, sway: .6 }, m: { x: .62, y: .6, s: .17, ry: -.3, rz: .12, sway: .6 } },
+    'freeze-dry': { d: { x: .5, y: .04, s: .44, ry: -.3, rz: .08, sway: .6 }, m: { x: .62, y: .6, s: .17, ry: -.3, rz: .12, sway: .6 } },
   };
   const ORDER = Object.keys(POSE).map((k) => CH[k]);
   function poseFor(cur) {

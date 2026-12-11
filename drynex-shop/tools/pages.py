@@ -146,6 +146,7 @@ def icon(name, size=22):
 # ------------------------------------------------------------------ iskelet
 NAV = [('magaza.html', 'Mağaza'), ('magaza.html?c=meyveler', 'Meyveler'), ('magaza.html?c=setler', 'Setler'),
        ('freeze-dry.html', 'Freeze Dry'), ('iletisim.html', 'İletişim')]
+NAV_FR = ['cilek', 'mango', 'elma', 'muz', 'portakal']
 
 
 def head(title, desc, base, path, extra='', og_img=None):
@@ -176,8 +177,10 @@ def head(title, desc, base, path, extra='', og_img=None):
 
 
 def header(base, active=''):
+    # her menü öğesinin bir meyvesi var: üzerine gelince yazının yanında belirir (Antebella menüsündeki gibi)
     links = ''.join(
-        f'<a href="{base}{h}"{" aria-current=page" if active == h else ""}>{t}</a>' for h, t in NAV)
+        f'<a href="{base}{h}"{" aria-current=page" if active == h else ""}><img class="hdr__fr" src="{base}img/site/fr-{fr}.webp" alt="" width="34" height="34" loading="lazy"><span>{t}</span></a>'
+        for (h, t), fr in zip(NAV, NAV_FR))
     mlinks = ''.join(f'<a href="{base}{h}">{t}</a>' for h, t in NAV)
     return f'''<a class="skip" href="#main">İçeriğe geç</a>
 <header class="hdr" data-hdr>
@@ -187,7 +190,7 @@ def header(base, active=''):
     <nav class="hdr__nav" aria-label="Ana menü">{links}</nav>
     <div class="hdr__act">
       <button class="hdr__btn" type="button" data-search aria-label="Ürün ara">{icon('search')}</button>
-      <button class="hdr__btn hdr__cart" type="button" data-cart aria-label="Sepeti aç">{icon('bag')}<span class="hdr__count" data-count hidden>0</span></button>
+      <button class="hdr__btn hdr__cart" type="button" data-cart aria-label="Sepeti aç">{icon('bag')}<span class="hdr__cart-t">Sepet</span><span class="hdr__count" data-count hidden>0</span></button>
     </div>
   </div></div>
 </header>
@@ -365,6 +368,18 @@ def page(title, desc, base, path, body, active='', extra_head='', scripts='', og
 
 
 # ------------------------------------------------------------------ parçalar
+# mağaza karoları (Antebella ürünler sayfası gibi): her meyvenin düz rengi; setlerde meyvelerin geçişi
+TILE = {'cilek': '#c8364a', 'mango': '#e8891f', 'elma': '#7da13a', 'muz': '#d9a91d', 'portakal': '#e5622a'}
+
+
+def tile_bg(it):
+    mix = it.get('mix') or {}
+    ks = [k for k in sorted(mix, key=lambda k: -mix[k]) if k in TILE]
+    if len(ks) > 1:
+        return f"linear-gradient(140deg, {', '.join(TILE[k] for k in ks[:3])})"
+    return TILE.get(it.get('fk'), '#24346f')
+
+
 def card(it, base, lazy=True):
     d = disc(it)
     badges = ''
@@ -391,7 +406,7 @@ def card(it, base, lazy=True):
                  f'<span class="card__spin" data-spin="{base}img/p/{pid}/spin.webp"></span><span class="card__turn"></span>')
     else:
         media = f'<img class="card__img" src="{thumb(it, base)}" alt="" {lz}decoding="async">'
-    return f'''<article class="{cls}" style="--c:{it.get('bgl') or '#c59cf0'}" data-id="{pid}" data-b="{bslug(it['b'])}" data-col="{' '.join(it['col'])}" data-tg="{' '.join(tags_of(it))}" data-p="{it['p']}" data-d="{d}" data-new="{it['created']}" data-q="{E(q)}">
+    return f'''<article class="{cls}" style="--c:{it.get('bgl') or '#c59cf0'};--tc:{tile_bg(it)}" data-id="{pid}" data-b="{bslug(it['b'])}" data-col="{' '.join(it['col'])}" data-tg="{' '.join(tags_of(it))}" data-p="{it['p']}" data-d="{d}" data-new="{it['created']}" data-q="{E(q)}">
   <a class="card__media" href="{href}" tabindex="-1" aria-hidden="true">
     {media}
     <span class="card__badges">{badges}</span>
@@ -433,8 +448,12 @@ PODIUM = [('mango', 194, 682, 410), ('elma', 505, 655, 350), ('cilek', 829, 707,
           ('muz', 1164, 655, 350), ('portakal-5li', 1478, 682, 410)]
 PODIUM_LBL = [(205, 766), (497, 741), (838, 803), (1173, 741), (1472, 766)]   # etiketlerin orta noktası
 PODIUM_C = 2
+# kaidenin üstünde dönen yörünge: paketin önünden geçen yay + ok (3D olduğunu belli eder)
+ORB = ('<span class="hero__orb" aria-hidden="true"><svg viewBox="0 0 200 48">'
+       '<path class="o-fr" d="M6 22 A94 17 0 0 0 194 22"/>'
+       '<path class="o-ar" d="M183 33 L195 22 L198 38"/></svg></span>')
 CHAPTERS = [('anasayfa', 'Meyveni seç', 'light'), ('yakindan', 'Yakından', 'dark'), ('paketi-cevir', 'Paketi çevir', 'light'),
-            ('freeze-dry', 'Freeze dry', 'dark'), ('her-an', 'Her an yanında', 'light'), ('setler', 'Setler', 'light'),
+            ('freeze-dry', 'Freeze dry', 'light'), ('her-an', 'Her an yanında', 'light'), ('setler', 'Setler', 'light'),
             ('bulten', 'Bülten', 'dark')]
 SET_PICK = ['c-vitamini-seti', 'kirmizi-enerji-seti', 'sari-gunes-seti', 'tropikal-esinti-seti', 'detoks-seti', 'tadim-seti']
 MOMENTS = [('walk', 'Doğada'), ('car', 'Yolda'), ('case', 'İşte'), ('dumbbell', 'Sporda'), ('film', 'Sinemada'), ('school', 'Okulda')]
@@ -457,7 +476,7 @@ def home(items, by, base=''):
         w = h * .66
         st = f"left:{pct(cx - w / 2, PODIUM_W)};top:{pct(by_ - h, PODIUM_H)};width:{pct(w, PODIUM_W)};height:{pct(h, PODIUM_H)}"
         spots += (f'<a class="hero__spot{" is-c" if n == PODIUM_C else ""}" href="{base}urun/{pid}.html" style="{st}" data-spot="{n}" data-id="{pid}" data-cx="{cx}" data-by="{by_}" data-h="{h}" '
-                  f'aria-label="{E(FRUITS[it["fk"]][0])}"></a>')
+                  f'aria-label="{E(FRUITS[it["fk"]][0])}">{ORB}<span class="hero__tip" aria-hidden="true"><i>3D</i><span class="t-d">{"Fareyle çevir · tıkla, incele" if n == PODIUM_C else "Fareyle çevir · tıkla, seç"}</span><span class="t-t">Kaydır, meyveni değiştir</span></span></a>')
         lx, ly = PODIUM_LBL[n]
         lbls += (f'<p class="hero__lbl{" is-c" if n == PODIUM_C else ""}" data-lbl="{n}" style="left:{pct(lx, PODIUM_W)};top:{pct(ly, PODIUM_H)}">'
                  f'<b>{E(FRUITS[it["fk"]][0])}</b><span>{money(it["p"])}</span></p>')
@@ -489,7 +508,7 @@ def home(items, by, base=''):
   <div class="chb chb--hero"><span class="chb__glow"></span></div>
   <div class="chb chb--mz" style="--fc:{FRUITS[k0][1]};--fd:{FRUITS[k0][2]}" data-mz-bg>{mz_bgs}<span class="mz__veil"></span><p class="mz__word" data-mz-word>{E(FRUITS[k0][0])}</p></div>
   <div class="chb chb--turn"><span class="turn__ring"></span></div>
-  <div class="chb chb--fd"><span class="fd__frost"></span></div>
+  <div class="chb chb--fd"><span class="fd__arc"></span><span class="fd__ice"><i style="--x:24.7%;--y:37.2%;--s:0.86;--t:10.4s;--w:-1.2s"></i><i style="--x:40.6%;--y:94.3%;--s:1.22;--t:15.9s;--w:-4.0s"></i><i style="--x:53.5%;--y:49.4%;--s:0.66;--t:10.0s;--w:-3.9s"></i><i style="--x:91.0%;--y:88.0%;--s:1.23;--t:16.2s;--w:-3.5s"></i><i style="--x:31.7%;--y:73.9%;--s:1.16;--t:16.7s;--w:-15.8s"></i><i style="--x:10.3%;--y:72.4%;--s:1.10;--t:13.6s;--w:-3.2s"></i><i style="--x:47.5%;--y:36.3%;--s:1.34;--t:16.8s;--w:-9.9s"></i><i style="--x:30.8%;--y:93.6%;--s:1.02;--t:16.9s;--w:-15.3s"></i><i style="--x:50.8%;--y:59.0%;--s:1.04;--t:12.9s;--w:-2.9s"></i><i style="--x:31.3%;--y:86.9%;--s:0.54;--t:9.4s;--w:-11.3s"></i><i style="--x:28.9%;--y:67.4%;--s:0.92;--t:12.1s;--w:-18.0s"></i><i style="--x:20.8%;--y:58.9%;--s:0.68;--t:14.7s;--w:-5.0s"></i><i style="--x:36.2%;--y:82.3%;--s:0.79;--t:14.0s;--w:-16.3s"></i><i style="--x:11.7%;--y:34.3%;--s:0.71;--t:15.9s;--w:-11.1s"></i><i style="--x:24.8%;--y:53.2%;--s:0.66;--t:13.1s;--w:-0.8s"></i><i style="--x:68.9%;--y:92.7%;--s:1.36;--t:15.6s;--w:-17.3s"></i><i style="--x:3.7%;--y:50.2%;--s:1.37;--t:16.0s;--w:-7.4s"></i><i style="--x:92.6%;--y:73.4%;--s:1.24;--t:11.6s;--w:-3.4s"></i><i style="--x:44.6%;--y:39.6%;--s:0.84;--t:17.7s;--w:-6.0s"></i><i style="--x:2.9%;--y:33.1%;--s:0.65;--t:16.1s;--w:-6.5s"></i><i style="--x:29.9%;--y:36.8%;--s:1.38;--t:12.8s;--w:-3.7s"></i><i style="--x:7.7%;--y:33.9%;--s:0.65;--t:15.1s;--w:-2.7s"></i></span></div>
   <div class="chb chb--anywhere"></div>
   <div class="chb chb--sets"></div>
   <div class="chb chb--end"><p class="end__word">Drynex</p></div>
@@ -500,11 +519,11 @@ def home(items, by, base=''):
 <section class="ch ch--hero" data-ch="anasayfa" data-theme="light" aria-label="Meyveni seç">
   <div class="hero hero--ped" data-hero>
     <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}">
-      <img class="hero__bg" src="{base}img/site/hero-stage.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}" fetchpriority="high">
+      <img class="hero__bg" src="{base}img/site/hero-stage-x.webp" alt="" width="2952" height="1741" fetchpriority="high">
       <img class="hero__poster" src="{base}img/site/hero-packs.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}">
       <div class="hero__gl" data-gl aria-hidden="true"></div>
       {spots}
-      <h1 class="hero__title" style="top:{pct(118, PODIUM_H)}"><span class="ln"><span>Meyveni seç.</span></span></h1>
+      <h1 class="hero__title" style="top:max({pct(118, PODIUM_H)}, calc(var(--hdr) + 40px))"><span class="ln"><span>Meyveni seç.</span></span></h1>
       <p class="hero__sub">Tazeliği dondurduk, lezzeti hapsettik.</p>
       {lbls}
       <a class="hero__go" style="top:{pct(840, PODIUM_H)}" href="{base}urun/{c0['id']}.html" data-hero-go><span data-hero-go-t>Ürünü incele</span> {icon('arrow', 20)}</a>
@@ -561,20 +580,25 @@ def home(items, by, base=''):
   </div>
 </section>
 
-<section class="ch ch--fd" data-ch="freeze-dry" data-theme="dark" aria-label="Freeze dry">
+<section class="ch ch--fd" data-ch="freeze-dry" data-theme="light" aria-label="Freeze dry">
   <div class="ch__in fd">
     <div class="fd__copy">
-      <p class="eyebrow eyebrow--w" data-r style="--d:0">Freeze dry nedir?</p>
-      <h2 class="h2 h2--w" data-r style="--d:1"><span class="ln"><span>Isı yok, su yok.</span></span><span class="ln"><em>Sadece meyve.</em></span></h2>
-      <p class="lead lead--w" data-r style="--d:2">Meyve önce dondurulur, ardından vakum altında içindeki su buz halinden doğrudan buhara dönüşür. Yüksek ısı görmediği için rengi, aroması ve besin değeri korunur.</p>
-      <a class="btn btn--glass" href="{base}freeze-dry.html" data-r style="--d:3">Süreci adım adım görün {icon('arrow', 18)}</a>
+      <p class="eyebrow" data-r style="--d:0">Freeze dry nedir?</p>
+      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Isı yok, su yok.</span></span><span class="ln"><em>Sadece meyve.</em></span></h2>
+      <p class="lead" data-r style="--d:2">Meyve önce dondurulur, ardından vakum altında içindeki su buz halinden doğrudan buhara dönüşür. Yüksek ısı görmediği için rengi, aroması ve besin değeri korunur.</p>
+      <a class="btn btn--primary" href="{base}freeze-dry.html" data-r style="--d:3">Süreci adım adım görün {icon('arrow', 18)}</a>
     </div>
-    <ol class="fd__steps">
-      <li data-r style="--d:3"><span class="fd__n">01</span>{icon('snow', 28)}<b>Dondurma</b><p>Taze meyve dilimlenir ve çok düşük sıcaklıkta dondurulur.</p></li>
-      <li data-r style="--d:4"><span class="fd__n">02</span>{icon('drop', 28)}<b>Süblimasyon</b><p>Vakum altında buz, sıvıya dönmeden buhar olarak ayrılır.</p></li>
-      <li data-r style="--d:5"><span class="fd__n">03</span>{icon('leaf', 28)}<b>Çıtır meyve</b><p>220 gram taze meyve, 20 gramlık hafif ve çıtır bir pakete dönüşür.</p></li>
+    <ol class="fd__steps" data-r style="--d:4">
+      <li><span class="fd__ic">{icon('snow', 26)}</span><span class="fd__n">01</span><b>Dondurma</b><p>Taze meyve dilimlenir, çok düşük sıcaklıkta dondurulur.</p></li>
+      <li><span class="fd__ic">{icon('drop', 26)}</span><span class="fd__n">02</span><b>Süblimasyon</b><p>Vakum altında buz, sıvıya dönmeden buhar olur.</p></li>
+      <li><span class="fd__ic">{icon('leaf', 26)}</span><span class="fd__n">03</span><b>Çıtır meyve</b><p>220 g taze meyve, 20 g’lık hafif bir pakete dönüşür.</p></li>
     </ol>
-    <p class="fd__big" data-r style="--d:6"><b data-to="97">%97</b><span>Besin değerinin korunduğu oran (Drynex verisi)</span></p>
+    <div class="fd__orbit" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><circle class="fd__track" cx="100" cy="100" r="94"/><circle class="fd__prog" cx="100" cy="100" r="94" pathLength="100"/></svg>
+      <span class="fd__chip fd__chip--a"><b>220 g</b> taze meyve</span>
+      <span class="fd__chip fd__chip--b"><b>20 g</b> çıtır paket</span>
+    </div>
+    <p class="fd__big"><b data-to="97">%97</b><span>besin değeri korunur <small>(Drynex verisi)</small></span></p>
   </div>
 </section>
 
@@ -630,7 +654,7 @@ def home(items, by, base=''):
                f'<script src="{base}js/fp.js" defer></script>\n<script src="{base}js/home.js" defer></script>\n')
     title = 'Drynex | Freeze dried, dondurularak kurutulmuş meyve'
     desc = 'Drynex: dondurularak kurutulmuş çilek, mango, elma, muz ve portakal. Şeker ilavesiz, katkısız; 20 gramlık paketler ve karışık setler.'
-    extra = (f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js"><link rel="preload" as="image" href="{base}img/site/hero-stage.webp">')
+    extra = (f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js"><link rel="preload" as="image" href="{base}img/site/hero-stage-x.webp">')
     return (head(title, desc, base, '', extra) + '<body class="pg-home is-fp">\n' + header(base) + body + tail(base, scripts))
 
 
@@ -662,7 +686,7 @@ def shop(items, cols, base=''):
       </div>
     </div>
     <div class="slist__pills" role="group" aria-label="Kategori" data-pills>{pill_html}</div>
-    <div class="grid grid--shop" data-grid>
+    <div class="grid grid--shop grid--tiles" data-grid>
 {cards}
     </div>
     <div class="empty" data-empty hidden>{icon('search', 36)}<p>Bu seçimle eşleşen ürün bulunamadı.</p><button class="btn btn--line" type="button" data-clear>Tüm ürünleri göster</button></div>
@@ -911,7 +935,7 @@ def product(it, items, base='../'):
 <section class="sec" data-ch="benzer" data-detail="rel">
   <div class="wrap">
     <div class="sec__head"><div><p class="eyebrow">Bunları da sevebilirsiniz</p><h2 class="h2">Benzer ürünler</h2></div><a class="more" href="{base}magaza.html?c={it['col'][0]}">{COL_LABEL.get(it['col'][0], it['b'])} ürünleri {icon('arrow', 18)}</a></div>
-    <div class="grid grid--4">{rel_html}</div>
+    <div class="grid grid--4 grid--tiles">{rel_html}</div>
   </div>
 </section>
 <div data-fp-out data-detail="buy"><div class="stickybuy" data-stickybuy hidden>
@@ -988,7 +1012,7 @@ def freeze(items, by, base=''):
 <section class="sec">
   <div class="wrap">
     <div class="sec__head"><div><p class="eyebrow">Deneyin</p><h2 class="h2">Drynex ile freeze dry meyve</h2></div><a class="more" href="{base}magaza.html">Tüm ürünler {icon('arrow', 18)}</a></div>
-    <div class="grid grid--4">{''.join(card(i, base) for i in picks)}</div>
+    <div class="grid grid--4 grid--tiles">{''.join(card(i, base) for i in picks)}</div>
   </div>
 </section>
 """
@@ -1043,7 +1067,7 @@ def notfound(items, base=''):
     <h1 class="h1 h1--sm">Aradığınız sayfa bulunamadı.</h1>
     <p class="lead">Sayfa taşınmış ya da kaldırılmış olabilir. Ürünlerimize göz atmak ister misiniz?</p>
     <div class="show__cta"><a class="btn btn--primary" href="{base}magaza.html">Mağazaya git</a><a class="btn btn--line" href="{base}index.html">Anasayfa</a></div>
-    <div class="grid grid--4">{''.join(card(i, base) for i in picks)}</div>
+    <div class="grid grid--4 grid--tiles">{''.join(card(i, base) for i in picks)}</div>
   </div>
 </section>"""
     return page("Sayfa bulunamadı | Drynex", 'Aradığınız sayfa bulunamadı.', base, '404.html', body, cls='pg-404')

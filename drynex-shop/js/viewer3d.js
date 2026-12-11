@@ -484,17 +484,21 @@ window.SadefViewer = (() => {
         s.hov = lerp(s.hov, s.hovT, 1 - Math.pow(0.05, dt));
         const center = mod(Math.round(s.q)) === C && Math.abs(s.qt - s.q) < 0.05;
         const sway = reduce ? 0 : Math.sin(t * 0.6 + k * 1.3) * (center ? 0.12 : 0.06) * (1 - s.hov);
-        spring(s, s.target, dt, 1.7);
+        spring(s, s.target, dt, s.spinning ? 2.4 : 1.7);
+        // tanıtım turu bitince açıyı sıfıra sar (görünmez)
+        if (s.spinning && Math.abs(s.ry - s.target) < 0.03 && Math.abs(s.v) < 0.05) { s.ry -= s.target; s.target = 0; s.spinning = false; }
         put(s);
         s.obj.rotation.y = s.ry + sway + s.lean;
-        s.obj.position.y = s.hov * s.obj.userData.size.h * 0.05;
+        s.obj.position.y = s.hov * s.obj.userData.size.h * 0.08;
         if (s.sh) s.sh.material.opacity = 1 - s.hov * 0.35;
       });
       render();
     })(last);
     const api = {
-      hover(k, fx) { const s = bySlot(k); if (!s) return; s.hovT = 1; s.target = clamp(fx, -1, 1) * Math.PI; },
-      leave(k) { const s = bySlot(k); if (!s) return; s.hovT = 0; s.target = 0; },
+      hover(k, fx) { const s = bySlot(k); if (!s) return; s.hovT = 1; if (!s.spinning) s.target = clamp(fx, -1, 1) * Math.PI; },
+      leave(k) { const s = bySlot(k); if (!s) return; s.hovT = 0; if (!s.spinning) s.target = 0; },
+      // 3D olduğunu gösteren tam tur (ör. ilk açılışta ortadaki paket)
+      spin(k, dir = 1) { const s = bySlot(k); if (!s || reduce) return; s.spinning = true; s.target = s.ry + dir * Math.PI * 2; },
       // i. ürünü ortadaki kaideye getir: herkes aynı yöne, en kısa yoldan kayar
       select(i) {
         const s = slots[i]; if (!s) return;
