@@ -443,10 +443,13 @@ def crumbs(base, trail):
 # şeritte kayar; aradaki tek WebGL tuvalinde (stage3d) poşet bölümden bölüme yolculuk eder (js/home.js).
 # kaide sahnesi (img/site/hero-stage.webp, 1672×941): her kaidenin orta x'i, üst yüzey y'si (paketin oturduğu yer)
 # ve paket yüksekliği (px). Ortadaki altın kaide seçili üründür; tıklanan ürün oraya döner (karusel).
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 490
-PODIUM = [('mango', 194, 682, 410), ('elma', 505, 655, 350), ('cilek', 829, 707, 450),
-          ('muz', 1164, 655, 350), ('portakal-5li', 1478, 682, 410)]
-PODIUM_LBL = [(205, 766), (497, 741), (838, 803), (1173, 741), (1472, 766)]   # etiketlerin orta noktası
+# Niş duvarı (img/site/hero-stage.webp, 1672×941; kaynak tools/.cache/src/hero-niche.png): her nişin
+# poşet orta x'i, niş tabanının y'si ve poşet yüksekliği. Karusel halkası soldan sağa zikzak çizer:
+# sol alt → sol üst → orta (daire, seçili ürün) → sağ üst → sağ alt.
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
+PODIUM = [('portakal-5li', 290, 880, 370), ('cilek', 510, 425, 370), ('elma', 810, 876, 364),
+          ('mango', 1240, 430, 370), ('muz', 1351, 876, 364)]
+PODIUM_LBL = [(290, 905), (510, 448), (810, 905), (1240, 452), (1351, 905)]   # etiketlerin orta noktası
 PODIUM_C = 2
 # kaidenin üstünde dönen yörünge: paketin önünden geçen yay + ok (3D olduğunu belli eder)
 ORB = ('<span class="hero__orb" aria-hidden="true"><svg viewBox="0 0 200 48">'
@@ -517,18 +520,20 @@ def home(items, by, base=''):
 <main class="fpf" id="main" data-fp-fg>
 
 <section class="ch ch--hero" data-ch="anasayfa" data-theme="light" aria-label="Meyveni seç">
-  <div class="hero hero--ped" data-hero>
-    <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}">
+  <div class="hero hero--ped hero--niche" data-hero>
+    <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}" data-rim="#ffd9bf" data-wall>
       <img class="hero__bg" src="{base}img/site/hero-stage-x.webp" alt="" width="2952" height="1741" fetchpriority="high">
       <img class="hero__poster" src="{base}img/site/hero-packs.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}">
       <div class="hero__gl" data-gl aria-hidden="true"></div>
       {spots}
-      <h1 class="hero__title" style="top:max({pct(118, PODIUM_H)}, calc(var(--hdr) + 40px))"><span class="ln"><span>Meyveni seç.</span></span></h1>
+      <h1 class="hero__title" style="top:max({pct(72, PODIUM_H)}, calc(var(--hdr) + 12px))"><span class="ln"><span>Meyveni</span></span><span class="ln"><span>seç.</span></span></h1>
       <p class="hero__sub">Tazeliği dondurduk, lezzeti hapsettik.</p>
       {lbls}
-      <a class="hero__go" style="top:{pct(840, PODIUM_H)}" href="{base}urun/{c0['id']}.html" data-hero-go><span data-hero-go-t>Ürünü incele</span> {icon('arrow', 20)}</a>
-      <button class="hero__arr hero__arr--l" type="button" data-hero-step="-1" aria-label="Önceki meyve">{ARR_L}</button>
-      <button class="hero__arr hero__arr--r" type="button" data-hero-step="1" aria-label="Sonraki meyve">{ARR_R}</button>
+      <div class="hero__bar" style="left:{pct(810, PODIUM_W)};top:{pct(908, PODIUM_H)}">
+        <button class="hero__arr hero__arr--l" type="button" data-hero-step="-1" aria-label="Önceki meyve">{ARR_L}</button>
+        <a class="hero__go" href="{base}urun/{c0['id']}.html" data-hero-go><b data-hero-go-n>{E(c0['t'])}</b><i data-hero-go-p>{c0['p']}</i><span data-hero-go-t>Ürünü incele</span> {icon('arrow', 20)}</a>
+        <button class="hero__arr hero__arr--r" type="button" data-hero-step="1" aria-label="Sonraki meyve">{ARR_R}</button>
+      </div>
     </div>
     <p class="sr">Drynex: tazeliği dondurduk, lezzeti hapsettik. Çilek, mango, elma, muz ve portakal; dondurularak kurutulmuş, şeker ilavesiz ve katkısız.</p>
     <p class="hero__hint">{icon('truck', 16)} {FREE_SHIP} ₺ üzeri ücretsiz kargo · İlk alışverişte %10 indirim</p>

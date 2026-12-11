@@ -499,16 +499,18 @@
         a.setAttribute('aria-label', k === C ? x.t + ', ürünü incele' : x.t + ' seç');
       });
       const x = HI[order[C]]; if (go && x) go.href = root + 'urun/' + x.id + '.html';
+      const gn = go && go.querySelector('[data-hero-go-n]'), gp = go && go.querySelector('[data-hero-go-p]');
       podEl.classList.add('is-moving');
       clearTimeout(lblT);
       lblT = setTimeout(() => {
         lbls.forEach((l, k) => { const y = HI[order[k]]; if (y) { l.querySelector('b').textContent = y.t; l.querySelector('span').textContent = y.p; } });
+        if (gn && x) { gn.textContent = x.t; gp.textContent = x.p; }
         podEl.classList.remove('is-moving');
       }, 560);
       if (x) document.dispatchEvent(new CustomEvent('drynex:fruit', { detail: { k: x.k, id: x.id } }));
     };
     podium = window.SadefViewer.podium($('[data-gl]', podEl), items, {
-      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon, center: C,
+      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon, center: C, rim: podEl.dataset.rim, wall: podEl.dataset.wall != null,
       onReady: () => requestAnimationFrame(() => {
         podEl.classList.add('is-3d');
         // 3D olduğunu belli et: ortadaki paket bir tur döner, yörünge ve ipucu birkaç saniye görünür

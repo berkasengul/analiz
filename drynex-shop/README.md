@@ -13,7 +13,7 @@ Tekerlek, dokunma ya da klavye ile bölüm bölüm ilerler (`js/fp.js`). Arka pl
 
 | # | Bölüm | İçerik |
 |---|---|---|
-| 1 | Meyveni seç | Mavi stüdyoda 5 kaide (`img/site/hero-stage.webp`, geniş/kısa ekranlar için kenarlardan genişletilmiş hâli `hero-stage-x.webp`); her kaidenin üstüne tam oturan gerçek 3D poşet. Oklar, kaydırma, ←/→ ya da yan poşete tıklama ile karusel döner: poşetler kaideden kaideye zıplayarak geçer, seçilen meyve altın kaideye gelir. Altta ad + fiyat ve “Ürünü incele”. Üzerine gelince paket fareyle döner, kaidede dönen yörünge ve “3D” ipucu çıkar; ilk açılışta ortadaki paket bir tur döner |
+| 1 | Meyveni seç | Renkli niş duvarı (`img/site/hero-stage.webp`, kaynak `tools/.cache/src/hero-niche.png`; geniş/kısa ekranlar için duvar renginin yumuşakça sürdürüldüğü `hero-stage-x.webp`, `tools/stage_ext.py → extend_wall`). Beş gerçek 3D poşet nişlere oturur: sol üstte çilek, sağ üstte mango, sol altta portakal, ortadaki dairede seçili ürün, sağ altta muz; her poşetin nişin duvarına düşen yumuşak gölgesi vardır. Oklar, kaydırma, ←/→ ya da yan poşete tıklama ile karusel döner, seçilen meyve ortadaki daireye gelir. Altta tek hapta ad · fiyat · “Ürünü incele”. Üzerine gelince paket fareyle döner, yörünge ve “3D” ipucu çıkar |
 | 2 | Yakından | Seçilen meyvenin renginde sahne (hero’daki seçimle eşleşir); poşet dönerek değişir, sürükleyerek çevrilir, sepete eklenir |
 | 3 | Paketi çevir | Aynı poşet sola geçer ve arka yüzünü gösterir; ön / arka / 360° düğmeleri |
 | 4 | Freeze dry | Kaide sahnesiyle aynı buzlu mavi stüdyo; yükselen buz kristalleri, birbirine bağlı 3 adım, poşetin çevresinde dolan %97 halkası |
@@ -47,7 +47,7 @@ Sepet tarayıcıda tutulur (localStorage, `drynex-cart-v1`); 450 ₺ üzeri ücr
 python3 tools/build.py            # ürünler, dokular, görseller, sayfalar (kaynak: tools/.cache/src)
 python3 tools/build.py --pages    # yalnızca HTML
 node tools/render3d.js            # kartlardaki 3D render şeritleri (img/p/<ürün>/spin.webp, still.webp)
-python3 -m http.server 8765 &  node tools/poster.js   # kaide afişi: 3D yüklenene kadar / WebGL yokken
+python3 -m http.server 8765 &  node tools/poster.js   # niş afişi: 3D yüklenene kadar / WebGL yokken
 ```
 
 Poşet dokuları (`tex/<meyve>.js`) mağaza fotoğraflarından kesilir; arka yüz metni Drynex’in

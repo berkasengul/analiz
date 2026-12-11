@@ -423,6 +423,15 @@ window.SadefViewer = (() => {
       });
     });
   }
+  // niş duvarına düşen yumuşak gölge: ışık sol üstten gelir, gölge poşetin sağ altına düşer
+  function wallShadow(w, h) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 192; const x = c.getContext('2d');
+    // tuvalin dışına çizilen dikdörtgenin bulanık gölgesi içeri düşer (filter desteklemeyen tarayıcılarda da çalışır)
+    x.shadowColor = 'rgba(110,22,8,.8)'; x.shadowBlur = 24; x.shadowOffsetX = 1000; x.fillStyle = '#000';
+    x.fillRect(32 - 1000, 32, 64, 128);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, h * 1.42), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+    m.material.map.colorSpace = THREE.SRGBColorSpace; m.renderOrder = -1; return m;
+  }
   function podium(el, items, o) {
     if (!webgl) { el.classList.add('v3d--off'); return null; }
     const fov = o.fov || 24, IW = o.W, IH = o.H, N = items.length, C = o.center == null ? (N >> 1) : o.center;
@@ -458,6 +467,7 @@ window.SadefViewer = (() => {
       const sz = s.obj.userData.size;
       const sh = shadowMesh(sz.w * 1.2, Math.max(sz.d, 1.2) * 1.1, 0.5);
       sh.position.set(0, -sz.h / 2 + 0.02, 0); s.g.add(sh); s.sh = sh;
+      if (o.wall) { const ws = wallShadow(sz.w, sz.h); ws.position.set(sz.w * 0.4, -sz.h * 0.05, -sz.d * 0.9 - 0.25); s.g.add(ws); s.ws = ws; }
       put(s); ready++;
     }));
     Promise.all(loads).then(() => { el.classList.add('is-ready'); if (o.onReady) o.onReady(); }).catch(() => el.classList.add('v3d--off'));
@@ -491,6 +501,7 @@ window.SadefViewer = (() => {
         s.obj.rotation.y = s.ry + sway + s.lean;
         s.obj.position.y = s.hov * s.obj.userData.size.h * 0.08;
         if (s.sh) s.sh.material.opacity = 1 - s.hov * 0.35;
+        if (s.ws) { s.ws.material.opacity = 1 - s.hov * 0.25 - Math.min(0.6, Math.abs(s.lean) * 0.8); s.ws.position.x = s.obj.userData.size.w * (0.4 + s.hov * 0.06); }
       });
       render();
     })(last);
