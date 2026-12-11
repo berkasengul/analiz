@@ -1,0 +1,118 @@
+<!doctype html><html><head><meta charset="utf-8"><title>kaide sahnesi</title></head><body style="margin:0;background:#222">
+<script src="../js/vendor/three.min.js"></script>
+<script>
+/* Nutmaster kaide sahnesi: anasayfa podyumu ile aynı kamera (F, ufuk satırı) kullanılır; böylece
+   3D kavanozlar render edilen kaidelerin üstüne birebir oturur. tools/stage.js çalıştırır. */
+const IW = 1672, IH = 941, HZ = 490, FOV = 24;
+const F = (IH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const JAR = 1;               // kavanoz yüksekliği (dünya birimi)
+const FLOOR = -1.1;
+// kaideler: x, z (kameraya uzaklık), üst yüzey y, yarıçap, renk
+const PEDS = [
+  { x: -2.5, z: 7.9, top: -0.714, r: 0.56, c: '#f2e4d1' },
+  { x: -1.19, z: 6.92, top: -0.569, r: 0.6, c: '#f2e4d1' },
+  { x: 0, z: 5.83, top: -0.553, r: 0.7, c: '#c8102e', ring: '#e2b25c' },
+  { x: 1.19, z: 6.92, top: -0.569, r: 0.6, c: '#f2e4d1' },
+  { x: 2.5, z: 7.9, top: -0.714, r: 0.56, c: '#f2e4d1' },
+];
+function podiumInfo() {
+  return PEDS.map((p) => ({ cx: Math.round(IW / 2 + F * p.x / p.z), by: Math.round(HZ - F * p.top / p.z), h: Math.round(F * JAR / p.z),
+    lbl: [Math.round(IW / 2 + F * p.x / (p.z - p.r)), Math.round(HZ - F * ((p.top + FLOOR) / 2 + 0.06) / (p.z - p.r))] }));
+}
+function rnd(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; }
+
+function build(renderer) {
+  const scene = new THREE.Scene();
+  const wallCol = new THREE.Color('#ecd3b4');
+  scene.fog = new THREE.Fog(wallCol, 16, 26);
+  // duvar: ortada sıcak, kenarlara doğru karamel ışık lekesi
+  const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 768; const g = wc.getContext('2d');
+  const gr = g.createRadialGradient(512, 420, 20, 512, 420, 640);
+  gr.addColorStop(0, '#fbeee0'); gr.addColorStop(0.35, '#f1dcc2'); gr.addColorStop(0.75, '#dcb48b'); gr.addColorStop(1, '#c89a6c');
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 768);
+  const wtex = new THREE.CanvasTexture(wc); wtex.colorSpace = THREE.SRGBColorSpace;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(46, 34), new THREE.MeshBasicMaterial({ map: wtex, fog: false }));
+  wall.position.set(0, 4, -18); scene.add(wall);
+  // zemin: duvara doğru yumuşakça kaybolan sıcak bej (sis)
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshStandardMaterial({ color: '#efd9bd', roughness: 0.92 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, FLOOR, -10); floor.receiveShadow = true; scene.add(floor);
+
+  scene.add(new THREE.HemisphereLight(0xfff6ec, 0xc9a07a, 1.15));
+  const key = new THREE.DirectionalLight(0xfff1e0, 2.1); key.position.set(-4.5, 7, 9.5); key.target.position.set(0, -0.8, -6.8);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 9; key.shadow.blurSamples = 24; key.shadow.bias = -0.0004;
+  Object.assign(key.shadow.camera, { left: -7, right: 7, top: 6, bottom: -6, near: 1, far: 30 });
+  scene.add(key, key.target);
+  const fill = new THREE.DirectionalLight(0xffe6cc, 0.5); fill.position.set(6, 3, 6); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(0, 4, -12); scene.add(rim);
+
+  // kaideler: yuvarlatılmış üst kenarlı silindir
+  for (const p of PEDS) {
+    const H = p.top - FLOOR, R = p.r, b = 0.035, pts = [new THREE.Vector2(0, 0), new THREE.Vector2(R, 0)];
+    for (let k = 0; k <= 8; k++) { const a = (k / 8) * Math.PI / 2; pts.push(new THREE.Vector2(R - b + Math.cos(a) * b, H - b + Math.sin(a) * b)); }
+    pts.push(new THREE.Vector2(0, H));
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), new THREE.MeshPhysicalMaterial({ color: p.c, roughness: p.ring ? 0.32 : 0.55, clearcoat: p.ring ? 0.8 : 0.2, clearcoatRoughness: 0.25 }));
+    m.position.set(p.x, FLOOR, -p.z); m.castShadow = m.receiveShadow = true; scene.add(m);
+    if (p.ring) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.002, 0.012, 12, 160), new THREE.MeshPhysicalMaterial({ color: p.ring, metalness: 0.9, roughness: 0.25 }));
+      ring.rotation.x = Math.PI / 2; ring.position.set(p.x, p.top - 0.07, -p.z); scene.add(ring);
+    }
+  }
+  // fındık ve yerfıstıkları: zeminde dağınık
+  const R1 = rnd(7);
+  const hazel = () => {
+    const geo = new THREE.SphereGeometry(1, 40, 28), pos = geo.attributes.position, col = [];
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const tip = Math.max(0, y) ** 2.2 * 0.32; y = y * 0.92 + tip; const sq = 1 - Math.max(0, y) * 0.12; x *= sq; z *= sq;
+      pos.setXYZ(i, x, y, z);
+      const cap = THREE.MathUtils.smoothstep(-y, 0.35, 0.6);                 // açık renkli taban
+      const streak = 0.9 + 0.1 * Math.sin(Math.atan2(z, x) * 14 + y * 3);
+      col.push(...new THREE.Color('#7a4624').lerp(new THREE.Color('#d8b48a'), cap).multiplyScalar(streak).toArray());
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+    return new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 }));
+  };
+  const peanut = () => {
+    const geo = new THREE.SphereGeometry(1, 40, 24), pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const w = 1 - 0.28 * Math.exp(-(x * x) / 0.06);                          // ortada bel
+      pos.setXYZ(i, x * 1.9, y * w * 0.82, z * w * 0.82);
+    }
+    geo.computeVertexNormals();
+    return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#d9b27c', roughness: 0.85 }));
+  };
+  const spots = [[-0.62, 5.15, 'h'], [-0.88, 5.45, 'h'], [0.74, 5.0, 'p'], [0.95, 5.4, 'h'], [-1.85, 6.1, 'p'], [1.86, 6.05, 'h'], [2.1, 6.4, 'p'],
+    [-3.3, 7.3, 'h'], [3.35, 7.2, 'h'], [-0.25, 4.65, 'h'], [0.4, 4.55, 'p'], [-1.45, 5.05, 'h'], [1.5, 5.15, 'p'], [-2.6, 6.6, 'p'], [3.1, 6.6, 'h']];
+  for (const [x, z, k] of spots) {
+    const m = k === 'h' ? hazel() : peanut();
+    const s = k === 'h' ? 0.055 + R1() * 0.012 : 0.05 + R1() * 0.01;
+    m.scale.setScalar(s); m.position.set(x, FLOOR + s * (k === 'h' ? 0.9 : 0.8), -z);
+    m.rotation.set(k === 'h' ? (R1() - 0.5) * 0.9 : 0, R1() * Math.PI * 2, k === 'h' ? (R1() - 0.5) * 0.9 : (R1() - 0.5) * 0.3);
+    m.castShadow = m.receiveShadow = true; scene.add(m);
+  }
+  return scene;
+}
+
+window.renderStage = function (W, H, px, py, S) {
+  const c = document.createElement('canvas'); c.width = W * S; c.height = H * S;
+  const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1); r.setSize(W * S, H * S, false); r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+  const scene = build(r);
+  const cam = new THREE.PerspectiveCamera(FOV, W / H, 0.1, 200);
+  cam.position.set(0, 0, 0); cam.lookAt(0, 0, -1); cam.updateMatrixWorld();
+  const e = cam.projectionMatrix.elements, n = 0.1, f = 200;
+  e.fill(0);
+  e[0] = 2 * F / W; e[5] = 2 * F / H; e[8] = 1 - 2 * px / W; e[9] = 2 * py / H - 1;
+  e[10] = -(f + n) / (f - n); e[11] = -1; e[14] = -2 * f * n / (f - n);
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  r.render(scene, cam);
+  const o = document.createElement('canvas'); o.width = W; o.height = H;
+  const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, W, H);
+  r.dispose();
+  return o.toDataURL('image/png');
+};
+window.podiumInfo = podiumInfo;
+</script></body></html>
