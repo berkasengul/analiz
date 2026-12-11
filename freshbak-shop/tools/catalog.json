@@ -1,0 +1,1394 @@
+{
+"items": [
+{
+"id": "cilek",
+"handle": "cilek",
+"t": "Freeze-Dried Çilek 15 g",
+"short": "Çilek",
+"sub": "15 g · çıtır çilek dilimleri",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Çilek",
+"fk": "cilek",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 111.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır çilek dilimleri. 1 paket yaklaşık 54 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "cilek",
+"col_hex": "#e0475a",
+"tile": "#d8343f",
+"dk": "#5e0d18",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"~54 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 358,
+"kj": 1498,
+"yag": 0.6,
+"doymus": 0.1,
+"karb": 77,
+"seker": 77,
+"lif": 13,
+"protein": 4.9,
+"tuz": "< 0,0125"
+},
+"net": "15 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-cilek-15g",
+"ar": 0.7175,
+"n": 5,
+"ni": -1,
+"bgc": "#330d11",
+"bgl": "#f798a3",
+"life": 1
+},
+{
+"id": "ahududu",
+"handle": "ahududu",
+"t": "Freeze-Dried Ahududu 20 g",
+"short": "Ahududu",
+"sub": "20 g · çıtır ahududu",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Ahududu",
+"fk": "ahududu",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 124.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır ahududu. 1 paket yaklaşık 68 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "ahududu",
+"col_hex": "#d24c70",
+"tile": "#c8365e",
+"dk": "#560f26",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"~68 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 340,
+"kj": 1423,
+"yag": 4.6,
+"doymus": 0,
+"karb": 78,
+"seker": 29,
+"lif": 43,
+"protein": 7.8,
+"tuz": 0.02
+},
+"net": "20 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-ahududu-20g",
+"ar": 0.7163,
+"n": 6,
+"ni": -1,
+"bgc": "#331019",
+"bgl": "#f79eb5",
+"life": 1
+},
+{
+"id": "yaban-mersini",
+"handle": "yaban-mersini",
+"t": "Freeze-Dried Yaban Mersini 20 g",
+"short": "Yaban Mersini",
+"sub": "20 g · çıtır yaban mersini",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Yaban Mersini",
+"fk": "yaban-mersini",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 124.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır yaban mersini. 1 paket yaklaşık 64 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "yaban-mersini",
+"col_hex": "#4a5db0",
+"tile": "#3a4c9c",
+"dk": "#141c44",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"~64 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 320,
+"kj": 1339,
+"yag": 1.7,
+"doymus": 0,
+"karb": 82,
+"seker": 56,
+"lif": 14,
+"protein": 3.9,
+"tuz": 0.01
+},
+"net": "20 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-yaban-mersini-20g",
+"ar": 0.7163,
+"n": 5,
+"ni": -1,
+"bgc": "#131a33",
+"bgl": "#a8b8f7",
+"life": 1
+},
+{
+"id": "muz",
+"handle": "muz",
+"t": "Freeze-Dried Muz 30 g",
+"short": "Muz",
+"sub": "30 g · çıtır muz",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Muz",
+"fk": "muz",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 35.0,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır muz. 1 paket yaklaşık 111 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "muz",
+"col_hex": "#efc232",
+"tile": "#e2b21f",
+"dk": "#5e4506",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"~111 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 370,
+"kj": 1548,
+"yag": "<0,5",
+"doymus": 0.2,
+"karb": 84,
+"seker": 35,
+"lif": 8.2,
+"protein": 3.7,
+"tuz": 0
+},
+"net": "30 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-muz-30g",
+"ar": 0.7163,
+"n": 4,
+"ni": -1,
+"bgc": "#332808",
+"bgl": "#f7dd8a",
+"life": 1
+},
+{
+"id": "incir",
+"handle": "incir",
+"t": "Freeze-Dried İncir 30 g",
+"short": "İncir",
+"sub": "30 g · çıtır incir dilimleri",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "İncir",
+"fk": "incir",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 159.98,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır incir dilimleri. 1 paket yaklaşık 110 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "incir",
+"col_hex": "#b35a80",
+"tile": "#a0466e",
+"dk": "#40152a",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"~110 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 368,
+"kj": 1548,
+"yag": 4.2,
+"doymus": 0,
+"karb": 68,
+"seker": 67,
+"lif": 19,
+"protein": 4.9,
+"tuz": 0.02
+},
+"net": "30 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-incir-30g",
+"ar": 0.7163,
+"n": 3,
+"ni": -1,
+"bgc": "#331723",
+"bgl": "#f7b2ce",
+"life": 1
+},
+{
+"id": "bogurtlen",
+"handle": "bogurtlen",
+"t": "Freeze-Dried Böğürtlen 20 g",
+"short": "Böğürtlen",
+"sub": "20 g · çıtır böğürtlen",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Böğürtlen",
+"fk": "bogurtlen",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 124.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır böğürtlen. 1 paket yaklaşık 67 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "bogurtlen",
+"col_hex": "#6c3a76",
+"tile": "#5a2d63",
+"dk": "#22102a",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"~67 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 333,
+"kj": 1393,
+"yag": 3.9,
+"doymus": 0,
+"karb": 79,
+"seker": 38,
+"lif": 41,
+"protein": 11,
+"tuz": 0.02
+},
+"net": "20 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-bogurtlen-20g",
+"ar": 0.7175,
+"n": 3,
+"ni": -1,
+"bgc": "#2e1833",
+"bgl": "#eab3f7",
+"life": 1
+},
+{
+"id": "elma",
+"handle": "elma",
+"t": "Freeze-Dried Elma Küp 25 g",
+"short": "Elma Küp",
+"sub": "25 g · çıtır elma küpleri",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Elma Küp",
+"fk": "elma",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 79.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır elma küpleri. 1 paket yaklaşık 90 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "elma",
+"col_hex": "#d4554c",
+"tile": "#c9413b",
+"dk": "#5a1512",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"~90 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 358,
+"kj": 1514,
+"yag": 0,
+"doymus": 0,
+"karb": 79,
+"seker": 72,
+"lif": 16,
+"protein": 2.5,
+"tuz": 0.02
+},
+"net": "25 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-elma-25g",
+"ar": 0.7163,
+"n": 3,
+"ni": -1,
+"bgc": "#33120f",
+"bgl": "#f7a49d",
+"life": 1
+},
+{
+"id": "karadut",
+"handle": "karadut",
+"t": "Freeze-Dried Karadut 20 g",
+"short": "Karadut",
+"sub": "20 g · çıtır karadut",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Karadut",
+"fk": "karadut",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 99.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır karadut. 1 paket yaklaşık 65 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "karadut",
+"col_hex": "#5e2a52",
+"tile": "#4c1e40",
+"dk": "#1e0a19",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"~65 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 323,
+"kj": 1351,
+"yag": 3.0,
+"doymus": 0,
+"karb": 74,
+"seker": 61,
+"lif": 13,
+"protein": 11,
+"tuz": 0.04
+},
+"net": "20 g",
+"use": [
+"Kahvaltılık mısır gevreğine eklenir.",
+"Tatlı, dondurma, puding, çikolata, bisküvi ve keklerin içine konulur.",
+"Yoğurt, smoothie, milkshake, waffle, pankek ve pasta süslemelerinde kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-karadut-20g",
+"ar": 0.7163,
+"n": 4,
+"ni": -1,
+"bgc": "#33162b",
+"bgl": "#f7aee3",
+"life": 1
+},
+{
+"id": "lime",
+"handle": "lime",
+"t": "Freeze-Dried Lime 15 g",
+"short": "Lime",
+"sub": "15 g · çıtır lime dilimleri",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Lime",
+"fk": "lime",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 45.0,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır lime dilimleri. 1 paket yaklaşık 53 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "lime",
+"col_hex": "#7db83a",
+"tile": "#6aa630",
+"dk": "#264a10",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"~53 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 355,
+"kj": 1498,
+"yag": 1.4,
+"doymus": 0,
+"karb": 71,
+"seker": 12,
+"lif": 19,
+"protein": 4.8,
+"tuz": 0.04
+},
+"net": "15 g",
+"use": [
+"İçme suyuna, sodaya eklenir.",
+"Limonata yapımında kullanılır.",
+"Smoothie, frozen, detoks içeceği yapımında kullanılır.",
+"Tatlı, dondurma, cheesecake yapımında ve süslemesinde kullanılır."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-lime-15g",
+"ar": 0.7163,
+"n": 4,
+"ni": -1,
+"bgc": "#20330e",
+"bgl": "#c8f79a",
+"life": 1
+},
+{
+"id": "misir-bezelye",
+"handle": "misir-bezelye",
+"t": "Freeze-Dried Mısır Bezelye 40 g",
+"short": "Mısır Bezelye",
+"sub": "40 g · çıtır mısır ve bezelye",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Sebze",
+"fruit": "Mısır Bezelye",
+"fk": "misir-bezelye",
+"col": [
+"sebzeler"
+],
+"qty": 1,
+"p": 45.0,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze Dry metoduyla tüm besin değerleri korunarak kurutulmuş, doğal, katkısız, şeker ilavesiz çıtır mısır ve bezelye. 1 paket yaklaşık 130 kalori.",
+"Freshbak, dondurarak kurutma (freeze-dry) teknolojisiyle meyvenin yalnızca suyunu alır: çıtır çıtır, aromasından ödün vermeden ve hiçbir katkı maddesi eklemeden, yanınızda taşıyabileceğiniz paketlerde."
+],
+"tx": "misir-bezelye",
+"col_hex": "#e2b934",
+"tile": "#d8a91e",
+"dk": "#4d3a05",
+"facts": [
+[
+"40 g",
+"net ağırlık"
+],
+[
+"~130 kcal",
+"1 paket"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 326,
+"kj": 1364,
+"yag": 3.1,
+"doymus": "<0,5",
+"karb": 65,
+"seker": 21,
+"lif": 15,
+"protein": 17,
+"tuz": 0.1
+},
+"net": "40 g",
+"use": [
+"Çorbalara eklenir.",
+"Pilav karışımlarının içine konulur.",
+"Salata, makarna, et sunumlarında kullanılır.",
+"Atıştırmalık olarak tüketilir."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-misir-bezelye-40g",
+"ar": 0.7163,
+"n": 3,
+"ni": -1,
+"bgc": "#332909",
+"bgl": "#f7df8d",
+"life": 1
+},
+{
+"id": "cilek-tozu",
+"handle": "cilek-tozu",
+"t": "Freeze-Dried Çilek Tozu 60 g",
+"short": "Çilek Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Çilek Tozu",
+"fk": "cilek-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 84.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş çilek tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "cilek-tozu",
+"col_hex": "#e0475a",
+"tile": "#d8343f",
+"dk": "#5e0d18",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"13 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 359,
+"kj": 1519,
+"yag": 0.6,
+"doymus": 0.1,
+"karb": 77,
+"seker": 76,
+"lif": 13,
+"protein": 4.9,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-cilek-tozu-60g",
+"ar": 0.6339,
+"n": 4,
+"ni": -1,
+"bgc": "#330c11",
+"bgl": "#f796a2",
+"life": 1
+},
+{
+"id": "ahududu-tozu",
+"handle": "ahududu-tozu",
+"t": "Freeze-Dried Ahududu Tozu 60 g",
+"short": "Ahududu Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Ahududu Tozu",
+"fk": "ahududu-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 104.0,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş ahududu tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "ahududu-tozu",
+"col_hex": "#d24c70",
+"tile": "#c8365e",
+"dk": "#560f26",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"38 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 414,
+"kj": 1738,
+"yag": 4,
+"doymus": 0,
+"karb": 69,
+"seker": 25,
+"lif": 38,
+"protein": 6.9,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-ahududu-tozu-60g",
+"ar": 0.6324,
+"n": 3,
+"ni": -1,
+"bgc": "#330f19",
+"bgl": "#f79bb5",
+"life": 1
+},
+{
+"id": "bogurtlen-tozu",
+"handle": "bogurtlen-tozu",
+"t": "Freeze-Dried Böğürtlen Tozu 60 g",
+"short": "Böğürtlen Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Böğürtlen Tozu",
+"fk": "bogurtlen-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 64.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş böğürtlen tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "bogurtlen-tozu",
+"col_hex": "#6c3a76",
+"tile": "#5a2d63",
+"dk": "#22102a",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"31 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 348,
+"kj": 1462,
+"yag": 1.2,
+"doymus": 0,
+"karb": 60,
+"seker": 29,
+"lif": 31,
+"protein": 8.3,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-bogurtlen-tozu-60g",
+"ar": 0.6324,
+"n": 2,
+"ni": -1,
+"bgc": "#2d1733",
+"bgl": "#e9b0f7"
+},
+{
+"id": "karadut-tozu",
+"handle": "karadut-tozu",
+"t": "Freeze-Dried Karadut Tozu 60 g",
+"short": "Karadut Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Karadut Tozu",
+"fk": "karadut-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 59.99,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş karadut tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "karadut-tozu",
+"col_hex": "#5e2a52",
+"tile": "#4c1e40",
+"dk": "#1e0a19",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"11 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 339,
+"kj": 1430,
+"yag": 2.6,
+"doymus": 0,
+"karb": 64,
+"seker": 53,
+"lif": 11,
+"protein": 9.2,
+"tuz": 0.2
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-karadut-tozu-60g",
+"ar": 0.6339,
+"n": 2,
+"ni": -1,
+"bgc": "#33142b",
+"bgl": "#f7aae4"
+},
+{
+"id": "lime-tozu",
+"handle": "lime-tozu",
+"t": "Freeze-Dried Lime Tozu 60 g",
+"short": "Lime Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Lime Tozu",
+"fk": "lime-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 35.0,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş lime tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "lime-tozu",
+"col_hex": "#7db83a",
+"tile": "#6aa630",
+"dk": "#264a10",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"19 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 354,
+"kj": 1492,
+"yag": 1.4,
+"doymus": 0,
+"karb": 71,
+"seker": 12,
+"lif": 19,
+"protein": 4.8,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-lime-tozu-60g",
+"ar": 0.6324,
+"n": 4,
+"ni": -1,
+"bgc": "#20330d",
+"bgl": "#c7f798",
+"life": 1
+},
+{
+"id": "limon-tozu",
+"handle": "limon-tozu",
+"t": "Freeze-Dried Limon Tozu 60 g",
+"short": "Limon Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Limon Tozu",
+"fk": "limon-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 49.5,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş limon tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "limon-tozu",
+"col_hex": "#ecd23a",
+"tile": "#e3c51f",
+"dk": "#5a4b05",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"30 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 383,
+"kj": 1609,
+"yag": 1.9,
+"doymus": 0,
+"karb": 69,
+"seker": 16,
+"lif": 30,
+"protein": 7.7,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-limon-tozu-60g",
+"ar": 0.6324,
+"n": 2,
+"ni": -1,
+"bgc": "#332c08",
+"bgl": "#f7e78c"
+},
+{
+"id": "muz-tozu",
+"handle": "muz-tozu",
+"t": "Freeze-Dried Muz Tozu 60 g",
+"short": "Muz Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Muz Tozu",
+"fk": "muz-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 55.49,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş muz tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "muz-tozu",
+"col_hex": "#efc232",
+"tile": "#e2b21f",
+"dk": "#5e4506",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"8,2 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 370,
+"kj": 1568,
+"yag": 0.3,
+"doymus": 0.2,
+"karb": 84,
+"seker": 35,
+"lif": 8.2,
+"protein": 3.7,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-muz-tozu-60g",
+"ar": 0.6324,
+"n": 2,
+"ni": -1,
+"bgc": "#332807",
+"bgl": "#f7db88"
+},
+{
+"id": "seftali-tozu",
+"handle": "seftali-tozu",
+"t": "Freeze-Dried Şeftali Tozu 60 g",
+"short": "Şeftali Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "Şeftali Tozu",
+"fk": "seftali-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 64.99,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş şeftali tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "seftali-tozu",
+"col_hex": "#f29b50",
+"tile": "#ec8a3c",
+"dk": "#6a3008",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"11 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 347,
+"kj": 1466,
+"yag": 2.1,
+"doymus": 0,
+"karb": 70,
+"seker": 60,
+"lif": 11,
+"protein": 6.4,
+"tuz": 0
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-seftali-tozu-60g",
+"ar": 0.6339,
+"n": 2,
+"ni": -1,
+"bgc": "#331d0c",
+"bgl": "#f7c195"
+},
+{
+"id": "incir-tozu",
+"handle": "incir-tozu",
+"t": "Freeze-Dried İncir Tozu 60 g",
+"short": "İncir Tozu",
+"sub": "60 g · toz haline getirilmiş kuru meyve",
+"b": "Freshbak",
+"k": "pouch",
+"kl": "Meyve tozu",
+"fruit": "İncir Tozu",
+"fk": "incir-tozu",
+"col": [
+"tozlar"
+],
+"qty": 1,
+"p": 64.99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Freeze dried teknolojisiyle dondurularak kurutulmuş incir tozu; toz haline getirilmiş kuru meyve.",
+"Etiketindeki ibareler: katkısız, şeker ilavesiz. “Tükettiği gıdalara önem verenlere doğal bir lezzet yarattık.”"
+],
+"tx": "incir-tozu",
+"col_hex": "#b35a80",
+"tile": "#a0466e",
+"dk": "#40152a",
+"facts": [
+[
+"60 g",
+"net ağırlık"
+],
+[
+"19 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 368,
+"kj": 1548,
+"yag": 4.2,
+"doymus": 0,
+"karb": 68,
+"seker": 67,
+"lif": 19,
+"protein": 4.9,
+"tuz": 0.02
+},
+"net": "60 g",
+"use": [
+"Smoothie, milkshake ve yoğurda karıştırılır.",
+"Dondurma, muffin, kek ve tatlı tariflerinde kullanılır.",
+"Hamura ve kremalara doğal renk ve aroma katar."
+],
+"src": "https://www.freshbak.com/urun/freeze-dried-incir-tozu-60g",
+"ar": 0.634,
+"n": 1,
+"ni": -1,
+"bgc": "#331623",
+"bgl": "#f7aece"
+}
+],
+"collections": {
+"meyveler": {
+"title": "Çıtır meyveler",
+"handles": [
+"cilek",
+"ahududu",
+"yaban-mersini",
+"muz",
+"incir",
+"bogurtlen",
+"elma",
+"karadut",
+"lime"
+]
+},
+"sebzeler": {
+"title": "Çıtır sebzeler",
+"handles": [
+"misir-bezelye"
+]
+},
+"tozlar": {
+"title": "Meyve tozları",
+"handles": [
+"cilek-tozu",
+"ahududu-tozu",
+"bogurtlen-tozu",
+"karadut-tozu",
+"lime-tozu",
+"limon-tozu",
+"muz-tozu",
+"seftali-tozu",
+"incir-tozu"
+]
+}
+},
+"order": [
+"cilek",
+"ahududu",
+"yaban-mersini",
+"muz",
+"incir",
+"bogurtlen",
+"elma",
+"karadut",
+"lime",
+"misir-bezelye",
+"cilek-tozu",
+"ahududu-tozu",
+"bogurtlen-tozu",
+"karadut-tozu",
+"lime-tozu",
+"limon-tozu",
+"muz-tozu",
+"seftali-tozu",
+"incir-tozu"
+]
+}
