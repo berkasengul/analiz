@@ -9,11 +9,11 @@ const JAR = 1;               // kavanoz yüksekliği (dünya birimi)
 const FLOOR = -1.1;
 // kaideler: x, z (kameraya uzaklık), üst yüzey y, yarıçap, renk
 const PEDS = [
-  { x: -2.5, z: 7.9, top: -0.714, r: 0.56, c: '#f2e4d1' },
-  { x: -1.19, z: 6.92, top: -0.569, r: 0.6, c: '#f2e4d1' },
-  { x: 0, z: 5.83, top: -0.553, r: 0.7, c: '#c8102e', ring: '#e2b25c' },
-  { x: 1.19, z: 6.92, top: -0.569, r: 0.6, c: '#f2e4d1' },
-  { x: 2.5, z: 7.9, top: -0.714, r: 0.56, c: '#f2e4d1' },
+  { x: -2.5, z: 7.9, top: -0.714, r: 0.43, c: '#f4e7d6' },
+  { x: -1.19, z: 6.92, top: -0.569, r: 0.45, c: '#f4e7d6' },
+  { x: 0, z: 5.83, top: -0.553, r: 0.5, c: '#b8122b', ring: '#d9a24a' },
+  { x: 1.19, z: 6.92, top: -0.569, r: 0.45, c: '#f4e7d6' },
+  { x: 2.5, z: 7.9, top: -0.714, r: 0.43, c: '#f4e7d6' },
 ];
 function podiumInfo() {
   return PEDS.map((p) => ({ cx: Math.round(IW / 2 + F * p.x / p.z), by: Math.round(HZ - F * p.top / p.z), h: Math.round(F * JAR / p.z),
@@ -24,15 +24,36 @@ function rnd(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) /
 function build(renderer) {
   const scene = new THREE.Scene();
   const wallCol = new THREE.Color('#ecd3b4');
-  scene.fog = new THREE.Fog(wallCol, 16, 26);
   // duvar: ortada sıcak, kenarlara doğru karamel ışık lekesi
   const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 768; const g = wc.getContext('2d');
   const gr = g.createRadialGradient(512, 420, 20, 512, 420, 640);
-  gr.addColorStop(0, '#fbeee0'); gr.addColorStop(0.35, '#f1dcc2'); gr.addColorStop(0.75, '#dcb48b'); gr.addColorStop(1, '#c89a6c');
+  gr.addColorStop(0, '#fbf1e4'); gr.addColorStop(0.4, '#f3e0c8'); gr.addColorStop(0.8, '#e2c09a'); gr.addColorStop(1, '#d1a77c');
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 768);
   const wtex = new THREE.CanvasTexture(wc); wtex.colorSpace = THREE.SRGBColorSpace;
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(46, 34), new THREE.MeshBasicMaterial({ map: wtex, fog: false }));
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(46, 34), new THREE.MeshStandardMaterial({ map: wtex, roughness: 1 }));
   wall.position.set(0, 4, -18); scene.add(wall);
+  // kemer: duvarda, ortadaki kaidenin arkasında karamel tonlu yuvarlak kemer (başlık bunun içine oturur)
+  const archShape = (w, h) => { const s = new THREE.Shape(), r = w / 2; s.moveTo(-r, 0); s.lineTo(-r, h - r); s.absarc(0, h - r, r, Math.PI, 0, true); s.lineTo(r, 0); s.lineTo(-r, 0); return s; };
+  const ac = document.createElement('canvas'); ac.width = 16; ac.height = 512; const ag = ac.getContext('2d');
+  const agr = ag.createLinearGradient(0, 0, 0, 512); agr.addColorStop(0, '#c98e5a'); agr.addColorStop(0.6, '#d9a676'); agr.addColorStop(1, '#e6bf95');
+  ag.fillStyle = agr; ag.fillRect(0, 0, 16, 512);
+  const atex = new THREE.CanvasTexture(ac); atex.colorSpace = THREE.SRGBColorSpace;
+  const ARCH_Z = -17.95, AW = 5.4, AH = 4.75;
+  const ageo = new THREE.ShapeGeometry(archShape(AW, AH), 48);
+  const uvs = ageo.attributes.uv, ap = ageo.attributes.position;
+  for (let i = 0; i < ap.count; i++) uvs.setXY(i, 0.5, ap.getY(i) / AH);
+  const archM = new THREE.Mesh(ageo, new THREE.MeshStandardMaterial({ map: atex, roughness: 1 }));
+  archM.position.set(0, FLOOR, ARCH_Z); scene.add(archM);
+  const rimG = new THREE.ShapeGeometry(archShape(AW + 0.14, AH + 0.07), 48);
+  const archRim = new THREE.Mesh(rimG, new THREE.MeshStandardMaterial({ color: '#f6e4c8', roughness: 0.6 }));
+  archRim.position.set(0, FLOOR, ARCH_Z - 0.01); scene.add(archRim);
+  // kemerin içinde yumuşak ışık lekesi
+  const lc = document.createElement('canvas'); lc.width = lc.height = 256; const lg = lc.getContext('2d');
+  const lgr = lg.createRadialGradient(128, 128, 0, 128, 128, 128); lgr.addColorStop(0, 'rgba(255,236,210,.55)'); lgr.addColorStop(1, 'rgba(255,236,210,0)');
+  lg.fillStyle = lgr; lg.fillRect(0, 0, 256, 256);
+  const ltex = new THREE.CanvasTexture(lc); ltex.colorSpace = THREE.SRGBColorSpace;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 4.6), new THREE.MeshBasicMaterial({ map: ltex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  glow.position.set(0, FLOOR + 2.6, ARCH_Z + 0.01); scene.add(glow);
   // zemin: duvara doğru yumuşakça kaybolan sıcak bej (sis)
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshStandardMaterial({ color: '#efd9bd', roughness: 0.92 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, FLOOR, -10); floor.receiveShadow = true; scene.add(floor);
@@ -50,7 +71,7 @@ function build(renderer) {
     const H = p.top - FLOOR, R = p.r, b = 0.035, pts = [new THREE.Vector2(0, 0), new THREE.Vector2(R, 0)];
     for (let k = 0; k <= 8; k++) { const a = (k / 8) * Math.PI / 2; pts.push(new THREE.Vector2(R - b + Math.cos(a) * b, H - b + Math.sin(a) * b)); }
     pts.push(new THREE.Vector2(0, H));
-    const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), new THREE.MeshPhysicalMaterial({ color: p.c, roughness: p.ring ? 0.32 : 0.55, clearcoat: p.ring ? 0.8 : 0.2, clearcoatRoughness: 0.25 }));
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), new THREE.MeshPhysicalMaterial({ color: p.c, roughness: p.ring ? 0.5 : 0.62, specularIntensity: 0.25, clearcoat: p.ring ? 0.12 : 0.05, clearcoatRoughness: 0.25 }));
     m.position.set(p.x, FLOOR, -p.z); m.castShadow = m.receiveShadow = true; scene.add(m);
     if (p.ring) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.002, 0.012, 12, 160), new THREE.MeshPhysicalMaterial({ color: p.ring, metalness: 0.9, roughness: 0.25 }));
@@ -63,7 +84,7 @@ function build(renderer) {
     const geo = new THREE.SphereGeometry(1, 40, 28), pos = geo.attributes.position, col = [];
     for (let i = 0; i < pos.count; i++) {
       let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-      const tip = Math.max(0, y) ** 2.2 * 0.32; y = y * 0.92 + tip; const sq = 1 - Math.max(0, y) * 0.12; x *= sq; z *= sq;
+      const tip = Math.max(0, y) ** 3 * 0.14; y = y * 0.9 + tip; const sq = 1 - Math.max(0, y) * 0.1; x *= sq; z *= sq;
       pos.setXYZ(i, x, y, z);
       const cap = THREE.MathUtils.smoothstep(-y, 0.35, 0.6);                 // açık renkli taban
       const streak = 0.9 + 0.1 * Math.sin(Math.atan2(z, x) * 14 + y * 3);
@@ -82,8 +103,8 @@ function build(renderer) {
     geo.computeVertexNormals();
     return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#d9b27c', roughness: 0.85 }));
   };
-  const spots = [[-0.62, 5.15, 'h'], [-0.88, 5.45, 'h'], [0.74, 5.0, 'p'], [0.95, 5.4, 'h'], [-1.85, 6.1, 'p'], [1.86, 6.05, 'h'], [2.1, 6.4, 'p'],
-    [-3.3, 7.3, 'h'], [3.35, 7.2, 'h'], [-0.25, 4.65, 'h'], [0.4, 4.55, 'p'], [-1.45, 5.05, 'h'], [1.5, 5.15, 'p'], [-2.6, 6.6, 'p'], [3.1, 6.6, 'h']];
+  const spots = [[-0.74, 5.6, 'h'], [-0.95, 5.8, 'h'], [0.78, 5.55, 'p'], [0.93, 5.85, 'h'], [-1.85, 6.1, 'p'], [1.86, 6.05, 'h'], [2.1, 6.4, 'p'],
+    [-3.3, 7.3, 'h'], [3.35, 7.2, 'h'], [-1.5, 5.6, 'h'], [1.55, 5.65, 'p'], [-2.6, 6.6, 'p'], [3.1, 6.6, 'h']];
   for (const [x, z, k] of spots) {
     const m = k === 'h' ? hazel() : peanut();
     const s = k === 'h' ? 0.055 + R1() * 0.012 : 0.05 + R1() * 0.01;

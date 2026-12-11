@@ -1,5 +1,5 @@
 """
-Drynex mağaza sitesi (tasarım önizlemesi) — HTML sayfa üretimi.
+Nutmaster mağaza sitesi (tasarım önizlemesi) — HTML sayfa üretimi.
 
 build.py tarafından çağrılır (python3 tools/build.py --pages). Anasayfa tam ekran bölümlerden
 oluşur (js/fp.js); diğer sayfalar normal kaydırmalıdır. Ürün kartları ve ürün sayfaları
@@ -22,29 +22,27 @@ SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
 E = html.escape
 YEAR = datetime.date.today().year
 FREE_SHIP = 450
-BRAND_NAME = 'Drynex'
+BRAND_NAME = 'Nutmaster'
 
 CONTACT = {
-    'wa': '0533 469 92 47', 'wa_href': 'https://wa.me/905334699247',
-    'tel': '0533 469 92 47', 'tel_href': 'tel:+905334699247',
-    'web': 'drynex.com.tr', 'web_href': 'https://drynex.com.tr/',
+    'tel': '0452 424 03 52', 'tel_href': 'tel:+904524240352',
+    'web': 'nutmaster.com.tr', 'web_href': 'https://www.nutmaster.com.tr/',
+    'ig': '@nutmastertr', 'ig_href': 'https://www.instagram.com/nutmastertr/',
+    'addr': 'Fatsa OSB, M. Akif Beşik Sok. No:5, 52400 Fatsa / Ordu',
+    'maker': 'DKC Grup Gıda Sanayi A.Ş.',
 }
 LEGAL = [('Mesafeli satış sözleşmesi', '#'), ('KVKK aydınlatma metni', '#'), ('İade ve değişim', '#')]
 
 # Kategori kutuları: koleksiyon, başlık, (kullanılmıyor), kısa açıklama
 CATEGORIES = [
-    ('meyveler', 'Tekli paketler', '', 'Çilek, mango, elma ve muz; 20 gramlık paketlerde.'),
-    ('paketler', '5’li ve 10’lu', '', 'Sevdiğiniz meyveden avantajlı çoklu paket.'),
-    ('setler', 'Karışık setler', '', '3, 4 ve 5 meyvelik setler; her biri ayrı paket.'),
+    ('findik', 'Fındık ezmeleri', '', 'Kakaolu, sütlü, krokantlı ve %70 fındıklı.'),
+    ('yerfistigi', 'Yerfıstığı ezmeleri', '', '%100, şeker ilavesiz, kuru üzümlü ve %81.'),
+    ('atistirmalik', 'Tahin ve atıştırmalık', '', 'Susam tahinli krema ve grissinili Sticks.'),
 ]
-FILTER_COLS = ['meyveler', 'paketler', 'setler']
-COL_LABEL = {'meyveler': 'Tekli paketler', 'paketler': '5’li ve 10’lu paketler', 'setler': 'Karışık setler'}
+FILTER_COLS = ['findik', 'yerfistigi', 'atistirmalik']
+COL_LABEL = {'findik': 'Fındık ezmeleri', 'yerfistigi': 'Yerfıstığı ezmeleri', 'atistirmalik': 'Tahin ve atıştırmalık'}
 TAGS = [('cok-satan', 'Çok satan'), ('yeni', 'Yeni'), ('indirim', 'İndirimli'), ('avantajli', 'Avantajlı')]
-FRUIT_ORDER = ['cilek', 'mango', 'elma', 'muz', 'portakal']
-FRUITS = {
-    'cilek': ('Çilek', '#e2394e', '#7d1022'), 'mango': ('Mango', '#f39a1d', '#7a3f05'), 'elma': ('Elma', '#d8443d', '#6e1a16'),
-    'muz': ('Muz', '#f2c230', '#6d4d05'), 'portakal': ('Portakal', '#f47a1f', '#7a3203'),
-}
+ASK = 'Fiyat için arayın'
 
 def bslug(b):
     return b.lower().replace(' ', '-')
@@ -59,6 +57,8 @@ def norm(s):
 
 
 def money(v):
+    if not v:
+        return ASK
     s = f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
     return s + ' ₺'
 
@@ -97,8 +97,7 @@ def tags_of(it):
 
 def rank(it):
     colo = {c: k for k, c in enumerate(FILTER_COLS)}
-    fo = FRUIT_ORDER.index(it.get('fk')) if it.get('fk') in FRUIT_ORDER else 9
-    return (colo.get((it['col'] or ['x'])[0], 9), 0 if 'cok-satan' in it['tg'] else 1, -(it.get('qty') or 1) if it['k'] == 'set' else (it.get('qty') or 1), fo, it['t'])
+    return (colo.get((it['col'] or ['x'])[0], 9), 0 if it['av'] else 1, 0 if 'cok-satan' in it['tg'] else 1, it['t'])
 
 
 # ------------------------------------------------------------------ ikonlar
@@ -144,14 +143,14 @@ def icon(name, size=22):
 
 
 # ------------------------------------------------------------------ iskelet
-NAV = [('magaza.html', 'Mağaza'), ('magaza.html?c=meyveler', 'Meyveler'), ('magaza.html?c=setler', 'Setler'),
-       ('freeze-dry.html', 'Freeze Dry'), ('iletisim.html', 'İletişim')]
-NAV_FR = ['cilek', 'mango', 'elma', 'muz', 'portakal']
+NAV = [('magaza.html', 'Mağaza'), ('magaza.html?c=findik', 'Fındık'), ('magaza.html?c=yerfistigi', 'Yerfıstığı'),
+       ('hakkimizda.html', 'Hakkımızda'), ('iletisim.html', 'İletişim')]
+NAV_FR = ['k700', 'f70', 'f100', 'tahin', 'sutlu']
 
 
 def head(title, desc, base, path, extra='', og_img=None):
     canon = f'<link rel="canonical" href="{SITE_URL}/{path}">' if SITE_URL else ''
-    ogi = og_img or f'{base}img/site/okulda.webp'
+    ogi = og_img or f'{base}img/site/hero-stage.webp'
     return f'''<!doctype html>
 <html lang="tr" data-base="{base}">
 <head>
@@ -160,9 +159,9 @@ def head(title, desc, base, path, extra='', og_img=None):
 <script>document.documentElement.classList.add('js')</script>
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="theme-color" content="#17224f">
+<meta name="theme-color" content="#3b2016">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Drynex">
+<meta property="og:site_name" content="Nutmaster">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{E(ogi)}">
@@ -186,7 +185,7 @@ def header(base, active=''):
 <header class="hdr" data-hdr>
   <div class="wrap"><div class="hdr__in">
     <button class="hdr__btn hdr__burger" type="button" data-menu aria-label="Menüyü aç">{icon('menu')}</button>
-    <a class="hdr__logo" href="{base}index.html" aria-label="Drynex anasayfa"><img src="{base}img/site/drynex-logo-w.webp" alt="Drynex" width="150" height="38"><img class="hdr__logo-d" src="{base}img/site/drynex-logo.webp" alt="" width="150" height="38"></a>
+    <a class="hdr__logo" href="{base}index.html" aria-label="Nutmaster anasayfa"><img src="{base}img/site/nutmaster-logo-w.webp" alt="Nutmaster" width="150" height="38"><img class="hdr__logo-d" src="{base}img/site/nutmaster-logo.webp" alt="" width="150" height="38"></a>
     <nav class="hdr__nav" aria-label="Ana menü">{links}</nav>
     <div class="hdr__act">
       <button class="hdr__btn" type="button" data-search aria-label="Ürün ara">{icon('search')}</button>
@@ -196,21 +195,21 @@ def header(base, active=''):
 </header>
 <div class="mnav" data-mnav hidden>
   <div class="mnav__panel" role="dialog" aria-modal="true" aria-label="Menü">
-    <div class="mnav__top"><img src="{base}img/site/drynex-logo.webp" alt="Drynex" width="130" height="33"><button class="hdr__btn" type="button" data-close aria-label="Kapat">{icon('close')}</button></div>
+    <div class="mnav__top"><img src="{base}img/site/nutmaster-logo.webp" alt="Nutmaster" width="130" height="33"><button class="hdr__btn" type="button" data-close aria-label="Kapat">{icon('close')}</button></div>
     <nav>{mlinks}</nav>
-    <div class="mnav__foot"><a href="{CONTACT['wa_href']}" target="_blank" rel="noopener">{icon('wa', 18)} WhatsApp {CONTACT['wa']}</a><a href="{CONTACT['web_href']}" target="_blank" rel="noopener">{icon('globe', 18)} {CONTACT['web']}</a></div>
+    <div class="mnav__foot"><a href="{CONTACT['tel_href']}">{icon('phone', 18)} {CONTACT['tel']}</a><a href="{CONTACT['ig_href']}" target="_blank" rel="noopener">{icon('insta', 18)} {CONTACT['ig']}</a></div>
   </div>
 </div>
 <div class="search" data-search-panel hidden>
   <div class="search__panel" role="dialog" aria-modal="true" aria-label="Ürün ara">
     <form class="search__form" action="{base}magaza.html" role="search">
       {icon('search')}
-      <input type="search" name="q" placeholder="Çilek, mango, set…" autocomplete="off" aria-label="Ürün ara" data-search-input>
+      <input type="search" name="q" placeholder="Fındık, yerfıstığı, kakaolu…" autocomplete="off" aria-label="Ürün ara" data-search-input>
       <button class="hdr__btn" type="button" data-close aria-label="Kapat">{icon('close')}</button>
     </form>
     <div class="search__res" data-search-res></div>
     <div class="search__pop"><span>Sık arananlar:</span>
-      <a href="{base}magaza.html?q=%C3%A7ilek">Çilek</a><a href="{base}magaza.html?q=mango">Mango</a><a href="{base}magaza.html?q=portakal">Portakal</a><a href="{base}magaza.html?c=paketler">5’li paket</a><a href="{base}magaza.html?c=setler">Setler</a>
+      <a href="{base}magaza.html?q=kakaolu">Kakaolu</a><a href="{base}magaza.html?q=%C5%9Feker%20ilavesiz">Şeker ilavesiz</a><a href="{base}magaza.html?q=tahin">Tahin</a><a href="{base}magaza.html?c=yerfistigi">Yerfıstığı</a><a href="{base}magaza.html?q=sticks">Sticks</a>
     </div>
   </div>
 </div>
@@ -230,7 +229,7 @@ def tail(base, scripts=''):
     <div class="cart__foot" data-cart-foot>
       <div class="cart__sum"><span>Ara toplam</span><b data-cart-total>0 ₺</b></div>
       <a class="btn btn--primary btn--block" data-checkout href="#">Güvenli ödemeye geç {icon('arrow', 18)}</a>
-      <p class="cart__note">{icon('shield', 15)} Bu bir tasarım önizlemesidir: ödeme adımı yayına alınırken mevcut ikas mağazasına bağlanır.</p>
+      <p class="cart__note">{icon('shield', 15)} Bu bir tasarım önizlemesidir: ödeme adımı yayına alınırken seçilecek ödeme altyapısına bağlanır.</p>
     </div>
   </div>
 </aside>
@@ -248,22 +247,23 @@ def ftr_inner(base, big=True):
     legal = ''.join(f'<a href="{h}">{E(t)}</a>' for t, h in LEGAL)
     return f'''<div class="ftr__grid">
       <div class="ftr__brand">
-        <img src="{base}img/site/drynex-logo-w.webp" alt="Drynex" width="160" height="40" loading="lazy">
-        <p>Tazeliği dondurduk, lezzeti hapsettik. Freeze dry yöntemiyle kurutulmuş, şeker ilavesiz ve katkısız meyveler.</p>
+        <img src="{base}img/site/nutmaster-logo-w.webp" alt="Nutmaster" width="160" height="40" loading="lazy">
+        <p>Vazgeçilmez tatlar. Özenle seçilen fındık ve fıstıktan üretilen ezme ve kremalar; Fatsa, Ordu.</p>
         <ul class="ftr__contact">
-          <li><a href="{CONTACT['wa_href']}" target="_blank" rel="noopener">{icon('wa', 18)} WhatsApp: {CONTACT['wa']}</a></li>
-          <li><a href="{CONTACT['web_href']}" target="_blank" rel="noopener">{icon('globe', 18)} {CONTACT['web']}</a></li>
+          <li><a href="{CONTACT['tel_href']}">{icon('phone', 18)} {CONTACT['tel']}</a></li>
+          <li><a href="{CONTACT['ig_href']}" target="_blank" rel="noopener">{icon('insta', 18)} {CONTACT['ig']}</a></li>
+          <li><span>{icon('pin', 18)} {CONTACT['addr']}</span></li>
         </ul>
       </div>
       <nav class="ftr__col" aria-label="Ürünler"><h3>Ürünler</h3>{cols}</nav>
-      <nav class="ftr__col" aria-label="Kurumsal"><h3>Drynex</h3>
-        <a href="{base}freeze-dry.html">Freeze Dry Nedir?</a><a href="{base}iletisim.html">İletişim</a><a href="{base}magaza.html">Mağaza</a></nav>
+      <nav class="ftr__col" aria-label="Kurumsal"><h3>Nutmaster</h3>
+        <a href="{base}hakkimizda.html">Hakkımızda</a><a href="{base}iletisim.html">İletişim</a><a href="{base}magaza.html">Mağaza</a></nav>
       <nav class="ftr__col" aria-label="Yasal"><h3>Yasal</h3>{legal}</nav>
     </div>
-    {'<p class="ftr__big" aria-hidden="true">Drynex</p>' if big else ''}
+    {'<p class="ftr__big" aria-hidden="true">Nutmaster</p>' if big else ''}
     <div class="ftr__bottom">
-      <p>© {YEAR} Drynex · Freeze dried meyveler</p>
-      <p class="ftr__secure">{icon('shield', 16)} Tasarım önizlemesi: fiyatlar drynex.com.tr’den alınmıştır.</p>
+      <p>© {YEAR} Nutmaster · {CONTACT['maker']}</p>
+      <p class="ftr__secure">{icon('shield', 16)} Tasarım önizlemesi: fiyatlar Migros’taki güncel satış fiyatlarından alınmıştır.</p>
     </div>'''
 
 
@@ -272,7 +272,7 @@ def footer_html(base):
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__news">
-      <div><p class="eyebrow eyebrow--gold">Bülten</p><h2 class="ftr__h">Drynex bültenine katılın,<br>ilk alışverişinizde %10 indirim kazanın.</h2></div>
+      <div><p class="eyebrow eyebrow--gold">Bülten</p><h2 class="ftr__h">Nutmaster bültenine katılın,<br>yeni lezzetlerden ilk siz haberdar olun.</h2></div>
       <form class="news" action="#" method="post" data-demo accept-charset="UTF-8">
         <label class="sr" for="news-mail">E-posta adresiniz</label>
         <input id="news-mail" type="email" name="contact[email]" required placeholder="E-posta adresiniz" autocomplete="email">
@@ -368,16 +368,24 @@ def page(title, desc, base, path, body, active='', extra_head='', scripts='', og
 
 
 # ------------------------------------------------------------------ parçalar
-# mağaza karoları (Antebella ürünler sayfası gibi): her meyvenin düz rengi; setlerde meyvelerin geçişi
-TILE = {'cilek': '#c8364a', 'mango': '#e8891f', 'elma': '#7da13a', 'muz': '#d9a91d', 'portakal': '#e5622a'}
-
-
+# mağaza karoları: her kavanozun kendi etiket rengi
 def tile_bg(it):
-    mix = it.get('mix') or {}
-    ks = [k for k in sorted(mix, key=lambda k: -mix[k]) if k in TILE]
-    if len(ks) > 1:
-        return f"linear-gradient(140deg, {', '.join(TILE[k] for k in ks[:3])})"
-    return TILE.get(it.get('fk'), '#24346f')
+    return it.get('tile') or '#5a3020'
+
+
+def price_html(it, cls=''):
+    if not it['p']:
+        return f'<span class="ask{cls}">{ASK}</span>'
+    d = disc(it)
+    return f'<b>{money(it["p"])}</b>' + (f'<s>{money(it["c"])}</s>' if d else '')
+
+
+def add_btn(it, label=True):
+    pid = it['id']
+    if it['av']:
+        return (f'<button class="card__add" type="button" data-add="{pid}" aria-label="{E(it["t"])} sepete ekle">{icon("plus", 18)}'
+                f'{"<span>Sepete ekle</span>" if label else ""}</button>')
+    return f'<a class="card__add card__add--tel" href="{CONTACT["tel_href"]}" aria-label="{E(it["t"])} için arayın">{icon("phone", 17)}{"<span>Arayın</span>" if label else ""}</a>'
 
 
 def card(it, base, lazy=True):
@@ -391,22 +399,15 @@ def card(it, base, lazy=True):
         badges += '<span class="badge">Çok satan</span>'
     pid = it['id']
     cls = 'card' + ('' if has3d(it) else ' card--photo')
-    q = norm(' '.join([it['t'], it['sub'], it['b'], it['fruit'], kind_label(it)]))
+    q = norm(' '.join([it['t'], it['sub'], it['b'], it.get('short', ''), kind_label(it)]))
     href = f'{base}urun/{pid}.html'
     sub = it['sub']
-    price = f'<b>{money(it["p"])}</b>' + (f'<s>{money(it["c"])}</s>' if d else '')
-    add = (f'<button class="card__add" type="button" data-add="{pid}" aria-label="{E(it["t"])} sepete ekle">{icon("plus", 18)}<span>Sepete ekle</span></button>'
-           if it['av'] else '<span class="card__oos">Tükendi</span>')
     lz = 'loading="lazy" ' if lazy else ''
-    if has3d(it):
-        # bulanık ortam rengi + üzerine gelince ürünün kendi meyve sahnesi; paket 3D render, fareyle döner
-        media = (f'<span class="card__amb" style="background-image:url({base}img/p/{pid}/bgb.webp)"></span>'
-                 f'<span class="card__scene" data-scene="{base}img/p/{pid}/bg-s.webp"></span>'
-                 f'<img class="card__img" src="{base}img/p/{pid}/still.webp" alt="" {lz}decoding="async" width="420" height="560">'
-                 f'<span class="card__spin" data-spin="{base}img/p/{pid}/spin.webp"></span><span class="card__turn"></span>')
-    else:
-        media = f'<img class="card__img" src="{thumb(it, base)}" alt="" {lz}decoding="async">'
-    return f'''<article class="{cls}" style="--c:{it.get('bgl') or '#c59cf0'};--tc:{tile_bg(it)}" data-id="{pid}" data-b="{bslug(it['b'])}" data-col="{' '.join(it['col'])}" data-tg="{' '.join(tags_of(it))}" data-p="{it['p']}" data-d="{d}" data-new="{it['created']}" data-q="{E(q)}">
+    media = (f'<span class="card__amb" style="background-image:url({base}img/p/{pid}/bgb.webp)"></span>'
+             f'<span class="card__scene" data-scene="{base}img/p/{pid}/bg-s.webp"></span>'
+             f'<img class="card__img" src="{base}img/p/{pid}/still.webp" alt="" {lz}decoding="async" width="420" height="560">'
+             f'<span class="card__spin" data-spin="{base}img/p/{pid}/spin.webp"></span><span class="card__turn"></span>')
+    return f'''<article class="{cls}" style="--c:{it.get('bgl') or '#e9c9a6'};--tc:{tile_bg(it)}" data-id="{pid}" data-b="{bslug(it['b'])}" data-col="{' '.join(it['col'])}" data-tg="{' '.join(tags_of(it))}" data-p="{it['p'] or 999999}" data-d="{d}" data-new="{it['created']}" data-q="{E(q)}">
   <a class="card__media" href="{href}" tabindex="-1" aria-hidden="true">
     {media}
     <span class="card__badges">{badges}</span>
@@ -415,7 +416,7 @@ def card(it, base, lazy=True):
     <p class="card__brand">{it['b']} <span>·</span> {E(kind_label(it))}</p>
     <h3 class="card__title"><a href="{href}">{E(it['t'])}</a></h3>
     {f'<p class="card__sub">{E(sub)}</p>' if sub else ''}
-    <div class="card__foot"><p class="price">{price}</p>{add}</div>
+    <div class="card__foot"><p class="price">{price_html(it)}</p>{add_btn(it)}</div>
   </div>
 </article>'''
 
@@ -440,29 +441,29 @@ def crumbs(base, trail):
 
 # ------------------------------------------------------------------ anasayfa
 # Anasayfa tam ekran bölümlerden oluşur (js/fp.js). Arka planlar (.fpb) ve içerik (.fpf) iki ayrı
-# şeritte kayar; aradaki tek WebGL tuvalinde (stage3d) poşet bölümden bölüme yolculuk eder (js/home.js).
-# kaide sahnesi (img/site/hero-stage.webp, 1672×941): her kaidenin orta x'i, üst yüzey y'si (paketin oturduğu yer)
-# ve paket yüksekliği (px). Ortadaki altın kaide seçili üründür; tıklanan ürün oraya döner (karusel).
+# şeritte kayar; aradaki tek WebGL tuvalinde (stage3d) kavanoz bölümden bölüme yolculuk eder (js/home.js).
+# Kaide sahnesi tools/stage.js ile render edilir (img/site/hero-stage.webp, 1672×941); aynı kamera kullanıldığı için
+# her kaidenin orta x'i, üst yüzey y'si ve kavanoz yüksekliği (px) stage.js çıktısından birebir gelir.
+# Ortadaki kırmızı kaide seçili üründür; tıklanan ürün oraya döner (karusel).
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 490
-PODIUM = [('mango', 194, 682, 410), ('elma', 505, 655, 350), ('cilek', 829, 707, 450),
-          ('muz', 1164, 655, 350), ('portakal-5li', 1478, 682, 410)]
-PODIUM_LBL = [(205, 766), (497, 741), (838, 803), (1173, 741), (1472, 766)]   # etiketlerin orta noktası
+PODIUM = [('sutlu', 136, 690, 240), ('f100', 455, 672, 274), ('k700', 836, 700, 326),
+          ('sekersiz', 1217, 672, 274), ('uzum', 1536, 690, 240)]   # kavanoz boyu: kaide yarıçapına göre ~0.86 × birim boy
+PODIUM_LBL = [(95, 741), (429, 755), (836, 808), (1243, 755), (1577, 741)]   # etiketlerin orta noktası
 PODIUM_C = 2
-# kaidenin üstünde dönen yörünge: paketin önünden geçen yay + ok (3D olduğunu belli eder)
+# kaidenin üstünde dönen yörünge: kavanozun önünden geçen yay + ok (3D olduğunu belli eder)
 ORB = ('<span class="hero__orb" aria-hidden="true"><svg viewBox="0 0 200 48">'
        '<path class="o-fr" d="M6 22 A94 17 0 0 0 194 22"/>'
        '<path class="o-ar" d="M183 33 L195 22 L198 38"/></svg></span>')
-CHAPTERS = [('anasayfa', 'Meyveni seç', 'light'), ('yakindan', 'Yakından', 'dark'), ('paketi-cevir', 'Paketi çevir', 'light'),
-            ('freeze-dry', 'Freeze dry', 'light'), ('her-an', 'Her an yanında', 'light'), ('setler', 'Setler', 'light'),
+CHAPTERS = [('anasayfa', 'Lezzetini seç', 'light'), ('yakindan', 'Yakından', 'dark'), ('kavanozu-cevir', 'Kavanozu çevir', 'light'),
+            ('fatsa', 'Fatsa’dan', 'light'), ('sofrada', 'Her öğünde', 'light'), ('kavanozlar', 'Tüm kavanozlar', 'light'),
             ('bulten', 'Bülten', 'dark')]
-SET_PICK = ['c-vitamini-seti', 'kirmizi-enerji-seti', 'sari-gunes-seti', 'tropikal-esinti-seti', 'detoks-seti', 'tadim-seti']
-MOMENTS = [('walk', 'Doğada'), ('car', 'Yolda'), ('case', 'İşte'), ('dumbbell', 'Sporda'), ('film', 'Sinemada'), ('school', 'Okulda')]
-
-
-def fruit_dots(it):
-    mix = it.get('mix') or {it.get('fk'): it.get('qty') or 1}
-    return ''.join(f'<span class="fdot" style="--c:{FRUITS[k][1]}"><i></i>{(str(mix[k]) + "× ") if len(mix) < 5 and mix[k] > 1 else ""}{FRUITS[k][0]}</span>'
-                   for k in FRUIT_ORDER if k in mix)
+MZ_PICK = ['k700', 'sutlu', 'f70', 'f100', 'sekersiz', 'uzum', 'sticks']
+MOMENTS = [('sun', 'Kahvaltıda'), ('dumbbell', 'Sporda'), ('school', 'Okulda'), ('case', 'İşte'), ('car', 'Yolda'), ('leaf', 'Tariflerde')]
+# "Her öğünde" panelleri: ürün, başlık, rakam (etiketten / Migros besin değerinden), açıklama
+USES = [('k700', 'Kahvaltıda', '700 g', 'Aile boyu kakaolu fındık ezmesi; sabah sofrasının kavanozu.'),
+        ('f100', 'Sporda', '25,4 g', '%100 yerfıstığı ezmesinin 100 gramındaki protein.'),
+        ('sticks', 'Okulda', '52 g', 'Kreması ve grissinisi tek kapta; beslenme çantasına sığar.'),
+        ('f70', 'Tariflerde', '%70', 'Dolu dolu fındık; tatlı ve pasta tariflerine.')]
 
 
 def home(items, by, base=''):
@@ -472,66 +473,67 @@ def home(items, by, base=''):
     hero_items, spots, lbls = [], '', ''
     for n, (pid, cx, by_, h) in enumerate(PODIUM):
         it = by[pid]
-        hero_items.append({'id': pid, 'k': it['fk'], 't': FRUITS[it['fk']][0], 'p': money(it['p']), 'sub': it['sub']})
-        w = h * .66
+        hero_items.append({'id': pid, 'k': pid, 't': it['short'], 'p': money(it['p']), 'sub': it['sub']})
+        w = h * .9
         st = f"left:{pct(cx - w / 2, PODIUM_W)};top:{pct(by_ - h, PODIUM_H)};width:{pct(w, PODIUM_W)};height:{pct(h, PODIUM_H)}"
         spots += (f'<a class="hero__spot{" is-c" if n == PODIUM_C else ""}" href="{base}urun/{pid}.html" style="{st}" data-spot="{n}" data-id="{pid}" data-cx="{cx}" data-by="{by_}" data-h="{h}" '
-                  f'aria-label="{E(FRUITS[it["fk"]][0])}">{ORB}<span class="hero__tip" aria-hidden="true"><i>3D</i><span class="t-d">{"Fareyle çevir · tıkla, incele" if n == PODIUM_C else "Fareyle çevir · tıkla, seç"}</span><span class="t-t">Kaydır, meyveni değiştir</span></span></a>')
+                  f'aria-label="{E(it["short"])}">{ORB}<span class="hero__tip" aria-hidden="true"><i>3D</i><span class="t-d">{"Fareyle çevir · tıkla, incele" if n == PODIUM_C else "Fareyle çevir · tıkla, seç"}</span><span class="t-t">Kaydır, lezzetini değiştir</span></span></a>')
         lx, ly = PODIUM_LBL[n]
         lbls += (f'<p class="hero__lbl{" is-c" if n == PODIUM_C else ""}" data-lbl="{n}" style="left:{pct(lx, PODIUM_W)};top:{pct(ly, PODIUM_H)}">'
-                 f'<b>{E(FRUITS[it["fk"]][0])}</b><span>{money(it["p"])}</span></p>')
+                 f'<b>{E(it["short"])}</b><span>{money(it["p"])}</span></p>')
     c0 = hero_items[PODIUM_C]
-    # --- 2. meyveni seç
-    fr_items = []
-    for k in FRUIT_ORDER:
-        it = by.get(k) or by.get(f'{k}-5li')
-        fr_items.append((k, it))
-    mz_data = [{'k': k, 'id': it['id'], 't': FRUITS[k][0], 'c': FRUITS[k][1], 'd': FRUITS[k][2], 'sub': it['sub'],
-                'p': money(it['p']), 'o': money(it['c']) if disc(it) else '', 'line': short_lead(it), 'bg': img(it['id'], 'bg')} for k, it in fr_items]
-    k0, it0 = fr_items[0]
+    # --- 2. yakından
+    mz_items = [by[k] for k in MZ_PICK if k in by]
+    mz_data = [{'k': it['id'], 'id': it['id'], 't': it['short'], 'name': it['t'], 'c': it['col_hex'], 'd': it['dk'], 'sub': it['sub'],
+                'p': money(it['p']), 'o': money(it['c']) if disc(it) else '', 'av': it['av'], 'line': short_lead(it), 'bg': img(it['id'], 'bg'),
+                'f': it['facts']} for it in mz_items]
+    x0 = mz_data[0]
     mz_bgs = ''.join(f'<span class="mz__bg{" is-on" if n == 0 else ""}" style="background-image:url({x["bg"]})"></span>' for n, x in enumerate(mz_data))
     mz_tabs = ''.join(f'<button type="button" class="mz__tab{" is-on" if n == 0 else ""}" data-mz="{n}" style="--c:{x["c"]}" aria-label="{E(x["t"])}">'
-                      f'<img src="{img(x["id"], "cut-s")}" alt="" width="40" height="64" loading="lazy"><span>{E(x["t"])}</span></button>' for n, x in enumerate(mz_data))
-    # --- 6. setler
-    sets = [by[i] for i in SET_PICK if i in by]
-    set_cards = ''.join(f'''<article class="sc" style="--c:{FRUITS[s_['fk']][1]}">
-        <a class="sc__img" href="{base}urun/{s_['id']}.html"><img src="{img(s_['id'], '0-s')}" alt="{E(s_['t'])}" loading="lazy"><span class="sc__n">{s_['qty']} paket</span></a>
-        <div class="sc__body"><h3><a href="{base}urun/{s_['id']}.html">{E(s_['t'])}</a></h3><p class="sc__mix">{fruit_dots(s_)}</p>
-        <div class="sc__foot"><p class="price"><b>{money(s_['p'])}</b>{f"<s>{money(s_['c'])}</s>" if disc(s_) else ''}</p>
-        <button class="sc__add" type="button" data-add="{s_['id']}" aria-label="{E(s_['t'])} sepete ekle">{icon('plus', 18)}</button></div></div></article>''' for s_ in sets)
+                      f'<img src="{img(x["id"], "cut-s")}" alt="" width="48" height="60" loading="lazy"><span>{E(x["t"])}</span></button>' for n, x in enumerate(mz_data))
+    facts0 = ''.join(f'<li><b>{E(a)}</b><span>{E(b_)}</span></li>' for a, b_ in x0['f'])
+    # --- 5. her öğünde
+    uses = ''.join(f'''<a class="use" href="{base}urun/{pid}.html" style="--tc:{by[pid]['tile']};--d:{n + 2}" data-r>
+        <span class="use__img"><img src="{img(pid, 'cut-s')}" alt="" loading="lazy"></span>
+        <span class="use__t">{E(t)}</span><b class="use__n">{E(num)}</b><span class="use__d">{E(d)}</span></a>''' for n, (pid, t, num, d) in enumerate(USES) if pid in by)
     moments = ''.join(f'<li data-r style="--d:{n + 3}">{icon(ic, 26)}<span>{t}</span></li>' for n, (ic, t) in enumerate(MOMENTS))
-    nsets = sum(1 for i in items if i['k'] == 'set')
+    # --- 6. tüm kavanozlar
+    jar_cards = ''.join(f'''<article class="sc" style="--c:{s_['tile']}">
+        <a class="sc__img" href="{base}urun/{s_['id']}.html"><img src="{img(s_['id'], 'cut-s')}" alt="{E(s_['t'])}" loading="lazy"><span class="sc__n">{E(s_['sub'].split(' · ')[0])}</span></a>
+        <div class="sc__body"><h3><a href="{base}urun/{s_['id']}.html">{E(s_['t'])}</a></h3><p class="sc__mix">{E(COL_LABEL[s_['col'][0]])}</p>
+        <div class="sc__foot"><p class="price">{price_html(s_)}</p>
+        {f"""<button class="sc__add" type="button" data-add="{s_['id']}" aria-label="{E(s_['t'])} sepete ekle">{icon('plus', 18)}</button>""" if s_['av'] else f"""<a class="sc__add" href="{CONTACT['tel_href']}" aria-label="{E(s_['t'])} için arayın">{icon('phone', 17)}</a>"""}</div></div></article>''' for s_ in sorted(items, key=rank))
     dots = ''.join(f'<button data-fp-go="{n}" aria-label="{E(t)}"><span>{E(t)}</span></button>' for n, (_, t, _) in enumerate(CHAPTERS))
-    th = {c: t for c, _, t in CHAPTERS}
     body = f'''
 <div class="fpb" data-fp-bg aria-hidden="true">
   <div class="chb chb--hero"><span class="chb__glow"></span></div>
-  <div class="chb chb--mz" style="--fc:{FRUITS[k0][1]};--fd:{FRUITS[k0][2]}" data-mz-bg>{mz_bgs}<span class="mz__veil"></span><p class="mz__word" data-mz-word>{E(FRUITS[k0][0])}</p></div>
+  <div class="chb chb--mz" style="--fc:{x0['c']};--fd:{x0['d']}" data-mz-bg>{mz_bgs}<span class="mz__veil"></span><p class="mz__word" data-mz-word>{E(x0['t'])}</p></div>
   <div class="chb chb--turn"><span class="turn__ring"></span></div>
-  <div class="chb chb--fd"><span class="fd__arc"></span><span class="fd__ice"><i style="--x:24.7%;--y:37.2%;--s:0.86;--t:10.4s;--w:-1.2s"></i><i style="--x:40.6%;--y:94.3%;--s:1.22;--t:15.9s;--w:-4.0s"></i><i style="--x:53.5%;--y:49.4%;--s:0.66;--t:10.0s;--w:-3.9s"></i><i style="--x:91.0%;--y:88.0%;--s:1.23;--t:16.2s;--w:-3.5s"></i><i style="--x:31.7%;--y:73.9%;--s:1.16;--t:16.7s;--w:-15.8s"></i><i style="--x:10.3%;--y:72.4%;--s:1.10;--t:13.6s;--w:-3.2s"></i><i style="--x:47.5%;--y:36.3%;--s:1.34;--t:16.8s;--w:-9.9s"></i><i style="--x:30.8%;--y:93.6%;--s:1.02;--t:16.9s;--w:-15.3s"></i><i style="--x:50.8%;--y:59.0%;--s:1.04;--t:12.9s;--w:-2.9s"></i><i style="--x:31.3%;--y:86.9%;--s:0.54;--t:9.4s;--w:-11.3s"></i><i style="--x:28.9%;--y:67.4%;--s:0.92;--t:12.1s;--w:-18.0s"></i><i style="--x:20.8%;--y:58.9%;--s:0.68;--t:14.7s;--w:-5.0s"></i><i style="--x:36.2%;--y:82.3%;--s:0.79;--t:14.0s;--w:-16.3s"></i><i style="--x:11.7%;--y:34.3%;--s:0.71;--t:15.9s;--w:-11.1s"></i><i style="--x:24.8%;--y:53.2%;--s:0.66;--t:13.1s;--w:-0.8s"></i><i style="--x:68.9%;--y:92.7%;--s:1.36;--t:15.6s;--w:-17.3s"></i><i style="--x:3.7%;--y:50.2%;--s:1.37;--t:16.0s;--w:-7.4s"></i><i style="--x:92.6%;--y:73.4%;--s:1.24;--t:11.6s;--w:-3.4s"></i><i style="--x:44.6%;--y:39.6%;--s:0.84;--t:17.7s;--w:-6.0s"></i><i style="--x:2.9%;--y:33.1%;--s:0.65;--t:16.1s;--w:-6.5s"></i><i style="--x:29.9%;--y:36.8%;--s:1.38;--t:12.8s;--w:-3.7s"></i><i style="--x:7.7%;--y:33.9%;--s:0.65;--t:15.1s;--w:-2.7s"></i></span></div>
+  <div class="chb chb--fd"><span class="fd__arc"></span><span class="fd__nuts"></span></div>
   <div class="chb chb--anywhere"></div>
   <div class="chb chb--sets"></div>
-  <div class="chb chb--end"><p class="end__word">Drynex</p></div>
+  <div class="chb chb--end"><p class="end__word">Nutmaster</p></div>
 </div>
 <canvas class="stage3d" data-stage aria-hidden="true"></canvas>
 <main class="fpf" id="main" data-fp-fg>
 
-<section class="ch ch--hero" data-ch="anasayfa" data-theme="light" aria-label="Meyveni seç">
-  <div class="hero hero--ped" data-hero>
-    <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}">
+<section class="ch ch--hero" data-ch="anasayfa" data-theme="light" aria-label="Lezzetini seç">
+  <div class="hero hero--ped hero--jar" data-hero>
+    <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}" data-rim="#f6e2c6">
       <img class="hero__bg" src="{base}img/site/hero-stage-x.webp" alt="" width="2952" height="1741" fetchpriority="high">
       <img class="hero__poster" src="{base}img/site/hero-packs.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}">
       <div class="hero__gl" data-gl aria-hidden="true"></div>
       {spots}
-      <h1 class="hero__title" style="top:max({pct(118, PODIUM_H)}, calc(var(--hdr) + 40px))"><span class="ln"><span>Meyveni seç.</span></span></h1>
-      <p class="hero__sub">Tazeliği dondurduk, lezzeti hapsettik.</p>
+      <h1 class="hero__title" style="top:max({pct(112, PODIUM_H)}, calc(var(--hdr) + 14px))"><span class="ln"><span>Lezzetini</span></span><span class="ln"><span><em>seç.</em></span></span></h1>
       {lbls}
-      <a class="hero__go" style="top:{pct(840, PODIUM_H)}" href="{base}urun/{c0['id']}.html" data-hero-go><span data-hero-go-t>Ürünü incele</span> {icon('arrow', 20)}</a>
-      <button class="hero__arr hero__arr--l" type="button" data-hero-step="-1" aria-label="Önceki meyve">{ARR_L}</button>
-      <button class="hero__arr hero__arr--r" type="button" data-hero-step="1" aria-label="Sonraki meyve">{ARR_R}</button>
+      <div class="hero__bar" style="top:{pct(872, PODIUM_H)}">
+        <button class="hero__arr hero__arr--l" type="button" data-hero-step="-1" aria-label="Önceki ürün">{ARR_L}</button>
+        <a class="hero__go" href="{base}urun/{c0['id']}.html" data-hero-go><b data-hero-go-n>{E(c0['t'])}</b><i data-hero-go-p>{E(c0['p'])}</i><span data-hero-go-t>Ürünü incele</span>{icon('arrow', 18)}</a>
+        <button class="hero__arr hero__arr--r" type="button" data-hero-step="1" aria-label="Sonraki ürün">{ARR_R}</button>
+      </div>
     </div>
-    <p class="sr">Drynex: tazeliği dondurduk, lezzeti hapsettik. Çilek, mango, elma, muz ve portakal; dondurularak kurutulmuş, şeker ilavesiz ve katkısız.</p>
-    <p class="hero__hint">{icon('truck', 16)} {FREE_SHIP} ₺ üzeri ücretsiz kargo · İlk alışverişte %10 indirim</p>
+    <p class="sr">Nutmaster: vazgeçilmez tatlar. Fatsa’da özenle seçilen fındık ve fıstıktan üretilen kakaolu fındık ezmesi, sütlü fındık kreması ve yerfıstığı ezmeleri.</p>
+    <p class="hero__hint">{icon('pin', 16)} Fatsa, Ordu · {CONTACT['maker']}</p>
   </div>
   <script type="application/json" data-hero-items>{json.dumps(hero_items, ensure_ascii=False)}</script>
   <button class="scrollcue" type="button" data-fp-next aria-label="Sonraki bölüm"><span>Kaydırın</span><i></i></button>
@@ -541,21 +543,20 @@ def home(items, by, base=''):
   <div class="ch__in mz">
     <div class="mz__txt">
       <p class="eyebrow eyebrow--w" data-r style="--d:0">Yakından bakın · <b data-mz-n>01</b> / {len(mz_data):02d}</p>
-      <h2 class="mz__name" data-r style="--d:1"><span data-mz-name>{E(FRUITS[k0][0])}</span></h2>
-      <p class="mz__line" data-r style="--d:2" data-mz-line>{E(mz_data[0]['line'])}</p>
-      <ul class="mz__facts" data-r style="--d:3">
-        <li><b>220 g</b><span>taze meyveden</span></li><li><b>20 g</b><span>çıtır paket</span></li><li><b>0</b><span>ilave şeker</span></li>
-      </ul>
+      <h2 class="mz__name" data-r style="--d:1"><span data-mz-name>{E(x0['t'])}</span></h2>
+      <p class="mz__line" data-r style="--d:2" data-mz-line>{E(x0['line'])}</p>
+      <ul class="mz__facts" data-r style="--d:3" data-mz-facts>{facts0}</ul>
       <div class="mz__buy" data-r style="--d:4">
-        <p class="mz__price"><b data-mz-price>{mz_data[0]['p']}</b><s data-mz-old>{mz_data[0]['o']}</s><small data-mz-sub>{E(mz_data[0]['sub'])}</small></p>
-        <button class="btn mz__add" type="button" data-add="{mz_data[0]['id']}" data-mz-add>{icon('bag', 18)} Sepete ekle</button>
-        <a class="mz__more" href="{base}urun/{mz_data[0]['id']}.html" data-mz-link>Ürünü incele {icon('arrow', 16)}</a>
+        <p class="mz__price"><b data-mz-price>{x0['p']}</b><s data-mz-old>{x0['o']}</s><small data-mz-sub>{E(x0['sub'])}</small></p>
+        <button class="btn mz__add" type="button" data-add="{x0['id']}" data-mz-add{'' if x0['av'] else ' hidden'}>{icon('bag', 18)} Sepete ekle</button>
+        <a class="btn mz__add mz__tel" href="{CONTACT['tel_href']}" data-mz-tel{' hidden' if x0['av'] else ''}>{icon('phone', 18)} {CONTACT['tel']}</a>
+        <a class="mz__more" href="{base}urun/{x0['id']}.html" data-mz-link>Ürünü incele {icon('arrow', 16)}</a>
       </div>
     </div>
     <div class="mz__nav" data-r style="--d:5">
-      <button class="mz__arr" type="button" data-mz-prev aria-label="Önceki meyve">{ARR_L}</button>
-      <div class="mz__tabs" role="tablist" aria-label="Meyveler">{mz_tabs}</div>
-      <button class="mz__arr" type="button" data-mz-next aria-label="Sonraki meyve">{ARR_R}</button>
+      <button class="mz__arr" type="button" data-mz-prev aria-label="Önceki ürün">{ARR_L}</button>
+      <div class="mz__tabs" role="tablist" aria-label="Ürünler">{mz_tabs}</div>
+      <button class="mz__arr" type="button" data-mz-next aria-label="Sonraki ürün">{ARR_R}</button>
     </div>
     <div class="drag drag--mz" data-drag="mz" aria-hidden="true"></div>
     <p class="mz__hint" data-r style="--d:6">{icon('rotate', 15)} Sürükleyerek çevirin</p>
@@ -563,69 +564,64 @@ def home(items, by, base=''):
   <script type="application/json" data-mz-data>{json.dumps(mz_data, ensure_ascii=False)}</script>
 </section>
 
-<section class="ch ch--turn" data-ch="paketi-cevir" data-theme="light" aria-label="Paketi çevir">
+<section class="ch ch--turn" data-ch="kavanozu-cevir" data-theme="light" aria-label="Kavanozu çevir">
   <div class="ch__in turn">
     <div class="drag drag--turn" data-drag="turn" aria-hidden="true"></div>
     <div class="turn__copy">
-      <p class="eyebrow" data-r style="--d:0">Paketi çevirin</p>
-      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Arkasında ne yazıyorsa,</span></span><span class="ln"><em>içinde o var.</em></span></h2>
-      <p class="lead" data-r style="--d:2">İçindekiler listesi tek satır: meyvenin kendisi. Poşeti sürükleyip çevirin; ön yüzü, arka yüzü ve kilitli ağzını her açıdan görün.</p>
+      <p class="eyebrow" data-r style="--d:0">Kavanozu çevirin</p>
+      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Oranı etikette,</span></span><span class="ln"><em>lezzeti kavanozda.</em></span></h2>
+      <p class="lead" data-r style="--d:2">Her etikette fındık ya da yerfıstığı oranı açıkça yazar. Kavanozu sürükleyip çevirin; ön etiketi, arka yüzdeki besin değerlerini ve üretici bilgisini görün.</p>
       <ul class="turn__ticks">
-        <li data-r style="--d:3">{icon('check', 18)}<span><b>%100 meyve</b>İlave şeker, koruyucu ve katkı maddesi yok.</span></li>
-        <li data-r style="--d:4">{icon('check', 18)}<span><b>Kilitli poşet</b>Açtıktan sonra kapatın, çıtırlığı korunsun.</span></li>
-        <li data-r style="--d:5">{icon('check', 18)}<span><b>20 g, çantaya sığar</b>Okul, spor ve yol için hafif bir atıştırmalık.</span></li>
+        <li data-r style="--d:3">{icon('check', 18)}<span><b>%13’ten %70’e fındık</b>Kakaolu, sütlü, krokantlı ve %70 fındıklı ezmeler.</span></li>
+        <li data-r style="--d:4">{icon('check', 18)}<span><b>%76’dan %100’e yerfıstığı</b>Kuru üzümlü, %81, şeker ilavesiz %93 ve %100 yerfıstığı ezmesi.</span></li>
+        <li data-r style="--d:5">{icon('check', 18)}<span><b>Fatsa’da üretilir</b>{CONTACT['maker']}, Fatsa Organize Sanayi Bölgesi, Ordu.</span></li>
       </ul>
-      <div class="turn__btns" data-r style="--d:6" role="group" aria-label="Paket yüzü"><button type="button" data-face="front">Ön yüz</button><button type="button" class="is-on" data-face="back">Arka yüz</button><button type="button" data-face="spin">{icon('rotate', 15)} 360°</button></div>
+      <div class="turn__btns" data-r style="--d:6" role="group" aria-label="Kavanoz yüzü"><button type="button" data-face="front">Ön yüz</button><button type="button" class="is-on" data-face="back">Arka yüz</button><button type="button" data-face="spin">{icon('rotate', 15)} 360°</button></div>
     </div>
   </div>
 </section>
 
-<section class="ch ch--fd" data-ch="freeze-dry" data-theme="light" aria-label="Freeze dry">
+<section class="ch ch--fd" data-ch="fatsa" data-theme="light" aria-label="Fatsa’dan sofranıza">
   <div class="ch__in fd">
     <div class="fd__copy">
-      <p class="eyebrow" data-r style="--d:0">Freeze dry nedir?</p>
-      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Isı yok, su yok.</span></span><span class="ln"><em>Sadece meyve.</em></span></h2>
-      <p class="lead" data-r style="--d:2">Meyve önce dondurulur, ardından vakum altında içindeki su buz halinden doğrudan buhara dönüşür. Yüksek ısı görmediği için rengi, aroması ve besin değeri korunur.</p>
-      <a class="btn btn--primary" href="{base}freeze-dry.html" data-r style="--d:3">Süreci adım adım görün {icon('arrow', 18)}</a>
+      <p class="eyebrow" data-r style="--d:0">Nutmaster’ın hikâyesi</p>
+      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Fatsa’dan</span></span><span class="ln"><em>sofranıza.</em></span></h2>
+      <p class="lead" data-r style="--d:2">2012’de üç girişimcinin üç yıllık AR-GE çalışmasının ardından kurulan DKC Grup, fındık, fıstık, susam ve tahin ürünlerini Nutmaster markasıyla üretiyor.</p>
+      <a class="btn btn--primary" href="{base}hakkimizda.html" data-r style="--d:3">Hikâyemizi okuyun {icon('arrow', 18)}</a>
     </div>
     <ol class="fd__steps" data-r style="--d:4">
-      <li><span class="fd__ic">{icon('snow', 26)}</span><span class="fd__n">01</span><b>Dondurma</b><p>Taze meyve dilimlenir, çok düşük sıcaklıkta dondurulur.</p></li>
-      <li><span class="fd__ic">{icon('drop', 26)}</span><span class="fd__n">02</span><b>Süblimasyon</b><p>Vakum altında buz, sıvıya dönmeden buhar olur.</p></li>
-      <li><span class="fd__ic">{icon('leaf', 26)}</span><span class="fd__n">03</span><b>Çıtır meyve</b><p>220 g taze meyve, 20 g’lık hafif bir pakete dönüşür.</p></li>
+      <li><span class="fd__ic">{icon('leaf', 26)}</span><span class="fd__n">01</span><b>Özenle seçilir</b><p>Sizler için özenle seçilen fındık ve fıstık.</p></li>
+      <li><span class="fd__ic">{icon('factory', 26)}</span><span class="fd__n">02</span><b>Fatsa’da üretilir</b><p>Fatsa OSB’deki tesiste ezme ve kremaya dönüşür.</p></li>
+      <li><span class="fd__ic">{icon('sun', 26)}</span><span class="fd__n">03</span><b>Sofraya gelir</b><p>Kahvaltıdan tatlıya, kavanozdan sofranıza.</p></li>
     </ol>
     <div class="fd__orbit" aria-hidden="true">
       <svg viewBox="0 0 200 200"><circle class="fd__track" cx="100" cy="100" r="94"/><circle class="fd__prog" cx="100" cy="100" r="94" pathLength="100"/></svg>
-      <span class="fd__chip fd__chip--a"><b>220 g</b> taze meyve</span>
-      <span class="fd__chip fd__chip--b"><b>20 g</b> çıtır paket</span>
+      <span class="fd__chip fd__chip--a"><b>%70</b> fındık</span>
+      <span class="fd__chip fd__chip--b"><b>%100</b> yerfıstığı</span>
     </div>
-    <p class="fd__big"><b data-to="97">%97</b><span>besin değeri korunur <small>(Drynex verisi)</small></span></p>
+    <p class="fd__big"><b data-to="2012" data-pre="">2012</b><span>yılından beri <small>(DKC Grup kuruluşu)</small></span></p>
   </div>
 </section>
 
-<section class="ch ch--any" data-ch="her-an" data-theme="light" aria-label="Her an yanında">
+<section class="ch ch--any" data-ch="sofrada" data-theme="light" aria-label="Her öğünde">
   <div class="ch__in any">
     <div class="any__copy">
-      <p class="eyebrow" data-r style="--d:0">Her an yanında</p>
-      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Paketin üstünde yazıyor:</span></span><span class="ln"><em>nerede olursanız.</em></span></h2>
+      <p class="eyebrow" data-r style="--d:0">Her öğünde</p>
+      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Bir kavanoz,</span></span><span class="ln"><em>bin bir kullanım.</em></span></h2>
       <ul class="any__list">{moments}</ul>
     </div>
-    <div class="any__grid">
-      <figure class="any__ph any__ph--a" data-r style="--d:2"><img src="{base}img/site/okulda.webp" alt="Beslenme çantasından Drynex çilek çıkaran çocuklar" loading="lazy"><figcaption>{icon('school', 16)} Okulda</figcaption></figure>
-      <figure class="any__ph any__ph--b" data-r style="--d:3"><img src="{base}img/site/sporda.webp" alt="Antrenman sonrası Drynex mango" loading="lazy"><figcaption>{icon('dumbbell', 16)} Sporda</figcaption></figure>
-      <figure class="any__ph any__ph--c" data-r style="--d:4"><img src="{base}img/site/dogada.webp" alt="Parkta piknikte Drynex elma" loading="lazy"><figcaption>{icon('walk', 16)} Doğada</figcaption></figure>
-      <figure class="any__ph any__ph--d" data-r style="--d:5"><img src="{base}img/site/kahvalti.webp" alt="Kahvaltı sofrasında Drynex muz" loading="lazy"><figcaption>{icon('sun', 16)} Kahvaltıda</figcaption></figure>
-    </div>
+    <div class="uses">{uses}</div>
   </div>
 </section>
 
-<section class="ch ch--sets" data-ch="setler" data-theme="light" aria-label="Setler">
+<section class="ch ch--sets" data-ch="kavanozlar" data-theme="light" aria-label="Tüm kavanozlar">
   <div class="ch__in sets">
     <div class="sets__head">
-      <div><p class="eyebrow" data-r style="--d:0">Karışık setler</p>
-      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Bir meyveyle</span></span><span class="ln"><em>yetinmeyenlere.</em></span></h2></div>
-      <div class="sets__nav" data-r style="--d:2"><button class="mz__arr mz__arr--d" type="button" data-sets-prev aria-label="Önceki">{ARR_L}</button><button class="mz__arr mz__arr--d" type="button" data-sets-next aria-label="Sonraki">{ARR_R}</button><a class="lnk" href="{base}magaza.html?c=setler">Tüm setler ({nsets}) {icon('arrow', 16)}</a></div>
+      <div><p class="eyebrow" data-r style="--d:0">Tüm kavanozlar</p>
+      <h2 class="h2" data-r style="--d:1"><span class="ln"><span>Fındıktan fıstığa,</span></span><span class="ln"><em>{len(items)} lezzet.</em></span></h2></div>
+      <div class="sets__nav" data-r style="--d:2"><button class="mz__arr mz__arr--d" type="button" data-sets-prev aria-label="Önceki">{ARR_L}</button><button class="mz__arr mz__arr--d" type="button" data-sets-next aria-label="Sonraki">{ARR_R}</button><a class="lnk" href="{base}magaza.html">Mağazaya git {icon('arrow', 16)}</a></div>
     </div>
-    <div class="sets__track" data-sets data-r style="--d:3">{set_cards}</div>
+    <div class="sets__track" data-sets data-r style="--d:3">{jar_cards}</div>
   </div>
 </section>
 
@@ -634,14 +630,14 @@ def home(items, by, base=''):
     <div class="end__top">
       <div class="end__news">
         <p class="eyebrow eyebrow--w" data-r style="--d:0">Aramıza katılın</p>
-        <h2 class="h2 h2--w" data-r style="--d:1"><span class="ln"><span>İlk alışverişinizde</span></span><span class="ln"><em>%10 indirim.</em></span></h2>
+        <h2 class="h2 h2--w" data-r style="--d:1"><span class="ln"><span>Yeni lezzetlerden</span></span><span class="ln"><em>ilk siz haberdar olun.</em></span></h2>
         <form class="news" action="#" method="post" data-demo data-r style="--d:2">
           <label class="sr" for="news-mail">E-posta adresiniz</label>
           <input id="news-mail" type="email" required placeholder="E-posta adresiniz" autocomplete="email">
           <button class="btn btn--gold" type="submit">Abone ol</button>
         </form>
       </div>
-      <a class="end__wa" href="{CONTACT['wa_href']}" target="_blank" rel="noopener" data-r style="--d:3">{icon('wa', 30)}<span><small>Sipariş ve sorularınız için</small><b>WhatsApp {CONTACT['wa']}</b></span>{icon('arrow', 20)}</a>
+      <a class="end__wa" href="{CONTACT['tel_href']}" data-r style="--d:3">{icon('phone', 30)}<span><small>Sipariş, toptan ve bayilik için</small><b>{CONTACT['tel']}</b></span>{icon('arrow', 20)}</a>
     </div>
     {ftr_inner(base, big=False)}
   </div>
@@ -652,8 +648,8 @@ def home(items, by, base=''):
 '''
     scripts = (f'<script src="{base}js/vendor/three.min.js" defer></script>\n<script src="{base}js/viewer3d.js" defer></script>\n'
                f'<script src="{base}js/fp.js" defer></script>\n<script src="{base}js/home.js" defer></script>\n')
-    title = 'Drynex | Freeze dried, dondurularak kurutulmuş meyve'
-    desc = 'Drynex: dondurularak kurutulmuş çilek, mango, elma, muz ve portakal. Şeker ilavesiz, katkısız; 20 gramlık paketler ve karışık setler.'
+    title = 'Nutmaster | Fındık ezmesi, yerfıstığı ezmesi ve kremalar'
+    desc = 'Nutmaster: Fatsa’da üretilen kakaolu fındık ezmesi, sütlü fındık kreması, %100 ve şeker ilavesiz yerfıstığı ezmesi, tahinli krema ve Sticks.'
     extra = (f'<link rel="preload" as="script" href="{base}js/vendor/three.min.js"><link rel="preload" as="image" href="{base}img/site/hero-stage-x.webp">')
     return (head(title, desc, base, '', extra) + '<body class="pg-home is-fp">\n' + header(base) + body + tail(base, scripts))
 
@@ -663,7 +659,7 @@ def shop(items, cols, base=''):
     cnt = lambda pred: sum(1 for i in items if pred(i))
     pills = [('', 'Tümü', len(items))]
     pills += [(f'c:{c}', COL_LABEL[c], cnt(lambda i, c=c: c in i['col'])) for c in FILTER_COLS if cnt(lambda i, c=c: c in i['col'])]
-    pills += [(f'tag:{t}', l, cnt(lambda i, t=t: t in tags_of(i))) for t, l in TAGS if t in ('cok-satan', 'indirim')]
+    pills += [(f'tag:{t}', l, cnt(lambda i, t=t: t in tags_of(i))) for t, l in TAGS if t in ('cok-satan', 'yeni')]
     pill_html = ''.join(f'<button type="button" data-f="{f}" class="{"on" if not f else ""}" aria-pressed="{"true" if not f else "false"}"><span>{E(l)}</span><small>{n}</small></button>' for f, l, n in pills)
     cards = '\n'.join(card(it, base, lazy=n > 8) for n, it in enumerate(sorted(items, key=rank)))
     first = pst_order(items)[0]
@@ -681,7 +677,7 @@ def shop(items, cols, base=''):
         <label class="slist__sort"><span class="sr">Sırala</span>
           <select data-sort aria-label="Sıralama">
             <option value="">Önerilen</option><option value="price-asc">Fiyat: artan</option><option value="price-desc">Fiyat: azalan</option>
-            <option value="disc">En yüksek indirim</option><option value="new">En yeniler</option><option value="name">A–Z</option>
+            <option value="name">A–Z</option>
           </select></label>
       </div>
     </div>
@@ -693,8 +689,8 @@ def shop(items, cols, base=''):
   </div>
 </section>
 '''
-    return page("Mağaza | Drynex",
-                "Drynex freeze dried meyveler: tekli 20 g paketler, 5’li ve 10’lu paketler, 3, 4 ve 5 meyvelik karışık setler.",
+    return page("Mağaza | Nutmaster",
+                "Nutmaster ürünleri: kakaolu ve sütlü fındık ezmeleri, %70 fındık ezmesi, yerfıstığı ezmeleri, susam tahinli krema ve Sticks.",
                 base, 'magaza.html', body, active='magaza.html', cls='pg-shop pg-solid',
                 scripts=f'<script src="{base}js/pst-data.js"></script>\n<script src="{base}js/vendor/three.min.js" defer></script>\n<script src="{base}js/viewer3d.js" defer></script>',
                 extra_head=f'<link rel="preload" as="image" href="{base}img/p/{first["id"]}/bg.webp">')
@@ -709,16 +705,11 @@ def related(it, items):
 
 
 # ürün sergisi (Genç Anadolu düzeni): gruplar ve sıralama
-PST_GROUPS = [('tum', 'Tümü'), ('meyve', 'Tekli'), ('paket', '5’li ve 10’lu'), ('set', 'Setler')]
+PST_GROUPS = [('tum', 'Tümü'), ('findik', 'Fındık'), ('yerfistigi', 'Yerfıstığı'), ('atistirmalik', 'Tahin ve Sticks')]
 
 
 def pst_group(it):
-    c = it['col']
-    if 'setler' in c:
-        return 'set'
-    if 'paketler' in c:
-        return 'paket'
-    return 'meyve'
+    return it['col'][0]
 
 
 def pst_order(items):
@@ -728,8 +719,6 @@ def pst_order(items):
 
 def short_lead(it):
     d = it['d'] or []
-    if it['k'] == 'set' and len(d) > 2 and all(len(x) < 70 for x in d):
-        return f'{len(d)} kalemden oluşan avantajlı paket.'
     t = (d[0] if d else it['t']).strip()
     m = re.search(r'^(.{30,400}?[.!])(\s|$)', t)
     t = m.group(1) if m else t
@@ -745,7 +734,8 @@ def short_lead(it):
 
 
 def pst_chips(it):
-    out = [kind_label(it), it['sub'].split(' · ')[0], '%100 meyve', 'Şeker ilavesiz']
+    f = it.get('facts') or []
+    out = [kind_label(it)] + [f'{a} {b}' for a, b in f[:2]] + ([it['net']] if it.get('net') and it['net'] not in ' '.join(a for a, _ in f[:2]) else [])
     return [x for k, x in enumerate(out) if x and x not in out[:k]]
 
 
@@ -753,10 +743,10 @@ def pst_item(it, base):
     d = disc(it)
     return {
         'id': it['id'], 't': it['t'], 'g': pst_group(it), 'k': it['k'], 'b': it['b'],
-        'eye': f"Drynex · {kind_label(it)}", 'lead': short_lead(it), 'facts': pst_chips(it),
+        'eye': f"Nutmaster · {COL_LABEL[it['col'][0]]}", 'lead': short_lead(it), 'facts': pst_chips(it),
         'f': list(it['col']) + tags_of(it),
         'p': money(it['p']), 'c': money(it['c']) if d else '', 'd': d, 'av': it['av'], 'v': it['v'],
-        'bgl': it.get('bgl') or '#c59cf0', 'bgc': it.get('bgc') or '#21152c', 'd3': has3d(it),
+        'bgl': it.get('bgl') or '#e9c9a6', 'bgc': it.get('bgc') or '#2a150d', 'd3': has3d(it),
     }
 
 
@@ -771,6 +761,8 @@ ARR_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill
 
 
 def pst_price(P):
+    if not P['av']:
+        return f'<span class="ask">{P["p"]}</span>'
     return f'<b>{P["p"]}</b>' + (f'<s>{P["c"]}</s><span class="pst__off">%{P["d"]} indirim</span>' if P['d'] else '')
 
 
@@ -787,43 +779,39 @@ def tr_lower(t):
 
 
 def inside(it, base):
-    """Ürün detayı: paketin içi (yaşam fotoğrafı) ve öne çıkanlar; setlerde setin içindeki paketler."""
+    """Ürün detayı: kavanozun büyük kesimi kendi renginde zemin üstünde + etiketten öne çıkanlar."""
     pid = it['id']
-    ph = 1 if it['n'] > 1 else 0
-    poster = f'{base}img/p/{pid}/{ph}.webp'
-    media = f'<div class="pin__kb" aria-hidden="true"><img src="{poster}" alt="" loading="lazy"></div>'
-    if it['k'] == 'set':
-        mix = it.get('mix') or {}
-        head = f'Setin içinde <em>{it["qty"]} ayrı paket.</em>'
-        ticks = [(f'{mix[k]} × {FRUITS[k][0]}', f'20 g Drynex {FRUITS[k][0].lower()}.') for k in FRUIT_ORDER if k in mix]
-        ticks += [('Her paket ayrı kilitli', 'Açtığınız paketi kapatın, diğerleri tazeliğini korusun.')]
-    else:
-        word = tr_lower(FRUITS[it['fk']][0])
-        head = f'Paketin içinde <em>sadece {E(word)}.</em>'
-        ticks = [('%100 meyve', 'İlave şeker, koruyucu ve katkı maddesi içermez.'),
-                 ('220 g taze meyveden', f'Her 20 gramlık paket 220 gram taze {word} ile hazırlanır.'),
-                 ('Rengi ve aroması korunur', 'Dondurarak kurutmada yüksek ısı yoktur; renk, aroma ve besin değeri korunur.'),
-                 ('Hafif ve çıtır', 'Suyu alındığı için hafiftir; okulda, sporda, yolda ve işte kolayca tüketilir.')]
+    word = it.get('short') or it['t']
+    media = f'<div class="pin__kb pin__kb--jar" aria-hidden="true" style="background-image:url({base}img/p/{pid}/bg.webp)"></div>'
+    head = f'Etikette yazan, <em>kavanozda olan.</em>'
+    ticks = [(f'{a} {b}', '') for a, b in (it.get('facts') or [])]
+    nut = it.get('nut')
+    if nut:
+        ticks.append(('Besin değerleri arka etikette', f'100 gramında {fmt_n(nut["kcal"])} kcal, {fmt_n(nut["protein"])} g protein, {fmt_n(nut["seker"])} g şeker.'))
+    ticks.append(('Fatsa’da üretilir', f'{CONTACT["maker"]}, Fatsa OSB, Ordu.'))
     desc = (it['d'] or [''])[0]
     m = re.search(r'^(.{30,320}?[.!])(\s|$)', desc)
     lead = m.group(1) if m else short_lead(it)
     tick_html = ''.join(f'<li>{icon("check", 18)}<span><b>{E(a)}</b>{E(b_)}</span></li>' for a, b_ in ticks)
-    label = it['t']
     return f'''<section class="pin" style="--c:{it.get('bgl') or '#f4d6c8'}">
   <div class="wrap pin__in">
     <figure class="pin__media" data-pin>
       {media}
-      <figcaption class="pin__cap"><span class="pin__live"><i></i>Drynex</span><b>{E(label)}</b></figcaption>
-      <img class="pin__pack" src="{thumb(it, base)}" alt="" loading="lazy">
+      <figcaption class="pin__cap"><span class="pin__live"><i></i>Nutmaster</span><b>{E(it['t'])}</b></figcaption>
+      <img class="pin__pack" src="{base}img/p/{pid}/cut.webp" alt="" loading="lazy">
     </figure>
     <div class="pin__copy" data-reveal>
-      <p class="eyebrow">Drynex · {E(kind_label(it))}</p>
+      <p class="eyebrow">Nutmaster · {E(COL_LABEL[it['col'][0]])}</p>
       <h2 class="pin__h">{head}</h2>
       <p class="pin__lead">{E(lead)}</p>
       <ul class="pin__ticks">{tick_html}</ul>
     </div>
   </div>
 </section>'''
+
+
+def fmt_n(v):
+    return (f'{v:.1f}'.rstrip('0').rstrip('.') if isinstance(v, float) else str(v)).replace('.', ',')
 
 
 def showcase(it, items, base, shop=False):
@@ -836,11 +824,11 @@ def showcase(it, items, base, shop=False):
     prv, nxt = order[n - 1], order[(n + 1) % len(order)]
     P = pst_item(it, base)
     chips = ''.join(f'<li>{E(x)}</li>' for x in P['facts'])
-    buy = (f'''<div class="pst__buy" data-buy>
+    buy = (f'''<div class="pst__buy" data-buy{'' if it['av'] else ' hidden'}>
         <div class="pst__qty" data-qty-wrap><button type="button" data-qty-dec aria-label="Azalt">{icon('minus', 16)}</button><input type="number" min="1" max="99" value="1" data-qty aria-label="Adet"><button type="button" data-qty-inc aria-label="Arttır">{icon('plus', 16)}</button></div>
         <button class="pst__add" type="button" data-add="{pid}" data-with-qty>{icon('bag', 19)}<span>Sepete ekle</span></button>
       </div>''')
-    oos = f'<p class="pst__oos" data-oos{"" if not it["av"] else " hidden"}>Bu ürün şu an stokta yok.</p>'
+    oos = f'<p class="pst__oos" data-oos{"" if not it["av"] else " hidden"}>Bu ürünün fiyatı ve siparişi için bizi arayın: <a href="{CONTACT["tel_href"]}">{CONTACT["tel"]}</a></p>'
     thumbs = ''.join(
         f'<a href="{L}{x["id"]}.html" data-i="{k}" data-id="{x["id"]}" class="{"on" if x["id"] == pid else ""}" style="--c:{x.get("bgl") or "#c59cf0"}" aria-label="{E(x["t"])}">'
         f'<img src="{img("still" if has3d(x) else "0-s", p=x["id"])}" alt="" loading="lazy" width="48" height="64"></a>' for k, x in enumerate(order))
@@ -851,16 +839,16 @@ def showcase(it, items, base, shop=False):
     more = f'{L}{pid}.html' if shop else '#detay'
     return f'''
 <section class="pst{'' if has3d(it) else ' is-photo'}" id="pdp" data-ch="sergi" data-pid="{pid}" data-link="{L}"{' data-shop' if shop else ''} style="--c:{P['bgl']};--cd:{P['bgc']}" aria-label="Ürün sergisi">
-  {'<h1 class="sr-only">Mağaza — Drynex ürünleri</h1>' if shop else ''}
+  {'<h1 class="sr-only">Mağaza — Nutmaster ürünleri</h1>' if shop else ''}
   <div class="pst__bg" aria-hidden="true"><span class="pst__bgl is-on" style="background-image:url({img('bg')})"></span><span class="pst__bgl"></span></div>
   <div class="pst__view">
-    <div class="v3d v3d--single pst__gl" id="p3d" data-id="{pid if has3d(it) else ''}" role="img" aria-label="Paketin 3D görünümü: sürükleyerek çevirin">{stage3d}</div>
+    <div class="v3d v3d--single pst__gl" id="p3d" data-id="{pid if has3d(it) else ''}" role="img" aria-label="Kavanozun 3D görünümü: sürükleyerek çevirin">{stage3d}</div>
     <img class="pst__photo" data-photo src="{img(0) if not has3d(it) else ''}" alt="{E(it['t'])}"{'' if not has3d(it) else ' hidden'}>
   </div>
   <div class="pst__top">
     <p class="pst__count" data-pcount><b>{n + 1:02d}</b><span>/ {len(order):02d}</span></p>
     <div class="pst__tools">
-      <div class="pst__faces" role="group" aria-label="Paket yüzü" data-facebtns><button type="button" class="is-on" data-face="front">Ön</button><button type="button" data-face="back">Arka</button><button type="button" data-face="spin">{icon('rotate', 15)} 360°</button></div>
+      <div class="pst__faces" role="group" aria-label="Kavanoz yüzü" data-facebtns><button type="button" class="is-on" data-face="front">Ön</button><button type="button" data-face="back">Arka</button><button type="button" data-face="spin">{icon('rotate', 15)} 360°</button></div>
       <p class="pst__hint">{icon('rotate', 16)} Sürükleyerek çevirin</p>
     </div>
   </div>
@@ -892,24 +880,28 @@ def product(it, items, base='../'):
     prv, nxt = order[n - 1], order[(n + 1) % len(order)]
     P = pst_item(it, base)
     desc = it['d'] or []
-    is_list = it['k'] == 'set' and len(desc) > 2 and all(len(x) < 70 for x in desc)
-    desc_html = ('<p>Paket içeriği:</p><ul class="dlist">' + ''.join(f'<li>{E(x)}</li>' for x in desc) + '</ul>') if is_list else ''.join(f'<p>{E(x)}</p>' for x in desc)
+    desc_html = ''.join(f'<p>{E(x)}</p>' for x in desc)
     nut = ''
-    if it['ni'] >= 0:
-        nut = f'''<details class="acc"><summary>Besin değerleri ve içindekiler{icon('plus', 18)}</summary><div class="acc__body">
-          <p class="muted">Paketin arka yüzündeki bilgiler. Güncel değerler için lütfen ürün ambalajını esas alın.</p>
-          <img class="nut" src="{img(it['ni'])}" alt="{E(it['t'])} besin değerleri ve içindekiler" loading="lazy"></div></details>'''
+    if it.get('nut'):
+        rows = [('Enerji', f"{fmt_n(it['nut']['kcal'])} kcal / {fmt_n(it['nut']['kj'])} kJ")]
+        for lab, k in [('Yağ', 'yag'), ('Doymuş yağ', 'doymus'), ('Karbonhidrat', 'karb'), ('Şekerler', 'seker'), ('Lif', 'lif'), ('Protein', 'protein'), ('Tuz', 'tuz')]:
+            if k in it['nut']:
+                rows.append((lab, f"{fmt_n(it['nut'][k])} g"))
+        trs = ''.join(f'<tr{" class=sub" if l in ("Doymuş yağ", "Şekerler") else ""}><th scope="row">{l}</th><td>{v}</td></tr>' for l, v in rows)
+        nut = f'''<details class="acc"><summary>Besin değerleri (100 g){icon('plus', 18)}</summary><div class="acc__body">
+          <table class="ntab"><tbody>{trs}</tbody></table>
+          <p class="muted small">Kaynak: ürünün Migros satış sayfasındaki besin değeri tablosu. Güncel değerler için lütfen ambalajı esas alın.</p></div></details>'''
     gallery = ''.join(f'<button type="button" class="pgal__i" data-zoom="{img(i)}" aria-label="Fotoğraf {i + 1}"><img src="{img(i, "-s")}" alt="{E(it["t"])} fotoğraf {i + 1}" loading="lazy"></button>' for i in range(it['n']))
     rel_html = '\n'.join(card(r, base) for r in related(it, items))
     canon_url = f'{SITE_URL}/urun/{pid}.html' if SITE_URL else None
     ld = {
         '@context': 'https://schema.org', '@type': 'Product', 'name': it['t'],
         'image': [f'{base}img/p/{pid}/{i}.webp' for i in range(min(4, it['n']))], 'description': ' '.join(desc)[:500] or it['t'],
-        'brand': {'@type': 'Brand', 'name': it['b']}, 'sku': str(it['v']),
-        'offers': {'@type': 'Offer', 'priceCurrency': 'TRY', 'price': f'{it["p"]:.2f}',
-                   'availability': 'https://schema.org/' + ('InStock' if it['av'] else 'OutOfStock'),
-                   'url': canon_url or it.get('url', '')},
+        'brand': {'@type': 'Brand', 'name': it['b']}, 'sku': it['id'],
     }
+    if it['p']:
+        ld['offers'] = {'@type': 'Offer', 'priceCurrency': 'TRY', 'price': f'{it["p"]:.2f}', 'availability': 'https://schema.org/InStock',
+                        'url': canon_url or ''}
     body = showcase(it, items, base) + f'''
 {inside(it, base).replace('<section class="pin"', '<section data-ch="detay" data-detail="pin" class="pin"', 1)}
 <section class="sec sec--tight pinfo" data-ch="bilgi" data-detail="info">
@@ -918,8 +910,8 @@ def product(it, items, base='../'):
       <p class="eyebrow">Ürün bilgisi</p><h2 class="h2">Açıklama ve <em>besin değerleri</em></h2>
       <div class="pgal">{gallery}</div>
       <ul class="assure">
-        <li>{icon('truck', 20)}<span><b>{FREE_SHIP} ₺ üzeri ücretsiz kargo</b> Hızlı ve ısı korumalı teslimat</span></li>
-        <li>{icon('leaf', 20)}<span><b>%100 meyve</b> İlave şeker, koruyucu ve katkı maddesi içermez</span></li>
+        <li>{icon('truck', 20)}<span><b>{FREE_SHIP} ₺ üzeri ücretsiz kargo</b> Kavanozlar kırılmaya karşı korumalı paketlenir</span></li>
+        <li>{icon('factory', 20)}<span><b>Fatsa’da üretilir</b> {CONTACT['maker']}, Ordu</span></li>
       </ul>
     </div>
     <div class="accs">
@@ -927,7 +919,7 @@ def product(it, items, base='../'):
       {nut}
       <details class="acc"><summary>Teslimat ve iade{icon('plus', 18)}</summary><div class="acc__body">
         <p>Siparişleriniz özenle paketlenip hızlıca kargoya verilir. {FREE_SHIP} ₺ ve üzeri siparişlerde kargo ücretsizdir.</p>
-        <p>Sorularınız için WhatsApp: <a href="{CONTACT['wa_href']}" target="_blank" rel="noopener">{CONTACT['wa']}</a>.</p>
+        <p>Sorularınız, toptan ve bayilik talepleriniz için: <a href="{CONTACT['tel_href']}">{CONTACT['tel']}</a>.</p>
       </div></details>
     </div>
   </div>
@@ -940,85 +932,73 @@ def product(it, items, base='../'):
 </section>
 <div data-fp-out data-detail="buy"><div class="stickybuy" data-stickybuy hidden>
   <img src="{thumb(it, base)}" alt="" style="background-image:url({img('bgb')})"><p><b>{E(it['t'])}</b><span>{money(it['p'])}</span></p>
-  {f'<button class="btn btn--primary btn--sm" type="button" data-add="{pid}">Sepete ekle</button>' if it['av'] else ''}
+  {f'<button class="btn btn--primary btn--sm" type="button" data-add="{pid}">Sepete ekle</button>' if it['av'] else f'<a class="btn btn--primary btn--sm" href="{CONTACT["tel_href"]}">Arayın</a>'}
 </div></div>
 '''
     scripts = (f'<script src="{base}js/pst-data.js"></script>\n<script src="{base}js/vendor/three.min.js" defer></script>\n'
                f'<script src="{base}js/viewer3d.js" defer></script>')
     ldj = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
-    title = f"{it['t']} | Drynex"
+    title = f"{it['t']} | Nutmaster"
     meta = (P['lead'] or it['t'])[:155]
     return page(title, meta, base, f'urun/{pid}.html', body, extra_head=f'<script type="application/ld+json">{ldj}</script><link rel="preload" as="image" href="{img("bg")}">',
                 scripts=scripts, og_img=f'{base}img/p/{pid}/0.webp', cls='pg-product pg-solid')
 
 
 # ------------------------------------------------------------------ kurumsal
-def freeze(items, by, base=''):
-    adv = [('leaf', 'Besin değeri büyük ölçüde korunur'), ('drop', 'Doğal renk ve aroma'), ('shield', 'Uzun raf ömrü'),
-           ('check', 'Katkı maddesi ve koruyucu gerekmez'), ('snow', 'Hafif ve çıtır yapı'), ('bolt', 'Pratik, çantada taşınır')]
-    advh = ''.join(f'<li data-reveal>{icon(i, 26)}<span>{t}</span></li>' for i, t in adv)
-    rows = [('Isı kullanımı', 'Yok (dondurarak)', 'Yüksek'), ('Renk ve aroma', 'Korunur', 'Kararabilir'), ('Doku', 'Çıtır, hafif', 'Sert ya da yumuşak'),
-            ('Raf ömrü', 'Uzun', 'Orta'), ('Katkı maddesi', 'Gerekmez', 'Gerekebilir')]
-    rowh = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
-    picks = [by[k] for k in ['cilek', 'mango', 'elma', 'muz'] if k in by]
+def about(items, by, base=''):
+    cats = [('Fındık', 'Kakaolu fındık ezmesi, sütlü ve krokantlı fındık kreması, %70 fındık ezmesi.'),
+            ('Fıstık', '%100, şeker ilavesiz, kuru üzümlü ve %81 yerfıstığı ezmeleri.'),
+            ('Susam ve tahin', '%45 tahinli susam kreması.'),
+            ('Atıştırmalık', 'Kakaolu fındık kreması ve grissini bir arada: Nutmaster Sticks.')]
+    cath = ''.join(f'<li data-reveal><b>{E(a)}</b><span>{E(b_)}</span></li>' for a, b_ in cats)
+    picks = [by[k] for k in ['k700', 'sutlu', 'f100', 'sekersiz'] if k in by]
     body = f"""
-<section class="phero phero--light">
-  <img class="phero__bg" src="{base}img/site/mutfak.webp" alt="">
+<section class="phero phero--light phero--nm">
   <div class="wrap phero__in">
-    {crumbs(base, [('Freeze Dry Nedir?', None)])}
-    <p class="eyebrow eyebrow--gold">Dondurarak kurutma</p>
-    <h1 class="h1">Freeze Dry Nedir?</h1>
-    <p class="lead">Meyveyi önce dondurup ardından suyunu vakum altında buz halinden uzaklaştıran kurutma yöntemi. Drynex paketlerindeki her meyve bu yolla kurutulur.</p>
+    {crumbs(base, [('Hakkımızda', None)])}
+    <p class="eyebrow eyebrow--gold">Vazgeçilmez tatlar</p>
+    <h1 class="h1">Hakkımızda</h1>
+    <p class="lead">Sizler için özenle seçilen fındık ve fıstıktan üretilen ezme ve kremalarımız sofralarda yerini alabilmek için sabırsızlanıyor.</p>
   </div>
+  <div class="phero__jars" aria-hidden="true"><img src="{base}img/p/f70/cut.webp" alt=""><img src="{base}img/p/k700/cut.webp" alt=""><img src="{base}img/p/f100/cut.webp" alt=""></div>
 </section>
 <section class="sec">
   <div class="wrap split">
-    <div data-reveal><p class="eyebrow">Yöntem</p><h2 class="h2">Önce dondurulur,<br><em>sonra su buz halinden uçar.</em></h2></div>
+    <div data-reveal><p class="eyebrow">2012’den beri</p><h2 class="h2">Üç girişimci,<br><em>üç yıllık AR-GE.</em></h2></div>
     <div class="prose" data-reveal>
-      <p>Freeze dry, yani dondurarak kurutma, gıdaların besin değerini, lezzetini ve rengini korumak için kullanılan en gelişmiş kurutma yöntemlerinden biridir.</p>
-      <p>Meyve önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su <b>süblimasyon</b> yoluyla, yani sıvıya dönmeden buhar olarak uzaklaştırılır. Yüksek ısı kullanılmadığı için <b>renk, tat ve besin değeri büyük ölçüde korunur</b>; geriye hafif ve çıtır, %100 meyve kalır.</p>
-      <p>Drynex paketlerinde her 20 gram meyve, 220 gram taze meyveden elde edilir.</p>
+      <p>DKC Grup, 2012 yılında üç girişimcinin üç yıl süren AR-GE çalışmalarının ardından kuruldu.</p>
+      <p>Ordu’nun Fatsa ilçesindeki organize sanayi bölgesinde üretim yapan firma, fındık, fıstık, susam ve tahin ürünlerini <b>Nutmaster</b> markasıyla sofralara ulaştırıyor.</p>
+      <p>Etiketlerimizde fındık ve yerfıstığı oranını açıkça yazıyoruz: kakaolu fındık ezmesinde %15 fındık, sütlü fındık kremasında %25, fındık ezmesinde %70; yerfıstığı ezmelerinde %76’dan %100’e kadar.</p>
     </div>
   </div>
   <div class="wrap">
     <ol class="steps steps--4">
-      <li data-reveal><span class="steps__n">01</span>{icon('leaf', 28)}<b>Taze meyve</b><p>Mevsiminde seçilen meyveler yıkanır, ayıklanır ve dilimlenir.</p></li>
-      <li data-reveal><span class="steps__n">02</span>{icon('snow', 28)}<b>Dondurma</b><p>Dilimler çok düşük sıcaklıkta hızla dondurulur.</p></li>
-      <li data-reveal><span class="steps__n">03</span>{icon('drop', 28)}<b>Vakum ve süblimasyon</b><p>Vakum ortamında buz, sıvıya dönüşmeden buhar olarak uzaklaşır.</p></li>
-      <li data-reveal><span class="steps__n">04</span>{icon('check', 28)}<b>Çıtır sonuç</b><p>Rengi, tadı ve besin değeri korunmuş hafif ve çıtır meyve, kilitli poşette.</p></li>
+      <li data-reveal><span class="steps__n">2012</span>{icon('bolt', 28)}<b>Kuruluş</b><p>Üç yıllık AR-GE çalışmasının ardından DKC Grup kuruldu.</p></li>
+      <li data-reveal><span class="steps__n">01</span>{icon('leaf', 28)}<b>Seçim</b><p>Ezme ve kremalar için fındık ve fıstık özenle seçilir.</p></li>
+      <li data-reveal><span class="steps__n">02</span>{icon('factory', 28)}<b>Üretim</b><p>Fatsa Organize Sanayi Bölgesi’ndeki tesiste.</p></li>
+      <li data-reveal><span class="steps__n">03</span>{icon('sun', 28)}<b>Sofra</b><p>Kahvaltıda, sporda, okulda ve tariflerde.</p></li>
     </ol>
   </div>
 </section>
 <section class="sec sec--tint">
   <div class="wrap split">
     <div data-reveal>
-      <p class="eyebrow">Avantajlar</p><h2 class="h2">Neden freeze dry?</h2>
-      <p class="lead">Bu özellikler sayesinde freeze dry meyve, cips ve şekerlemeye karşı hafif ve doğal bir atıştırmalık seçeneği sunar.</p>
+      <p class="eyebrow">Ürün grupları</p><h2 class="h2">Fındık, fıstık,<br><em>susam ve tahin.</em></h2>
+      <p class="lead">Kahvaltılık kremalardan sporcuların tercih ettiği %100 yerfıstığı ezmesine kadar.</p>
     </div>
-    <ul class="adv">{advh}</ul>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap split">
-    <div data-reveal>
-      <p class="eyebrow">Karşılaştırma</p><h2 class="h2">Freeze dry ve geleneksel kurutma</h2>
-      <p class="lead">Güneşte ya da fırında kurutmada meyve uzun süre ısıya maruz kalır. Dondurarak kurutmada ısıl işlem yoktur.</p>
-    </div>
-    <div class="tablewrap" data-reveal><table class="cmp">
-      <thead><tr><th scope="col">Özellik</th><th scope="col">Freeze dry</th><th scope="col">Geleneksel kurutma</th></tr></thead>
-      <tbody>{rowh}</tbody></table></div>
+    <ul class="adv adv--cats">{cath}</ul>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="sec__head"><div><p class="eyebrow">Deneyin</p><h2 class="h2">Drynex ile freeze dry meyve</h2></div><a class="more" href="{base}magaza.html">Tüm ürünler {icon('arrow', 18)}</a></div>
+    <div class="sec__head"><div><p class="eyebrow">Çok satanlar</p><h2 class="h2">Nutmaster kavanozları</h2></div><a class="more" href="{base}magaza.html">Tüm ürünler {icon('arrow', 18)}</a></div>
     <div class="grid grid--4 grid--tiles">{''.join(card(i, base) for i in picks)}</div>
   </div>
 </section>
 """
-    return page("Freeze Dry Nedir? Dondurarak kurutma | Drynex",
-                "Freeze dry (dondurarak kurutma) nasıl yapılır, avantajları nelerdir, geleneksel kurutmadan farkı ne? Drynex anlatıyor.",
-                base, 'freeze-dry.html', body, active='freeze-dry.html', cls='pg-fd')
+    return page("Hakkımızda | Nutmaster",
+                "Nutmaster, 2012’de Fatsa’da kurulan DKC Grup Gıda’nın markası: özenle seçilen fındık ve fıstıktan ezme ve kremalar.",
+                base, 'hakkimizda.html', body, active='hakkimizda.html', cls='pg-fd')
 
 
 def contact(base=''):
@@ -1027,15 +1007,15 @@ def contact(base=''):
   <div class="wrap">
     {crumbs(base, [('İletişim', None)])}
     <h1 class="h1 h1--sm">Bize ulaşın</h1>
-    <p class="lead">Görüş, öneri, sipariş ve toptan talepleriniz için WhatsApp’tan yazabilir ya da formu doldurabilirsiniz. En kısa sürede dönüş yaparız.</p>
+    <p class="lead">Sipariş, toptan, bayilik ve diğer talepleriniz için bizi arayabilir ya da formu doldurabilirsiniz.</p>
   </div>
 </section>
 <section class="sec sec--tight">
   <div class="wrap contact">
     <div class="contact__cards">
-      <a class="ccard" href="{CONTACT['wa_href']}" target="_blank" rel="noopener">{icon('wa', 26)}<span>WhatsApp</span><b>{CONTACT['wa']}</b><em>Sohbeti başlat {icon('arrow', 16)}</em></a>
-      <a class="ccard" href="{CONTACT['web_href']}" target="_blank" rel="noopener">{icon('globe', 26)}<span>Mevcut mağaza</span><b>{CONTACT['web']}</b></a>
-      <a class="ccard" href="{base}magaza.html?c=setler">{icon('gift', 26)}<span>Toplu ve kurumsal</span><b>Okul, spor salonu ve ofisler için setler</b></a>
+      <a class="ccard" href="{CONTACT['tel_href']}">{icon('phone', 26)}<span>Telefon</span><b>{CONTACT['tel']}</b><em>Hemen arayın {icon('arrow', 16)}</em></a>
+      <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=DKC+Grup+G%C4%B1da+Fatsa" target="_blank" rel="noopener">{icon('pin', 26)}<span>Adres</span><b>{CONTACT['maker']}</b><em>{CONTACT['addr']}</em></a>
+      <a class="ccard" href="{CONTACT['ig_href']}" target="_blank" rel="noopener">{icon('insta', 26)}<span>Instagram</span><b>{CONTACT['ig']}</b></a>
     </div>
     <form class="cform" action="#" method="post" data-demo accept-charset="UTF-8">
       <h2 class="h3">İletişim formu</h2>
@@ -1050,12 +1030,12 @@ def contact(base=''):
       <label>Mesajınız<textarea name="mesaj" rows="6" required></textarea></label>
       <label class="chk chk--inline"><input type="checkbox" required><span>Kişisel verilerin korunması kanunu metnini okudum, onaylıyorum.</span></label>
       <button class="btn btn--primary" type="submit">Gönder {icon('arrow', 18)}</button>
-      <p class="muted small">Önizleme: form yayında mevcut mağaza altyapısına bağlanır.</p>
+      <p class="muted small">Önizleme: form yayında e-posta altyapısına bağlanır.</p>
     </form>
   </div>
 </section>
 """
-    return page("İletişim | Drynex", f"Drynex iletişim: WhatsApp {CONTACT['wa']}.", base, 'iletisim.html', body, active='iletisim.html', cls='pg-contact')
+    return page("İletişim | Nutmaster", f"Nutmaster iletişim: {CONTACT['tel']} · {CONTACT['addr']}.", base, 'iletisim.html', body, active='iletisim.html', cls='pg-contact')
 
 
 def notfound(items, base=''):
@@ -1070,7 +1050,7 @@ def notfound(items, base=''):
     <div class="grid grid--4 grid--tiles">{''.join(card(i, base) for i in picks)}</div>
   </div>
 </section>"""
-    return page("Sayfa bulunamadı | Drynex", 'Aradığınız sayfa bulunamadı.', base, '404.html', body, cls='pg-404')
+    return page("Sayfa bulunamadı | Nutmaster", 'Aradığınız sayfa bulunamadı.', base, '404.html', body, cls='pg-404')
 
 
 # ------------------------------------------------------------------ çıktı
@@ -1084,7 +1064,7 @@ def build(root, items, cols):
             os.remove(os.path.join(root, 'urun', f))
     out('index.html', home(items, by))
     out('magaza.html', shop(items, cols))
-    out('freeze-dry.html', freeze(items, by))
+    out('hakkimizda.html', about(items, by))
     out('iletisim.html', contact())
     out('404.html', notfound(items, '/' if SITE_URL else ''))
     for it in items:
@@ -1092,7 +1072,7 @@ def build(root, items, cols):
     out('js/pst-data.js', pst_data_js(items))
     robots = 'User-agent: *\nDisallow: /\n'   # tasarım önizlemesi: arama motorlarına kapalı
     if SITE_URL:
-        urls = ['', 'magaza.html', 'freeze-dry.html', 'iletisim.html'] + [f'urun/{i["id"]}.html' for i in items]
+        urls = ['', 'magaza.html', 'hakkimizda.html', 'iletisim.html'] + [f'urun/{i["id"]}.html' for i in items]
         sm = ''.join(f'<url><loc>{SITE_URL}/{u}</loc></url>' for u in urls)
         out('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
         robots += f'Sitemap: {SITE_URL}/sitemap.xml\n'

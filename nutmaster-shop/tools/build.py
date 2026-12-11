@@ -211,7 +211,8 @@ def process_images(items):
     for it in items:
         d = P('img', 'p', it['id'])
         os.makedirs(d, exist_ok=True)
-        srcs = [it['src']] + ([it['back']] if it.get('back') else []) + it.get('gal', [])
+        o = next(x for x in ITEMS if x['id'] == it['id'])
+        srcs = [o['src']] + ([o['back']] if o.get('back') else []) + o.get('gal', [])
         for i, s in enumerate(srcs):
             im = Image.open(S(s))
             if im.mode in ('RGBA', 'LA', 'P'):
@@ -227,7 +228,7 @@ def process_images(items):
         cut = Image.open(os.path.join(CACHE, f'{it["id"]}-cut.png'))
         c = cut.copy(); c.thumbnail((900, 900), Image.LANCZOS); c.save(os.path.join(d, 'cut.webp'), 'WEBP', quality=86, method=6)
         c = cut.copy(); c.thumbnail((420, 420), Image.LANCZOS); c.save(os.path.join(d, 'cut-s.webp'), 'WEBP', quality=82, method=6)
-        src = scene_bg(it)
+        src = scene_bg(o)
         src.save(os.path.join(d, 'bg.webp'), 'WEBP', quality=80, method=6)
         s2 = src.copy(); s2.thumbnail((640, 640), Image.LANCZOS); s2.save(os.path.join(d, 'bg-s.webp'), 'WEBP', quality=76, method=6)
         src.resize((48, 48), Image.BOX).filter(ImageFilter.GaussianBlur(4)).save(os.path.join(d, 'bgb.webp'), 'WEBP', quality=90)
@@ -260,7 +261,13 @@ def site_assets():
             c = Image.open(p); c.thumbnail((80, 80), Image.LANCZOS)
             sq = Image.new('RGBA', (80, 80), (0, 0, 0, 0)); sq.paste(c, ((80 - c.width) // 2, (80 - c.height) // 2), c)
             sq.save(os.path.join(d, f'fr-{k}.webp'), 'WEBP', quality=88)
-    # kaide sahnesi tools/stage.js ile render edilir (img/site/hero-stage*.webp)
+    # kaide sahnesi tools/stage.js ile render edilir (tools/.cache/src/hero-stage.png ve genişletilmiş -x)
+    hs = os.path.join(SRC, 'hero-stage.png')
+    if os.path.exists(hs):
+        im = Image.open(hs).convert('RGB')
+        im.save(os.path.join(d, 'hero-stage.webp'), 'WEBP', quality=88)
+        im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(os.path.join(d, 'hero-stage-s.webp'), 'WEBP', quality=82)
+        Image.open(os.path.join(SRC, 'hero-stage-x.png')).convert('RGB').save(os.path.join(d, 'hero-stage-x.webp'), 'WEBP', quality=84)
     print('site görselleri hazır')
 
 

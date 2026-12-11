@@ -1,1916 +1,740 @@
 {
 "items": [
 {
-"handle": "dondurularak-kurutulmus-cilek",
-"url": "https://drynex.com.tr/dondurularak-kurutulmus-cilek",
-"imgs": [
-"8628d8dc-2b73-4741-b983-a9d39a94772b",
-"c1a6e911-4086-4f70-a808-504bf3f70609",
-"f306e5e5-2f11-4a4d-9d22-37f16194430b",
-"15ed487e-5545-425d-8c4c-179d8b14db26",
-"18b81390-0f94-4c9f-8dee-df3ebeaa25bf"
+"id": "k700",
+"handle": "k700",
+"t": "Kakaolu Fındık Ezmesi 700 g",
+"short": "Kakaolu",
+"sub": "700 g · %15 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Kakaolu",
+"fk": "k700",
+"col": [
+"findik"
 ],
-"p": 159.9,
+"qty": 1,
+"p": 119.95,
 "c": 0,
 "av": true,
+"ask": false,
 "created": "2025-01-01",
 "tg": [
 "cok-satan"
 ],
 "v": 0,
-"id": "cilek",
-"t": "Çilek",
-"sub": "20 g · 1 paket",
-"k": "pouch",
-"kl": "Tekli paket",
-"fruit": "Çilek",
-"fk": "cilek",
-"col": [
-"meyveler"
-],
-"qty": 1,
 "d": [
-"Drynex çilek, freeze dry (dondurarak kurutma) yöntemiyle kurutulmuş %100 meyvedir. Dalında olgunlaşmış çilek; mayhoş, çıtır ve parlak kırmızı.",
-"Önce çok düşük sıcaklıkta dondurulur, ardından vakum altında içindeki su buhar olarak ayrılır. Yüksek ısı görmediği için rengi, aroması ve besin değeri büyük ölçüde korunur.",
-"İlave şeker ve katkı maddesi içermez. Okulda, sporda, yolda ve işte; çantada taşınabilen hafif bir atıştırmalık."
+"Nutmaster kakaolu fındık ezmesi; %15 fındık ve %5 kakao tozuyla hazırlanır. 700 gramlık aile boyu kavanoz.",
+"İçindekiler: şeker, bitkisel yağlar (pamuk, ayçiçek, palm), fındık (%15), peynir altı suyu tozu (süt ürünü), yağsız süt tozu, kakao tozu (%5), emülgatör (ayçiçek lesitini), aroma vericiler (çikolata, fındık, vanilin).",
+"Alerjen uyarısı: fındık ve süt ürünü içerir. Eser miktarda yer fıstığı, gluten ve soya ürünü içerebilir. Serin ve kuru yerde muhafaza ediniz."
 ],
-"n": 5,
+"tx": "k700",
+"col_hex": "#8a4a2c",
+"tile": "#6a3a26",
+"dk": "#2b140b",
+"facts": [
+[
+"700 g",
+"aile boyu"
+],
+[
+"%15",
+"fındık"
+],
+[
+"%5",
+"kakao tozu"
+]
+],
+"nut": {
+"kcal": 565,
+"kj": 2365,
+"yag": 34,
+"doymus": 6.6,
+"karb": 58,
+"seker": 55,
+"lif": 1.7,
+"protein": 6.0,
+"tuz": 0.3
+},
+"net": "700 g",
+"ar": 0.7305,
+"n": 2,
 "ni": -1,
-"tx": "cilek",
-"ar": 0.6305,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
+"bgc": "#331b10",
+"bgl": "#f7bba0"
 },
 {
-"handle": "dondurularak-kurutulmus-mango",
-"url": "https://drynex.com.tr/dondurularak-kurutulmus-mango",
-"imgs": [
-"fb4a8782-c081-44d9-b9ec-b7455bc4c69f",
-"c53631af-5089-4296-b544-36bad305fc5e",
-"a0ec6881-dead-4de3-94eb-e0cfbed1e2b0",
-"95c0356a-a140-4fcd-9bbf-319cc88abfa5",
-"e37e04db-28e6-4f5a-8566-6e639aae26b3"
+"id": "sutlu",
+"handle": "sutlu",
+"t": "Sütlü Fındık Kreması 400 g",
+"short": "Sütlü",
+"sub": "400 g · %25 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Sütlü",
+"fk": "sutlu",
+"col": [
+"findik"
 ],
-"p": 159.9,
+"qty": 1,
+"p": 132.5,
 "c": 0,
 "av": true,
+"ask": false,
 "created": "2025-01-01",
 "tg": [
 "cok-satan"
 ],
 "v": 0,
-"id": "mango",
-"t": "Mango",
-"sub": "20 g · 1 paket",
-"k": "pouch",
-"kl": "Tekli paket",
-"fruit": "Mango",
-"fk": "mango",
-"col": [
-"meyveler"
-],
-"qty": 1,
 "d": [
-"Drynex mango, freeze dry (dondurarak kurutma) yöntemiyle kurutulmuş %100 meyvedir. Egzotik mango; yoğun aroması ve doğal tatlılığıyla.",
-"Önce çok düşük sıcaklıkta dondurulur, ardından vakum altında içindeki su buhar olarak ayrılır. Yüksek ısı görmediği için rengi, aroması ve besin değeri büyük ölçüde korunur.",
-"İlave şeker ve katkı maddesi içermez. Okulda, sporda, yolda ve işte; çantada taşınabilen hafif bir atıştırmalık."
+"Nutmaster sütlü fındık kreması; %25 fındık içerir. Etiketindeki adıyla “Hazelnut cream with milk”.",
+"Kahvaltıda ekmeğe, krebe ya da waffle’a sürülür. 400 gramlık kavanoz."
 ],
-"n": 5,
+"tx": "sutlu",
+"col_hex": "#c08a5e",
+"tile": "#a8744d",
+"dk": "#4a2b16",
+"facts": [
+[
+"%25",
+"fındık"
+],
+[
+"400 g",
+"kavanoz"
+],
+[
+"7,9 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 569,
+"kj": 2380,
+"yag": 34.1,
+"doymus": 6.3,
+"karb": 56.2,
+"seker": 52.6,
+"lif": 3.4,
+"protein": 7.9,
+"tuz": 0.4
+},
+"net": "400 g",
+"ar": 0.8037,
+"n": 1,
 "ni": -1,
-"tx": "mango",
-"ar": 0.6411,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
+"bgc": "#332216",
+"bgl": "#f7ceae"
 },
 {
-"handle": "dondurularak-kurutulmus-elma",
-"url": "https://drynex.com.tr/dondurularak-kurutulmus-elma",
-"imgs": [
-"e2a1c13b-8d4b-4b40-8f5f-86b7e98464bc",
-"db116ac2-0bc2-46c2-9389-ec4de40a7238",
-"166cf79c-7f68-4263-944e-5a1dbae57b42",
-"62635383-ca92-4568-83a4-1bf3a0b7e4f9"
+"id": "f100",
+"handle": "f100",
+"t": "%100 Yerfıstığı Ezmesi 360 g",
+"short": "%100 Fıstık",
+"sub": "360 g · %100 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "%100 Fıstık",
+"fk": "f100",
+"col": [
+"yerfistigi"
 ],
-"p": 149.9,
+"qty": 1,
+"p": 99.0,
 "c": 0,
 "av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Nutmaster %100 yerfıstığı ezmesi. 100 gramında 25,4 g protein bulunur.",
+"Sporcuların ve sade lezzet arayanların kavanozu; kahvaltıda, smoothie’de ve tariflerde kullanılır. 360 gramlık kavanoz."
+],
+"tx": "f100",
+"col_hex": "#c58a48",
+"tile": "#2a2421",
+"dk": "#2a1a0c",
+"facts": [
+[
+"%100",
+"yerfıstığı"
+],
+[
+"25,4 g",
+"protein / 100 g"
+],
+[
+"4,6 g",
+"şeker / 100 g"
+]
+],
+"nut": {
+"kcal": 620,
+"kj": 2591,
+"yag": 49.9,
+"doymus": 7.2,
+"karb": 12.9,
+"seker": 4.6,
+"protein": 25.4,
+"tuz": 0.0
+},
+"net": "360 g",
+"ar": 0.7363,
+"n": 1,
+"ni": -1,
+"bgc": "#332211",
+"bgl": "#f7cea2"
+},
+{
+"id": "sekersiz",
+"handle": "sekersiz",
+"t": "Şeker İlavesiz Yerfıstığı Ezmesi 340 g",
+"short": "Şeker İlavesiz",
+"sub": "340 g · %93 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "Şeker İlavesiz",
+"fk": "sekersiz",
+"col": [
+"yerfistigi"
+],
+"qty": 1,
+"p": 131.5,
+"c": 0,
+"av": true,
+"ask": false,
 "created": "2025-01-01",
 "tg": [],
 "v": 0,
-"id": "elma",
-"t": "Elma",
-"sub": "20 g · 1 paket",
-"k": "pouch",
-"kl": "Tekli paket",
-"fruit": "Elma",
-"fk": "elma",
-"col": [
-"meyveler"
-],
-"qty": 1,
 "d": [
-"Drynex elma, freeze dry (dondurarak kurutma) yöntemiyle kurutulmuş %100 meyvedir. Sulu elma dilimleri; hafif ekşi, cips gibi çıtır.",
-"Önce çok düşük sıcaklıkta dondurulur, ardından vakum altında içindeki su buhar olarak ayrılır. Yüksek ısı görmediği için rengi, aroması ve besin değeri büyük ölçüde korunur.",
-"İlave şeker ve katkı maddesi içermez. Okulda, sporda, yolda ve işte; çantada taşınabilen hafif bir atıştırmalık."
+"Nutmaster şeker ilavesiz yerfıstığı ezmesi; %93 yerfıstığı içerir. 100 gramında 3,7 g şeker, 23,8 g protein bulunur.",
+"Etiketindeki adıyla “No sugar added peanut butter”. 340 gramlık kavanoz."
 ],
-"n": 4,
+"tx": "sekersiz",
+"col_hex": "#3b9a4b",
+"tile": "#2c8a3d",
+"dk": "#11391a",
+"facts": [
+[
+"%93",
+"yerfıstığı"
+],
+[
+"3,7 g",
+"şeker / 100 g"
+],
+[
+"23,8 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 631,
+"kj": 2631,
+"yag": 48.7,
+"doymus": 7.9,
+"karb": 20.8,
+"seker": 3.7,
+"protein": 23.8,
+"tuz": 0.4
+},
+"net": "340 g",
+"ar": 0.7354,
+"n": 2,
 "ni": -1,
-"tx": "elma",
-"ar": 0.6304,
-"bgc": "#331f1c",
-"bgl": "#f7c4bd",
-"col_hex": "#d8443d",
-"b": "Drynex"
+"bgc": "#113316",
+"bgl": "#a2f7ae"
 },
 {
-"handle": "dondurularak-kurutulmus-muz",
-"url": "https://drynex.com.tr/dondurularak-kurutulmus-muz",
-"imgs": [
-"da93fdda-98aa-48da-a723-6e7051f3630d",
-"415c372c-40c6-4b51-9325-d249e62602ea",
-"310d553e-6920-45a1-8bc6-c0ec39af9f29",
-"6fb13611-d926-4e98-97a7-29a1406a54a6",
-"7d68efc5-2487-47f5-a7d4-bc56f4a19880"
+"id": "uzum",
+"handle": "uzum",
+"t": "Kuru Üzümlü Yerfıstığı Ezmesi 360 g",
+"short": "Kuru Üzümlü",
+"sub": "360 g · %76 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "Kuru Üzümlü",
+"fk": "uzum",
+"col": [
+"yerfistigi"
 ],
-"p": 149.9,
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Nutmaster kuru üzümlü yerfıstığı ezmesi; %76 yerfıstığı ve kuru üzüm. Etiketinde “şeker ilavesiz” ibaresi yer alır.",
+"100 gramında 7,4 g lif ve 20,4 g protein bulunur. 360 gramlık kavanoz."
+],
+"tx": "uzum",
+"col_hex": "#3a5fc4",
+"tile": "#2b4eae",
+"dk": "#12224f",
+"facts": [
+[
+"%76",
+"yerfıstığı"
+],
+[
+"7,4 g",
+"lif / 100 g"
+],
+[
+"20,4 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 577,
+"kj": 2415,
+"yag": 40.6,
+"doymus": 6.8,
+"karb": 28.8,
+"seker": 16.0,
+"lif": 7.4,
+"protein": 20.4,
+"tuz": 0.4
+},
+"net": "360 g",
+"ar": 0.7529,
+"n": 1,
+"ni": -1,
+"bgc": "#0e1733",
+"bgl": "#9ab2f7"
+},
+{
+"id": "sticks",
+"handle": "sticks",
+"t": "Kakaolu Fındık Kreması & Grissini 52 g",
+"short": "Sticks",
+"sub": "52 g · kreması ve grissinisi bir arada",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Atıştırmalık",
+"fruit": "Sticks",
+"fk": "sticks",
+"col": [
+"atistirmalik"
+],
+"qty": 1,
+"p": 28.95,
 "c": 0,
 "av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Nutmaster Sticks: kakaolu fındık kreması ve grissini çubukları tek kapta. Çubuğu kremaya batırın, afiyetle yiyin.",
+"Okul çantasına, ofise ve yola; 52 gramlık pratik atıştırmalık."
+],
+"tx": "sticks",
+"col_hex": "#d42a3f",
+"tile": "#c8102e",
+"dk": "#4f0612",
+"facts": [
+[
+"52 g",
+"tek kap"
+],
+[
+"2’si 1",
+"krema + grissini"
+],
+[
+"7,1 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 511,
+"kj": 2138,
+"yag": 27,
+"doymus": 6.1,
+"karb": 59,
+"seker": 40,
+"lif": 1.7,
+"protein": 7.1,
+"tuz": 0.4
+},
+"net": "52 g",
+"ar": 1.0146,
+"n": 1,
+"ni": -1,
+"bgc": "#330b0f",
+"bgl": "#f7929e"
+},
+{
+"id": "k400",
+"handle": "k400",
+"t": "Şeker İlavesiz Kakaolu Fındık Ezmesi 400 g",
+"short": "Şeker İlavesiz Kakaolu",
+"sub": "400 g · %13 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Şeker İlavesiz Kakaolu",
+"fk": "k400",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
 "created": "2025-01-01",
 "tg": [],
 "v": 0,
-"id": "muz",
-"t": "Muz",
-"sub": "20 g · 1 paket",
-"k": "pouch",
-"kl": "Tekli paket",
-"fruit": "Muz",
-"fk": "muz",
+"d": [
+"Nutmaster şeker ilavesiz kakaolu fındık ezmesi; %13 fındık içerir. Etiketindeki adıyla “No sugar added hazelnut spread with cocoa”.",
+"400 gramlık kavanoz."
+],
+"tx": "k400",
+"col_hex": "#2f66cc",
+"tile": "#2556b6",
+"dk": "#0e2350",
+"facts": [
+[
+"%13",
+"fındık"
+],
+[
+"400 g",
+"kavanoz"
+],
+[
+"0",
+"ilave şeker"
+]
+],
+"nut": null,
+"net": "400 g",
+"ar": 0.7617,
+"n": 1,
+"ni": -1,
+"bgc": "#0b1833",
+"bgl": "#93b4f7"
+},
+{
+"id": "mini",
+"handle": "mini",
+"t": "Kakaolu Fındık Ezmesi 35 g",
+"short": "Mini",
+"sub": "35 g · %15 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Mini",
+"fk": "mini",
 "col": [
-"meyveler"
+"findik"
 ],
 "qty": 1,
-"d": [
-"Drynex muz, freeze dry (dondurarak kurutma) yöntemiyle kurutulmuş %100 meyvedir. Muz dilimleri; kremamsı tadı çıtırlıkla buluşuyor.",
-"Önce çok düşük sıcaklıkta dondurulur, ardından vakum altında içindeki su buhar olarak ayrılır. Yüksek ısı görmediği için rengi, aroması ve besin değeri büyük ölçüde korunur.",
-"İlave şeker ve katkı maddesi içermez. Okulda, sporda, yolda ve işte; çantada taşınabilen hafif bir atıştırmalık."
-],
-"n": 5,
-"ni": -1,
-"tx": "muz",
-"ar": 0.6301,
-"bgc": "#332c18",
-"bgl": "#f7e5b3",
-"col_hex": "#f2c230",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-cilek-dondurularak-kurutulmus-katkisiz-citir-cilek-20-gr-5-adet",
-"url": "https://drynex.com.tr/freeze-dried-cilek-dondurularak-kurutulmus-katkisiz-citir-cilek-20-gr-5-adet",
-"imgs": [
-"cdc70a46-10af-4c54-9f39-53fe4e163f41",
-"cb0df73e-cf8b-4375-8891-ec16ad30f8fe"
-],
-"p": 795.0,
-"c": 899.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"cok-satan",
-"indirim"
-],
-"v": 0,
-"id": "cilek-5li",
-"t": "Çilek 5’li Paket",
-"sub": "5 × 20 g",
-"k": "pouch",
-"kl": "5’li paket",
-"fruit": "Çilek",
-"fk": "cilek",
-"col": [
-"paketler"
-],
-"qty": 5,
-"d": [
-"5 adet Drynex çilek (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Dalında olgunlaşmış çilek; mayhoş, çıtır ve parlak kırmızı. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "cilek",
-"ar": 0.6305,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-mango-dondurularak-kurutulmus-katkisiz-citir-mango-20-gr-5-adet",
-"url": "https://drynex.com.tr/freeze-dried-mango-dondurularak-kurutulmus-katkisiz-citir-mango-20-gr-5-adet",
-"imgs": [
-"e8a8dc0e-da15-4eb4-aec5-40c2b5a087fb",
-"d2af8ab6-94fb-411c-98f8-69eeb7620ad8"
-],
-"p": 795.0,
-"c": 899.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"cok-satan",
-"indirim"
-],
-"v": 0,
-"id": "mango-5li",
-"t": "Mango 5’li Paket",
-"sub": "5 × 20 g",
-"k": "pouch",
-"kl": "5’li paket",
-"fruit": "Mango",
-"fk": "mango",
-"col": [
-"paketler"
-],
-"qty": 5,
-"d": [
-"5 adet Drynex mango (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Egzotik mango; yoğun aroması ve doğal tatlılığıyla. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "mango",
-"ar": 0.6411,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-elma-dondurularak-kurutulmus-katkisiz-citir-elma-20-gr-5-adet",
-"url": "https://drynex.com.tr/freeze-dried-elma-dondurularak-kurutulmus-katkisiz-citir-elma-20-gr-5-adet",
-"imgs": [
-"18696395-ae17-41cc-a8ef-ccdc54bde6b1",
-"c0ab494f-7f17-40f6-895c-205c98b169c7"
-],
-"p": 795.0,
-"c": 899.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "elma-5li",
-"t": "Elma 5’li Paket",
-"sub": "5 × 20 g",
-"k": "pouch",
-"kl": "5’li paket",
-"fruit": "Elma",
-"fk": "elma",
-"col": [
-"paketler"
-],
-"qty": 5,
-"d": [
-"5 adet Drynex elma (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Sulu elma dilimleri; hafif ekşi, cips gibi çıtır. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "elma",
-"ar": 0.6304,
-"bgc": "#331f1c",
-"bgl": "#f7c4bd",
-"col_hex": "#d8443d",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-muz-dondurularak-kurutulmus-katkisiz-citir-muz-20-gr-5-adet",
-"url": "https://drynex.com.tr/freeze-dried-muz-dondurularak-kurutulmus-katkisiz-citir-muz-20-gr-5-adet",
-"imgs": [
-"202b5ccb-4a4d-424d-a0b5-1f74eba38c72",
-"d80af484-8c32-4649-80c1-fd1a08db0fcf"
-],
-"p": 795.0,
-"c": 899.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "muz-5li",
-"t": "Muz 5’li Paket",
-"sub": "5 × 20 g",
-"k": "pouch",
-"kl": "5’li paket",
-"fruit": "Muz",
-"fk": "muz",
-"col": [
-"paketler"
-],
-"qty": 5,
-"d": [
-"5 adet Drynex muz (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Muz dilimleri; kremamsı tadı çıtırlıkla buluşuyor. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "muz",
-"ar": 0.6301,
-"bgc": "#332c18",
-"bgl": "#f7e5b3",
-"col_hex": "#f2c230",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-portakal-dondurularak-kurutulmus-katkisiz-citir-portakal-20-gr-5-adet",
-"url": "https://drynex.com.tr/freeze-dried-portakal-dondurularak-kurutulmus-katkisiz-citir-portakal-20-gr-5-adet",
-"imgs": [
-"59aa6f6a-76e9-4ce6-aa94-e2721a54c412",
-"6f336b6e-71c1-40a1-8286-a1c8e54df1c9"
-],
-"p": 795.0,
-"c": 899.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"cok-satan",
-"indirim"
-],
-"v": 0,
-"id": "portakal-5li",
-"t": "Portakal 5’li Paket",
-"sub": "5 × 20 g",
-"k": "pouch",
-"kl": "5’li paket",
-"fruit": "Portakal",
-"fk": "portakal",
-"col": [
-"paketler"
-],
-"qty": 5,
-"d": [
-"5 adet Drynex portakal (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Portakal dilimleri; ferah, hafif ekşi ve C vitamini kaynağı. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "portakal",
-"ar": 0.629,
-"bgc": "#332316",
-"bgl": "#f7d0ae",
-"col_hex": "#f47a1f",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-cilek-dondurularak-kurutulmus-katkisiz-citir-cilek-20-gr-10-adet",
-"url": "https://drynex.com.tr/freeze-dried-cilek-dondurularak-kurutulmus-katkisiz-citir-cilek-20-gr-10-adet",
-"imgs": [
-"e19fa1a7-2108-4ed1-b484-d4ff4ad40e14",
-"0757a186-1513-44c0-b532-94038a28d392"
-],
-"p": 1590.0,
-"c": 1799.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "cilek-10li",
-"t": "Çilek 10’lu Paket",
-"sub": "10 × 20 g",
-"k": "pouch",
-"kl": "10’lu paket",
-"fruit": "Çilek",
-"fk": "cilek",
-"col": [
-"paketler"
-],
-"qty": 10,
-"d": [
-"10 adet Drynex çilek (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Dalında olgunlaşmış çilek; mayhoş, çıtır ve parlak kırmızı. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "cilek",
-"ar": 0.6305,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-mango-dondurularak-kurutulmus-katkisiz-citir-mango-20-gr-10-adet",
-"url": "https://drynex.com.tr/freeze-dried-mango-dondurularak-kurutulmus-katkisiz-citir-mango-20-gr-10-adet",
-"imgs": [
-"d80e61d1-f281-4f4c-a52d-2f1a42e2885a",
-"596c276c-f0c6-4ff6-94e3-98572efca9d5"
-],
-"p": 1590.0,
-"c": 1799.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "mango-10li",
-"t": "Mango 10’lu Paket",
-"sub": "10 × 20 g",
-"k": "pouch",
-"kl": "10’lu paket",
-"fruit": "Mango",
-"fk": "mango",
-"col": [
-"paketler"
-],
-"qty": 10,
-"d": [
-"10 adet Drynex mango (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Egzotik mango; yoğun aroması ve doğal tatlılığıyla. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "mango",
-"ar": 0.6411,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-elma-dondurularak-kurutulmus-katkisiz-citir-elma-20-gr-10-adet",
-"url": "https://drynex.com.tr/freeze-dried-elma-dondurularak-kurutulmus-katkisiz-citir-elma-20-gr-10-adet",
-"imgs": [
-"c2d31083-6548-44df-943c-af53800e1cad"
-],
-"p": 1590.0,
-"c": 1799.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "elma-10li",
-"t": "Elma 10’lu Paket",
-"sub": "10 × 20 g",
-"k": "pouch",
-"kl": "10’lu paket",
-"fruit": "Elma",
-"fk": "elma",
-"col": [
-"paketler"
-],
-"qty": 10,
-"d": [
-"10 adet Drynex elma (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Sulu elma dilimleri; hafif ekşi, cips gibi çıtır. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 1,
-"ni": -1,
-"tx": "elma",
-"ar": 0.6304,
-"bgc": "#331f1c",
-"bgl": "#f7c4bd",
-"col_hex": "#d8443d",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-muz-dondurularak-kurutulmus-katkisiz-citir-muz-20-gr-10-adet",
-"url": "https://drynex.com.tr/freeze-dried-muz-dondurularak-kurutulmus-katkisiz-citir-muz-20-gr-10-adet",
-"imgs": [
-"a9d72024-aeb0-4670-8519-33558b2bccf7",
-"a52b47ec-ffe9-4fc1-b363-d29407e5d504"
-],
-"p": 1590.0,
-"c": 1799.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "muz-10li",
-"t": "Muz 10’lu Paket",
-"sub": "10 × 20 g",
-"k": "pouch",
-"kl": "10’lu paket",
-"fruit": "Muz",
-"fk": "muz",
-"col": [
-"paketler"
-],
-"qty": 10,
-"d": [
-"10 adet Drynex muz (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Muz dilimleri; kremamsı tadı çıtırlıkla buluşuyor. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "muz",
-"ar": 0.6301,
-"bgc": "#332c18",
-"bgl": "#f7e5b3",
-"col_hex": "#f2c230",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-portakal-dondurularak-kurutulmus-katkisiz-citir-portakal-20-gr-10-adet",
-"url": "https://drynex.com.tr/freeze-dried-portakal-dondurularak-kurutulmus-katkisiz-citir-portakal-20-gr-10-adet",
-"imgs": [
-"5139bca7-29cb-4b0c-b8d6-6431eb8cc5da",
-"0a8fadf8-520f-44fc-9841-fa8835265014"
-],
-"p": 1590.0,
-"c": 1799.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "portakal-10li",
-"t": "Portakal 10’lu Paket",
-"sub": "10 × 20 g",
-"k": "pouch",
-"kl": "10’lu paket",
-"fruit": "Portakal",
-"fk": "portakal",
-"col": [
-"paketler"
-],
-"qty": 10,
-"d": [
-"10 adet Drynex portakal (20 g). Evde, ofiste ve çantada her zaman bir paket bulunsun diye avantajlı fiyatla.",
-"Portakal dilimleri; ferah, hafif ekşi ve C vitamini kaynağı. Freeze dry yöntemiyle kurutulur; ilave şeker ve katkı maddesi içermez."
-],
-"n": 2,
-"ni": -1,
-"tx": "portakal",
-"ar": 0.629,
-"bgc": "#332316",
-"bgl": "#f7d0ae",
-"col_hex": "#f47a1f",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-dondurularak-kurutulmus-meyve-5li-set-2-muz-2-elma-1-cilek",
-"url": "https://drynex.com.tr/freeze-dried-dondurularak-kurutulmus-meyve-5li-set-2-muz-2-elma-1-cilek",
-"imgs": [
-"c03a02b0-5cf8-4b4e-ba64-10873a232387",
-"ea7589ed-b8a0-466e-a62e-f0d4bef292ff"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "set-1cilek-2elma-2muz",
-"t": "5’li Set: 1 Çilek, 2 Elma, 2 Muz",
-"sub": "5 × 20 g · 1 Çilek, 2 Elma, 2 Muz",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"elma",
-"muz"
-],
-"mix": {
-"muz": 2,
-"elma": 2,
-"cilek": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Çilek · Elma · Muz: her biri ayrı paketlerde. Drynex 5’li set; 1 çilek, 2 elma, 2 muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-dondurularak-kurutulmus-meyve-5li-set-2-muz-2-cilek-1-mango",
-"url": "https://drynex.com.tr/freeze-dried-dondurularak-kurutulmus-meyve-5li-set-2-muz-2-cilek-1-mango",
-"imgs": [
-"767a4a90-6423-4654-913e-2e78bb861c3e",
-"39edd4b9-294e-469d-ae47-fac25148df04"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "set-2cilek-1mango-2muz",
-"t": "5’li Set: 2 Çilek, 1 Mango, 2 Muz",
-"sub": "5 × 20 g · 2 Çilek, 1 Mango, 2 Muz",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"muz"
-],
-"mix": {
-"muz": 2,
-"cilek": 2,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Çilek · Mango · Muz: her biri ayrı paketlerde. Drynex 5’li set; 2 çilek, 1 mango, 2 muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-meyve-5li-set-3-cilek-2-portakal-dogal-atistirmalik",
-"url": "https://drynex.com.tr/freeze-dried-meyve-5li-set-3-cilek-2-portakal-dogal-atistirmalik",
-"imgs": [
-"ec7ec0b8-b597-404e-96a9-7fbc74266130",
-"2edb5a80-6acf-41de-9fc4-e815ebd3d3a9"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "set-3cilek-2portakal",
-"t": "5’li Set: 3 Çilek, 2 Portakal",
-"sub": "5 × 20 g · 3 Çilek, 2 Portakal",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"portakal"
-],
-"mix": {
-"cilek": 3,
-"portakal": 2
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Çilek · Portakal: her biri ayrı paketlerde. Drynex 5’li set; 3 çilek, 2 portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "5-li-meyve-seti--cilek--muz--portakal--elma--mango----sekersiz-sporcu-atistirmalik",
-"url": "https://drynex.com.tr/5-li-meyve-seti--cilek--muz--portakal--elma--mango----sekersiz-sporcu-atistirmalik",
-"imgs": [
-"a8aa6b0e-2cc4-434b-a1de-95f4e083bb76"
-],
-"p": 690.0,
+"p": 0,
 "c": 0,
-"av": true,
+"av": false,
+"ask": true,
 "created": "2025-01-01",
-"tg": [
-"avantajli"
-],
+"tg": [],
 "v": 0,
-"id": "set-1cilek-1mango-1elma-1muz-1portakal",
-"t": "Beşi Bir Arada Seti",
-"sub": "5 × 20 g · Çilek, Mango, Elma, Muz, Portakal",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"elma",
-"muz",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"portakal": 1,
-"elma": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
 "d": [
-"Çilek · Mango · Elma · Muz · Portakal: her biri ayrı paketlerde. Drynex 5’li set; çilek, mango, elma, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
+"Nutmaster kakaolu fındık ezmesinin 35 gramlık mini kavanozu; %15 fındık içerir.",
+"Kahvaltı tabağına, otel ve kafe servislerine, beslenme çantasına uygun boy."
 ],
+"tx": "mini",
+"col_hex": "#9b8dd0",
+"tile": "#8577bd",
+"dk": "#2f2850",
+"facts": [
+[
+"35 g",
+"mini kavanoz"
+],
+[
+"%15",
+"fındık"
+],
+[
+"1",
+"kahvaltılık"
+]
+],
+"nut": null,
+"net": "35 g",
+"ar": 0.7988,
 "n": 1,
 "ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
+"bgc": "#252033",
+"bgl": "#d4c9f7"
 },
 {
-"handle": "drynex-c-vitamini-seti-5li",
-"url": "https://drynex.com.tr/drynex-c-vitamini-seti-5li",
-"imgs": [
-"2426b37c-39be-477e-b25a-cd33344a4c0c",
-"44e80edb-8195-4c88-8477-99f44c0ad14b"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "c-vitamini-seti",
-"t": "C Vitamini Seti",
-"sub": "5 × 20 g · 2 Çilek, 3 Portakal",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"portakal"
-],
-"mix": {
-"portakal": 3,
-"cilek": 2
-},
+"id": "krokan",
+"handle": "krokan",
+"t": "Krokantlı Fındık Kreması",
+"short": "Krokantlı",
+"sub": "%25 fındık · krokant parçacıklı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Krokantlı",
+"fk": "krokan",
 "col": [
-"setler"
+"findik"
 ],
-"qty": 5,
-"d": [
-"Portakal ve çileğin ferah ikilisi. Drynex 5’li set; 2 çilek, 3 portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-meyve-5li-set-2-elma-2-portakal-1-cilek-detoks-seti",
-"url": "https://drynex.com.tr/freeze-dried-meyve-5li-set-2-elma-2-portakal-1-cilek-detoks-seti",
-"imgs": [
-"6a6535f4-aad5-433b-9eca-71b9f4a13bf8",
-"231d4a1a-be0b-4b10-8b55-4ea3c0d6a38b"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "detoks-seti",
-"t": "Detoks Seti",
-"sub": "5 × 20 g · 1 Çilek, 2 Elma, 2 Portakal",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"elma",
-"portakal"
-],
-"mix": {
-"elma": 2,
-"portakal": 2,
-"cilek": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Elma, portakal ve çilekle hafif bir başlangıç. Drynex 5’li set; 1 çilek, 2 elma, 2 portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "drynex-kirmizi-enerji-seti-5li",
-"url": "https://drynex.com.tr/drynex-kirmizi-enerji-seti-5li",
-"imgs": [
-"d17121c3-5804-452b-b82f-50009f397fcf",
-"f4651b5b-44f4-4d2d-b803-3d854a27616d"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "kirmizi-enerji-seti",
-"t": "Kırmızı Enerji Seti",
-"sub": "5 × 20 g · 3 Çilek, 2 Elma",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"elma"
-],
-"mix": {
-"cilek": 3,
-"elma": 2
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Çilek ve elmayla kırmızı bir enerji molası. Drynex 5’li set; 3 çilek, 2 elma paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-dondurularak-kurutulmus-meyve-5li-set-1-cilek-1-mango-1-portakal-1-elma-1-muz",
-"url": "https://drynex.com.tr/freeze-dried-dondurularak-kurutulmus-meyve-5li-set-1-cilek-1-mango-1-portakal-1-elma-1-muz",
-"imgs": [
-"164b6db2-a926-4e9f-af1f-c30b99af4ad8",
-"6c76648b-ab84-4a5e-ab16-f8d0f21713c0",
-"22c81424-b816-4c03-bbed-8d372092df9d"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "tadim-seti",
-"t": "Tadım Seti",
-"sub": "5 × 20 g · Çilek, Mango, Elma, Muz, Portakal",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"elma",
-"muz",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"mango": 1,
-"portakal": 1,
-"elma": 1,
-"muz": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Beş meyvenin hepsinden birer paket: favorinizi bulun. Drynex 5’li set; çilek, mango, elma, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 3,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "freeze-dried-meyve-5li-set-2-elma-2-mango-1-muz-dogal-atistirmalik",
-"url": "https://drynex.com.tr/freeze-dried-meyve-5li-set-2-elma-2-mango-1-muz-dogal-atistirmalik",
-"imgs": [
-"c7711518-9111-46b1-8c4c-b3bf157e84af",
-"1d06f1ce-ce72-413b-ba00-fe1af89b32f0"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "set-2mango-2elma-1muz",
-"t": "5’li Set: 2 Mango, 2 Elma, 1 Muz",
-"sub": "5 × 20 g · 2 Mango, 2 Elma, 1 Muz",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"elma",
-"muz"
-],
-"mix": {
-"elma": 2,
-"mango": 2,
-"muz": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Mango · Elma · Muz: her biri ayrı paketlerde. Drynex 5’li set; 2 mango, 2 elma, 1 muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "drynex-sari-gunes-seti-5li",
-"url": "https://drynex.com.tr/drynex-sari-gunes-seti-5li",
-"imgs": [
-"c9860ae4-e61d-41a3-ae0c-de418075d461",
-"e626fa51-7153-424e-9807-b9e601ed9fc8"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "sari-gunes-seti",
-"t": "Sarı Güneş Seti",
-"sub": "5 × 20 g · 2 Mango, 3 Muz",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"muz"
-],
-"mix": {
-"muz": 3,
-"mango": 2
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Muz ve mango: tatlı, tropik ve doyurucu. Drynex 5’li set; 2 mango, 3 muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "drynex-tropikal-esinti-seti-5li",
-"url": "https://drynex.com.tr/drynex-tropikal-esinti-seti-5li",
-"imgs": [
-"4a52532f-b994-4bb6-92e9-b4e78353cb03",
-"47645dee-af4a-423a-83ee-1dac6240897c"
-],
-"p": 545.0,
-"c": 699.0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"indirim"
-],
-"v": 0,
-"id": "tropikal-esinti-seti",
-"t": "Tropikal Esinti Seti",
-"sub": "5 × 20 g · 2 Mango, 1 Muz, 2 Portakal",
-"k": "set",
-"kl": "5’li set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"muz",
-"portakal"
-],
-"mix": {
-"mango": 2,
-"portakal": 2,
-"muz": 1
-},
-"col": [
-"setler"
-],
-"qty": 5,
-"d": [
-"Mango, portakal ve muz bir arada. Drynex 5’li set; 2 mango, 1 muz, 2 portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 2,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "4-lu-meyve-seti--cilek--muz--portakal--elma----sekersiz---sporcu-atistirmalik",
-"url": "https://drynex.com.tr/4-lu-meyve-seti--cilek--muz--portakal--elma----sekersiz---sporcu-atistirmalik",
-"imgs": [
-"deea9943-3e95-49e5-937c-579a794d44e4"
-],
-"p": 550.0,
+"qty": 1,
+"p": 0,
 "c": 0,
-"av": true,
+"av": false,
+"ask": true,
 "created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
+"tg": [],
 "v": 0,
-"id": "set-cilek-elma-muz-portakal-4",
-"t": "4’lü Set: Çilek, Elma, Muz, Portakal",
-"sub": "4 × 20 g · Çilek, Elma, Muz, Portakal",
-"k": "set",
-"kl": "4’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"elma",
-"muz",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"portakal": 1,
-"elma": 1
-},
-"col": [
-"setler"
-],
-"qty": 4,
 "d": [
-"Çilek · Elma · Muz · Portakal: her biri ayrı paketlerde. Drynex 4’lü set; çilek, elma, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
+"Nutmaster krokantlı fındık kreması; %25 fındık içerir. Etiketindeki adıyla “Crunchy hazelnut cream”.",
+"Kremanın yumuşaklığı ile krokant parçacıkların çıtırlığı aynı kavanozda."
 ],
+"tx": "krokan",
+"col_hex": "#a8714b",
+"tile": "#8a5a3a",
+"dk": "#3a2213",
+"facts": [
+[
+"%25",
+"fındık"
+],
+[
+"krokant",
+"parçacıklı"
+],
+[
+"Nutmaster",
+"Fatsa"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7617,
 "n": 1,
 "ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
+"bgc": "#332115",
+"bgl": "#f7caac"
 },
 {
-"handle": "4-lu-meyve-seti--cilek--muz--elma--mango----sekersiz---sporcu-atistirmalik",
-"url": "https://drynex.com.tr/4-lu-meyve-seti--cilek--muz--elma--mango----sekersiz---sporcu-atistirmalik",
-"imgs": [
-"e75c6044-1ca0-4c63-8eb8-ca2e5dd27e1d"
-],
-"p": 550.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-mango-elma-muz-4",
-"t": "4’lü Set: Çilek, Mango, Elma, Muz",
-"sub": "4 × 20 g · Çilek, Mango, Elma, Muz",
-"k": "set",
-"kl": "4’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"elma",
-"muz"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"elma": 1,
-"mango": 1
-},
+"id": "f70",
+"handle": "f70",
+"t": "Fındık Ezmesi %70 Fındık",
+"short": "%70 Fındık",
+"sub": "Cam kavanoz · %70 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "%70 Fındık",
+"fk": "f70",
 "col": [
-"setler"
+"findik"
 ],
-"qty": 4,
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
 "d": [
-"Çilek · Mango · Elma · Muz: her biri ayrı paketlerde. Drynex 4’lü set; çilek, mango, elma, muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
+"Dolu dolu %70 fındık: Nutmaster fındık ezmesi, cam kavanozda. Etiketinde “gluten içermez” ibaresi yer alır.",
+"Etiketindeki adıyla “Hazelnut paste”. Kahvaltıda, tatlı ve pasta tariflerinde kullanılır."
 ],
+"tx": "f70",
+"col_hex": "#4f8a3c",
+"tile": "#3b6d2e",
+"dk": "#17301a",
+"facts": [
+[
+"%70",
+"fındık"
+],
+[
+"cam",
+"kavanoz"
+],
+[
+"glutensiz",
+"etiket ibaresi"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7666,
 "n": 1,
 "ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
+"bgc": "#1d3316",
+"bgl": "#c0f7ae"
 },
 {
-"handle": "4-lu-meyve-seti--cilek--portakal--elma--mango----sekersiz---sporcu-atistirmalik",
-"url": "https://drynex.com.tr/4-lu-meyve-seti--cilek--portakal--elma--mango----sekersiz---sporcu-atistirmalik",
-"imgs": [
-"1ca760a3-8571-4cdf-ba2e-857ffa211daa"
-],
-"p": 550.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-mango-elma-portakal-4",
-"t": "4’lü Set: Çilek, Mango, Elma, Portakal",
-"sub": "4 × 20 g · Çilek, Mango, Elma, Portakal",
-"k": "set",
-"kl": "4’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"elma",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"portakal": 1,
-"elma": 1,
-"mango": 1
-},
+"id": "f81",
+"handle": "f81",
+"t": "Yerfıstığı Ezmesi %81 Yerfıstığı",
+"short": "Yerfıstığı",
+"sub": "%81 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "Yerfıstığı",
+"fk": "f81",
 "col": [
-"setler"
+"yerfistigi"
 ],
-"qty": 4,
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
 "d": [
-"Çilek · Mango · Elma · Portakal: her biri ayrı paketlerde. Drynex 4’lü set; çilek, mango, elma, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
+"Nutmaster yerfıstığı ezmesi; %81 yerfıstığı içerir. Etiketindeki adıyla “Peanut butter”.",
+"Ekmeğe sürülür, meyveyle ve yulafla buluşur."
 ],
+"tx": "f81",
+"col_hex": "#e8bd2a",
+"tile": "#d9a91a",
+"dk": "#5f4a07",
+"facts": [
+[
+"%81",
+"yerfıstığı"
+],
+[
+"kremamsı",
+"kıvam"
+],
+[
+"Nutmaster",
+"Fatsa"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7607,
 "n": 1,
 "ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
+"bgc": "#332807",
+"bgl": "#f7dd87"
 },
 {
-"handle": "4-lu-meyve-seti--cilek--muz--portakal--mango----sekersiz---sporcu-atistirmalik",
-"url": "https://drynex.com.tr/4-lu-meyve-seti--cilek--muz--portakal--mango----sekersiz---sporcu-atistirmalik",
-"imgs": [
-"a96e26a8-704c-44ef-808a-2c7bed92ae2d"
-],
-"p": 550.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-mango-muz-portakal-4",
-"t": "4’lü Set: Çilek, Mango, Muz, Portakal",
-"sub": "4 × 20 g · Çilek, Mango, Muz, Portakal",
-"k": "set",
-"kl": "4’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"muz",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"portakal": 1,
-"mango": 1
-},
+"id": "tahin",
+"handle": "tahin",
+"t": "Susam Tahinli Krema",
+"short": "Tahinli",
+"sub": "%45 tahin",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Atıştırmalık",
+"fruit": "Tahinli",
+"fk": "tahin",
 "col": [
-"setler"
+"atistirmalik"
 ],
-"qty": 4,
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
 "d": [
-"Çilek · Mango · Muz · Portakal: her biri ayrı paketlerde. Drynex 4’lü set; çilek, mango, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
+"Nutmaster susam tahinli krema; %45 tahin içerir.",
+"Tahinin susam lezzetini sürülebilir bir kremada buluşturur; kahvaltıda ekmeğe ve tatlılara."
 ],
+"tx": "tahin",
+"col_hex": "#d8b23a",
+"tile": "#c49b22",
+"dk": "#5a470c",
+"facts": [
+[
+"%45",
+"tahin"
+],
+[
+"susam",
+"lezzeti"
+],
+[
+"Nutmaster",
+"Fatsa"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7285,
 "n": 1,
 "ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "4-lu-meyve-seti--muz--portakal--elma--mango----sekersiz---sporcu-atistirmalik",
-"url": "https://drynex.com.tr/4-lu-meyve-seti--muz--portakal--elma--mango----sekersiz---sporcu-atistirmalik",
-"imgs": [
-"5e45a3e2-b89a-41c2-8153-91e65404fb94"
-],
-"p": 550.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-mango-elma-muz-portakal-4",
-"t": "4’lü Set: Mango, Elma, Muz, Portakal",
-"sub": "4 × 20 g · Mango, Elma, Muz, Portakal",
-"k": "set",
-"kl": "4’lü set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"elma",
-"muz",
-"portakal"
-],
-"mix": {
-"muz": 1,
-"portakal": 1,
-"elma": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 4,
-"d": [
-"Mango · Elma · Muz · Portakal: her biri ayrı paketlerde. Drynex 4’lü set; mango, elma, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--cilek--muz--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--cilek--muz--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"25f04ab1-9203-4c62-a493-d72b04f038cd"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-elma-muz-3",
-"t": "3’lü Set: Çilek, Elma, Muz",
-"sub": "3 × 20 g · Çilek, Elma, Muz",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"elma",
-"muz"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"elma": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Çilek · Elma · Muz: her biri ayrı paketlerde. Drynex 3’lü set; çilek, elma, muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--cilek--portakal--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--cilek--portakal--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"f63a0485-42f8-4520-aff0-85a48a23f644"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-elma-portakal-3",
-"t": "3’lü Set: Çilek, Elma, Portakal",
-"sub": "3 × 20 g · Çilek, Elma, Portakal",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"elma",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"portakal": 1,
-"elma": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Çilek · Elma · Portakal: her biri ayrı paketlerde. Drynex 3’lü set; çilek, elma, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--cilek--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--cilek--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"dbddd14f-259e-47e5-a2f9-f8c15a2714dc"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-mango-elma-3",
-"t": "3’lü Set: Çilek, Mango, Elma",
-"sub": "3 × 20 g · Çilek, Mango, Elma",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"elma"
-],
-"mix": {
-"cilek": 1,
-"elma": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Çilek · Mango · Elma: her biri ayrı paketlerde. Drynex 3’lü set; çilek, mango, elma paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--cilek--muz--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--cilek--muz--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"854d8590-32c9-4139-a654-830138a485b6"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-mango-muz-3",
-"t": "3’lü Set: Çilek, Mango, Muz",
-"sub": "3 × 20 g · Çilek, Mango, Muz",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"muz"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Çilek · Mango · Muz: her biri ayrı paketlerde. Drynex 3’lü set; çilek, mango, muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--cilek--portakal--mango----sekersiz-dogal-atistirmalik---sporcu---diyet",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--cilek--portakal--mango----sekersiz-dogal-atistirmalik---sporcu---diyet",
-"imgs": [
-"d2acfcd2-a69e-4124-b7e5-a6a101acd2c0"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-mango-portakal-3",
-"t": "3’lü Set: Çilek, Mango, Portakal",
-"sub": "3 × 20 g · Çilek, Mango, Portakal",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"mango",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"portakal": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Çilek · Mango · Portakal: her biri ayrı paketlerde. Drynex 3’lü set; çilek, mango, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--cilek--muz--portakal----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--cilek--muz--portakal----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"9f0f2bf6-7d0f-4382-8e2a-dbb208ab48dc"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-cilek-muz-portakal-3",
-"t": "3’lü Set: Çilek, Muz, Portakal",
-"sub": "3 × 20 g · Çilek, Muz, Portakal",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "cilek",
-"fks": [
-"cilek",
-"muz",
-"portakal"
-],
-"mix": {
-"cilek": 1,
-"muz": 1,
-"portakal": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Çilek · Muz · Portakal: her biri ayrı paketlerde. Drynex 3’lü set; çilek, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331c1c",
-"bgl": "#f7bfbe",
-"col_hex": "#e2394e",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--muz--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--muz--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"a55f2b39-6be3-45de-803d-1badf89ccc85"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-mango-elma-muz-3",
-"t": "3’lü Set: Mango, Elma, Muz",
-"sub": "3 × 20 g · Mango, Elma, Muz",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"elma",
-"muz"
-],
-"mix": {
-"muz": 1,
-"elma": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Mango · Elma · Muz: her biri ayrı paketlerde. Drynex 3’lü set; mango, elma, muz paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--portakal--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--portakal--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"e26a9166-190f-41bd-9cb2-7398f007db49"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-mango-elma-portakal-3",
-"t": "3’lü Set: Mango, Elma, Portakal",
-"sub": "3 × 20 g · Mango, Elma, Portakal",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"elma",
-"portakal"
-],
-"mix": {
-"portakal": 1,
-"elma": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Mango · Elma · Portakal: her biri ayrı paketlerde. Drynex 3’lü set; mango, elma, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--muz--portakal--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--muz--portakal--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"8f1fbf04-6d88-46b0-93ef-a85c313ec70f"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-mango-muz-portakal-3",
-"t": "3’lü Set: Mango, Muz, Portakal",
-"sub": "3 × 20 g · Mango, Muz, Portakal",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "mango",
-"fks": [
-"mango",
-"muz",
-"portakal"
-],
-"mix": {
-"muz": 1,
-"portakal": 1,
-"mango": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Mango · Muz · Portakal: her biri ayrı paketlerde. Drynex 3’lü set; mango, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#332008",
-"bgl": "#f7c98c",
-"col_hex": "#f39a1d",
-"b": "Drynex"
-},
-{
-"handle": "3-lu-meyve-seti--muz--portakal--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"url": "https://drynex.com.tr/3-lu-meyve-seti--muz--portakal--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"imgs": [
-"b885a2af-3591-4b3f-8268-f6e382a5f8a6"
-],
-"p": 410.0,
-"c": 0,
-"av": true,
-"created": "2025-01-01",
-"tg": [
-"avantajli",
-"yeni"
-],
-"v": 0,
-"id": "set-elma-muz-portakal-3",
-"t": "3’lü Set: Elma, Muz, Portakal",
-"sub": "3 × 20 g · Elma, Muz, Portakal",
-"k": "set",
-"kl": "3’lü set",
-"fruit": "",
-"fk": "elma",
-"fks": [
-"elma",
-"muz",
-"portakal"
-],
-"mix": {
-"muz": 1,
-"portakal": 1,
-"elma": 1
-},
-"col": [
-"setler"
-],
-"qty": 3,
-"d": [
-"Elma · Muz · Portakal: her biri ayrı paketlerde. Drynex 3’lü set; elma, muz, portakal paketlerinden oluşur (her paket 20 g).",
-"Tüm meyveler freeze dry yöntemiyle dondurularak kurutulur; ilave şeker ve katkı maddesi içermez. Sporcular, öğrenciler ve sağlıklı atıştırmalık arayanlar için pratik bir set."
-],
-"n": 1,
-"ni": -1,
-"bgc": "#331f1c",
-"bgl": "#f7c4bd",
-"col_hex": "#d8443d",
-"b": "Drynex"
+"bgc": "#33280a",
+"bgl": "#f7db91"
 }
 ],
 "collections": {
-"meyveler": {
-"title": "Tekli paketler",
+"findik": {
+"title": "Fındık ezmeleri ve kremaları",
 "handles": [
-"dondurularak-kurutulmus-cilek",
-"dondurularak-kurutulmus-mango",
-"dondurularak-kurutulmus-elma",
-"dondurularak-kurutulmus-muz"
+"k700",
+"sutlu",
+"k400",
+"mini",
+"krokan",
+"f70"
 ]
 },
-"paketler": {
-"title": "5’li ve 10’lu paketler",
+"yerfistigi": {
+"title": "Yerfıstığı ezmeleri",
 "handles": [
-"freeze-dried-cilek-dondurularak-kurutulmus-katkisiz-citir-cilek-20-gr-5-adet",
-"freeze-dried-mango-dondurularak-kurutulmus-katkisiz-citir-mango-20-gr-5-adet",
-"freeze-dried-elma-dondurularak-kurutulmus-katkisiz-citir-elma-20-gr-5-adet",
-"freeze-dried-muz-dondurularak-kurutulmus-katkisiz-citir-muz-20-gr-5-adet",
-"freeze-dried-portakal-dondurularak-kurutulmus-katkisiz-citir-portakal-20-gr-5-adet",
-"freeze-dried-cilek-dondurularak-kurutulmus-katkisiz-citir-cilek-20-gr-10-adet",
-"freeze-dried-mango-dondurularak-kurutulmus-katkisiz-citir-mango-20-gr-10-adet",
-"freeze-dried-elma-dondurularak-kurutulmus-katkisiz-citir-elma-20-gr-10-adet",
-"freeze-dried-muz-dondurularak-kurutulmus-katkisiz-citir-muz-20-gr-10-adet",
-"freeze-dried-portakal-dondurularak-kurutulmus-katkisiz-citir-portakal-20-gr-10-adet"
+"f100",
+"sekersiz",
+"uzum",
+"f81"
 ]
 },
-"setler": {
-"title": "Karışık setler",
+"atistirmalik": {
+"title": "Tahin ve atıştırmalık",
 "handles": [
-"freeze-dried-dondurularak-kurutulmus-meyve-5li-set-2-muz-2-elma-1-cilek",
-"freeze-dried-dondurularak-kurutulmus-meyve-5li-set-2-muz-2-cilek-1-mango",
-"freeze-dried-meyve-5li-set-3-cilek-2-portakal-dogal-atistirmalik",
-"5-li-meyve-seti--cilek--muz--portakal--elma--mango----sekersiz-sporcu-atistirmalik",
-"drynex-c-vitamini-seti-5li",
-"freeze-dried-meyve-5li-set-2-elma-2-portakal-1-cilek-detoks-seti",
-"drynex-kirmizi-enerji-seti-5li",
-"freeze-dried-dondurularak-kurutulmus-meyve-5li-set-1-cilek-1-mango-1-portakal-1-elma-1-muz",
-"freeze-dried-meyve-5li-set-2-elma-2-mango-1-muz-dogal-atistirmalik",
-"drynex-sari-gunes-seti-5li",
-"drynex-tropikal-esinti-seti-5li",
-"4-lu-meyve-seti--cilek--muz--portakal--elma----sekersiz---sporcu-atistirmalik",
-"4-lu-meyve-seti--cilek--muz--elma--mango----sekersiz---sporcu-atistirmalik",
-"4-lu-meyve-seti--cilek--portakal--elma--mango----sekersiz---sporcu-atistirmalik",
-"4-lu-meyve-seti--cilek--muz--portakal--mango----sekersiz---sporcu-atistirmalik",
-"4-lu-meyve-seti--muz--portakal--elma--mango----sekersiz---sporcu-atistirmalik",
-"3-lu-meyve-seti--cilek--muz--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--cilek--portakal--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--cilek--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--cilek--muz--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--cilek--portakal--mango----sekersiz-dogal-atistirmalik---sporcu---diyet",
-"3-lu-meyve-seti--cilek--muz--portakal----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--muz--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--portakal--elma--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--muz--portakal--mango----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu",
-"3-lu-meyve-seti--muz--portakal--elma----sekersiz-dogal-atistirmalik---sporcu---diyet-uyumlu"
+"sticks",
+"tahin"
 ]
-}
-},
-"fruits": {
-"cilek": {
-"t": "Çilek",
-"col": "#e2394e",
-"dark": "#7d1022",
-"front": "cdc70a46-10af-4c54-9f39-53fe4e163f41",
-"line": "Dalında olgunlaşmış çilek; mayhoş, çıtır ve parlak kırmızı."
-},
-"elma": {
-"t": "Elma",
-"col": "#d8443d",
-"dark": "#6e1a16",
-"front": "18696395-ae17-41cc-a8ef-ccdc54bde6b1",
-"line": "Sulu elma dilimleri; hafif ekşi, cips gibi çıtır."
-},
-"mango": {
-"t": "Mango",
-"col": "#f39a1d",
-"dark": "#7a3f05",
-"front": "e8a8dc0e-da15-4eb4-aec5-40c2b5a087fb",
-"line": "Egzotik mango; yoğun aroması ve doğal tatlılığıyla."
-},
-"muz": {
-"t": "Muz",
-"col": "#f2c230",
-"dark": "#6d4d05",
-"front": "202b5ccb-4a4d-424d-a0b5-1f74eba38c72",
-"line": "Muz dilimleri; kremamsı tadı çıtırlıkla buluşuyor."
-},
-"portakal": {
-"t": "Portakal",
-"col": "#f47a1f",
-"dark": "#7a3203",
-"front": "59aa6f6a-76e9-4ce6-aa94-e2721a54c412",
-"line": "Portakal dilimleri; ferah, hafif ekşi ve C vitamini kaynağı."
 }
 },
 "order": [
-"cilek",
-"mango",
-"elma",
-"muz",
-"portakal"
+"k700",
+"sutlu",
+"f100",
+"sekersiz",
+"uzum",
+"sticks",
+"k400",
+"mini",
+"krokan",
+"f70",
+"f81",
+"tahin"
 ]
 }

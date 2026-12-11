@@ -63,7 +63,7 @@
   }
 
   /* ---------- sepet ---------- */
-  const KEY = 'drynex-cart-v1';
+  const KEY = 'nutmaster-cart-v1';
   let cart = [];
   const loadCart = () => {
     try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
@@ -72,6 +72,7 @@
   const saveCart = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* gizli sekme */ } renderCart(); };
   function addToCart(id, q = 1, open = false) {
     const p = byId[id]; if (!p) return;
+    if (!p.av) { toast(`<b>${esc(p.t)}</b>: fiyat ve sipariş için <a href="tel:+904524240352">0452 424 03 52</a>`); return; }
     const l = cart.find((x) => x.id === id);
     if (l) l.q = Math.min(99, l.q + q); else cart.push({ id, q });
     saveCart();
@@ -231,7 +232,7 @@
         if (st.q) p.set('q', st.q); if (st.sort) p.set('sort', st.sort);
         history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
       }
-      document.title = (tt === 'Tüm ürünler' ? 'Mağaza' : tt) + ' | Drynex';
+      document.title = (tt === 'Tüm ürünler' ? 'Mağaza' : tt) + ' | Nutmaster';
     }
     pills.forEach((b) => b.addEventListener('click', () => { st.f = b.dataset.f; sync(); apply(); }));
     let qt = 0;
@@ -302,7 +303,7 @@
       if (br && cl.length > 2) { br.textContent = x.b; br.href = `${BASE}magaza.html?marka=${x.b.toLowerCase().replace(/ /g, '-')}`; }
       setQ(1);
       panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
-      if (!isShop) document.title = `${x.t} | Drynex`;
+      if (!isShop) document.title = `${x.t} | Nutmaster`;
     }
     function background(x) {
       const nu = layers.find((l) => !l.classList.contains('is-on')) || layers[0], old = layers.find((l) => l !== nu);
@@ -499,16 +500,17 @@
         a.setAttribute('aria-label', k === C ? x.t + ', ürünü incele' : x.t + ' seç');
       });
       const x = HI[order[C]]; if (go && x) go.href = root + 'urun/' + x.id + '.html';
+      if (x) { const n = $('[data-hero-go-n]'), pr = $('[data-hero-go-p]'); if (n) n.textContent = x.t; if (pr) pr.textContent = x.p; }
       podEl.classList.add('is-moving');
       clearTimeout(lblT);
       lblT = setTimeout(() => {
         lbls.forEach((l, k) => { const y = HI[order[k]]; if (y) { l.querySelector('b').textContent = y.t; l.querySelector('span').textContent = y.p; } });
         podEl.classList.remove('is-moving');
       }, 560);
-      if (x) document.dispatchEvent(new CustomEvent('drynex:fruit', { detail: { k: x.k, id: x.id } }));
+      if (x) document.dispatchEvent(new CustomEvent('nm:pick', { detail: { k: x.k, id: x.id } }));
     };
     podium = window.SadefViewer.podium($('[data-gl]', podEl), items, {
-      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon, center: C,
+      W: +podEl.dataset.w, H: +podEl.dataset.h, horizon: +podEl.dataset.horizon, center: C, rim: podEl.dataset.rim,
       onReady: () => requestAnimationFrame(() => {
         podEl.classList.add('is-3d');
         // 3D olduğunu belli et: ortadaki paket bir tur döner, yörünge ve ipucu birkaç saniye görünür

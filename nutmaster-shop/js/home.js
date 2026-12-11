@@ -1,8 +1,8 @@
 /* ==========================================================
-   DRYNEX — anasayfa: tam ekran bölümler arasında yolculuk eden 3D poşet
-   Podyumdan sonra tek bir poşet sahneye girer: "Meyveni seç" bölümünde meyveler arasında
-   dönerek değişir, "Paketi çevir"de arka yüzünü gösterir, "Freeze dry"da küçülüp süzülür,
-   sonraki bölümlerde içerikle birlikte yukarı çıkar. Tüm poşetler js/viewer3d.js modelidir.
+   NUTMASTER — anasayfa: tam ekran bölümler arasında yolculuk eden 3D kavanoz
+   Kaidelerden sonra tek bir kavanoz sahneye girer: "Yakından" bölümünde ürünler arasında
+   dönerek değişir, "Kavanozu çevir"de arka etiketini gösterir, "Fatsa'dan"da küçülüp süzülür,
+   sonraki bölümlerde içerikle birlikte yukarı çıkar. Tüm kavanozlar js/viewer3d.js modelidir.
    ========================================================== */
 (() => {
   'use strict';
@@ -41,6 +41,8 @@
       $('[data-mz-old]').textContent = x.o;
       $('[data-mz-sub]').textContent = x.sub;
       $('[data-mz-add]').dataset.add = x.id;
+      $('[data-mz-add]').hidden = !x.av; $('[data-mz-tel]').hidden = !!x.av;
+      $('[data-mz-facts]').innerHTML = x.f.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
       $('[data-mz-link]').href = `urun/${x.id}.html`;
       mzCh.classList.remove('is-swap');
     }, 260);
@@ -74,10 +76,10 @@
   }
   mzPaint();
   mzCh.classList.remove('is-swap');
-  // kaidelerde seçilen meyve "Yakından" bölümüne taşınır
-  document.addEventListener('drynex:fruit', (e) => { const k = MZ.findIndex((x) => x.k === e.detail.k); if (k >= 0) mzGo(k); });
+  // kaidelerde seçilen ürün "Yakından" bölümüne taşınır
+  document.addEventListener('nm:pick', (e) => { const k = MZ.findIndex((x) => x.k === e.detail.k); if (k >= 0) mzGo(k); });
 
-  /* ---------------- paketi çevir ---------------- */
+  /* ---------------- kavanozu çevir ---------------- */
   const faceBtns = $$('[data-face]');
   let face = 'back';
   function setFace(f) {
@@ -109,11 +111,12 @@
     track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
-  /* ---------------- %97 sayacı ---------------- */
+  /* ---------------- sayaç (2012) ---------------- */
   function countUp() {
     $$('[data-to]').forEach((el) => {
       const to = +el.dataset.to, t0 = performance.now();
-      const f = (now) => { const p = Math.min(1, Math.max(0, (now - t0 - 650) / 1500)); const e = 1 - Math.pow(1 - p, 3); el.textContent = '%' + Math.round(to * e); if (p < 1) requestAnimationFrame(f); };
+      const pre = el.dataset.pre != null ? el.dataset.pre : '%', from = +(el.dataset.from || (to > 1000 ? to - 40 : 0));
+      const f = (now) => { const p = Math.min(1, Math.max(0, (now - t0 - 650) / 1500)); const e = 1 - Math.pow(1 - p, 3); el.textContent = pre + Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(f); };
       requestAnimationFrame(f);
     });
   }
@@ -124,18 +127,18 @@
   let st = null, live = 'A';
   const other = () => (live === 'A' ? 'B' : 'A');
 
-  // poz: x,y ekran koordinatı (−1…1, y yukarı), s = poşet yüksekliğinin ekran yüksekliğine oranı
+  // poz: x,y ekran koordinatı (−1…1, y yukarı), s = kavanoz yüksekliğinin ekran yüksekliğine oranı
   const POSE = {
-    'yakindan': { d: { x: .34, y: .02, s: .6, ry: -.28, sway: .22 }, m: { x: 0, y: .4, s: .32, ry: -.2, sway: .22 } },
-    'paketi-cevir': { d: { x: -.4, y: -.08, s: .64, ry: Math.PI - .32, sway: .12 }, m: { x: 0, y: .4, s: .3, ry: Math.PI - .25, sway: .12 } },
-    'freeze-dry': { d: { x: .5, y: .04, s: .44, ry: -.3, rz: .08, sway: .6 }, m: { x: .62, y: .6, s: .17, ry: -.3, rz: .12, sway: .6 } },
+    'yakindan': { d: { x: .34, y: .02, s: .5, ry: -.28, sway: .22 }, m: { x: 0, y: .42, s: .27, ry: -.2, sway: .22 } },
+    'kavanozu-cevir': { d: { x: -.4, y: -.06, s: .54, ry: Math.PI - .32, sway: .12 }, m: { x: 0, y: .42, s: .26, ry: Math.PI - .25, sway: .12 } },
+    'fatsa': { d: { x: .5, y: .04, s: .36, ry: -.3, rz: .06, sway: .6 }, m: { x: .62, y: .6, s: .15, ry: -.3, rz: .1, sway: .6 } },
   };
   const ORDER = Object.keys(POSE).map((k) => CH[k]);
   function poseFor(cur) {
     const name = FP.chs[cur].dataset.ch;
     if (POSE[name]) {
       const P = { ...(mob() ? POSE[name].m : POSE[name].d), o: 1 };
-      if (name === 'paketi-cevir') P.ry = face === 'front' ? -.32 : Math.PI - .32;
+      if (name === 'kavanozu-cevir') P.ry = face === 'front' ? -.32 : Math.PI - .32;
       return P;
     }
     // bölüm dışı: en yakın pozdan ekranın dışına (içerikle aynı yöne) kayar
@@ -278,18 +281,18 @@
     st.draggable(() => live, $('[data-drag="turn"]'));
     layout();
     document.body.classList.add('has3d');
-    // diğer poşetler boşta önden yüklensin
+    // diğer kavanozlar boşta önden yüklensin
     setTimeout(() => MZ.forEach((x) => V.getTex(x.id).catch(() => {})), 1800);
   }
 
   document.addEventListener('fp:change', (e) => {
-    if (e.detail.name === 'paketi-cevir' && e.detail.dir > 0) face = 'back', faceBtns.forEach((b) => b.classList.toggle('is-on', b.dataset.face === 'back'));
+    if (e.detail.name === 'kavanozu-cevir' && e.detail.dir > 0) face = 'back', faceBtns.forEach((b) => b.classList.toggle('is-on', b.dataset.face === 'back'));
     layout();
-    if (e.detail.name === 'freeze-dry') countUp();
-    if (e.detail.name === 'setler') setsEdge();
+    if (e.detail.name === 'fatsa') countUp();
+    if (e.detail.name === 'kavanozlar') setsEdge();
   });
   addEventListener('resize', layout);
-  if (FP.chs[FP.i].dataset.ch === 'freeze-dry') countUp();
+  if (FP.chs[FP.i].dataset.ch === 'fatsa') countUp();
   const boot = () => init3d().catch((err) => { console.warn('3D başlatılamadı', err); });
   if (window.THREE) boot(); else addEventListener('load', boot);
 })();
