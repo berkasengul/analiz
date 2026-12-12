@@ -56,6 +56,9 @@ def frames_for(segn, off, L):
     for fr in S.reader(f, off, L + .1, (W, HH)):
         if got >= n: break
         last = fr; got += 1; yield fr
+    if last is None:  # başlangıç parçanın sonunu geçtiyse son kareyi tut
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+        last = next(S.reader(f, max(0, d - .2), .2, (W, HH)))
     while got < n: got += 1; yield last
 
 # ---------------- alt yazı: "metin *vurgu*"

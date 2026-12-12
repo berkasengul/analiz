@@ -295,7 +295,7 @@ def seg_phone(name, t0, dur, side=None):
         wr.write(c)
     wr.close(); print(name, "ok")
 
-def seg_models(name, dur=11.0):
+def seg_models(name, dur=21.0, reveal=(3.5, 7.6, 10.4, 14.4, 16.4, 18.6)):
     """Hangi model ne için: Higgsfield'da kullandığımız modeller (geçmişten sayıldı)."""
     rows = [("Nano Banana 2 / 2.1", "Ürün görselleri", "~28 görsel"),
             ("GPT Image 2.6", "Arka plan, İstanbul manzarası", "~25 görsel"),
@@ -309,7 +309,7 @@ def seg_models(name, dur=11.0):
         t = i / FPS; c = BG.copy()
         overlay_rgba(c, hd, (W - hd.shape[1]) / 2, 60, ease(t / .4))
         for k, (m, use, cnt) in enumerate(rows):
-            a = ease((t - .5 - k * .55) / .4)
+            a = ease((t - reveal[k]) / .4)
             if a <= 0: continue
             y = 190 + k * 112
             im = Image.new("RGBA", (1500, 96), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
