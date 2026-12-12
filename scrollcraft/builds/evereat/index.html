@@ -6,26 +6,25 @@
 <title>Ever Eat · Doğanın en çıtır hali</title>
 <meta name="description" content="Evereat dondurularak kurutulmuş meyveler: Daily poşetler ve Premium tenekeler. Şeker ilavesiz, katkısız, %100 meyve.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#5e0915">
+<meta name="theme-color" content="#1f3a16">
 <link rel="icon" href="assets/logo.webp">
+<link rel="preload" href="assets/stage/forest.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="is-fp" data-theme="dark">
 
 <a class="skip" href="#kutu">Kutuya geç</a>
-<span data-sc-progress></span>
 
 <header class="hdr">
   <div class="hdr__in">
-    <a class="hdr__logo" href="#top" aria-label="Ever Eat, başa dön"><img src="assets/logo.webp" alt="Ever Eat" width="110" height="71"></a>
+    <a class="hdr__logo" href="#anasayfa" aria-label="Ever Eat, başa dön"><img src="assets/logo.webp" alt="Ever Eat" width="110" height="71"></a>
     <nav class="hdr__nav" aria-label="Bölümler">
-      <a href="#daily" data-jump="daily">daily</a>
-      <a href="#premium" data-jump="premium">premium</a>
-      <a href="#kesit" data-jump="kesit">freeze dry</a>
-      <a href="#anlar" data-jump="anlar">her an</a>
-      <a href="#iletisim" data-jump="iletisim">iletişim</a>
+      <a href="#daily" data-nav="daily">daily</a>
+      <a href="#premium" data-nav="premium">premium</a>
+      <a href="#freeze-dry" data-nav="freeze-dry">freeze dry</a>
+      <a href="#her-an" data-nav="her-an">her an</a>
+      <a href="#kutu" data-nav="kutu">kutunuz</a>
     </nav>
     <div class="hdr__act">
       <a class="hdr__btn hdr__ig" href="https://www.instagram.com/evereat_tr/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
@@ -36,185 +35,228 @@
 
 <nav class="idx" id="dizin" aria-label="Ürün dizini" hidden>
   <div class="idx__in">
-    <div class="idx__top"><p class="idx__title">Tüm ürünler <span class="sc-nums">18</span></p><button class="idx__x" type="button" data-idx-close aria-label="Kapat"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-    <p class="idx__links"><a href="#kesit" data-jump="kesit">Freeze dry</a><a href="#besin" data-jump="besin">Besin değerleri</a><a href="#kutu" data-jump="kutu">Kutunuz</a><a href="#iletisim" data-jump="iletisim">İletişim</a></p>
-    <div class="idx__group"><p class="eyebrow">Daily · poşet</p><ul><li><a href="#d-cilek-dilim" data-jump="d-cilek-dilim"><i style="--c:#e8475a"></i><span>Dilim çilek</span><span class="sc-nums">15 g · 95 ₺</span></a></li><li><a href="#d-kavun" data-jump="d-kavun"><i style="--c:#f3a65e"></i><span>Dilim kavun</span><span class="sc-nums">15 g · 105 ₺</span></a></li><li><a href="#d-cilek" data-jump="d-cilek"><i style="--c:#d9344a"></i><span>Bütün çilek</span><span class="sc-nums">15 g · 105 ₺</span></a></li><li><a href="#d-elma" data-jump="d-elma"><i style="--c:#8bbf4e"></i><span>Dilim elma</span><span class="sc-nums">20 g · 120 ₺</span></a></li><li><a href="#d-hurma" data-jump="d-hurma"><i style="--c:#ee7f32"></i><span>Dilim cennet hurması</span><span class="sc-nums">30 g · 125 ₺</span></a></li><li><a href="#d-ananas" data-jump="d-ananas"><i style="--c:#efbf2c"></i><span>Dilim ananas</span><span class="sc-nums">20 g · 135 ₺</span></a></li><li><a href="#d-frambuaz" data-jump="d-frambuaz"><i style="--c:#d23468"></i><span>Bütün frambuaz</span><span class="sc-nums">20 g · 165 ₺</span></a></li><li><a href="#d-dut" data-jump="d-dut"><i style="--c:#cdb882"></i><span>Bütün dut</span><span class="sc-nums">25 g · 170 ₺</span></a></li></ul></div><div class="idx__group"><p class="eyebrow">Premium · teneke</p><ul><li><a href="#p-cilek" data-jump="p-cilek"><i style="--c:#e2384b"></i><span>Bütün çilek</span><span class="sc-nums">20 g · 215 ₺</span></a></li><li><a href="#p-hurma" data-jump="p-hurma"><i style="--c:#ea7431"></i><span>Dilim cennet hurması</span><span class="sc-nums">40 g · 215 ₺</span></a></li><li><a href="#p-kavun" data-jump="p-kavun"><i style="--c:#efa452"></i><span>Dilim kavun</span><span class="sc-nums">20 g · 245 ₺</span></a></li><li><a href="#p-ananas" data-jump="p-ananas"><i style="--c:#d9b332"></i><span>Dilim ananas</span><span class="sc-nums">35 g · 270 ₺</span></a></li><li><a href="#p-exotic" data-jump="p-exotic"><i style="--c:#f0953a"></i><span>Exotic Mix</span><span class="sc-nums">21 g · 270 ₺</span></a></li><li><a href="#p-berry" data-jump="p-berry"><i style="--c:#5b3f86"></i><span>Ever Berry Mix</span><span class="sc-nums">30 g · 270 ₺</span></a></li><li><a href="#p-anatolian" data-jump="p-anatolian"><i style="--c:#9a6b3c"></i><span>Anatolian Mix</span><span class="sc-nums">36 g · 270 ₺</span></a></li><li><a href="#p-frambuaz" data-jump="p-frambuaz"><i style="--c:#cc2f57"></i><span>Bütün frambuaz</span><span class="sc-nums">25 g · 305 ₺</span></a></li><li><a href="#p-mersin" data-jump="p-mersin"><i style="--c:#5560a8"></i><span>Yaban mersini</span><span class="sc-nums">30 g · 315 ₺</span></a></li><li><a href="#p-dut" data-jump="p-dut"><i style="--c:#6f7fb6"></i><span>Bütün dut</span><span class="sc-nums">40 g · 380 ₺</span></a></li></ul></div>
+    <div class="idx__top"><p class="idx__title">Tüm ürünler <span class="nums">18</span></p><button class="idx__x" type="button" data-idx-close aria-label="Kapat"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <p class="idx__links"><a href="#freeze-dry" data-jump="freeze-dry">Freeze dry</a><a href="#besin" data-jump="besin">Besin değerleri</a><a href="#kutu" data-jump="kutu">Kutunuz</a><a href="#iletisim" data-jump="iletisim">İletişim</a></p>
+    <div class="idx__group"><p class="eyebrow">Daily · poşet</p><ul><li><a href="#d-cilek-dilim" data-jump="d-cilek-dilim"><i style="--c:#e8475a"></i><span>Dilim çilek</span><span class="nums">15 g · 95 ₺</span></a></li><li><a href="#d-kavun" data-jump="d-kavun"><i style="--c:#f3a65e"></i><span>Dilim kavun</span><span class="nums">15 g · 105 ₺</span></a></li><li><a href="#d-cilek" data-jump="d-cilek"><i style="--c:#d9344a"></i><span>Bütün çilek</span><span class="nums">15 g · 105 ₺</span></a></li><li><a href="#d-elma" data-jump="d-elma"><i style="--c:#8bbf4e"></i><span>Dilim elma</span><span class="nums">20 g · 120 ₺</span></a></li><li><a href="#d-hurma" data-jump="d-hurma"><i style="--c:#ee7f32"></i><span>Dilim cennet hurması</span><span class="nums">30 g · 125 ₺</span></a></li><li><a href="#d-ananas" data-jump="d-ananas"><i style="--c:#efbf2c"></i><span>Dilim ananas</span><span class="nums">20 g · 135 ₺</span></a></li><li><a href="#d-frambuaz" data-jump="d-frambuaz"><i style="--c:#d23468"></i><span>Bütün frambuaz</span><span class="nums">20 g · 165 ₺</span></a></li><li><a href="#d-dut" data-jump="d-dut"><i style="--c:#cdb882"></i><span>Bütün dut</span><span class="nums">25 g · 170 ₺</span></a></li></ul></div><div class="idx__group"><p class="eyebrow">Premium · teneke</p><ul><li><a href="#p-cilek" data-jump="p-cilek"><i style="--c:#e2384b"></i><span>Bütün çilek</span><span class="nums">20 g · 215 ₺</span></a></li><li><a href="#p-hurma" data-jump="p-hurma"><i style="--c:#ea7431"></i><span>Dilim cennet hurması</span><span class="nums">40 g · 215 ₺</span></a></li><li><a href="#p-kavun" data-jump="p-kavun"><i style="--c:#efa452"></i><span>Dilim kavun</span><span class="nums">20 g · 245 ₺</span></a></li><li><a href="#p-ananas" data-jump="p-ananas"><i style="--c:#d9b332"></i><span>Dilim ananas</span><span class="nums">35 g · 270 ₺</span></a></li><li><a href="#p-exotic" data-jump="p-exotic"><i style="--c:#f0953a"></i><span>Exotic Mix</span><span class="nums">21 g · 270 ₺</span></a></li><li><a href="#p-berry" data-jump="p-berry"><i style="--c:#5b3f86"></i><span>Ever Berry Mix</span><span class="nums">30 g · 270 ₺</span></a></li><li><a href="#p-anatolian" data-jump="p-anatolian"><i style="--c:#9a6b3c"></i><span>Anatolian Mix</span><span class="nums">36 g · 270 ₺</span></a></li><li><a href="#p-frambuaz" data-jump="p-frambuaz"><i style="--c:#cc2f57"></i><span>Bütün frambuaz</span><span class="nums">25 g · 305 ₺</span></a></li><li><a href="#p-mersin" data-jump="p-mersin"><i style="--c:#5560a8"></i><span>Yaban mersini</span><span class="nums">30 g · 315 ₺</span></a></li><li><a href="#p-dut" data-jump="p-dut"><i style="--c:#6f7fb6"></i><span>Bütün dut</span><span class="nums">40 g · 380 ₺</span></a></li></ul></div>
   </div>
 </nav>
 
-<main id="top">
+<main class="fpf" id="main" data-fp-fg>
 
-  <!-- 1 · Açılış: kaideler (pin + katmanlar) -->
-  <section class="hero" data-sc-act="pin" data-sc-span="1.3" aria-label="Ever Eat">
-    <div class="sc-stage hero__stage">
-      <div class="hero__wall" aria-hidden="true"></div>
-      <div class="hero__sun" aria-hidden="true" data-sc-parallax="-0.25"></div>
-      <h1 class="hero__title" data-sc-cue="0 0.9 0 0.3">Doğanın en <em>çıtır hali.</em></h1>
-      <div class="hero__peds" data-sc-parallax="-0.1"><button class="ped ped--0" type="button" style="--pc:#b9dc8a;--ph:30%" data-ped="d-elma" aria-label="Dilim elma 20 g, seç"><img class="ped__obj" src="assets/obj/1-evereat-green-apple-elma-meyveli-paket.webp" alt="" loading="eager"><span class="ped__col" aria-hidden="true"></span></button><button class="ped ped--1" type="button" style="--pc:#b8b9ec;--ph:38%" data-ped="p-mersin" aria-label="Yaban mersini 30 g, seç"><img class="ped__obj" src="assets/obj/1-evereat-blueberry-yaban-mersini-meyveli.webp" alt="" loading="eager"><span class="ped__col" aria-hidden="true"></span></button><button class="ped ped--2" type="button" style="--pc:#ff9fa8;--ph:24%" data-ped="p-cilek" aria-label="Bütün çilek 20 g, seç"><img class="ped__obj" src="assets/obj/1-evereat-strawberry-cilek-meyveli.webp" alt="" fetchpriority="high"><span class="ped__col" aria-hidden="true"></span></button><button class="ped ped--3" type="button" style="--pc:#ffbf8a;--ph:36%" data-ped="p-hurma" aria-label="Dilim cennet hurması 40 g, seç"><img class="ped__obj" src="assets/obj/1-evereat-persimmmon-cennet-hurmasi-meyveli.webp" alt="" loading="eager"><span class="ped__col" aria-hidden="true"></span></button><button class="ped ped--4" type="button" style="--pc:#f7df7c;--ph:29%" data-ped="d-ananas" aria-label="Dilim ananas 20 g, seç"><img class="ped__obj" src="assets/obj/1-evereat-pineapple-ananas-meyveli-paket.webp" alt="" loading="eager"><span class="ped__col" aria-hidden="true"></span></button></div>
-      <img class="hero__fruit hero__fruit--l" src="assets/fruit/cilek.webp" alt="" data-sc-parallax="1.1">
-      <img class="hero__fruit hero__fruit--r" src="assets/fruit/ananas.webp" alt="" data-sc-parallax="0.8">
-      <div class="pill" data-sc-cue="0 0.9 0 0.3">
+  <!-- 1 · Açılış: orman, asılı ceviz platformlar -->
+  <section class="ch ch--hero" data-ch="anasayfa" data-theme="dark" aria-label="Ever Eat">
+    <div class="hero" data-hero>
+      <div class="scene" data-scene>
+        <img class="scene__bg" src="assets/stage/forest.webp" srcset="assets/stage/forest-s.webp 836w, assets/stage/forest.webp 1672w" sizes="(orientation: portrait) 180vh, 100vw" alt="" width="1672" height="941" fetchpriority="high">
+        <span class="scene__rays" aria-hidden="true"></span>
+        <div class="scene__spots"><button class="spot" type="button" style="left:2.895%;bottom:36.238%;width:12.632%;--d:0" data-ped="d-elma" data-cx="0.0921" aria-label="Dilim elma 20 g, seç"><span class="spot__shadow" aria-hidden="true"></span><span class="spot__body"><img class="spot__img" src="assets/stage/1-evereat-green-apple-elma-meyveli-paket.webp" alt="" loading="eager"></span><span class="spot__tag" aria-hidden="true"><b>Dilim elma</b><i>120,00 ₺</i></span></button><button class="spot" type="button" style="left:20.372%;bottom:33.688%;width:14.519%;--d:1" data-ped="p-mersin" data-cx="0.2763" aria-label="Yaban mersini 30 g, seç"><span class="spot__shadow" aria-hidden="true"></span><span class="spot__body"><img class="spot__img" src="assets/stage/1-evereat-blueberry-yaban-mersini-meyveli.webp" alt="" loading="eager"></span><span class="spot__tag" aria-hidden="true"><b>Yaban mersini</b><i>315,00 ₺</i></span></button><button class="spot" type="button" style="left:40.925%;bottom:36.344%;width:17.792%;--d:2" data-ped="p-cilek" data-cx="0.4982" aria-label="Bütün çilek 20 g, seç"><span class="spot__shadow" aria-hidden="true"></span><span class="spot__body"><img class="spot__img" src="assets/stage/1-evereat-strawberry-cilek-meyveli.webp" alt="" fetchpriority="high"></span><span class="spot__tag" aria-hidden="true"><b>Bütün çilek</b><i>215,00 ₺</i></span></button><button class="spot" type="button" style="left:65.544%;bottom:33.688%;width:13.529%;--d:3" data-ped="p-hurma" data-cx="0.7231" aria-label="Dilim cennet hurması 40 g, seç"><span class="spot__shadow" aria-hidden="true"></span><span class="spot__body"><img class="spot__img" src="assets/stage/1-evereat-persimmmon-cennet-hurmasi-meyveli.webp" alt="" loading="eager"></span><span class="spot__tag" aria-hidden="true"><b>Dilim cennet hurması</b><i>215,00 ₺</i></span></button><button class="spot" type="button" style="left:84.773%;bottom:36.238%;width:12.751%;--d:4" data-ped="d-ananas" data-cx="0.9115" aria-label="Dilim ananas 20 g, seç"><span class="spot__shadow" aria-hidden="true"></span><span class="spot__body"><img class="spot__img" src="assets/stage/1-evereat-pineapple-ananas-meyveli-paket.webp" alt="" loading="eager"></span><span class="spot__tag" aria-hidden="true"><b>Dilim ananas</b><i>135,00 ₺</i></span></button></div>
+        <span class="scene__motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <span class="hero__veil" aria-hidden="true"></span>
+      <h1 class="hero__title"><span class="ln"><span>Doğanın en</span></span><span class="ln"><em>çıtır hali.</em></span></h1>
+      <p class="hero__sub">Dondurularak kurutulmuş %100 meyve · şeker ilavesiz · katkısız</p>
+      <img class="hero__fg hero__fg--l" src="assets/fruit/cilek.webp" alt="" aria-hidden="true">
+      <div class="pill">
         <button class="pill__nav" type="button" data-ped-step="-1" aria-label="Önceki ürün"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
         <div class="pill__in">
           <p class="pill__name"><span data-pill-name>Bütün çilek</span> <small data-pill-meta>Premium · 20 g</small></p>
-          <p class="pill__price"><b class="sc-nums" data-pill-price>215,00</b> ₺</p>
+          <p class="pill__price"><b class="nums" data-pill-price>215,00</b> ₺</p>
           <button class="pill__add" type="button" data-add="p-cilek" data-name="Bütün çilek" data-line="premium" data-g="20" data-price="215" data-fruit="cilek" aria-label="Bütün çilek, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button>
         </div>
         <button class="pill__nav" type="button" data-ped-step="1" aria-label="Sonraki ürün"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
       </div>
+      <button class="scrollcue" type="button" data-fp-next aria-label="Sonraki bölüm"><span>Kaydırın</span><i></i></button>
     </div>
   </section>
 
-  <!-- 2 · Daily rayı (pan) -->
-  <section class="rail-sec rail-sec--daily" id="daily" data-sc-act="pan" data-sc-span="2.2" aria-labelledby="daily-h">
-    <div class="sc-stage rail-sec__stage">
-      <div class="rail-sec__head">
-        <p class="eyebrow">Daily serisi</p>
-        <h2 class="h2" id="daily-h">Her gün için,<br><em>cebe sığan poşet.</em></h2>
-        <p class="lead">Okul çantasına, ofis çekmecesine, spor çantasına. 15 ile 30 g, 95 ile 170 ₺.</p>
-      </div>
-      <div class="rail" data-sc-pan="0"><article class="card card--daily" id="d-cilek-dilim" data-rail-item style="--c:#e8475a"><div class="card__media"><span class="card__badge">15 g</span><img class="card__img" src="assets/obj/1-strawberry-cilek-dilim-meyveli-paket.webp" alt="Evereat Dilim çilek 15 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim çilek 15 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">95,00</b> ₺</p><button class="card__add" type="button" data-add="d-cilek-dilim" data-name="Dilim çilek" data-line="daily" data-g="15" data-price="95" data-fruit="cilek" aria-label="Dilim çilek, 15 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-kavun" data-rail-item style="--c:#f3a65e"><div class="card__media"><span class="card__badge">15 g</span><img class="card__img" src="assets/obj/1-evereat-melon-kavun-meyveli-paket.webp" alt="Evereat Dilim kavun 15 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim kavun 15 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">105,00</b> ₺</p><button class="card__add" type="button" data-add="d-kavun" data-name="Dilim kavun" data-line="daily" data-g="15" data-price="105" data-fruit="kavun" aria-label="Dilim kavun, 15 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-cilek" data-rail-item style="--c:#d9344a"><div class="card__media"><span class="card__badge">15 g</span><img class="card__img" src="assets/obj/1-strawberry-cilek-meyveli-pakets-1.webp" alt="Evereat Bütün çilek 15 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Bütün çilek 15 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">105,00</b> ₺</p><button class="card__add" type="button" data-add="d-cilek" data-name="Bütün çilek" data-line="daily" data-g="15" data-price="105" data-fruit="cilek" aria-label="Bütün çilek, 15 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-elma" data-rail-item style="--c:#8bbf4e"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-green-apple-elma-meyveli-paket.webp" alt="Evereat Dilim elma 20 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim elma 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">120,00</b> ₺</p><button class="card__add" type="button" data-add="d-elma" data-name="Dilim elma" data-line="daily" data-g="20" data-price="120" data-fruit="elma" aria-label="Dilim elma, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-hurma" data-rail-item style="--c:#ee7f32"><div class="card__media"><span class="card__badge">30 g</span><img class="card__img" src="assets/obj/1-evereat-persimmon-cennet-hurmasi-meyveli-paket.webp" alt="Evereat Dilim cennet hurması 30 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim cennet hurması 30 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">125,00</b> ₺</p><button class="card__add" type="button" data-add="d-hurma" data-name="Dilim cennet hurması" data-line="daily" data-g="30" data-price="125" data-fruit="hurma" aria-label="Dilim cennet hurması, 30 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-ananas" data-rail-item style="--c:#efbf2c"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-pineapple-ananas-meyveli-paket.webp" alt="Evereat Dilim ananas 20 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim ananas 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">135,00</b> ₺</p><button class="card__add" type="button" data-add="d-ananas" data-name="Dilim ananas" data-line="daily" data-g="20" data-price="135" data-fruit="ananas" aria-label="Dilim ananas, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-frambuaz" data-rail-item style="--c:#d23468"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-raspberry-frambuaz-meyveli-paket.webp" alt="Evereat Bütün frambuaz 20 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Bütün frambuaz 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">165,00</b> ₺</p><button class="card__add" type="button" data-add="d-frambuaz" data-name="Bütün frambuaz" data-line="daily" data-g="20" data-price="165" data-fruit="ahududu" aria-label="Bütün frambuaz, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-dut" data-rail-item style="--c:#cdb882"><div class="card__media"><span class="card__badge">25 g</span><img class="card__img" src="assets/obj/1-evereat-mulberry-dut-meyveli-paket.webp" alt="Evereat Bütün dut 25 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Bütün dut 25 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">170,00</b> ₺</p><button class="card__add" type="button" data-add="d-dut" data-name="Bütün dut" data-line="daily" data-g="25" data-price="170" data-fruit="dut" aria-label="Bütün dut, 25 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article></div>
-    </div>
-  </section>
-
-  <!-- 3 · Tepe: freeze dry (pin + --sc-p + iris) -->
-  <section class="peak" id="kesit" data-sc-act="pin" data-sc-span="3.2" aria-labelledby="kesit-h">
-    <div class="sc-stage peak__stage">
-      <div class="peak__room" data-sc-reveal="iris" data-sc-reveal-at="0 0.1"></div>
-      <div class="peak__ring" aria-hidden="true"></div>
-      <div class="peak__fruit"><img src="assets/fruit/cilek.webp" alt="Dondurularak kurutulmuş bütün ve dilim çilek" loading="lazy"></div>
-      <div class="peak__copy">
-        <p class="eyebrow eyebrow--light">Freeze dry nedir?</p>
-        <h2 class="h2 h2--light" id="kesit-h">Isıtmadan,<br><em>dondurarak.</em></h2>
-        <div class="peak__lines">
-          <p class="peak__line" data-sc-cue="0.12 0.4">Meyve önce, kesildiği haliyle dondurulur.</p>
-          <p class="peak__line" data-sc-cue="0.38 0.68">Düşük basınçta içindeki buz, erimeden buhara döner. Şekli yerinde kalır.</p>
-          <p class="peak__line" data-sc-cue="0.66 1 0.3 0">Geriye çıtır meyve kalır. Şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez.</p>
+  <!-- 2 · Daily -->
+  <section class="ch ch--rail ch--daily" data-ch="daily" data-theme="light" aria-labelledby="daily-h">
+    <div class="ch__in">
+      <div class="rs">
+        <div class="rs__head">
+          <div data-r>
+            <p class="eyebrow">Daily serisi</p>
+            <h2 class="h2" id="daily-h"><span class="ln"><span>Her gün için,</span></span><span class="ln"><em>cebe sığan poşet.</em></span></h2>
+          </div>
+          <div class="rs__side" data-r style="--d:2">
+            <p class="lead">Okul çantasına, ofis çekmecesine, spor çantasına. 15 ile 30 g, 95 ile 170 ₺.</p>
+            <div class="rs__arrows"><button type="button" data-rail-step="-1" aria-label="Önceki ürünler"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button type="button" data-rail-step="1" aria-label="Sonraki ürünler"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+          </div>
         </div>
-        <ol class="steps" data-steps>
-          <li><span class="steps__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Donar</b></li>
-          <li><span class="steps__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-2.5 0-4-1.8-4-4s1.8-4 4-4c.5-3 3-5 6-5s5.5 2.5 5.5 5.5c1.9.3 3.5 1.9 3.5 3.8 0 2.1-1.7 3.7-3.8 3.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b>Buz buhar olur</b></li>
-          <li><span class="steps__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Çıtır kalır</b></li>
-        </ol>
+        <div class="rail drag" data-rail><article class="card card--daily" id="d-cilek-dilim" data-rail-item style="--c:#e8475a"><div class="card__media"><span class="card__badge">15 g</span><img class="card__img" src="assets/obj/1-strawberry-cilek-dilim-meyveli-paket.webp" alt="Evereat Dilim çilek 15 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim çilek 15 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">95,00</b> ₺</p><button class="card__add" type="button" data-add="d-cilek-dilim" data-name="Dilim çilek" data-line="daily" data-g="15" data-price="95" data-fruit="cilek" aria-label="Dilim çilek, 15 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-kavun" data-rail-item style="--c:#f3a65e"><div class="card__media"><span class="card__badge">15 g</span><img class="card__img" src="assets/obj/1-evereat-melon-kavun-meyveli-paket.webp" alt="Evereat Dilim kavun 15 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim kavun 15 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">105,00</b> ₺</p><button class="card__add" type="button" data-add="d-kavun" data-name="Dilim kavun" data-line="daily" data-g="15" data-price="105" data-fruit="kavun" aria-label="Dilim kavun, 15 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-cilek" data-rail-item style="--c:#d9344a"><div class="card__media"><span class="card__badge">15 g</span><img class="card__img" src="assets/obj/1-strawberry-cilek-meyveli-pakets-1.webp" alt="Evereat Bütün çilek 15 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Bütün çilek 15 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">105,00</b> ₺</p><button class="card__add" type="button" data-add="d-cilek" data-name="Bütün çilek" data-line="daily" data-g="15" data-price="105" data-fruit="cilek" aria-label="Bütün çilek, 15 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-elma" data-rail-item style="--c:#8bbf4e"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-green-apple-elma-meyveli-paket.webp" alt="Evereat Dilim elma 20 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim elma 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">120,00</b> ₺</p><button class="card__add" type="button" data-add="d-elma" data-name="Dilim elma" data-line="daily" data-g="20" data-price="120" data-fruit="elma" aria-label="Dilim elma, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-hurma" data-rail-item style="--c:#ee7f32"><div class="card__media"><span class="card__badge">30 g</span><img class="card__img" src="assets/obj/1-evereat-persimmon-cennet-hurmasi-meyveli-paket.webp" alt="Evereat Dilim cennet hurması 30 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim cennet hurması 30 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">125,00</b> ₺</p><button class="card__add" type="button" data-add="d-hurma" data-name="Dilim cennet hurması" data-line="daily" data-g="30" data-price="125" data-fruit="hurma" aria-label="Dilim cennet hurması, 30 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-ananas" data-rail-item style="--c:#efbf2c"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-pineapple-ananas-meyveli-paket.webp" alt="Evereat Dilim ananas 20 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Dilim ananas 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">135,00</b> ₺</p><button class="card__add" type="button" data-add="d-ananas" data-name="Dilim ananas" data-line="daily" data-g="20" data-price="135" data-fruit="ananas" aria-label="Dilim ananas, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-frambuaz" data-rail-item style="--c:#d23468"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-raspberry-frambuaz-meyveli-paket.webp" alt="Evereat Bütün frambuaz 20 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Bütün frambuaz 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">165,00</b> ₺</p><button class="card__add" type="button" data-add="d-frambuaz" data-name="Bütün frambuaz" data-line="daily" data-g="20" data-price="165" data-fruit="ahududu" aria-label="Bütün frambuaz, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--daily" id="d-dut" data-rail-item style="--c:#cdb882"><div class="card__media"><span class="card__badge">25 g</span><img class="card__img" src="assets/obj/1-evereat-mulberry-dut-meyveli-paket.webp" alt="Evereat Bütün dut 25 g, poşet" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>DAILY</span></p><h3 class="card__title">Bütün dut 25 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">170,00</b> ₺</p><button class="card__add" type="button" data-add="d-dut" data-name="Bütün dut" data-line="daily" data-g="25" data-price="170" data-fruit="dut" aria-label="Bütün dut, 25 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article></div>
       </div>
     </div>
   </section>
 
-  <!-- 4 · Premium rayı (pan + tilt), koyu oda -->
-  <section class="rail-sec rail-sec--premium" id="premium" data-sc-act="pan" data-sc-span="2.6" aria-labelledby="premium-h">
-    <div class="sc-stage rail-sec__stage">
-      <div class="rail-sec__head">
-        <p class="eyebrow eyebrow--light">Premium serisi</p>
-        <h2 class="h2 h2--light" id="premium-h">Özel anlar için,<br><em>baskılı teneke.</em></h2>
-        <p class="lead lead--light">On teneke, üç karışım. 20 ile 40 g, 215 ile 380 ₺.</p>
-      </div>
-      <div class="rail" data-sc-pan="0"><article class="card card--premium" id="p-cilek" data-rail-item style="--c:#e2384b"><div class="card__media" data-sc-tilt="5"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-strawberry-cilek-meyveli.webp" alt="Evereat Bütün çilek 20 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Bütün çilek 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">215,00</b> ₺</p><button class="card__add" type="button" data-add="p-cilek" data-name="Bütün çilek" data-line="premium" data-g="20" data-price="215" data-fruit="cilek" aria-label="Bütün çilek, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-hurma" data-rail-item style="--c:#ea7431"><div class="card__media" data-sc-tilt="5"><span class="card__badge">40 g</span><img class="card__img" src="assets/obj/1-evereat-persimmmon-cennet-hurmasi-meyveli.webp" alt="Evereat Dilim cennet hurması 40 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Dilim cennet hurması 40 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">215,00</b> ₺</p><button class="card__add" type="button" data-add="p-hurma" data-name="Dilim cennet hurması" data-line="premium" data-g="40" data-price="215" data-fruit="hurma" aria-label="Dilim cennet hurması, 40 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-kavun" data-rail-item style="--c:#efa452"><div class="card__media" data-sc-tilt="5"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-melon-kavun-meyveli.webp" alt="Evereat Dilim kavun 20 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Dilim kavun 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">245,00</b> ₺</p><button class="card__add" type="button" data-add="p-kavun" data-name="Dilim kavun" data-line="premium" data-g="20" data-price="245" data-fruit="kavun" aria-label="Dilim kavun, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-ananas" data-rail-item style="--c:#d9b332"><div class="card__media" data-sc-tilt="5"><span class="card__badge">35 g</span><img class="card__img" src="assets/obj/1-evereat-pineapple-ananas-meyveli.webp" alt="Evereat Dilim ananas 35 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Dilim ananas 35 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-ananas" data-name="Dilim ananas" data-line="premium" data-g="35" data-price="270" data-fruit="ananas" aria-label="Dilim ananas, 35 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-exotic" data-rail-item style="--c:#f0953a"><div class="card__media" data-sc-tilt="5"><span class="card__badge">21 g</span><img class="card__img" src="assets/obj/1-evereat-exotic-bites-meyveli.webp" alt="Evereat Exotic Mix 21 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Exotic Mix 21 g</h3><p class="card__sub">Kavun, ananas, mango</p><div class="card__foot"><p class="card__price"><b class="sc-nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-exotic" data-name="Exotic Mix" data-line="premium" data-g="21" data-price="270" data-fruit="ananas" aria-label="Exotic Mix, 21 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-berry" data-rail-item style="--c:#5b3f86"><div class="card__media" data-sc-tilt="5"><span class="card__badge">30 g</span><img class="card__img" src="assets/obj/1-evereat-ever-berry-meyveli.webp" alt="Evereat Ever Berry Mix 30 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Ever Berry Mix 30 g</h3><p class="card__sub">Yaban mersini, çilek, ahududu, böğürtlen</p><div class="card__foot"><p class="card__price"><b class="sc-nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-berry" data-name="Ever Berry Mix" data-line="premium" data-g="30" data-price="270" data-fruit="ahududu" aria-label="Ever Berry Mix, 30 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-anatolian" data-rail-item style="--c:#9a6b3c"><div class="card__media" data-sc-tilt="5"><span class="card__badge">36 g</span><img class="card__img" src="assets/obj/1-evereat-anatolian-mix-meyveli.webp" alt="Evereat Anatolian Mix 36 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Anatolian Mix 36 g</h3><p class="card__sub">Incir, dut, hurma</p><div class="card__foot"><p class="card__price"><b class="sc-nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-anatolian" data-name="Anatolian Mix" data-line="premium" data-g="36" data-price="270" data-fruit="incir" aria-label="Anatolian Mix, 36 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-frambuaz" data-rail-item style="--c:#cc2f57"><div class="card__media" data-sc-tilt="5"><span class="card__badge">25 g</span><img class="card__img" src="assets/obj/1-evereat-raspberry-ahududu-meyveli.webp" alt="Evereat Bütün frambuaz 25 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Bütün frambuaz 25 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">305,00</b> ₺</p><button class="card__add" type="button" data-add="p-frambuaz" data-name="Bütün frambuaz" data-line="premium" data-g="25" data-price="305" data-fruit="ahududu" aria-label="Bütün frambuaz, 25 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-mersin" data-rail-item style="--c:#5560a8"><div class="card__media" data-sc-tilt="5"><span class="card__badge">30 g</span><img class="card__img" src="assets/obj/1-evereat-blueberry-yaban-mersini-meyveli.webp" alt="Evereat Yaban mersini 30 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Yaban mersini 30 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">315,00</b> ₺</p><button class="card__add" type="button" data-add="p-mersin" data-name="Yaban mersini" data-line="premium" data-g="30" data-price="315" data-fruit="mersin" aria-label="Yaban mersini, 30 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-dut" data-rail-item style="--c:#6f7fb6"><div class="card__media" data-sc-tilt="5"><span class="card__badge">40 g</span><img class="card__img" src="assets/obj/1-evereat-mulberry-dut-meyveli.webp" alt="Evereat Bütün dut 40 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Bütün dut 40 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="sc-nums">380,00</b> ₺</p><button class="card__add" type="button" data-add="p-dut" data-name="Bütün dut" data-line="premium" data-g="40" data-price="380" data-fruit="dut" aria-label="Bütün dut, 40 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article></div>
-    </div>
-  </section>
-
-  <!-- 5 · Her an yanında (flow) -->
-  <section class="moments" id="anlar" aria-labelledby="anlar-h">
-    <div class="wrap moments__in">
-      <div class="moments__head" data-sc-in>
-        <p class="eyebrow">Hayatın her anında</p>
-        <h2 class="h2" id="anlar-h">Her an yanınızda,<br><em>erime derdi yok.</em></h2>
-        <p class="lead">Kahvaltıda kasenin üstünde, sofrada, sporda, çantada. Fotoğraflar Evereat'in kendi çekimleri.</p>
-        <ul class="uses">
-          <li><span class="uses__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM9 8V6a3 3 0 0 1 6 0v2M9 13h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Okul çantası</li>
-          <li><span class="uses__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5h6v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>Ofis çekmecesi</li>
-          <li><span class="uses__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Spor çantası</li>
-        </ul>
-      </div>
-      <div class="moments__grid" data-sc-in data-sc-stagger="90">
-        <figure class="mo" style="--c:#5560a8"><img src="assets/life/blueberry-lifestyle.jpg" alt="Yaban mersini tenekesi ve yaban mersinli kase, mutfak tezgahında" loading="lazy"><figcaption><small>Kahvaltıda</small>Yaban mersini</figcaption></figure>
-        <figure class="mo" style="--c:#8bbf4e"><img src="assets/life/apple-paket-lifestyle.jpg" alt="Dilim elma poşeti spor salonunda tezgah üzerinde" loading="lazy"><figcaption><small>Sporda</small>Dilim elma</figcaption></figure>
-        <figure class="mo" style="--c:#5b3f86"><img src="assets/life/ever-berry-lifestyle.jpg" alt="Ever Berry tenekesi ve meyveli kase" loading="lazy"><figcaption><small>Kasenin üstünde</small>Ever Berry Mix</figcaption></figure>
-        <figure class="mo" style="--c:#efa452"><img src="assets/life/melon-lifestyle.jpg" alt="Kavun tenekesi, arkadaşlarla akşam sofrasında" loading="lazy"><figcaption><small>Sofrada</small>Dilim kavun</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 · Besin değerleri (flow + count) -->
-  <section class="nut" id="besin" aria-labelledby="besin-h">
-    <div class="wrap nut__in">
-      <div class="nut__head" data-sc-in>
-        <p class="eyebrow">Besin değerleri</p>
-        <h2 class="h2" id="besin-h">Etikette ne varsa,<br><em>o kadar.</em></h2>
-        <p class="lead">Bütün çilek, 100 g başına. Değerler Evereat paket etiketinden; şekerler meyvenin kendisinden gelir.</p>
-        <div class="nut__stats">
-          <div><b><span data-sc-count="0 357">357</span></b><small>kcal</small></div>
-          <div><b>21,4 g</b><small>lif</small></div>
-          <div><b>7,14 g</b><small>protein</small></div>
-          <div><b>0 g</b><small>tuz</small></div>
+  <!-- 3 · Freeze dry -->
+  <section class="ch ch--fd" data-ch="freeze-dry" data-theme="dark" aria-labelledby="kesit-h">
+    <div class="ch__in">
+      <div class="peak" data-peak data-step="0">
+        <span class="peak__ring" aria-hidden="true"></span>
+        <span class="peak__ring peak__ring--2" aria-hidden="true"></span>
+        <div class="peak__fruit"><img src="assets/fruit/cilek.webp" alt="Dondurularak kurutulmuş bütün ve dilim çilek" loading="lazy"></div>
+        <div class="peak__copy">
+          <div data-r>
+            <p class="eyebrow eyebrow--light">Freeze dry nedir?</p>
+            <h2 class="h2 h2--light" id="kesit-h"><span class="ln"><span>Isıtmadan,</span></span><span class="ln"><em>dondurarak.</em></span></h2>
+          </div>
+          <div class="peak__lines" data-r style="--d:2" aria-live="polite">
+            <p class="peak__line">Meyve önce, kesildiği haliyle dondurulur.</p>
+            <p class="peak__line">Düşük basınçta içindeki buz, erimeden buhara döner. Şekli yerinde kalır.</p>
+            <p class="peak__line">Geriye çıtır meyve kalır. Şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez.</p>
+          </div>
+          <ol class="steps" data-r style="--d:3">
+            <li><button type="button" data-step-go="0"><span class="steps__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Donar</b></button></li>
+            <li><button type="button" data-step-go="1"><span class="steps__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-2.5 0-4-1.8-4-4s1.8-4 4-4c.5-3 3-5 6-5s5.5 2.5 5.5 5.5c1.9.3 3.5 1.9 3.5 3.8 0 2.1-1.7 3.7-3.8 3.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b>Buz buhar olur</b></button></li>
+            <li><button type="button" data-step-go="2"><span class="steps__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Çıtır kalır</b></button></li>
+          </ol>
         </div>
       </div>
-      <div class="nut__card" data-sc-in>
-        <img class="nut__fruit" src="assets/fruit/cilek.webp" alt="" loading="lazy">
-        <table class="nut__t">
-          <caption>Bütün çilek · 100 g</caption>
-          <tbody>
-            <tr><th scope="row">Enerji</th><td>357 kcal <small>/ 1494 kJ</small></td></tr>
-            <tr><th scope="row">Karbonhidrat</th><td>82,1 g</td></tr>
-            <tr class="sub"><th scope="row">şekerler</th><td>53,6 g</td></tr>
-            <tr><th scope="row">Lif</th><td>21,4 g</td></tr>
-            <tr><th scope="row">Protein</th><td>7,14 g</td></tr>
-            <tr><th scope="row">Yağ</th><td>0,79 g</td></tr>
-            <tr class="sub"><th scope="row">doymuş yağ</th><td>0 g</td></tr>
-            <tr><th scope="row">Tuz</th><td>0 g</td></tr>
-          </tbody>
-        </table>
+    </div>
+  </section>
+
+  <!-- 4 · Premium -->
+  <section class="ch ch--rail ch--premium" data-ch="premium" data-theme="dark" aria-labelledby="premium-h">
+    <div class="ch__in">
+      <div class="rs">
+        <div class="rs__head">
+          <div data-r>
+            <p class="eyebrow eyebrow--light">Premium serisi</p>
+            <h2 class="h2 h2--light" id="premium-h"><span class="ln"><span>Özel anlar için,</span></span><span class="ln"><em>baskılı teneke.</em></span></h2>
+          </div>
+          <div class="rs__side" data-r style="--d:2">
+            <p class="lead lead--light">On teneke, üç karışım. 20 ile 40 g, 215 ile 380 ₺.</p>
+            <div class="rs__arrows"><button type="button" data-rail-step="-1" aria-label="Önceki ürünler"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button type="button" data-rail-step="1" aria-label="Sonraki ürünler"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+          </div>
+        </div>
+        <div class="rail drag" data-rail><article class="card card--premium" id="p-cilek" data-rail-item style="--c:#e2384b"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-strawberry-cilek-meyveli.webp" alt="Evereat Bütün çilek 20 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Bütün çilek 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">215,00</b> ₺</p><button class="card__add" type="button" data-add="p-cilek" data-name="Bütün çilek" data-line="premium" data-g="20" data-price="215" data-fruit="cilek" aria-label="Bütün çilek, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-hurma" data-rail-item style="--c:#ea7431"><div class="card__media"><span class="card__badge">40 g</span><img class="card__img" src="assets/obj/1-evereat-persimmmon-cennet-hurmasi-meyveli.webp" alt="Evereat Dilim cennet hurması 40 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Dilim cennet hurması 40 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">215,00</b> ₺</p><button class="card__add" type="button" data-add="p-hurma" data-name="Dilim cennet hurması" data-line="premium" data-g="40" data-price="215" data-fruit="hurma" aria-label="Dilim cennet hurması, 40 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-kavun" data-rail-item style="--c:#efa452"><div class="card__media"><span class="card__badge">20 g</span><img class="card__img" src="assets/obj/1-evereat-melon-kavun-meyveli.webp" alt="Evereat Dilim kavun 20 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Dilim kavun 20 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">245,00</b> ₺</p><button class="card__add" type="button" data-add="p-kavun" data-name="Dilim kavun" data-line="premium" data-g="20" data-price="245" data-fruit="kavun" aria-label="Dilim kavun, 20 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-ananas" data-rail-item style="--c:#d9b332"><div class="card__media"><span class="card__badge">35 g</span><img class="card__img" src="assets/obj/1-evereat-pineapple-ananas-meyveli.webp" alt="Evereat Dilim ananas 35 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Dilim ananas 35 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-ananas" data-name="Dilim ananas" data-line="premium" data-g="35" data-price="270" data-fruit="ananas" aria-label="Dilim ananas, 35 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-exotic" data-rail-item style="--c:#f0953a"><div class="card__media"><span class="card__badge">21 g</span><img class="card__img" src="assets/obj/1-evereat-exotic-bites-meyveli.webp" alt="Evereat Exotic Mix 21 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Exotic Mix 21 g</h3><p class="card__sub">Kavun, ananas, mango</p><div class="card__foot"><p class="card__price"><b class="nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-exotic" data-name="Exotic Mix" data-line="premium" data-g="21" data-price="270" data-fruit="ananas" aria-label="Exotic Mix, 21 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-berry" data-rail-item style="--c:#5b3f86"><div class="card__media"><span class="card__badge">30 g</span><img class="card__img" src="assets/obj/1-evereat-ever-berry-meyveli.webp" alt="Evereat Ever Berry Mix 30 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Ever Berry Mix 30 g</h3><p class="card__sub">Yaban mersini, çilek, ahududu, böğürtlen</p><div class="card__foot"><p class="card__price"><b class="nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-berry" data-name="Ever Berry Mix" data-line="premium" data-g="30" data-price="270" data-fruit="ahududu" aria-label="Ever Berry Mix, 30 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-anatolian" data-rail-item style="--c:#9a6b3c"><div class="card__media"><span class="card__badge">36 g</span><img class="card__img" src="assets/obj/1-evereat-anatolian-mix-meyveli.webp" alt="Evereat Anatolian Mix 36 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Anatolian Mix 36 g</h3><p class="card__sub">Incir, dut, hurma</p><div class="card__foot"><p class="card__price"><b class="nums">270,00</b> ₺</p><button class="card__add" type="button" data-add="p-anatolian" data-name="Anatolian Mix" data-line="premium" data-g="36" data-price="270" data-fruit="incir" aria-label="Anatolian Mix, 36 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-frambuaz" data-rail-item style="--c:#cc2f57"><div class="card__media"><span class="card__badge">25 g</span><img class="card__img" src="assets/obj/1-evereat-raspberry-ahududu-meyveli.webp" alt="Evereat Bütün frambuaz 25 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Bütün frambuaz 25 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">305,00</b> ₺</p><button class="card__add" type="button" data-add="p-frambuaz" data-name="Bütün frambuaz" data-line="premium" data-g="25" data-price="305" data-fruit="ahududu" aria-label="Bütün frambuaz, 25 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-mersin" data-rail-item style="--c:#5560a8"><div class="card__media"><span class="card__badge">30 g</span><img class="card__img" src="assets/obj/1-evereat-blueberry-yaban-mersini-meyveli.webp" alt="Evereat Yaban mersini 30 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Yaban mersini 30 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">315,00</b> ₺</p><button class="card__add" type="button" data-add="p-mersin" data-name="Yaban mersini" data-line="premium" data-g="30" data-price="315" data-fruit="mersin" aria-label="Yaban mersini, 30 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article><article class="card card--premium" id="p-dut" data-rail-item style="--c:#6f7fb6"><div class="card__media"><span class="card__badge">40 g</span><img class="card__img" src="assets/obj/1-evereat-mulberry-dut-meyveli.webp" alt="Evereat Bütün dut 40 g, teneke" loading="lazy" decoding="async"></div><div class="card__body"><p class="card__brand">EVER EAT · <span>PREMIUM</span></p><h3 class="card__title">Bütün dut 40 g</h3><p class="card__sub">Dondurularak kurutulmuş</p><div class="card__foot"><p class="card__price"><b class="nums">380,00</b> ₺</p><button class="card__add" type="button" data-add="p-dut" data-name="Bütün dut" data-line="premium" data-g="40" data-price="380" data-fruit="dut" aria-label="Bütün dut, 40 g, kutuya ekle"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kutuya ekle</span></button></div></div></article></div>
       </div>
     </div>
   </section>
 
-  <!-- 7 · Kutunuz (flow) -->
-  <section class="boxsec" id="kutu" aria-labelledby="kutu-h">
-    <div class="wrap boxsec__in">
-      <div class="boxsec__head" data-sc-in>
-        <p class="eyebrow">Kendi kutunu oluştur</p>
-        <h2 class="h2" id="kutu-h">Gezerken seçtiklerin,<br><em>tek kutuda.</em></h2>
-        <p class="lead">Kartlardaki “Kutuya ekle” ile köşedeki tenekeyi doldurun. Kutu bu tarayıcıda saklanır.</p>
-        <ul class="trust">
-          <li>Vegan</li><li>Glutensiz</li><li>Şeker ilavesiz</li><li>2 iş gününde kargoda</li>
-        </ul>
+  <!-- 5 · Her an -->
+  <section class="ch ch--moments" data-ch="her-an" data-theme="light" aria-labelledby="anlar-h">
+    <div class="ch__in">
+      <div class="wrap moments__in">
+        <div class="moments__head">
+          <div data-r>
+            <p class="eyebrow">Hayatın her anında</p>
+            <h2 class="h2" id="anlar-h"><span class="ln"><span>Her an yanınızda,</span></span><span class="ln"><em>erime derdi yok.</em></span></h2>
+          </div>
+          <p class="lead" data-r style="--d:2">Kahvaltıda kasenin üstünde, sofrada, sporda, çantada. Fotoğraflar Evereat'in kendi çekimleri.</p>
+          <ul class="uses" data-r style="--d:3">
+            <li><span class="uses__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM9 8V6a3 3 0 0 1 6 0v2M9 13h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Okul çantası</li>
+            <li><span class="uses__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5h6v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>Ofis çekmecesi</li>
+            <li><span class="uses__ic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Spor çantası</li>
+          </ul>
+        </div>
+        <div class="moments__grid">
+          <figure class="mo" data-r style="--c:#5560a8;--d:2"><img src="assets/life/blueberry-lifestyle.jpg" alt="Yaban mersini tenekesi ve yaban mersinli kase, mutfak tezgahında" loading="lazy"><figcaption><small>Kahvaltıda</small>Yaban mersini</figcaption></figure>
+          <figure class="mo" data-r style="--c:#8bbf4e;--d:3"><img src="assets/life/apple-paket-lifestyle.jpg" alt="Dilim elma poşeti spor salonunda tezgah üzerinde" loading="lazy"><figcaption><small>Sporda</small>Dilim elma</figcaption></figure>
+          <figure class="mo" data-r style="--c:#5b3f86;--d:4"><img src="assets/life/ever-berry-lifestyle.jpg" alt="Ever Berry tenekesi ve meyveli kase" loading="lazy"><figcaption><small>Kasenin üstünde</small>Ever Berry Mix</figcaption></figure>
+          <figure class="mo" data-r style="--c:#efa452;--d:5"><img src="assets/life/melon-lifestyle.jpg" alt="Kavun tenekesi, arkadaşlarla akşam sofrasında" loading="lazy"><figcaption><small>Sofrada</small>Dilim kavun</figcaption></figure>
+        </div>
       </div>
-      <div class="plate" data-sc-in>
-        <div class="plate__top"><p class="plate__title">Kutunuz</p><p class="plate__meta" data-box-meta>Henüz boş</p></div>
-        <ol class="plate__list" data-box-list></ol>
-        <p class="plate__empty" data-box-empty>Henüz ürün eklemediniz.</p>
-        <div class="plate__bar"><span data-box-bar></span></div>
-        <p class="plate__ship" data-box-ship>500 ₺ ve üzeri siparişte kargo ücretsiz.</p>
-        <div class="plate__sum"><span>Toplam</span><p><b class="sc-nums" data-box-total>0</b> ₺</p></div>
-        <a class="btn btn--red btn--block" href="https://evereat.com/" target="_blank" rel="noopener">Kutuyu evereat.com'da tamamla <svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="plate__fine">İlk alışverişinize %10 indirim evereat.com'da.</p>
+    </div>
+  </section>
+
+  <!-- 6 · Besin değerleri -->
+  <section class="ch ch--nut" data-ch="besin" data-theme="light" aria-labelledby="besin-h">
+    <div class="ch__in">
+      <div class="wrap nut__in">
+        <div class="nut__head">
+          <div data-r>
+            <p class="eyebrow">Besin değerleri</p>
+            <h2 class="h2" id="besin-h"><span class="ln"><span>Etikette ne varsa,</span></span><span class="ln"><em>o kadar.</em></span></h2>
+          </div>
+          <p class="lead" data-r style="--d:2">Bütün çilek, 100 g başına. Değerler Evereat paket etiketinden; şekerler meyvenin kendisinden gelir.</p>
+          <div class="nut__stats" data-r style="--d:3">
+            <div><b><span data-count="357">357</span></b><small>kcal</small></div>
+            <div><b>21,4 g</b><small>lif</small></div>
+            <div><b>7,14 g</b><small>protein</small></div>
+            <div><b>0 g</b><small>tuz</small></div>
+          </div>
+        </div>
+        <div class="nut__card" data-r style="--d:3">
+          <img class="nut__fruit" src="assets/fruit/cilek.webp" alt="" loading="lazy">
+          <table class="nut__t">
+            <caption>Bütün çilek · 100 g</caption>
+            <tbody>
+              <tr><th scope="row">Enerji</th><td>357 kcal <small>/ 1494 kJ</small></td></tr>
+              <tr><th scope="row">Karbonhidrat</th><td>82,1 g</td></tr>
+              <tr class="sub"><th scope="row">şekerler</th><td>53,6 g</td></tr>
+              <tr><th scope="row">Lif</th><td>21,4 g</td></tr>
+              <tr><th scope="row">Protein</th><td>7,14 g</td></tr>
+              <tr><th scope="row">Yağ</th><td>0,79 g</td></tr>
+              <tr class="sub"><th scope="row">doymuş yağ</th><td>0 g</td></tr>
+              <tr><th scope="row">Tuz</th><td>0 g</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 7 · Kutunuz -->
+  <section class="ch ch--box" data-ch="kutu" data-theme="light" aria-labelledby="kutu-h" id="kutu">
+    <div class="ch__in">
+      <div class="wrap boxsec__in">
+        <div class="boxsec__head">
+          <div data-r>
+            <p class="eyebrow">Kendi kutunu oluştur</p>
+            <h2 class="h2" id="kutu-h"><span class="ln"><span>Gezerken seçtiklerin,</span></span><span class="ln"><em>tek kutuda.</em></span></h2>
+          </div>
+          <p class="lead" data-r style="--d:2">Ürünlerdeki “Kutuya ekle” ile köşedeki tenekeyi doldurun. Kutu bu tarayıcıda saklanır.</p>
+          <ul class="trust" data-r style="--d:3">
+            <li>Vegan</li><li>Glutensiz</li><li>Şeker ilavesiz</li><li>2 iş gününde kargoda</li>
+          </ul>
+        </div>
+        <div class="plate" data-r style="--d:3">
+          <div class="plate__top"><p class="plate__title">Kutunuz</p><p class="plate__meta" data-box-meta>Henüz boş</p></div>
+          <ol class="plate__list" data-box-list></ol>
+          <p class="plate__empty" data-box-empty>Henüz ürün eklemediniz.</p>
+          <div class="plate__bar"><span data-box-bar></span></div>
+          <p class="plate__ship" data-box-ship>500 ₺ ve üzeri siparişte kargo ücretsiz.</p>
+          <div class="plate__sum"><span>Toplam</span><p><b class="nums" data-box-total>0</b> ₺</p></div>
+          <a class="btn btn--red btn--block" href="https://evereat.com/" target="_blank" rel="noopener">Kutuyu evereat.com'da tamamla <svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="plate__fine">İlk alışverişinize %10 indirim evereat.com'da.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · İletişim -->
+  <section class="ch ch--end" data-ch="iletisim" data-theme="dark" aria-label="İletişim">
+    <div class="ch__in">
+      <footer class="ftr" id="iletisim">
+        <div class="wrap">
+          <div class="ftr__top" data-r>
+            <div>
+              <p class="eyebrow eyebrow--light">Bize ulaşın</p>
+              <h2 class="h2 h2--light"><span class="ln"><span>Sipariş, toptan ve</span></span><span class="ln"><em>iş birlikleri için.</em></span></h2>
+            </div>
+            <a class="ftr__mail" href="mailto:info@evereat.com"><small>E-posta</small><span>info@evereat.com</span><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="ftr__cols" data-r style="--d:2">
+            <div class="ftr__brand">
+              <img src="assets/logo-white.webp" alt="Ever Eat" width="120" height="75" loading="lazy">
+              <p>Dondurularak kurutulmuş meyve. %100 meyve, şeker ilavesiz, katkı maddesi içermez.</p>
+            </div>
+            <div><p class="ftr__h">Ürünler</p><a href="#daily">Daily poşetler</a><a href="#premium">Premium tenekeler</a><a href="#kutu">Kendi kutunu oluştur</a></div>
+            <div><p class="ftr__h">Ever Eat</p><a href="#freeze-dry">Freeze dry</a><a href="#besin">Besin değerleri</a><a href="https://evereat.com/" target="_blank" rel="noopener">evereat.com</a></div>
+            <address><p class="ftr__h">İletişim</p><a href="tel:+905051125903">+90 505 112 59 03</a><a href="mailto:info@evereat.com">info@evereat.com</a><a href="https://www.instagram.com/evereat_tr/" target="_blank" rel="noopener">Instagram @evereat_tr</a><span>Zübeyde Hanım Mah. Seçim Sok. No: 2, Altındağ / Ankara</span></address>
+          </div>
+          <p class="ftr__word" aria-hidden="true">ever eat</p>
+          <p class="ftr__fine">© 2026 Ever Eat · Tasarım önizlemesi: fiyatlar ve bilgiler evereat.com'dan alınmıştır.</p>
+        </div>
+      </footer>
     </div>
   </section>
 
 </main>
 
-<footer class="ftr" id="iletisim">
-  <div class="wrap">
-    <div class="ftr__top">
-      <div>
-        <p class="eyebrow eyebrow--light">Bize ulaşın</p>
-        <h2 class="h2 h2--light">Sipariş, toptan ve<br><em>iş birlikleri için.</em></h2>
-      </div>
-      <a class="ftr__mail" href="mailto:info@evereat.com"><small>E-posta</small><span>info@evereat.com</span><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="ftr__cols">
-      <div class="ftr__brand">
-        <img src="assets/logo-white.webp" alt="Ever Eat" width="120" height="120" loading="lazy">
-        <p>Dondurularak kurutulmuş meyve. %100 meyve, şeker ilavesiz, katkı maddesi içermez.</p>
-      </div>
-      <div><p class="ftr__h">Ürünler</p><a href="#daily" data-jump="daily">Daily poşetler</a><a href="#premium" data-jump="premium">Premium tenekeler</a><a href="#kutu" data-jump="kutu">Kendi kutunu oluştur</a></div>
-      <div><p class="ftr__h">Ever Eat</p><a href="#kesit" data-jump="kesit">Freeze dry</a><a href="#besin" data-jump="besin">Besin değerleri</a><a href="https://evereat.com/" target="_blank" rel="noopener">evereat.com</a></div>
-      <address><p class="ftr__h">İletişim</p><a href="tel:+905051125903">+90 505 112 59 03</a><a href="mailto:info@evereat.com">info@evereat.com</a><a href="https://www.instagram.com/evereat_tr/" target="_blank" rel="noopener">Instagram @evereat_tr</a><span>Zübeyde Hanım Mah. Seçim Sok. No: 2, Altındağ / Ankara</span></address>
-    </div>
-    <p class="ftr__word" aria-hidden="true">ever eat</p>
-    <p class="ftr__fine">© 2026 Ever Eat · Tasarım önizlemesi: fiyatlar ve bilgiler evereat.com'dan alınmıştır.</p>
-  </div>
-</footer>
+<nav class="fpdots" aria-label="Bölümler"><button type="button" data-fp-go="0"><span>Açılış</span></button><button type="button" data-fp-go="1"><span>Daily</span></button><button type="button" data-fp-go="2"><span>Freeze dry</span></button><button type="button" data-fp-go="3"><span>Premium</span></button><button type="button" data-fp-go="4"><span>Her an</span></button><button type="button" data-fp-go="5"><span>Besin değerleri</span></button><button type="button" data-fp-go="6"><span>Kutunuz</span></button><button type="button" data-fp-go="7"><span>İletişim</span></button></nav>
+<div class="fpcount" aria-hidden="true"><b data-fp-n>01</b><i></i><span>08</span></div>
 
 <!-- İmza hareketi: meyve kutusu -->
 <aside class="tin" aria-label="Meyve kutusu">
@@ -224,11 +266,11 @@
       <span class="tin__win"><span class="tin__heap" data-box-heap></span></span>
       <span class="tin__band"><span class="tin__fill" data-box-fill></span></span>
     </span>
-    <span class="tin__sum" id="tin-sum" aria-live="polite"><b class="sc-nums" data-box-count>0</b><span class="tin__tl"> ürün · <b class="sc-nums" data-box-tl>0</b> ₺</span></span>
+    <span class="tin__sum" id="tin-sum" aria-live="polite"><b class="nums" data-box-count>0</b><span class="tin__tl"> ürün · <b class="nums" data-box-tl>0</b> ₺</span></span>
   </button>
 </aside>
 
-<script src="scrollcraft.js"></script>
+<script src="fp.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

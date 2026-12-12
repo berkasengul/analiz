@@ -1,3 +1,5 @@
+> **v3 notu (güncel):** Kullanıcı isteğiyle kaydırma, önceki sitelerdeki tam ekran slayt düzenine (fp.js) çevrildi; scroll-craft motoru çıkarıldı. Açılış, müşterinin orman görseli üzerinde asılı platformlara oturtulmuş ürünlerle kuruldu. Aşağıdaki brief v1 (galeri) dönemine aittir.
+
 # Evereat · BRIEF
 
 > Self-authored under explicit creative delegation. The user chose Evereat, separate
