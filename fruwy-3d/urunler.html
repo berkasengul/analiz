@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ürünler | Fruwy Freeze Dry Meyve ve Sebze</title>
+<meta name="description" content="16 çeşit Fruwy freeze-dry meyve ve sebze. Paketleri 3D olarak inceleyin, sepete ekleyin.">
+<meta name="theme-color" content="#ffd36b" id="themeColor">
+<link rel="icon" href="assets/img/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Fredoka:wght@500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pal="mandalina">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="top" id="top-bar">
+  <header class="hdr">
+    <a href="index.html" class="hdr__logo" aria-label="Fruwy anasayfa"><img src="assets/img/logo-dark.png" alt="Fruwy" class="logo-d"><img src="assets/img/logo-white.png" alt="" class="logo-w"></a>
+    <nav class="hdr__nav" id="nav">
+      <a href="urunler.html" class="is-active">Ürünlerimiz</a>
+      <a href="index.html#surec">Freeze Dry</a>
+      <a href="index.html#hakkimizda">Hakkımızda</a>
+      <a href="https://fruwy.com/sss/">SSS</a>
+      <a href="index.html#iletisim">İletişim</a>
+    </nav>
+    <div class="hdr__right">
+      <p class="lang"><b>TR</b> / <a href="#" title="English (yakında)">EN</a></p>
+      <a href="urunler.html" class="order">Sipariş Ver</a>
+      <button class="cartbtn" data-open-cart aria-label="Sepeti aç">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <b id="cartCount">0</b>
+      </button>
+      <button class="burger" id="burger" aria-label="Menü"><span></span><span></span></button>
+    </div>
+  </header>
+</div>
+
+<main>
+  <!-- VİTRİN: seçili ürün 3D; ürün değişince paket dönerek dönüşür, zemin rengi değişir -->
+  <section class="show" id="vitrin" aria-label="Ürün vitrini">
+    <div class="show__word" id="sWord" aria-hidden="true"></div>
+    <div class="wrap show__grid">
+      <div class="show__copy" id="sCopy">
+        <p class="show__num"><b id="sNum">01</b>/ 16 · <span id="sCat">Meyve</span></p>
+        <h1 class="show__name" id="sName"></h1>
+        <p class="show__tag" id="sTag"></p>
+        <p class="show__desc" id="sDesc"></p>
+        <ul class="facts" id="sFacts"></ul>
+        <div class="buy">
+          <p class="price" id="sPrice"></p>
+          <div class="qty"><button data-d="-1" aria-label="Azalt">−</button><output>1</output><button data-d="1" aria-label="Artır">+</button></div>
+          <button class="btn" id="sAdd" data-add="mandalina">Sepete ekle <i>+</i></button>
+        </div>
+      </div>
+      <div class="show__stage">
+        <div class="slot show__slot" id="sSlot" data-key="mandalina" aria-label="Paketi sürükleyerek çevirin"></div>
+        <div class="show__ctrl">
+          <button class="circ" id="sPrev" aria-label="Önceki ürün">←</button>
+          <button class="pill" id="sFlip">Arkasını gör</button>
+          <button class="circ" id="sNext" aria-label="Sonraki ürün">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="tabs tabs--sm" id="rTabs"><button class="is-active" data-filter="all">Tümü</button><button data-filter="meyve">Meyve</button><button data-filter="sebze">Sebze</button></div>
+      <div class="rail__list" id="rail"></div>
+    </div>
+  </section>
+
+  <div class="usp">
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg><p>%100 doğal<span>Katkısız, koruyucusuz</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/><path d="M4 4l16 16"/></svg><p>Şeker ilavesiz<span>Sadece meyvenin kendisi</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg><p>Freeze dry<span>Besin değerinin %97'si korunur</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><p>Hızlı kargo<span>500 ₺ üzeri ücretsiz</span></p></div>
+  </div>
+
+  <section class="sec" id="tumu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow rv"><span class="dot"></span>16 çeşit · Online sipariş</p>
+          <h2 class="h2 rv">Tüm <em>ürünler</em></h2>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="tabs"><button class="is-active" data-filter="all">Tümü</button><button data-filter="meyve">Meyve</button><button data-filter="sebze">Sebze</button></div>
+        <span class="toolbar__count" id="count"></span>
+        <select id="sort" aria-label="Sırala"><option value="rec">Önerilen</option><option value="asc">Fiyat: artan</option><option value="desc">Fiyat: azalan</option><option value="az">A → Z</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="paketler">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv"><span class="dot"></span>Daha fazla çeşit, daha avantajlı</p><h2 class="h2 rv">Avantajlı <em>paketler</em></h2></div></div>
+      <div class="bundles__grid" id="bundles"></div>
+    </div>
+  </section>
+</main>
+<div class="marquee" aria-hidden="true"><div class="marquee__in" id="mq"></div></div>
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <img src="assets/img/logo-dark.png" alt="Fruwy" class="ftr__logo">
+      <p>Freeze-dry teknolojisiyle meyve ve sebzenin en çıtır, en doğal hali. Sadef Gıda güvencesiyle.</p>
+    </div>
+    <div><h4>Alışveriş</h4><a href="urunler.html">Tüm ürünler</a><a href="urunler.html#paketler">Avantajlı paketler</a><a href="#" data-open-cart>Sepetim</a><a href="https://fruwy.com/sss/">Sık sorulan sorular</a></div>
+    <div><h4>Popüler</h4><a href="urunler.html?urun=mandalina">Mandalina</a><a href="urunler.html?urun=cilek">Çilek</a><a href="urunler.html?urun=mango">Mango</a><a href="urunler.html?urun=sebze">Sebze Mix</a></div>
+    <div><h4>Kurumsal</h4><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#surec">Üretim süreci</a><a href="mailto:fruwy@info.com">fruwy@info.com</a><a href="index.html#iletisim">Toptan satış</a>
+      <p class="social"><a href="#">Instagram</a><a href="#">X</a><a href="#">Facebook</a><a href="#">LinkedIn</a></p></div>
+  </div>
+  <div class="ftr__big" aria-hidden="true">fruwy</div>
+  <div class="wrap ftr__bottom"><span>©2026 Sadef Gıda. Tüm hakları saklıdır.</span><a href="#">Yukarı çık ↑</a></div>
+</footer>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/tex-sm/_logo.js"></script>
+<script src="js/products.js"></script>
+<script src="js/pouch3d.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/urunler.js"></script>
+</body>
+</html>

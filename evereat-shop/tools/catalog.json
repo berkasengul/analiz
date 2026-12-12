@@ -1,0 +1,1146 @@
+{
+"items": [
+{
+"id": "d-cilek-dilim",
+"handle": "d-cilek-dilim",
+"t": "Dilim çilek 15 g",
+"short": "Dilim çilek",
+"sub": "15 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Dilim çilek",
+"fk": "d-cilek-dilim",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 95,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim çilek. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-cilek-dilim",
+"col_hex": "#eb5d6e",
+"tile": "#e8475a",
+"dk": "#581b22",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "15 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.648,
+"n": 2,
+"ni": -1,
+"bgc": "#331216",
+"bgl": "#f7a5af",
+"life": 1
+},
+{
+"id": "d-kavun",
+"handle": "d-kavun",
+"t": "Dilim kavun 15 g",
+"short": "Dilim kavun",
+"sub": "15 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Dilim kavun",
+"fk": "d-kavun",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 105,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim kavun. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-kavun",
+"col_hex": "#f4b171",
+"tile": "#f3a65e",
+"dk": "#5c3f24",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "15 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.702,
+"n": 2,
+"ni": -1,
+"bgc": "#332416",
+"bgl": "#f7d2ae",
+"life": 1
+},
+{
+"id": "d-cilek",
+"handle": "d-cilek",
+"t": "Bütün çilek 15 g",
+"short": "Bütün çilek",
+"sub": "15 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Bütün çilek",
+"fk": "d-cilek",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 105,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş bütün çilek. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-cilek",
+"col_hex": "#de4c60",
+"tile": "#d9344a",
+"dk": "#52141c",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 357,
+"kj": 1494,
+"yag": 0.79,
+"doymus": 0,
+"karb": 82.1,
+"seker": 53.6,
+"lif": 21.4,
+"protein": 7.14
+},
+"net": "15 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.6796,
+"n": 2,
+"ni": -1,
+"bgc": "#330f14",
+"bgl": "#f79da9",
+"life": 1
+},
+{
+"id": "d-elma",
+"handle": "d-elma",
+"t": "Dilim elma 20 g",
+"short": "Dilim elma",
+"sub": "20 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Dilim elma",
+"fk": "d-elma",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 120,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim yeşil elma. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-elma",
+"col_hex": "#99c763",
+"tile": "#8bbf4e",
+"dk": "#35491e",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.5838,
+"n": 2,
+"ni": -1,
+"bgc": "#263318",
+"bgl": "#d8f7b3",
+"life": 1
+},
+{
+"id": "d-hurma",
+"handle": "d-hurma",
+"t": "Dilim cennet hurması 30 g",
+"short": "Dilim cennet hurması",
+"sub": "30 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Dilim cennet hurması",
+"fk": "d-hurma",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 125,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim cennet hurması. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-hurma",
+"col_hex": "#f08e4b",
+"tile": "#ee7f32",
+"dk": "#5a3013",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "30 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.6911,
+"n": 2,
+"ni": -1,
+"bgc": "#331c0e",
+"bgl": "#f7bf99",
+"life": 1
+},
+{
+"id": "d-ananas",
+"handle": "d-ananas",
+"t": "Dilim ananas 20 g",
+"short": "Dilim ananas",
+"sub": "20 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Dilim ananas",
+"fk": "d-ananas",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 135,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim ananas. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-ananas",
+"col_hex": "#f1c745",
+"tile": "#efbf2c",
+"dk": "#5b4911",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.6905,
+"n": 2,
+"ni": -1,
+"bgc": "#33290c",
+"bgl": "#f7df96",
+"life": 1
+},
+{
+"id": "d-frambuaz",
+"handle": "d-frambuaz",
+"t": "Bütün frambuaz 20 g",
+"short": "Bütün frambuaz",
+"sub": "20 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Bütün frambuaz",
+"fk": "d-frambuaz",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 165,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş bütün frambuaz. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-frambuaz",
+"col_hex": "#d74c7a",
+"tile": "#d23468",
+"dk": "#501428",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.6989,
+"n": 2,
+"ni": -1,
+"bgc": "#33101c",
+"bgl": "#f79fbd",
+"life": 1
+},
+{
+"id": "d-dut",
+"handle": "d-dut",
+"t": "Bütün dut 25 g",
+"short": "Bütün dut",
+"sub": "25 g · Daily poşet",
+"b": "Ever Eat",
+"k": "pouch",
+"kl": "Daily poşet",
+"fruit": "Bütün dut",
+"fk": "d-dut",
+"col": [
+"daily"
+],
+"qty": 1,
+"p": 170,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş bütün dut. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Daily serisi: her güne, poşette."
+],
+"tx": "d-dut",
+"col_hex": "#d3c191",
+"tile": "#cdb882",
+"dk": "#4e4631",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "25 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.6332,
+"n": 2,
+"ni": -1,
+"bgc": "#332e22",
+"bgl": "#f7ebcd",
+"life": 1
+},
+{
+"id": "p-cilek",
+"handle": "p-cilek",
+"t": "Bütün çilek 20 g",
+"short": "Bütün çilek",
+"sub": "20 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Bütün çilek",
+"fk": "p-cilek",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 215,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş bütün çilek. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-cilek",
+"col_hex": "#e55061",
+"tile": "#e2384b",
+"dk": "#56151c",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 357,
+"kj": 1494,
+"yag": 0.79,
+"doymus": 0,
+"karb": 82.1,
+"seker": 53.6,
+"lif": 21.4,
+"protein": 7.14
+},
+"net": "20 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.7656,
+"n": 2,
+"ni": -1,
+"bgc": "#330f13",
+"bgl": "#f79da7",
+"life": 1
+},
+{
+"id": "p-hurma",
+"handle": "p-hurma",
+"t": "Dilim cennet hurması 40 g",
+"short": "Dilim cennet hurması",
+"sub": "40 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Dilim cennet hurması",
+"fk": "p-hurma",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 215,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim cennet hurması. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-hurma",
+"col_hex": "#ed854a",
+"tile": "#ea7431",
+"dk": "#592c13",
+"facts": [
+[
+"40 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "40 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.7383,
+"n": 2,
+"ni": -1,
+"bgc": "#331a0d",
+"bgl": "#f7ba98",
+"life": 1
+},
+{
+"id": "p-kavun",
+"handle": "p-kavun",
+"t": "Dilim kavun 20 g",
+"short": "Dilim kavun",
+"sub": "20 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Dilim kavun",
+"fk": "p-kavun",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 245,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim kavun. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-kavun",
+"col_hex": "#f1af67",
+"tile": "#efa452",
+"dk": "#5b3e1f",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.8262,
+"n": 2,
+"ni": -1,
+"bgc": "#332313",
+"bgl": "#f7d1a8",
+"life": 1
+},
+{
+"id": "p-ananas",
+"handle": "p-ananas",
+"t": "Dilim ananas 35 g",
+"short": "Dilim ananas",
+"sub": "35 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Dilim ananas",
+"fk": "p-ananas",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 270,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş dilim ananas. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-ananas",
+"col_hex": "#debc4b",
+"tile": "#d9b332",
+"dk": "#524413",
+"facts": [
+[
+"35 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "35 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.7988,
+"n": 2,
+"ni": -1,
+"bgc": "#332a0e",
+"bgl": "#f7e29b",
+"life": 1
+},
+{
+"id": "p-exotic",
+"handle": "p-exotic",
+"t": "Exotic Mix 21 g",
+"short": "Exotic Mix",
+"sub": "21 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Exotic Mix",
+"fk": "p-exotic",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 270,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş meyve karışımı: kavun, ananas, mango. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-exotic",
+"col_hex": "#f2a252",
+"tile": "#f0953a",
+"dk": "#5b3916",
+"facts": [
+[
+"21 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "21 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.8115,
+"n": 2,
+"ni": -1,
+"bgc": "#33210f",
+"bgl": "#f7c99b",
+"life": 1
+},
+{
+"id": "p-berry",
+"handle": "p-berry",
+"t": "Ever Berry Mix 30 g",
+"short": "Ever Berry Mix",
+"sub": "30 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Ever Berry Mix",
+"fk": "p-berry",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 270,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş meyve karışımı: yaban mersini, çilek, ahududu, böğürtlen. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-berry",
+"col_hex": "#6f5695",
+"tile": "#5b3f86",
+"dk": "#231833",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "30 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.8154,
+"n": 2,
+"ni": -1,
+"bgc": "#251b33",
+"bgl": "#d4bcf7",
+"life": 1
+},
+{
+"id": "p-anatolian",
+"handle": "p-anatolian",
+"t": "Anatolian Mix 36 g",
+"short": "Anatolian Mix",
+"sub": "36 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Anatolian Mix",
+"fk": "p-anatolian",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 270,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş meyve karışımı: incir, dut, hurma. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-anatolian",
+"col_hex": "#a67d53",
+"tile": "#9a6b3c",
+"dk": "#3b2917",
+"facts": [
+[
+"36 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "36 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.873,
+"n": 2,
+"ni": -1,
+"bgc": "#332517",
+"bgl": "#f7d4b0",
+"life": 1
+},
+{
+"id": "p-frambuaz",
+"handle": "p-frambuaz",
+"t": "Bütün frambuaz 25 g",
+"short": "Bütün frambuaz",
+"sub": "25 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Bütün frambuaz",
+"fk": "p-frambuaz",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 305,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş bütün frambuaz. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-frambuaz",
+"col_hex": "#d2486b",
+"tile": "#cc2f57",
+"dk": "#4e1221",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "25 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.7871,
+"n": 2,
+"ni": -1,
+"bgc": "#330f18",
+"bgl": "#f79cb3",
+"life": 1
+},
+{
+"id": "p-mersin",
+"handle": "p-mersin",
+"t": "Yaban mersini 30 g",
+"short": "Yaban mersini",
+"sub": "30 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Yaban mersini",
+"fk": "p-mersin",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 315,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş yaban mersini. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-mersin",
+"col_hex": "#6973b2",
+"tile": "#5560a8",
+"dk": "#202440",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "30 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.7441,
+"n": 2,
+"ni": -1,
+"bgc": "#1c1f33",
+"bgl": "#bec5f7",
+"life": 1
+},
+{
+"id": "p-dut",
+"handle": "p-dut",
+"t": "Bütün dut 40 g",
+"short": "Bütün dut",
+"sub": "40 g · Premium teneke",
+"b": "Ever Eat",
+"k": "jar",
+"kl": "Premium teneke",
+"fruit": "Bütün dut",
+"fk": "p-dut",
+"col": [
+"premium"
+],
+"qty": 1,
+"p": 380,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş bütün dut. %100 meyve; şeker, tatlandırıcı, koruyucu ya da renklendirici eklenmez. Vegan ve glutensiz.",
+"Premium serisi: baskılı metal tenekede."
+],
+"tx": "p-dut",
+"col_hex": "#808ebf",
+"tile": "#6f7fb6",
+"dk": "#2a3045",
+"facts": [
+[
+"40 g",
+"net ağırlık"
+],
+[
+"Vegan",
+"glutensiz"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "40 g",
+"use": [
+"Atıştırmalık olarak, paketinden tüketilir.",
+"Kahvaltıda yoğurt, granola ve kasenin üstüne eklenir.",
+"Tatlı, dondurma ve smoothie süslemelerinde kullanılır."
+],
+"src": "",
+"ar": 0.7656,
+"n": 2,
+"ni": -1,
+"bgc": "#212533",
+"bgl": "#cad3f7",
+"life": 1
+}
+],
+"collections": {
+"daily": {
+"title": "Daily poşetler",
+"handles": [
+"d-cilek-dilim",
+"d-kavun",
+"d-cilek",
+"d-elma",
+"d-hurma",
+"d-ananas",
+"d-frambuaz",
+"d-dut"
+]
+},
+"premium": {
+"title": "Premium tenekeler",
+"handles": [
+"p-cilek",
+"p-hurma",
+"p-kavun",
+"p-ananas",
+"p-exotic",
+"p-berry",
+"p-anatolian",
+"p-frambuaz",
+"p-mersin",
+"p-dut"
+]
+}
+},
+"order": [
+"d-cilek-dilim",
+"d-kavun",
+"d-cilek",
+"d-elma",
+"d-hurma",
+"d-ananas",
+"d-frambuaz",
+"d-dut",
+"p-cilek",
+"p-hurma",
+"p-kavun",
+"p-ananas",
+"p-exotic",
+"p-berry",
+"p-anatolian",
+"p-frambuaz",
+"p-mersin",
+"p-dut"
+]
+}

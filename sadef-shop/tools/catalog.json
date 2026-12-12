@@ -1,0 +1,2859 @@
+{
+"items": [
+{
+"id": "lansman-paketi-16-adet-kova",
+"handle": "lansman-paketi-16-adet-kova",
+"t": "Lansman Paketi (16 Adet Kova)",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "",
+"p": 1900.0,
+"c": 2000.0,
+"v": 68119953113301,
+"av": true,
+"col": [],
+"tg": [],
+"d": [
+"1 adet incir kova (30 gram)",
+"1 adet ahududu kova (15 gram)",
+"1 adet böğürtlen kova (15 gram)",
+"1 adet ananas kova (25 gram)",
+"1 adet muz kova (30 gram)",
+"2 adet çilek kova (15x2 gram)",
+"1 adet şeftali kova (20 gram)",
+"1 adet mandalina kova (15 gram)",
+"1 adet portakal kova (15 gram)",
+"1 adet mango kova (20 gram)",
+"1 adet muz&çilek karışık kova (20 gram)",
+"1 adet kayısı kova (20 gram)",
+"1 adet ejder meyvesi kova (20 gram)",
+"1 adet elma kova (20 gram)",
+"1 adet sebze mix kova (25 gram)"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/456.jpg?v=1793968141"
+],
+"created": "2026-11-06",
+"ni": -1,
+"bgc": "#33230f",
+"bgl": "#f7d09e"
+},
+{
+"id": "freeze-dried-incir-3lu-kova",
+"handle": "freeze-dried-i̇ncir-kova-3lu-paket",
+"t": "Freeze Dried İncir 3'lü Kova",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "İncir",
+"p": 290.0,
+"c": 300.0,
+"v": 54956870533333,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"İncirin kendine özgü doğal lezzeti, dondurarak kurutma (freeze dried) teknolojisiyle hafif ve çıtır bir atıştırmalığa dönüşüyor. Fruwy Freeze Dried İncir, incirin içerisindeki suyun düşük sıcaklıkta uzaklaştırılmasıyla hazırlanır. Böylece meyvenin karakteristik aroması yoğunlaşırken keyifli ve kıtır bir doku elde edilir.",
+"3’lü kova, incir lezzetini daha uzun süre elinizin altında bulundurmak isteyenler için pratik ve avantajlı bir seçenektir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/437_9183f31a-1430-4ccc-b7c2-47625376e801.jpg?v=1789565446"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330a19",
+"bgl": "#f791b5"
+},
+{
+"id": "freeze-dried-cilek-3lu-kova",
+"handle": "freeze-dried-cilek-kova-3lu-paket-1",
+"t": "Freeze Dried Çilek 3'lü Kova",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Çilek",
+"p": 290.0,
+"c": 300.0,
+"v": 54956868501717,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Çileğin sevilen lezzeti, dondurarak kurutma (freeze dried) teknolojisiyle çıtır bir atıştırmalığa dönüşüyor. Fruwy Freeze Dried Çilek, taze çileklerin düşük sıcaklıkta içerisindeki suyun uzaklaştırılmasıyla hazırlanır. Böylece çileğin kendine özgü aroması ve yoğun meyve lezzeti korunurken hafif ve kıtır bir yapı elde edilir.",
+"3’lü kova, favori çilek atıştırmalığınızı daha uzun süre elinizin altında tutmak için pratik ve avantajlı bir seçenektir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/436_03e029e0-d33f-47e2-af6e-ee957d2576ef.jpg?v=1789565378"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330907",
+"bgl": "#f78e89"
+},
+{
+"id": "freeze-dried-mango-3lu-paket",
+"handle": "freeze-dried-mango-kova-3-lu-paket",
+"t": "Freeze Dried Mango 3'lü Paket",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Mango",
+"p": 270.0,
+"c": 280.0,
+"v": 54956850381013,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Mango’nun tropikal ve yoğun meyve lezzeti, dondurarak kurutma (freeze dried) teknolojisiyle çıtır bir atıştırmalığa dönüşüyor. Fruwy Freeze Dried Mango, mangonun içerisindeki suyun düşük sıcaklıkta uzaklaştırılmasıyla hazırlanır. Böylece mango, hafif ve kıtır bir yapıya kavuşurken kendine özgü aromasıyla keyifli bir atıştırmalık alternatifi sunar.",
+"3’lü paket, mango lezzetini daha uzun süre elinizin altında bulundurmak isteyenler için pratik ve avantajlı bir seçenektir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mangouclu.jpg?v=1790853979"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#33230a",
+"bgl": "#f7d18f"
+},
+{
+"id": "cikolata-kapli-meyve-seritleri-5li-paket",
+"handle": "cikolata-kapli-meyve-seritleri-5li-paket",
+"t": "Çikolata Kaplı Meyve Şeritleri 5'li Paket",
+"sub": "",
+"b": "Melmond",
+"k": "set",
+"fruit": "",
+"p": 580.0,
+"c": 600.0,
+"v": 54962108006613,
+"av": false,
+"col": [
+"melmond",
+"stick-cikolatalar"
+],
+"tg": [],
+"d": [
+"Meyvenin karakteristik aroması ve çikolatanın yoğun lezzeti, Melmond Çikolata Kaplı Meyve Şeritleri 5'li Paket ile bir araya geliyor. Beş farklı meyve lezzeti; sütlü ve bitter çikolata kaplamalarıyla tek sette buluşuyor.",
+"Tatlı, ekşi ve yoğun aromaların demgeli birlikteliğini sunan bu özel set, her pakette farklı bir lezzet deneyimi yaşamak isteyenler için hazırlandı. Kahvenin yanında, tatlı molalarında veya sevdiklerinizle paylaşmak için keyifli bir alternatif.",
+"Paket İçeriği:",
+"1 Adet Bitter Çikolata Kaplı Portakal Şerit",
+"1 Adet Bitter Çikolata Kaplı Vişne Şerit",
+"1 Adet Sütlü Çikolata Kaplı Elma & Tarçın Şerit",
+"1 Adet Sütlü Çikolata Kaplı Çilek Şerit",
+"1 Adet Sütlü Çikolata Kaplı Böğürtlen Şerit"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/451.jpg?v=1789644351"
+],
+"created": "2026-09-17",
+"ni": -1,
+"bgc": "#332205",
+"bgl": "#f7cc83"
+},
+{
+"id": "freeze-dried-kova-6li-paket-cilek-mango-bogurtlen-seftali-incir-muz-cilek-karisimi",
+"handle": "freeze-dried-kova-6li-paket-cilek-mango-bogurtlen-seftali-i̇ncir-muz-cilek-karisimi",
+"t": "Freeze Dried Kova 6'lı Paket (Çilek, Mango, Böğürtlen, Şeftali, İncir, Muz & Çilek Karışımı)",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Böğürtlen",
+"p": 590.0,
+"c": 600.0,
+"v": 54961867030741,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Freeze Dried Kova 6'lı Paket (Çilek, Mango, Böğürtlen, Şeftali, İncir, Muz & Çilek Karışımı)",
+"Meyvelerin rengarenk dünyası tek sette buluşuyor! Fruwy Freeze Dried Kova 6'lı Paket, farklı meyve çeşitlerini keşfetmek ve favori lezzetlerinizi bir arada tüketmek isteyenler için hazırlandı.",
+"Paket içeriği:",
+"1 Adet Kova Freeze Dried Çilek",
+"1 Adet Kova Freeze Dried Mango",
+"1 Adet Kova Freeze Dried Böğürtlen",
+"1 Adet Kova Freeze Dried Şeftali",
+"1 Adet Kova Freeze Dried İncir",
+"1 Adet Kova Freeze Dried Muz & Çilek Karışımı"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/450.jpg?v=1789643001"
+],
+"created": "2026-09-17",
+"ni": -1,
+"bgc": "#331827",
+"bgl": "#f7b2d9"
+},
+{
+"id": "freeze-dried-6li-paket-cilek-mango-bogurtlen-seftali-incir-muz-ve-cilek-karisimi",
+"handle": "freeze-dried-6li-paket-cilek-mango-bogurtlen-seftali-incir-muz-ve-cilek-karisimi",
+"t": "Freeze Dried 6'lı Paket (Çilek, Mango, Böğürtlen, Şeftali, İncir, Muz ve Çilek Karışımı)",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Muz ve Çilek",
+"p": 550.0,
+"c": 570.0,
+"v": 54961682481365,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Meyvelerin rengarenk dünyası tek sette buluşuyor! Freeze Dried 6'lı Paket, farklı meyve çeşitlerini keşfetmek ve favori lezzetlerinizi bir arada tüketmek isteyenler için hazırlandı.",
+"Paket İçeriği:",
+"1 adet Freeze Dried Çilek",
+"1 adet Freeze Dried Mango",
+"1 adet Freeze Dried Böğürtlen",
+"1 adet Freeze Dried Şeftali",
+"1 adet Freeze Dried İncir",
+"1 adet Freeze Dried Muz & Çilek Karışımı"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/449.jpg?v=1789642053"
+],
+"created": "2026-09-17",
+"ni": -1,
+"bgc": "#330c27",
+"bgl": "#f794da"
+},
+{
+"id": "sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi-3lu-paket",
+"handle": "sutlu-cikolata-kaplamali-hindistan-cevizi-serlemesi-3lu-paket",
+"t": "Sütlü Çikolata Kaplamalı Hindistan Cevizi Şekerlemesi 3'lü Paket",
+"sub": "",
+"b": "Melmond",
+"k": "set",
+"fruit": "Hindistan Cevizi",
+"p": 350.0,
+"c": 360.0,
+"v": 54961560977621,
+"av": true,
+"col": [
+"melmond",
+"sutlu-cikolata",
+"cikolatali-infuze-drajeler"
+],
+"tg": [],
+"d": [
+"Hindistan cevizinin tropikal aroması, sütlü çikolatanın yumuşak ve yoğun lezzetiyle buluşuyor. Melmond Sütlü Çikolata Kaplamalı Hindistan Cevizi şekerlemesi, her lokmada Hindistan cevizinin karakteristik tadını ve sütlü çikolatanın keyifli dokusunu bir arada sunuyor.",
+"Tatlı molalarına tropikal bir dokunuş katmak isteyenler için hazırlanan bu özel lezzet; kayvenin yanında, gün içerisinde atıştırmalık olarak veya sevdiklerinizle paylaşmak için ideal bir alternatif."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/448.jpg?v=1789641275"
+],
+"created": "2026-09-17",
+"ni": -1,
+"bgc": "#253033",
+"bgl": "#d5f1f7"
+},
+{
+"id": "infuze-draje-4lu-paket",
+"handle": "infuze-draje-4lu-paket",
+"t": "Infuze Draje 4'lü Paket",
+"sub": "",
+"b": "Melmond",
+"k": "set",
+"fruit": "",
+"p": 490.0,
+"c": 500.0,
+"v": 54957067763925,
+"av": true,
+"col": [
+"melmond",
+"sutlu-cikolata",
+"cikolatali-infuze-drajeler"
+],
+"tg": [],
+"d": [
+"Meyvemsi ve tropikal aromalar, sütlü çikolatanın enfes lezzetiyle buluşuyor! Sütlü Çikolatalı İnfüze Draje 4’lü Set; Ananaslı, Çilekli, Hindistan Cevizli ve Mangolu çeşitleriyle dört farklı lezzeti tek pakette bir araya getiriyor.",
+"Sütlü çikolatanın yumuşak dokusu ve her çeşide özgü aromatik karakteriyle hazırlanan infüze drajeler, her pakette farklı bir lezzet deneyimi sunar. Kahvenin yanında, günün tatlı molalarında veya farklı tatları keşfetmek istediğiniz anlarda keyifle tüketebilirsiniz."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/447.jpg?v=1789570484"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#332205",
+"bgl": "#f7cc83"
+},
+{
+"id": "freeze-dried-ahududu-draje-sutlu-bitter-beyaz-3lu-paket",
+"handle": "freeze-dried-ahududu-draje-sutlu-bitter-beyaz-3lu-paket",
+"t": "Freeze Dried Ahududu Draje (Sütlü, Bitter, Beyaz) 3'lü Paket",
+"sub": "",
+"b": "Melmond",
+"k": "set",
+"fruit": "Ahududu",
+"p": 340.0,
+"c": 350.0,
+"v": 54957040697557,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Ahududunun kendine özgü hafif ekşi ve meyvemsi lezzeti, üç farklı çikolata çeşidiyle buluşuyor. Freeze-Dried Ahududu Draje 3’lü Set; sütlü, bitter ve beyaz çikolata kaplı ahududu drajelerini tek pakette bir araya getiriyor.",
+"Freeze-dried teknolojisiyle dondurularak kurutulan ahududular, çıtır yapısıyla çikolatanın pürüzsüz dokusuna eşlik eder. Tatlı ve meyvemsi lezzetlerin dengesiyle her pakette farklı bir çikolata deneyimi sunar.",
+"Paket İçeriği",
+"1 Adet Sütlü Çikolata Kaplı Freeze-Dried Ahududu Draje",
+"1 Adet Bitter Çikolata Kaplı Freeze-Dried Ahududu Draje",
+"1 Adet Beyaz Çikolata Kaplı Freeze-Dried Ahududu Draje"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududcikolataset.jpg?v=1790853857"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330e08",
+"bgl": "#f7998a"
+},
+{
+"id": "freeze-dried-bogurtlen-draje-sutlu-bitter-beyaz-3lu-paket",
+"handle": "freeze-dried-bogurtlen-draje-sutlu-bitter-beyaz-3lu-paket",
+"t": "Freeze Dried Böğürtlen Draje (Sütlü, Bitter, Beyaz) 3'lü Paket",
+"sub": "",
+"b": "Melmond",
+"k": "set",
+"fruit": "Böğürtlen",
+"p": 340.0,
+"c": 350.0,
+"v": 54956979978453,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Böğürtlenin kendine özgü meyvemsi aroması, üç farklı çikolata lezzetiyle buluşuyor! Çikolata Kaplı Freeze-Dried Böğürtlen 3’lü Set; sütlü, bitter ve beyaz çikolata kaplı üç farklı çeşidi tek pakette bir araya getiriyor.",
+"Freeze-dried teknolojisiyle dondurularak kurutulan böğürtlenler, çıtır yapısını korurken çikolatanın pürüzsüz dokusuyla keyifli bir lezzet dengesi oluşturur. Her pakette farklı bir çikolata deneyimi sizi bekliyor.",
+"Paket İçeriği",
+"1 Adet Sütlü Çikolata Kaplı Freeze-Dried Böğürtlen",
+"1 Adet Bitter Çikolata Kaplı Freeze-Dried Böğürtlen",
+"1 Adet Beyaz Çikolata Kaplı Freeze-Dried Böğürtlen"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/445.jpg?v=1789568875"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#331c07",
+"bgl": "#f7be88"
+},
+{
+"id": "freeze-dried-cilek-draje-sutlu-bitter-beyaz-3lu-paket",
+"handle": "freeze-dried-cilek-draje-sutlu-bitter-beyaz-3lu-paket",
+"t": "Freeze Dried Çilek Draje (Sütlü, Bitter, Beyaz) 3'lü Paket",
+"sub": "",
+"b": "Melmond",
+"k": "set",
+"fruit": "Çilek",
+"p": 340.0,
+"c": 350.0,
+"v": 54956968771797,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Çileğin ferah meyve lezzeti ile sütlü çikolatanın yumuşak ve yoğun tadı aynı lokmada buluşuyor. Fruwy Sütlü Çikolata Kaplı Freeze-Dried Çilek, freeze-dried teknolojisiyle dondurularak kurutulan çileklerin sütlü çikolata ile kaplanmasıyla hazırlanır.",
+"Dışı sütlü çikolatanın pürüzsüz lezzeti, içi ise hafif ve çıtır freeze-dried çilek dokusuyla her lokmada iki farklı deneyim sunar. 3’lü set, çikolata ve meyveyi bir arada sevenler için keyifli bir atıştırmalık alternatifidir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/444.jpg?v=1789567817"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330906",
+"bgl": "#f78e87"
+},
+{
+"id": "freeze-dried-cilek-bogurtlen-ahududu-kova-3lu-paket",
+"handle": "freeze-dried-cilek-bogurtlen-ahududu-kova-3lu-paket",
+"t": "Freeze Dried (Çilek, Böğürtlen Ahududu) Kova 3'lü Paket",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Ahududu",
+"p": 290.0,
+"c": 300.0,
+"v": 54956924109013,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Üç farklı kırmızı meyve lezzeti, tek pakette! Fruwy Freeze-Dried 3’lü Kova Paket; çilek, ahududu ve böğürtlen çeşitlerinden oluşur. Meyveler freeze-dried teknolojisi ile kurutularak hafif, yoğun aromalı ve keyifli bir çıtırlığa kavuşturulur.",
+"Her kovada farklı bir meyve deneyimi sunan bu özel set; gün içinde atıştırmalık olarak tüketmek, yanınızda taşımak veya favori tariflerinize meyveli bir dokunuş katmak için pratik bir alternatiftir.",
+"Paket İçeriği:",
+"1 Kova Freeze-Dried Çilek",
+"1 Kova Freeze-Dried Ahududu",
+"1 Kova Freeze-Dried Böğürtlen"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/443.jpg?v=1789567232"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330f11",
+"bgl": "#f79da1"
+},
+{
+"id": "freeze-dried-cilek-bogurtlen-ahududu-3lu-paket",
+"handle": "freeze-dried-cilek-bogurtlen-ahududu-3lu-paket",
+"t": "Freeze Dried (Çilek, Böğürtlen Ahududu) 3'lü Paket",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Ahududu",
+"p": 270.0,
+"c": 280.0,
+"v": 54956891373781,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Üç farklı kırmızı meyve lezzeti, tek pakette! Fruwy Freeze-Dried 3’lü Kova Paket; çilek, ahududu ve böğürtlen çeşitlerinden oluşur. Meyveler freeze-dried teknolojisi ile kurutularak hafif, yoğun aromalı ve keyifli bir çıtırlığa kavuşturulur.",
+"Her kovada farklı bir meyve deneyimi sunan bu özel set; gün içinde atıştırmalık olarak tüketmek, yanınızda taşımak veya favori tariflerinize meyveli bir dokunuş katmak için pratik bir alternatiftir.",
+"Paket İçeriği:",
+"1 Paket Freeze-Dried Çilek",
+"1 Paket Freeze-Dried Ahududu",
+"1 Paket Freeze-Dried Böğürtlen"
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/442.jpg?v=1789566291"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330f11",
+"bgl": "#f79da1"
+},
+{
+"id": "freeze-dried-mango-3lu-kova",
+"handle": "freeze-dried-mango-kova-3-lu-paket-1",
+"t": "Freeze Dried Mango 3'lü Kova",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Mango",
+"p": 290.0,
+"c": 300.0,
+"v": 54956869746901,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Mango’nun tropikal ve yoğun meyve lezzeti, dondurarak kurutma (freeze dried) teknolojisiyle çıtır bir atıştırmalığa dönüşüyor. Fruwy Freeze Dried Mango, mangonun içerisindeki suyun düşük sıcaklıkta uzaklaştırılmasıyla hazırlanır. Böylece mango, hafif ve kıtır bir yapıya kavuşurken kendine özgü aromasıyla keyifli bir atıştırmalık alternatifi sunar.",
+"3’lü kova, mango lezzetini daha uzun süre elinizin altında bulundurmak isteyenler için pratik ve avantajlı bir seçenektir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/freeze-dried-mango-kova-3-lu-paket-438.jpg?v=1789565414"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#33230a",
+"bgl": "#f7d18f"
+},
+{
+"id": "freeze-dried-cilek-3lu-paket",
+"handle": "freeze-dried-cilek-kova-3lu-paket",
+"t": "Freeze Dried Çilek 3'lü Paket",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "Çilek",
+"p": 270.0,
+"c": 280.0,
+"v": 54956828950741,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Çileğin sevilen lezzeti, dondurarak kurutma (freeze dried) teknolojisiyle çıtır bir atıştırmalığa dönüşüyor. Fruwy Freeze Dried Çilek, taze çileklerin düşük sıcaklıkta içerisindeki suyun uzaklaştırılmasıyla hazırlanır. Böylece çileğin kendine özgü aroması ve yoğun meyve lezzeti korunurken hafif ve kıtır bir yapı elde edilir.",
+"3’lü paket, favori çilek atıştırmalığınızı daha uzun süre elinizin altında tutmak için pratik ve avantajlı bir seçenektir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/cilek_uclu.jpg?v=1790853511"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330907",
+"bgl": "#f78e89"
+},
+{
+"id": "freeze-dried-incir-3lu-paket",
+"handle": "fruwy-freeze-dried-i̇ncir-3-lu-kova",
+"t": "Freeze Dried İncir 3'lü Paket",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "İncir",
+"p": 270.0,
+"c": 280.0,
+"v": 54956844679381,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"İncirin kendine özgü doğal lezzeti, dondurarak kurutma (freeze dried) teknolojisiyle hafif ve çıtır bir atıştırmalığa dönüşüyor. Fruwy Freeze Dried İncir, incirin içerisindeki suyun düşük sıcaklıkta uzaklaştırılmasıyla hazırlanır. Böylece meyvenin karakteristik aroması yoğunlaşırken keyifli ve kıtır bir doku elde edilir.",
+"3’lü paket, incir lezzetini daha uzun süre elinizin altında bulundurmak isteyenler için pratik ve avantajlı bir seçenektir."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/incir_uclu.jpg?v=1790853565"
+],
+"created": "2026-09-16",
+"ni": -1,
+"bgc": "#330a19",
+"bgl": "#f791b5"
+},
+{
+"id": "freeze-dried-trabzon-hurmasi",
+"handle": "freeze-dried-trabzon-hurmasi",
+"t": "Freeze Dried Trabzon Hurması",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Trabzon Hurması",
+"p": 400.0,
+"c": 0,
+"v": 53588072890581,
+"av": false,
+"col": [
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [],
+"d": [
+"Fruwy Trabzon Hurması, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: trabzon hurması önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma.jpg?v=1775648389",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma03.jpg?v=1777379412",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma04.jpg?v=1777379413",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma01.jpg?v=1777379413",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma06.jpg?v=1777379413",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma05.jpg?v=1777379413",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/hurma02.jpg?v=1777379413"
+],
+"created": "2026-04-08",
+"ni": 6,
+"ar": 0.662,
+"col_hex": "#2e4896",
+"bgc": "#33230f",
+"bgl": "#f7d09e"
+},
+{
+"id": "freeze-dried-seftali-kova",
+"handle": "freeze-dried-seftali-kova-dondurularak-kurutulmus-seftali",
+"t": "Freeze Dried Şeftali Kova",
+"sub": "Dondurularak Kurutulmuş Şeftali",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Şeftali",
+"p": 102.0,
+"c": 185.0,
+"v": 53990915997909,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle hasat edilen şeftaliler freeze-dry teknolojisi sayesinde doğal aroması korunarak hafif ve çıtır bir yapıya dönüştürülür. Sadef Gida’nın özel üretim süreciyle hazırlanan bu ürün, şeftalinin ferahlatıcı tadını ve besin değerlerini ilk günkü doğallığıyla sunar Pratik tüketim avantajıyla, erime veya bozulma endişesi olmadan şeftali keyfini her an yaşayabilirsiniz."
+],
+"n": 5,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/342.jpg?v=1780586334",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/343.jpg?v=1780586337",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/344.jpg?v=1780586341",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/345.jpg?v=1780586344",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/346.jpg?v=1780586347"
+],
+"created": "2026-06-04",
+"ni": -1,
+"ar": 1.216,
+"col_hex": "#e97c3f",
+"bgc": "#331d05",
+"bgl": "#f7c183"
+},
+{
+"id": "freeze-dried-elma-kova",
+"handle": "freeze-dried-elma-kova-dondurularak-kurutulmus-elma",
+"t": "Freeze Dried Elma Kova",
+"sub": "Dondurularak Kurutulmuş Elma",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Elma",
+"p": 102.0,
+"c": 185.0,
+"v": 54009999425749,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Özenle seçilen taze elmalar, ileri freeze-dry teknolojisiyle kurutularak hafif, çıtır ve yoğun aromalı bir atıştırmalığa dönüşür. Sadef Gıda’nın kontrollü üretim süreci sayesinde elmanın doğal lezzeti ve besin değerleri büyük ölçüde korunur. Katkısız ve pratik yapısıyla, çürüme riski olmadan elmanın doğal tadını uzun süre keyifle tüketebilirsiniz."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/347.jpg?v=1780916215",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/348.jpg?v=1780916219",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/349.jpg?v=1780916222",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/350.jpg?v=1780916225",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/351.jpg?v=1780916228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/352.jpg?v=1780916231"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#9ea857",
+"bgc": "#28330f",
+"bgl": "#dcf79c"
+},
+{
+"id": "freeze-dried-incir-kova",
+"handle": "freeze-dried-i̇ncir-kova-dondurularak-kurutulmus-i̇ncir",
+"t": "Freeze Dried İncir Kova",
+"sub": "Dondurularak Kurutulmuş İncir",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "İncir",
+"p": 102.0,
+"c": 185.0,
+"v": 54010061652181,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Taze incirin doğal tatlılığı ve yumuşak dokusu, ileri freeze-dry teknolojisiyle işlenerek hafif, çıtır ve keyifli bir atıştırmalığa dönüşür. Sadef Gıda’nın titizlikle uyguladığı özel üretim süreci sayesinde incirin kendine özgü zengin aroması, doğal rengi ve besin değerleri büyük ölçüde korunur. Her lokmada incirin yoğun ve doğal lezzetini hissettiren bu ürün, katkısız yapısıyla pratik ve keyifli bir tüketim deneyimi sunar."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/367.jpg?v=1780917268",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/368.jpg?v=1780917271",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/369.jpg?v=1780917275",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/370.jpg?v=1780917278",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/371.jpg?v=1780917281",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/372.jpg?v=1780917284"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.216,
+"col_hex": "#7e85a0",
+"bgc": "#330a19",
+"bgl": "#f791b5"
+},
+{
+"id": "freeze-dried-muz-kova",
+"handle": "freeze-dried-muz-kova-dondurularak-kurutulmus-muz",
+"t": "Freeze Dried Muz Kova",
+"sub": "Dondurularak Kurutulmuş Muz",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Muz",
+"p": 102.0,
+"c": 185.0,
+"v": 54010072137941,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle seçilen muzlar, doğal lezzetini ve besin değerlerini koruyacak şekilde hazırlanarak ileri freeze-dry teknolojisiyle kurutulur. Bu özel yöntem sayesinde muzun kendine özgü tatlı aroması korunurken hafif ve keyifli bir çıtırlık kazanır. Sadef Gıda’nın titizlikle yürütülen üretim süreciyle hazırlanan bu ürün, katkısız yapısı ve yoğun meyve tadıyla her lokmada doğal bir lezzet sunar; uzun raf ömrü sayesinde çürüme riski olmadan günün her anında pratik bir şekilde tüketilebilir."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/373.jpg?v=1780917508",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/374.jpg?v=1780917512",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/375.jpg?v=1780917515",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/376.jpg?v=1780917518",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/377.jpg?v=1780917521",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/378.jpg?v=1780917525",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/379.jpg?v=1780917528"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.216,
+"col_hex": "#7b5f9f",
+"bgc": "#33122d",
+"bgl": "#f7a4ea"
+},
+{
+"id": "freeze-dried-sebze-mix-kova",
+"handle": "freeze-dried-sebze-mix-kova-dondurularak-kurutulmus-sebze-mix",
+"t": "Freeze Dried Sebze Mix Kova",
+"sub": "Dondurularak Kurutulmuş Sebze Mix",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Sebze Mix",
+"p": 102.0,
+"c": 185.0,
+"v": 54010105299157,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-sebzeler",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Sebze Mix, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: sebzeler (mısır, bezelye, havuç) önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/380.jpg?v=1780918866",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/381.jpg?v=1780918869",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/382.jpg?v=1780918873",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/383.jpg?v=1780918876",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/384.jpg?v=1780918879",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/385.jpg?v=1780918883"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2125,
+"col_hex": "#f3f1de",
+"bgc": "#323309",
+"bgl": "#f4f78d"
+},
+{
+"id": "freeze-dried-bogurtlen-kova",
+"handle": "freeze-dried-bogurtlen-kova-dondurularak-kurutulmus-bogurtlen",
+"t": "Freeze Dried Böğürtlen Kova",
+"sub": "Dondurularak Kurutulmuş Böğürtlen",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Böğürtlen",
+"p": 102.0,
+"c": 185.0,
+"v": 54010139803861,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Böğürtlen, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: böğürtlen önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/386.jpg?v=1780919974",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/387.jpg?v=1780919977",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/388.jpg?v=1780919980",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/389.jpg?v=1780919984",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/390.jpg?v=1780919987",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/391.jpg?v=1780919990",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/392.jpg?v=1780919994"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.216,
+"col_hex": "#433d4e",
+"bgc": "#331827",
+"bgl": "#f7b2d9"
+},
+{
+"id": "freeze-dried-ahududu-kova",
+"handle": "freeze-dried-ahududu-kova-dondurularak-kurutulmus-ahududu",
+"t": "Freeze Dried Ahududu Kova",
+"sub": "Dondurularak Kurutulmuş Ahududu",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Ahududu",
+"p": 102.0,
+"c": 185.0,
+"v": 54010173063381,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle seçilen Ahududular, yoğun tropikal aroması ve doğal tatlılığını koruyacak şekilde hazırlanarak ileri freeze-dry teknolojisiyle işlenir. Bu özel yöntem sayesinde ahudunun kendine özgü zengin aroması ve canlı rengi korunurken hafif ve keyifli bir çıtırlık kazanır. Sadef Gıda’nın titizlikle yürütülen üretim süreciyle hazırlanan bu ürün, katkısız yapısı ve yoğun meyve tadıyla her lokmada tropikal bir lezzet sunan pratik ve özel bir atıştırmalıktır."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/393.jpg?v=1780922231",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/394.jpg?v=1780922234",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/395.jpg?v=1780922238",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/396.jpg?v=1780922241",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/397.jpg?v=1780922244",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/398.jpg?v=1780922247"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#e24470",
+"bgc": "#330f11",
+"bgl": "#f79da1"
+},
+{
+"id": "freeze-dried-portakal-kova",
+"handle": "freeze-dried-portakal-kova-dondurularak-kurutulmus-portakal",
+"t": "Freeze Dried Portakal Kova",
+"sub": "Dondurularak Kurutulmuş Portakal",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Portakal",
+"p": 102.0,
+"c": 185.0,
+"v": 54010179027157,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Portakal, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: portakal önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/399.jpg?v=1780922661",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/400.jpg?v=1780922665",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/401.jpg?v=1780922668",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/402.jpg?v=1780922671",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/403.jpg?v=1780922675",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/404.jpg?v=1780922678"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#eb809b",
+"bgc": "#331511",
+"bgl": "#f7ada2"
+},
+{
+"id": "freeze-dried-ananas-kova",
+"handle": "freeze-dried-ananas-kova-dondurularak-kurutulmus-ananas",
+"t": "Freeze Dried Ananas Kova",
+"sub": "Dondurularak Kurutulmuş Ananas",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Ananas",
+"p": 259.9,
+"c": 0,
+"v": 54010181976277,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Ananas, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: ananas önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 5,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/405.jpg?v=1780923072",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/406.jpg?v=1780923076",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/407.jpg?v=1780923079",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/408.jpg?v=1780923083",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/409.jpg?v=1780923086"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.216,
+"col_hex": "#487651",
+"bgc": "#332d0d",
+"bgl": "#f7ea98"
+},
+{
+"id": "freeze-dried-mandalina-kova",
+"handle": "freeze-dried-mandalina-kova-dondurularak-kurutulmus-mandalina-1",
+"t": "Freeze Dried Mandalina Kova",
+"sub": "Dondurularak Kurutulmuş Mandalina",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Mandalina",
+"p": 102.0,
+"c": 185.0,
+"v": 54010386645205,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Taze mandalinanın doğal tatlılığı ve ferah aroması, ileri freeze-dry teknolojisiyle işlenerek hafif, çıtır ve keyifli bir atıştırmalığa dönüşür. Sadef Gıda’nın titizlikle uyguladığı özel üretim süreci sayesinde mandalinanın kendine özgü aroması, canlı rengi ve besin değerleri büyük ölçüde korunur. Her lokmada mandalinanın ferah ve doğal lezzetini hissettiren bu ürün, katkısız yapısıyla pratik ve keyifli bir tüketim deneyimi sunar."
+],
+"n": 5,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/410_96aa781c-7519-4e9f-905b-6c4c095d3b80.jpg?v=1780924035",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/411_fff3ee4a-ae7e-4728-826e-0fc715c4f5d2.jpg?v=1780924038",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/412_a765d44a-a97f-4656-a6e3-2ee7ba788838.jpg?v=1780924041",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/413_13b217fc-7b7e-48d0-9df2-c60dc918ed4f.jpg?v=1780924044",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/414_a87d3e3b-9b39-4fe9-91ff-1408d1a36f89.jpg?v=1780924048"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#65a69d",
+"bgc": "#331e05",
+"bgl": "#f7c383"
+},
+{
+"id": "freeze-dried-kayisi-kova",
+"handle": "freeze-dried-kayisi-kova-donduralarak-kurutulmus-kayisi",
+"t": "Freeze Dried Kayısı Kova",
+"sub": "Dondurularak Kurutulmuş Kayısı",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Kayısı",
+"p": 102.0,
+"c": 170.0,
+"v": 54011078574293,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Kayısı, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: kayısı önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/422.jpg?v=1780927903",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/423.jpg?v=1780927907",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/424.jpg?v=1780927910",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/425.jpg?v=1780927913",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/426.jpg?v=1780927917",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/427.jpg?v=1780927921"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#9fab45",
+"bgc": "#332a0e",
+"bgl": "#f7e09a"
+},
+{
+"id": "fruwy-tanisma-paketi",
+"handle": "fruwy-tanisma-paketi",
+"t": "Fruwy Tanışma Paketi",
+"sub": "",
+"b": "Fruwy",
+"k": "set",
+"fruit": "",
+"p": 1200.0,
+"c": 1300.0,
+"v": 54040994611413,
+"av": true,
+"col": [
+"fruwy"
+],
+"tg": [],
+"d": [
+"Fruwy seçkisi tek pakette. Dondurularak kurutulmuş meyvelerin doğal tadını ve çıtırlığını farklı çeşitlerle keşfedin.",
+"Paket içeriği ürün adında belirtilmiştir; tekli alıma göre avantajlı fiyatlıdır."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/434.jpg?v=1781511953"
+],
+"created": "2026-06-15",
+"ni": -1,
+"bgc": "#33230f",
+"bgl": "#f7d09e"
+},
+{
+"id": "freeze-dried-muz-ve-cilek-mix",
+"handle": "freeze-dried-muz-ve-cilek-mix",
+"t": "Freeze Dried Muz ve Çilek Mix",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Muz ve Çilek",
+"p": 99.0,
+"c": 155.0,
+"v": 53588072759509,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Muz ve Çilek, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: muz ve çilek önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muzcilek.jpg?v=1775648363",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz06.jpg?v=1777379749",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz02.jpg?v=1777379749",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz01.jpg?v=1777379750",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz05.jpg?v=1777379750",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz04.jpg?v=1777379749",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz03.jpg?v=1777379750",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muzcilek009.jpg?v=1780418616"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6622,
+"col_hex": "#ad11ab",
+"bgc": "#330c27",
+"bgl": "#f794da"
+},
+{
+"id": "freeze-dried-muz-cilek-mix-kova",
+"handle": "freeze-dried-muz-cilek-mix-kova-dondurularak-kurutulmus-muz-cilek-mix",
+"t": "Freeze Dried Muz Çilek Mix Kova",
+"sub": "Dondurularak Kurutulmuş Muz Çilek Mix",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Muz ve Çilek",
+"p": 102.0,
+"c": 195.0,
+"v": 54011134214357,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Muz ve Çilek, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: muz ve çilek önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/428.jpg?v=1780928850",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/429.jpg?v=1780928853",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/430.jpg?v=1780928856",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/431.jpg?v=1780928860",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/432.jpg?v=1780928863",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/433.jpg?v=1780928866"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#db35ba",
+"bgc": "#330b25",
+"bgl": "#f792d3"
+},
+{
+"id": "freeze-dried-ejder-meyvesi-kova",
+"handle": "freeze-dried-ejder-meyvesi-kova-dondurularak-kurutulmus-ejder-meyvesi",
+"t": "Freeze Dried Ejder Meyvesi Kova",
+"sub": "Dondurularak Kurutulmuş Ejder Meyvesi",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Ejder Meyvesi",
+"p": 250.0,
+"c": 0,
+"v": 54011054194901,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Ejder Meyvesi, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: ejder meyvesi önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/415.jpg?v=1780926593",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/416.jpg?v=1780926596",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/417.jpg?v=1780926599",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/418.jpg?v=1780926603",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/419.jpg?v=1780926606",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/420.jpg?v=1780926610",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/421.jpg?v=1780926613"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.216,
+"col_hex": "#739dbc",
+"bgc": "#33142b",
+"bgl": "#f7a9e3"
+},
+{
+"id": "freeze-dried-cilek-kova",
+"handle": "freeze-dried-cilek-kova-dondurularak-kurutulmus-cilek",
+"t": "Freeze Dried Çilek Kova",
+"sub": "Dondurularak Kurutulmuş Çilek",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Çilek",
+"p": 94.0,
+"c": 195.0,
+"v": 54010047856853,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Çilek, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: çilek önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/360.jpg?v=1780917041",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/361.jpg?v=1780917045",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/362.jpg?v=1780917048",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/363.jpg?v=1780917051",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/364.jpg?v=1780917054",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/365.jpg?v=1780917057",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/366.jpg?v=1780917061"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2147,
+"col_hex": "#bc363d",
+"bgc": "#330907",
+"bgl": "#f78e89"
+},
+{
+"id": "freeze-dried-mango-kova",
+"handle": "freeze-dried-mango-kova-dondurularak-kurutulmus-mango",
+"t": "Freeze Dried Mango Kova",
+"sub": "Dondurularak Kurutulmuş Mango",
+"b": "Fruwy",
+"k": "kova",
+"fruit": "Mango",
+"p": 102.0,
+"c": 195.0,
+"v": 54010027966677,
+"av": true,
+"col": [
+"freeze-dried-kovalar",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle seçilen mangolar, yoğun tropikal aroması ve doğal tatlılığını koruyacak şekilde hazırlanarak ileri freeze-dry teknolojisiyle işlenir. Bu özel yöntem sayesinde mangonun kendine özgü zengin aroması ve canlı rengi korunurken hafif ve keyifli bir çıtırlık kazanır. Sadef Gıda’nın titizlikle yürütülen üretim süreciyle hazırlanan bu ürün, katkısız yapısı ve yoğun meyve tadıyla her lokmada tropikal bir lezzet sunan pratik ve özel bir atıştırmalıktır."
+],
+"n": 6,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/353.jpg?v=1780916802",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/354.jpg?v=1780916806",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/355.jpg?v=1780916809",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/356.jpg?v=1780916812",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/357.jpg?v=1780916816",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/359.jpg?v=1780916825"
+],
+"created": "2026-06-08",
+"ni": -1,
+"ar": 1.2133,
+"col_hex": "#f0b139",
+"bgc": "#33230a",
+"bgl": "#f7d18f"
+},
+{
+"id": "freeze-dried-mango",
+"handle": "freeze-dried-mango",
+"t": "Freeze Dried Mango",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Mango",
+"p": 69.9,
+"c": 155.0,
+"v": 53588044939477,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Mevsiminde özenle seçilen mangolar, yoğun tropikal aroması ve doğal tatlılığını koruyacak şekilde hazırlanarak ileri freeze-dry teknolojisiyle işlenir. Bu özel yöntem sayesinde mangonun kendine özgü zengin aroması ve canlı rengi korunurken hafif ve keyifli bir çıtırlık kazanır. Sadef Gıda’nın titizlikle yürütülen üretim süreciyle hazırlanan bu ürün, katkısız yapısı ve yoğun meyve tadıyla her lokmada tropikal bir lezzet sunan pratik ve özel bir atıştırmalıktır."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mangosonn.jpg?v=1780420226",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mango01.jpg?v=1777382199",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mm33.jpg?v=1780420180",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mango03.jpg?v=1777382200",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mm1.jpg?v=1780420180",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mm22.jpg?v=1780420180",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mango02.jpg?v=1777382200",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mango009.jpg?v=1780418726"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6616,
+"col_hex": "#eea207",
+"bgc": "#332705",
+"bgl": "#f7d983"
+},
+{
+"id": "freeze-dried-ahududu",
+"handle": "freeze-dried-ahududu",
+"t": "Freeze Dried Ahududu",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Ahududu",
+"p": 99.0,
+"c": 155.0,
+"v": 53588027015381,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle seçilen Ahududular, yoğun tropikal aroması ve doğal tatlılığını koruyacak şekilde hazırlanarak ileri freeze-dry teknolojisiyle işlenir. Bu özel yöntem sayesinde ahudunun kendine özgü zengin aroması ve canlı rengi korunurken hafif ve keyifli bir çıtırlık kazanır. Sadef Gıda’nın titizlikle yürütülen üretim süreciyle hazırlanan bu ürün, katkısız yapısı ve yoğun meyve tadıyla her lokmada tropikal bir lezzet sunan pratik ve özel bir atıştırmalıktır."
+],
+"n": 2,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududuson.jpg?v=1780420386",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ChatGPT_Image_9_Haz_2026_16_52_31.png?v=1783090428"
+],
+"created": "2026-04-08",
+"ni": -1,
+"ar": 0.662,
+"col_hex": "#e21f49",
+"bgc": "#330e15",
+"bgl": "#f799ac"
+},
+{
+"id": "freeze-dried-kayisi",
+"handle": "freeze-dried-kayisi",
+"t": "Freeze Dried Kayısı",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Kayısı",
+"p": 69.9,
+"c": 155.0,
+"v": 53588072857813,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Kayısı, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: kayısı önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi2.jpg?v=1775648381",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi06.jpg?v=1777379647",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi04.jpg?v=1777379648",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi01.jpg?v=1777379648",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi02.jpg?v=1777379648",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi03.jpg?v=1777379647",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi05.jpg?v=1777379648",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/kayisi009.jpg?v=1780418591"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6617,
+"col_hex": "#7ca521",
+"bgc": "#332d0d",
+"bgl": "#f7e998"
+},
+{
+"id": "freeze-dried-ananas",
+"handle": "freeze-dried-ananas",
+"t": "Freeze Dried Ananas",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Ananas",
+"p": 450.0,
+"c": 0,
+"v": 53588071547093,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Ananas, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: ananas önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ananasson1.jpg?v=1780418954",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ananas06.jpg?v=1777379881",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/a1.jpg?v=1780419204",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/a2.jpg?v=1780419202",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/a3.jpg?v=1780419202",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ananas04.jpg?v=1777379882",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ananas009.jpg?v=1780418635"
+],
+"created": "2026-04-08",
+"ni": 6,
+"ar": 0.6613,
+"col_hex": "#1c5f1a",
+"bgc": "#32330b",
+"bgl": "#f5f792"
+},
+{
+"id": "freeze-dried-bogurtlen",
+"handle": "freeze-dried-bogurtlen",
+"t": "Freeze Dried Böğürtlen",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Böğürtlen",
+"p": 99.0,
+"c": 155.0,
+"v": 53588069908693,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Böğürtlen, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: böğürtlen önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bogurtlenson.jpg?v=1780419668",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bogurtlen05.jpg?v=1777379991",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/b1.jpg?v=1780419778",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bogurtlen01.jpg?v=1777379991",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/b2.jpg?v=1780419778",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/b3.jpg?v=1780419778",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bogurtlen04.jpg?v=1777379991",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bogurtlen009.jpg?v=1780418660"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6613,
+"col_hex": "#271a36",
+"bgc": "#331823",
+"bgl": "#f7b3d0"
+},
+{
+"id": "freeze-dried-portakal",
+"handle": "freeze-dried-portakal",
+"t": "Freeze Dried Portakal",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Portakal",
+"p": 99.0,
+"c": 155.0,
+"v": 53588068106453,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Portakal, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: portakal önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/portakalsoin.jpg?v=1780419848",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/orange05.jpg?v=1777380128",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/orange06.jpg?v=1777380127",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/q1.jpg?v=1780419952",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/q2.jpg?v=1780419951",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/q3.jpg?v=1780419951",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/orange03.jpg?v=1777380127",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/portakal009.jpg?v=1780418677"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.662,
+"col_hex": "#e75280",
+"bgc": "#331311",
+"bgl": "#f7a7a1"
+},
+{
+"id": "freeze-dried-ejder-meyvesi",
+"handle": "freeze-dried-ejder-meyvesi",
+"t": "Freeze Dried Ejder Meyvesi",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Ejder Meyvesi",
+"p": 99.0,
+"c": 350.0,
+"v": 53588063813845,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Fruwy Ejder Meyvesi, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: ejder meyvesi önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder.jpg?v=1775648261",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder01.jpg?v=1777380228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder02.jpg?v=1777380228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder03.jpg?v=1777380228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder04.jpg?v=1777380228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder05.jpg?v=1777380228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder06.jpg?v=1777380228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ejder009.jpg?v=1780418691"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6611,
+"col_hex": "#4b8bad",
+"bgc": "#331426",
+"bgl": "#f7a9d7"
+},
+{
+"id": "freeze-dried-sebze-mix",
+"handle": "freeze-dried-sebze-mix",
+"t": "Freeze Dried Sebze Mix",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Sebze Mix",
+"p": 99.0,
+"c": 155.0,
+"v": 53588056539349,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-sebzeler",
+"fruwy"
+],
+"tg": [
+"cok-satan",
+"vegan",
+"yeni"
+],
+"d": [
+"Fruwy Sebze Mix, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: sebzeler (mısır, bezelye, havuç) önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebzemix2.jpg?v=1775648226",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze03.jpg?v=1777380857",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze05.jpg?v=1777380857",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze01.jpg?v=1777380857",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze06.jpg?v=1777380858",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze2.jpg?v=1777380857",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze04.jpg?v=1777380857",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sebze009.jpg?v=1780418709"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6603,
+"col_hex": "#dbdabe",
+"bgc": "#303308",
+"bgl": "#f1f78b"
+},
+{
+"id": "freeze-dried-incir",
+"handle": "freeze-dried-i̇ncir",
+"t": "Freeze Dried İncir",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "İncir",
+"p": 69.9,
+"c": 155.0,
+"v": 53587942834389,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Taze incirin doğal tatlılığı ve yumuşak dokusu, ileri freeze-dry teknolojisiyle işlenerek hafif, çıtır ve keyifli bir atıştırmalığa dönüşür. Sadef Gıda’nın titizlikle uyguladığı özel üretim süreci sayesinde incirin kendine özgü zengin aroması, doğal rengi ve besin değerleri büyük ölçüde korunur. Her lokmada incirin yoğun ve doğal lezzetini hissettiren bu ürün, katkısız yapısıyla pratik ve keyifli bir tüketim deneyimi sunar."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/incirson.jpg?v=1780420430",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/incir01.jpg?v=1777382683",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/i2.jpg?v=1780420533",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/incir07.jpg?v=1777382683",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/i3.jpg?v=1780420536",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/i1.jpg?v=1780420533",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/incir02.jpg?v=1777382683",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/incir009.jpg?v=1780418767"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6613,
+"col_hex": "#626a8c",
+"bgc": "#330716",
+"bgl": "#f787ae"
+},
+{
+"id": "freeze-dried-muz",
+"handle": "freeze-dried-muz",
+"t": "Freeze Dried Muz",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Muz",
+"p": 99.0,
+"c": 155.0,
+"v": 53587930448085,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle seçilen muzlar, doğal lezzetini ve besin değerlerini koruyacak şekilde hazırlanarak ileri freeze-dry teknolojisiyle kurutulur. Bu özel yöntem sayesinde muzun kendine özgü tatlı aroması korunurken hafif ve keyifli bir çıtırlık kazanır. Sadef Gıda’nın titizlikle yürütülen üretim süreciyle hazırlanan bu ürün, katkısız yapısı ve yoğun meyve tadıyla her lokmada doğal bir lezzet sunar; uzun raf ömrü sayesinde çürüme riski olmadan günün her anında pratik bir şekilde tüketilebilir."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muzson.jpg?v=1780420570",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muzz006.jpg?v=1777383150",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muzz001.jpg?v=1777383150",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mu1.jpg?v=1780420703",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mu2.jpg?v=1780420703",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mu3.jpg?v=1780420703",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muzz005.jpg?v=1777383150",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz009.jpg?v=1780418788"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6613,
+"col_hex": "#7411c1",
+"bgc": "#2b0b33",
+"bgl": "#e393f7"
+},
+{
+"id": "freeze-dried-elma",
+"handle": "freeze-dried-elma",
+"t": "Freeze Dried Elma",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Elma",
+"p": 69.9,
+"c": 155.0,
+"v": 53587917373653,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Özenle seçilen taze elmalar, ileri freeze-dry teknolojisiyle kurutularak hafif, çıtır ve yoğun aromalı bir atıştırmalığa dönüşür. Sadef Gıda’nın kontrollü üretim süreci sayesinde elmanın doğal lezzeti ve besin değerleri büyük ölçüde korunur. Katkısız ve pratik yapısıyla, çürüme riski olmadan elmanın doğal tadını uzun süre keyifle tüketebilirsiniz."
+],
+"n": 7,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/elma2.jpg?v=1775648048",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ELMA_5.jpg?v=1777379235",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ELMA_3.jpg?v=1777379235",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ELMA_2.jpg?v=1777379235",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ELMA.jpg?v=1777379235",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ELMA_4.jpg?v=1777379235",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/elma009.jpg?v=1780418805"
+],
+"created": "2026-04-08",
+"ni": 6,
+"ar": 0.6611,
+"col_hex": "#76972a",
+"bgc": "#22330c",
+"bgl": "#cdf794"
+},
+{
+"id": "freeze-dried-seftali",
+"handle": "freeze-dried-seftali",
+"t": "Freeze Dried Şeftali",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Şeftali",
+"p": 99.0,
+"c": 155.0,
+"v": 53587874971861,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Mevsiminde özenle hasat edilen şeftaliler freeze-dry teknolojisi sayesinde doğal aroması korunarak hafif ve çıtır bir yapıya dönüştürülür. Sadef Gida’nın özel üretim süreciyle hazırlanan bu ürün, şeftalinin ferahlatıcı tadını ve besin değerlerini ilk günkü doğallığıyla sunar Pratik tüketim avantajıyla, erime veya bozulma endişesi olmadan şeftali keyfini her an yaşayabilirsiniz."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/seftalison.jpg?v=1780420757",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/seftali01.jpg?v=1777383245",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/seftali03.jpg?v=1777383244",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/s1.jpg?v=1780420828",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/s2.jpg?v=1780420828",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/s3.jpg?v=1780420828",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/seftali02.jpg?v=1777383245",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/seftali009.jpg?v=1780418819"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6613,
+"col_hex": "#ef5409",
+"bgc": "#331d05",
+"bgl": "#f7c083"
+},
+{
+"id": "freeze-dried-mandalina",
+"handle": "freeze-dried-mandalina",
+"t": "Freeze Dried Mandalina",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Mandalina",
+"p": 69.9,
+"c": 155.0,
+"v": 53587825033429,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Taze mandalinanın doğal tatlılığı ve ferah aroması, ileri freeze-dry teknolojisiyle işlenerek hafif, çıtır ve keyifli bir atıştırmalığa dönüşür. Sadef Gıda’nın titizlikle uyguladığı özel üretim süreci sayesinde mandalinanın kendine özgü aroması, canlı rengi ve besin değerleri büyük ölçüde korunur. Her lokmada mandalinanın ferah ve doğal lezzetini hissettiren bu ürün, katkısız yapısıyla pratik ve keyifli bir tüketim deneyimi sunar."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mandalinason.jpg?v=1780420870",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mandarin06.jpg?v=1777383687",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/r1.jpg?v=1780420949",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mandarin07.jpg?v=1777383687",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/e2.jpg?v=1780420949",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/r3.jpg?v=1780420949",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mandarin01.jpg?v=1777383687",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mandalina009.jpg?v=1780418858"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6618,
+"col_hex": "#2d9295",
+"bgc": "#331d05",
+"bgl": "#f7c083"
+},
+{
+"id": "freeze-dried-dilim-cilek",
+"handle": "freeze-dried-dilim-cilek",
+"t": "Freeze Dried Dilim Çilek",
+"sub": "",
+"b": "Fruwy",
+"k": "pouch",
+"fruit": "Dilim Çilek",
+"p": 69.9,
+"c": 155.0,
+"v": 53587811041493,
+"av": true,
+"col": [
+"freeze-dried-doypack",
+"freeze-dried-meyve",
+"fruwy"
+],
+"tg": [
+"cok-satan",
+"vegan"
+],
+"d": [
+"Fruwy Dilim Çilek, ileri freeze-dry (dondurarak kurutma) teknolojisiyle işlenir: dilim çilek önce çok düşük sıcaklıkta dondurulur, ardından vakum ortamında içindeki su uzaklaştırılır.",
+"Yüksek ısıya maruz kalmadığı için rengi, aroması ve besin değeri büyük ölçüde korunur; hafif ve çıtır bir atıştırmalığa dönüşür."
+],
+"n": 8,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/cilekson.jpg?v=1780420987",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/CILEK_5.jpg?v=1777378510",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/CILEK_4.png?v=1777378393",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/f1.jpg?v=1780421140",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/f2.jpg?v=1780421140",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/f3.jpg?v=1780421141",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/CILEK_6.jpg?v=1777378510",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/cilek009.jpg?v=1780418875"
+],
+"created": "2026-04-08",
+"ni": 7,
+"ar": 0.6609,
+"col_hex": "#c71414",
+"bgc": "#330506",
+"bgl": "#f78385"
+},
+{
+"id": "sutlu-cikolata-kaplamali-mango-sekerlemesi",
+"handle": "sutlu-cikolata-kaplamali-mango-sekerlemesi",
+"t": "Sütlü Çikolata Kaplamalı Mango Şekerlemesi",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Mango",
+"p": 120.0,
+"c": 175.0,
+"v": 53587557155029,
+"av": true,
+"col": [
+"melmond",
+"sutlu-cikolata",
+"cikolatali-infuze-drajeler"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata kaplı mango. Yoğun meyve aroması ve çikolatanın kusursuz buluşması.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzemango_668b76ec-2acf-4f25-9f2f-af6801114f19.jpg?v=1794469666",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzemango.jpg?v=1780502185",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/mangoinfuze.jpg?v=1794469666",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzemango12.jpg?v=1780502185"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.666,
+"col_hex": "#e39d1e",
+"bgc": "#332205",
+"bgl": "#f7cc83"
+},
+{
+"id": "sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi",
+"handle": "sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi",
+"t": "Sütlü Çikolata Kaplamalı Hindistan Cevizi Şekerlemesi",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Hindistan Cevizi",
+"p": 120.0,
+"c": 175.0,
+"v": 53587556696277,
+"av": true,
+"col": [
+"melmond",
+"sutlu-cikolata",
+"cikolatali-infuze-drajeler"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata kaplı hindistan cevizi. Yoğun meyve aroması ve çikolatanın kusursuz buluşması.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/coconut.jpg?v=1794469635",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzecoconat3.jpg?v=1780502228",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/coconut2.jpg?v=1794469635",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzecoconat4.jpg?v=1780502226"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.6647,
+"col_hex": "#b4d4de",
+"bgc": "#253033",
+"bgl": "#d5f1f7"
+},
+{
+"id": "sutlu-cikolata-kapli-infuze-edilmis-cilek-draje",
+"handle": "sutlu-cikolata-kapli-i̇nfuze-edilmis-cilek-draje",
+"t": "Sütlü Çikolata Kaplı İnfüze Edilmiş Çilek Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Çilek",
+"p": 120.0,
+"c": 175.0,
+"v": 53587555549397,
+"av": true,
+"col": [
+"melmond",
+"sutlu-cikolata",
+"cikolatali-infuze-drajeler"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata ile kaplanmış freeze dried çilek draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzecilek_6f90e6a2-1ea1-412b-8967-0f913b19d6a1.jpg?v=1794469783",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzecilek3.jpg?v=1780502237",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/cilekinuze2.jpg?v=1794469784",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzecilek1.jpg?v=1780502240"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.6656,
+"col_hex": "#ea3b58",
+"bgc": "#330906",
+"bgl": "#f78e87"
+},
+{
+"id": "sutlu-cikolata-kapli-infuze-edilmis-ananas-draje",
+"handle": "sutlu-cikolata-kapli-i̇nfuze-edilmis-ananas-draje",
+"t": "Sütlü Çikolata Kaplı İnfüze Edilmiş Ananas Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Ananas",
+"p": 120.0,
+"c": 175.0,
+"v": 53587552829653,
+"av": true,
+"col": [
+"melmond",
+"sutlu-cikolata",
+"cikolatali-infuze-drajeler"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata ile kaplanmış freeze dried ananas draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzeananas_a0826c7a-8925-4ed9-987d-621b094c294e.jpg?v=1794469751",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzeananas3.jpg?v=1780502265",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/anansinfuze2.jpg?v=1794469751",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/infuzeananas1.jpg?v=1780502265"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.6658,
+"col_hex": "#6f973e",
+"bgc": "#2d330c",
+"bgl": "#eaf795"
+},
+{
+"id": "bitter-cikolata-kapli-portakal-serit",
+"handle": "bitter-cikolata-kapli-portakal-serit",
+"t": "Bitter Çikolata Kaplı Portakal Şerit",
+"sub": "",
+"b": "Melmond",
+"k": "stick",
+"fruit": "Portakal",
+"p": 145.0,
+"c": 170.0,
+"v": 53587542311125,
+"av": true,
+"col": [
+"bitter-cikolata",
+"melmond",
+"stick-cikolatalar"
+],
+"tg": [],
+"d": [
+"Bitter çikolata kaplı portakal şeritleri. Meyve ve çikolatanın pratik lezzeti.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/amazon_portakal_stick.jpg?v=1794469442"
+],
+"created": "2026-04-08",
+"ni": -1,
+"ar": 0.6654,
+"col_hex": "#d98513",
+"bgc": "#331f05",
+"bgl": "#f7c583"
+},
+{
+"id": "sutlu-cikolata-kapli-elma-ve-tarcin-serit",
+"handle": "bitter-cikolata-kapli-elma-ve-tarcin-serit",
+"t": "Sütlü Çikolata Kaplı Elma ve Tarçın Şerit",
+"sub": "",
+"b": "Melmond",
+"k": "stick",
+"fruit": "Elma ve Tarçın",
+"p": 145.0,
+"c": 170.0,
+"v": 53587541197013,
+"av": true,
+"col": [
+"melmond",
+"stick-cikolatalar",
+"sutlu-cikolata"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata kaplı elma ve tarçın şeritleri. Meyve ve çikolatanın pratik lezzeti.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/elm.jpg?v=1775644844"
+],
+"created": "2026-04-08",
+"ni": -1,
+"ar": 0.6658,
+"col_hex": "#8c5cd6",
+"bgc": "#291633",
+"bgl": "#deaff7"
+},
+{
+"id": "bitter-cikolata-kapli-visne-serit",
+"handle": "bitter-cikolata-kapli-visne-serit",
+"t": "Bitter Çikolata Kaplı Vişne Şerit",
+"sub": "",
+"b": "Melmond",
+"k": "stick",
+"fruit": "Vişne",
+"p": 145.0,
+"c": 170.0,
+"v": 53587539362005,
+"av": true,
+"col": [
+"bitter-cikolata",
+"melmond",
+"stick-cikolatalar"
+],
+"tg": [],
+"d": [
+"Bitter çikolata kaplı vişne şeritleri. Meyve ve çikolatanın pratik lezzeti.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/amazon_visne_stick.jpg?v=1794469493"
+],
+"created": "2026-04-08",
+"ni": -1,
+"ar": 0.666,
+"col_hex": "#14295e",
+"bgc": "#0d1233",
+"bgl": "#98a4f7"
+},
+{
+"id": "sutlu-cikolata-kapli-cilek-serit",
+"handle": "sutlu-cikolata-kapli-cilek-serit",
+"t": "Sütlü Çikolata Kaplı Çilek Şerit",
+"sub": "",
+"b": "Melmond",
+"k": "stick",
+"fruit": "Çilek",
+"p": 145.0,
+"c": 170.0,
+"v": 53587538051285,
+"av": true,
+"col": [
+"melmond",
+"stick-cikolatalar",
+"sutlu-cikolata"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata kaplı çilek şeritleri. Meyve ve çikolatanın pratik lezzeti.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/cil.jpg?v=1775644776"
+],
+"created": "2026-04-08",
+"ni": -1,
+"ar": 0.6667,
+"col_hex": "#e41c52",
+"bgc": "#330712",
+"bgl": "#f78aa3"
+},
+{
+"id": "sutlu-cikolata-kapli-bogurtlen-serit",
+"handle": "sutlu-cikolata-kapli-bogurtlen-serit",
+"t": "Sütlü Çikolata Kaplı Böğürtlen Şerit",
+"sub": "",
+"b": "Melmond",
+"k": "stick",
+"fruit": "Böğürtlen",
+"p": 145.0,
+"c": 170.0,
+"v": 53587534446805,
+"av": true,
+"col": [
+"melmond",
+"stick-cikolatalar",
+"sutlu-cikolata"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata kaplı böğürtlen şeritleri. Meyve ve çikolatanın pratik lezzeti.",
+"Melmond, Sadef Gıda'nın çikolatalı meyve markasıdır."
+],
+"n": 1,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bog.jpg?v=1775644704"
+],
+"created": "2026-04-08",
+"ni": -1,
+"ar": 0.6662,
+"col_hex": "#3c186d",
+"bgc": "#200e33",
+"bgl": "#c89bf7"
+},
+{
+"id": "beyaz-cikolatali-freeze-dried-ahududu-draje",
+"handle": "beyaz-cikolatali-freeze-dried-ahududu-draje",
+"t": "Beyaz Çikolatalı Freeze Dried Ahududu Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Ahududu",
+"p": 130.0,
+"c": 175.0,
+"v": 53587503743189,
+"av": true,
+"col": [
+"beyaz-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Beyaz çikolata ile kaplanmış freeze dried ahududu draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/beyaz_ahudud_web.jpg?v=1780502308",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu_b._trendyol4.jpg?v=1780502307",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu_b._trendyol2.jpg?v=1780502308",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/beyaz_ahududu_trendyol3.jpg?v=1780502308"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.6647,
+"col_hex": "#b8a9ad",
+"bgc": "#330e08",
+"bgl": "#f7998a"
+},
+{
+"id": "sutlu-cikolatali-freeze-dried-ahududu-draje",
+"handle": "sutlu-cikolatali-freeze-dried-ahududu-draje",
+"t": "Sütlü Çikolatalı Freeze Dried Ahududu Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Ahududu",
+"p": 130.0,
+"c": 175.0,
+"v": 53587498467541,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond",
+"sutlu-cikolata"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata ile kaplanmış freeze dried ahududu draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutlu_ahududu_web.jpg?v=1780502337",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu_trendyol4.jpg?v=1780502337",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu222.jpg?v=1780502337",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu_trendyol3.jpg?v=1780502337"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.6652,
+"col_hex": "#b8a9ad",
+"bgc": "#330e08",
+"bgl": "#f79a8a"
+},
+{
+"id": "bitter-cikolatali-freeze-dried-ahududu-draje",
+"handle": "bitter-cikolatali-freeze-dried-ahududu-draje",
+"t": "Bitter Çikolatalı Freeze Dried Ahududu Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Ahududu",
+"p": 130.0,
+"c": 175.0,
+"v": 53587457343701,
+"av": true,
+"col": [
+"bitter-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Bitter çikolata ile kaplanmış freeze dried ahududu draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitter_ahudud_web.jpg?v=1780502543",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu_bitter_trendyol4.jpg?v=1780502542",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ahududu_bitter_trendyol2.jpg?v=1780502544",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitter_ahududu_trendyol3.jpg?v=1780502542"
+],
+"created": "2026-04-08",
+"ni": 3,
+"ar": 0.6654,
+"col_hex": "#b8a9ad",
+"bgc": "#330e08",
+"bgl": "#f7998a"
+},
+{
+"id": "bitter-cikolatali-freeze-dried-muz-draje",
+"handle": "bitter-cikolatali-freeze-dried-muz-draje",
+"t": "Bitter Çikolatalı Freeze Dried Muz Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Muz",
+"p": 145.0,
+"c": 170.0,
+"v": 53312106004693,
+"av": true,
+"col": [
+"bitter-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [
+"cok-satan"
+],
+"d": [
+"Bitter çikolata ile kaplanmış freeze dried muz draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz4.jpg?v=1780502568",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz2_12f6c3f5-e5ff-4e0d-aaeb-48f8758fda3f.jpg?v=1780502568",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz3.jpg?v=1780502569",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/muz1.jpg?v=1780502568"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6647,
+"col_hex": "#8b32d9",
+"bgc": "#331b1a",
+"bgl": "#f7bcb9"
+},
+{
+"id": "sutlu-cikolatali-freeze-dried-muz-draje",
+"handle": "sutlu-cikolatali-freeze-dried-muz-draje",
+"t": "Sütlü Çikolatalı Freeze Dried Muz Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Muz",
+"p": 145.0,
+"c": 170.0,
+"v": 53312105185493,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond",
+"sutlu-cikolata"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata ile kaplanmış freeze dried muz draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutmuz4.jpg?v=1780502579",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutmuz2.jpg?v=1780502581",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutmuz3.jpg?v=1780502582",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutmuz1.jpg?v=1780502579"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6662,
+"col_hex": "#7220bf",
+"bgc": "#331b1a",
+"bgl": "#f7bcb9"
+},
+{
+"id": "beyaz-cikolatali-freeze-dried-muz-draje",
+"handle": "beyaz-cikolatali-freeze-dried-muz-draje",
+"t": "Beyaz Çikolatalı Freeze Dried Muz Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Muz",
+"p": 150.0,
+"c": 176.0,
+"v": 53312096600277,
+"av": false,
+"col": [
+"beyaz-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Beyaz çikolata ile kaplanmış freeze dried muz draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bmuz4.jpg?v=1780502599",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bmuz2.jpg?v=1780502600",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bmuz3.jpg?v=1780502600",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bmuz1.jpg?v=1780502600"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6647,
+"col_hex": "#8b32d9",
+"bgc": "#331b1a",
+"bgl": "#f7bcb9"
+},
+{
+"id": "bitter-cikolatali-freeze-dried-bogurtlen-draje",
+"handle": "bitter-cikolatali-freeze-dried-bogurtlen-draje",
+"t": "Bitter Çikolatalı Freeze Dried Böğürtlen Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Böğürtlen",
+"p": 130.0,
+"c": 175.0,
+"v": 53312095617237,
+"av": true,
+"col": [
+"bitter-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Bitter çikolata ile kaplanmış freeze dried böğürtlen draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitterbogurtlenweb.jpg?v=1780502624",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitterbogurtlentrendyol4.jpg?v=1780502626",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitterbogurtlentrendyol2.jpg?v=1780502627",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitterbogurtlentrendyol3.jpg?v=1780502626"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.666,
+"col_hex": "#e79336",
+"bgc": "#331c07",
+"bgl": "#f7be88"
+},
+{
+"id": "sutlu-cikolatali-freeze-dried-bogurtlen-draje",
+"handle": "sutlu-cikolatali-freeze-dried-bogurtlen-draje",
+"t": "Sütlü Çikolatalı Freeze Dried Böğürtlen Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Böğürtlen",
+"p": 130.0,
+"c": 175.0,
+"v": 53312094306517,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond",
+"sutlu-cikolata"
+],
+"tg": [],
+"d": [
+"Sütlü çikolata ile kaplanmış freeze dried böğürtlen draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo4.jpg?v=1780502650",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo3.jpg?v=1780502649",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo2.jpg?v=1780502649",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo1.jpg?v=1780502648"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6658,
+"col_hex": "#e79337",
+"bgc": "#331c07",
+"bgl": "#f7be88"
+},
+{
+"id": "beyaz-cikolatali-freeze-dried-bogurtlen-draje",
+"handle": "beyaz-cikolatali-freeze-dried-bogurtlen-draje",
+"t": "Beyaz Çikolatalı Freeze Dried Böğürtlen Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Böğürtlen",
+"p": 130.0,
+"c": 175.0,
+"v": 53312092209365,
+"av": true,
+"col": [
+"beyaz-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [],
+"d": [
+"Beyaz çikolata ile kaplanmış freeze dried böğürtlen draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo4_5a268e4a-8841-40ee-a50e-fd5d333094c5.jpg?v=1780502699",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo3_c17d441b-d3d3-4d81-b4b7-48b0baabbfb3.jpg?v=1780502699",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo2_fa3fa695-4ac8-44cb-8bb1-b06762ba910f.jpg?v=1780502700",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bo1_90321e36-de6f-4960-a990-b5d1d532f81a.jpg?v=1780502700"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6662,
+"col_hex": "#e79236",
+"bgc": "#331c07",
+"bgl": "#f7bd88"
+},
+{
+"id": "beyaz-cikolatali-freeze-dried-cilek-draje",
+"handle": "beyaz-cikolatal-freeze-dried-cilek-draje",
+"t": "Beyaz Çikolatalı Freeze Dried Çilek Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Çilek",
+"p": 125.0,
+"c": 175.0,
+"v": 53312065241301,
+"av": true,
+"col": [
+"beyaz-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [
+"cok-satan",
+"yeni"
+],
+"d": [
+"Beyaz çikolata ile kaplanmış freeze dried çilek draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ci4.jpg?v=1780502745",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ci2.jpg?v=1780502745",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ci3.jpg?v=1780502751",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/ci1.jpg?v=1780502750"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6654,
+"col_hex": "#1475a6",
+"bgc": "#330905",
+"bgl": "#f78d83"
+},
+{
+"id": "bitter-cikolatali-freeze-dried-cilek-draje",
+"handle": "bitter-cikolatali-freeze-dried-cilek-draje",
+"t": "Bitter Çikolatalı Freeze Dried Çilek Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Çilek",
+"p": 125.0,
+"c": 175.0,
+"v": 53312042172629,
+"av": true,
+"col": [
+"bitter-cikolata",
+"freeze-dried-cikolatali-drajeler",
+"melmond"
+],
+"tg": [
+"vegan"
+],
+"d": [
+"Bitter çikolata ile kaplanmış freeze dried çilek draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitcik4.jpg?v=1780502769",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitcik3.jpg?v=1780502768",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bticik2.jpg?v=1780502777",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/bitcik1.jpg?v=1780502776"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6658,
+"col_hex": "#1575a6",
+"bgc": "#330905",
+"bgl": "#f78d83"
+},
+{
+"id": "sutlu-cikolatali-freeze-dried-cilek-draje",
+"handle": "sutlu-cikolatali-freeze-dried-cilek-draje",
+"t": "Sütlü Çikolatalı Freeze Dried Çilek Draje",
+"sub": "",
+"b": "Melmond",
+"k": "pouch",
+"fruit": "Çilek",
+"p": 125.0,
+"c": 175.0,
+"v": 53311954026709,
+"av": true,
+"col": [
+"freeze-dried-cikolatali-drajeler",
+"melmond",
+"sutlu-cikolata"
+],
+"tg": [
+"yeni"
+],
+"d": [
+"Sütlü çikolata ile kaplanmış freeze dried çilek draje. Gerçek meyve ve seçkin çikolatanın çıtır uyumu.",
+"İçindeki meyve dondurularak kurutulduğu için çıtır kalır; çikolata ile birlikte hem hafif hem yoğun bir tat verir."
+],
+"n": 4,
+"srcs": [
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/cilek_web.jpg?v=1780502841",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutlu_cilek_trendyol4.jpg?v=1780502842",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutlu_cilek_trendyol2.jpg?v=1780502836",
+"https://cdn.shopify.com/s/files/1/0785/1301/2949/files/sutlu_cilek_trendyol3.jpg?v=1780502835"
+],
+"created": "2026-02-25",
+"ni": 3,
+"ar": 0.6652,
+"col_hex": "#1575a6",
+"bgc": "#330905",
+"bgl": "#f78d83"
+}
+],
+"collections": {
+"beyaz-cikolata": {
+"title": "Beyaz Çikolata",
+"handles": [
+"beyaz-cikolatal-freeze-dried-cilek-draje",
+"beyaz-cikolatali-freeze-dried-ahududu-draje",
+"beyaz-cikolatali-freeze-dried-bogurtlen-draje",
+"beyaz-cikolatali-freeze-dried-muz-draje"
+]
+},
+"bitter-cikolata": {
+"title": "Bitter Çikolata",
+"handles": [
+"bitter-cikolata-kapli-visne-serit",
+"bitter-cikolata-kapli-portakal-serit",
+"bitter-cikolatali-freeze-dried-ahududu-draje",
+"bitter-cikolatali-freeze-dried-cilek-draje",
+"bitter-cikolatali-freeze-dried-bogurtlen-draje",
+"bitter-cikolatali-freeze-dried-muz-draje"
+]
+},
+"freeze-dried-doypack": {
+"title": "Freeze Dried Doypack",
+"handles": [
+"freeze-dried-dilim-cilek",
+"freeze-dried-mango",
+"freeze-dried-i̇ncir",
+"freeze-dried-ahududu",
+"freeze-dried-ananas",
+"freeze-dried-seftali",
+"freeze-dried-ejder-meyvesi",
+"freeze-dried-elma",
+"freeze-dried-kayisi",
+"freeze-dried-mandalina",
+"freeze-dried-muz-ve-cilek-mix",
+"freeze-dried-bogurtlen",
+"freeze-dried-muz",
+"freeze-dried-portakal",
+"freeze-dried-6li-paket-cilek-mango-bogurtlen-seftali-incir-muz-ve-cilek-karisimi",
+"freeze-dried-sebze-mix",
+"freeze-dried-cilek-bogurtlen-ahududu-3lu-paket",
+"freeze-dried-mango-kova-3-lu-paket",
+"fruwy-freeze-dried-i̇ncir-3-lu-kova",
+"freeze-dried-cilek-kova-3lu-paket"
+]
+},
+"freeze-dried-kovalar": {
+"title": "Freeze Dried Kova",
+"handles": [
+"freeze-dried-cilek-kova-dondurularak-kurutulmus-cilek",
+"freeze-dried-ahududu-kova-dondurularak-kurutulmus-ahududu",
+"freeze-dried-muz-cilek-mix-kova-dondurularak-kurutulmus-muz-cilek-mix",
+"freeze-dried-mango-kova-dondurularak-kurutulmus-mango",
+"freeze-dried-cilek-bogurtlen-ahududu-kova-3lu-paket",
+"freeze-dried-seftali-kova-dondurularak-kurutulmus-seftali",
+"freeze-dried-ananas-kova-dondurularak-kurutulmus-ananas",
+"freeze-dried-i̇ncir-kova-dondurularak-kurutulmus-i̇ncir",
+"freeze-dried-portakal-kova-dondurularak-kurutulmus-portakal",
+"freeze-dried-bogurtlen-kova-dondurularak-kurutulmus-bogurtlen",
+"freeze-dried-mandalina-kova-dondurularak-kurutulmus-mandalina-1",
+"freeze-dried-muz-kova-dondurularak-kurutulmus-muz",
+"freeze-dried-elma-kova-dondurularak-kurutulmus-elma",
+"freeze-dried-ejder-meyvesi-kova-dondurularak-kurutulmus-ejder-meyvesi",
+"freeze-dried-kova-6li-paket-cilek-mango-bogurtlen-seftali-i̇ncir-muz-cilek-karisimi",
+"freeze-dried-kayisi-kova-donduralarak-kurutulmus-kayisi",
+"freeze-dried-sebze-mix-kova-dondurularak-kurutulmus-sebze-mix",
+"freeze-dried-mango-kova-3-lu-paket-1",
+"freeze-dried-i̇ncir-kova-3lu-paket",
+"freeze-dried-cilek-kova-3lu-paket-1"
+]
+},
+"freeze-dried-meyve": {
+"title": "Freeze Dried Meyve",
+"handles": [
+"freeze-dried-dilim-cilek",
+"freeze-dried-mango",
+"freeze-dried-i̇ncir",
+"freeze-dried-ahududu",
+"freeze-dried-ananas",
+"freeze-dried-ejder-meyvesi",
+"freeze-dried-elma",
+"freeze-dried-kayisi",
+"freeze-dried-mandalina",
+"freeze-dried-muz-ve-cilek-mix",
+"freeze-dried-bogurtlen",
+"freeze-dried-muz",
+"freeze-dried-portakal",
+"freeze-dried-ahududu-kova-dondurularak-kurutulmus-ahududu",
+"freeze-dried-mango-kova-dondurularak-kurutulmus-mango",
+"freeze-dried-cilek-bogurtlen-ahududu-kova-3lu-paket",
+"freeze-dried-6li-paket-cilek-mango-bogurtlen-seftali-incir-muz-ve-cilek-karisimi",
+"freeze-dried-ananas-kova-dondurularak-kurutulmus-ananas",
+"freeze-dried-cilek-bogurtlen-ahududu-3lu-paket",
+"freeze-dried-i̇ncir-kova-dondurularak-kurutulmus-i̇ncir",
+"freeze-dried-bogurtlen-kova-dondurularak-kurutulmus-bogurtlen",
+"freeze-dried-mandalina-kova-dondurularak-kurutulmus-mandalina-1",
+"freeze-dried-muz-kova-dondurularak-kurutulmus-muz",
+"freeze-dried-elma-kova-dondurularak-kurutulmus-elma",
+"freeze-dried-ejder-meyvesi-kova-dondurularak-kurutulmus-ejder-meyvesi",
+"freeze-dried-kova-6li-paket-cilek-mango-bogurtlen-seftali-i̇ncir-muz-cilek-karisimi",
+"freeze-dried-kayisi-kova-donduralarak-kurutulmus-kayisi",
+"freeze-dried-i̇ncir-kova-3lu-paket",
+"freeze-dried-cilek-kova-3lu-paket-1",
+"freeze-dried-mango-kova-3-lu-paket-1",
+"freeze-dried-mango-kova-3-lu-paket",
+"fruwy-freeze-dried-i̇ncir-3-lu-kova",
+"freeze-dried-muz-cilek-mix-kova-dondurularak-kurutulmus-muz-cilek-mix",
+"freeze-dried-portakal-kova-dondurularak-kurutulmus-portakal",
+"freeze-dried-trabzon-hurmasi"
+]
+},
+"freeze-dried-sebzeler": {
+"title": "Freeze Dried Sebze",
+"handles": [
+"freeze-dried-sebze-mix",
+"freeze-dried-sebze-mix-kova-dondurularak-kurutulmus-sebze-mix"
+]
+},
+"freeze-dried-tatlilar": {
+"title": "Freeze Dried Tatlılar",
+"handles": []
+},
+"freeze-dried-cikolatali-drajeler": {
+"title": "Freeze Dried Çikolatalı Drajeler",
+"handles": [
+"sutlu-cikolatali-freeze-dried-cilek-draje",
+"beyaz-cikolatal-freeze-dried-cilek-draje",
+"sutlu-cikolatali-freeze-dried-ahududu-draje",
+"bitter-cikolatali-freeze-dried-ahududu-draje",
+"sutlu-cikolatali-freeze-dried-bogurtlen-draje",
+"bitter-cikolatali-freeze-dried-cilek-draje",
+"bitter-cikolatali-freeze-dried-bogurtlen-draje",
+"beyaz-cikolatali-freeze-dried-ahududu-draje",
+"beyaz-cikolatali-freeze-dried-bogurtlen-draje",
+"freeze-dried-cilek-draje-sutlu-bitter-beyaz-3lu-paket",
+"sutlu-cikolatali-freeze-dried-muz-draje",
+"freeze-dried-ahududu-draje-sutlu-bitter-beyaz-3lu-paket",
+"bitter-cikolatali-freeze-dried-muz-draje",
+"freeze-dried-bogurtlen-draje-sutlu-bitter-beyaz-3lu-paket",
+"beyaz-cikolatali-freeze-dried-muz-draje"
+]
+},
+"fruwy": {
+"title": "FRUWY",
+"handles": [
+"freeze-dried-dilim-cilek",
+"freeze-dried-mango",
+"freeze-dried-i̇ncir",
+"fruwy-tanisma-paketi",
+"freeze-dried-ahududu",
+"freeze-dried-ananas",
+"freeze-dried-seftali",
+"freeze-dried-ejder-meyvesi",
+"freeze-dried-elma",
+"freeze-dried-kayisi",
+"freeze-dried-mandalina",
+"freeze-dried-muz-ve-cilek-mix",
+"freeze-dried-bogurtlen",
+"freeze-dried-muz",
+"freeze-dried-cilek-kova-dondurularak-kurutulmus-cilek",
+"freeze-dried-portakal",
+"freeze-dried-ahududu-kova-dondurularak-kurutulmus-ahududu",
+"freeze-dried-muz-cilek-mix-kova-dondurularak-kurutulmus-muz-cilek-mix",
+"freeze-dried-mango-kova-dondurularak-kurutulmus-mango",
+"freeze-dried-cilek-bogurtlen-ahududu-kova-3lu-paket",
+"freeze-dried-seftali-kova-dondurularak-kurutulmus-seftali",
+"freeze-dried-6li-paket-cilek-mango-bogurtlen-seftali-incir-muz-ve-cilek-karisimi",
+"freeze-dried-ananas-kova-dondurularak-kurutulmus-ananas",
+"freeze-dried-sebze-mix",
+"freeze-dried-cilek-bogurtlen-ahududu-3lu-paket",
+"freeze-dried-i̇ncir-kova-dondurularak-kurutulmus-i̇ncir",
+"freeze-dried-portakal-kova-dondurularak-kurutulmus-portakal",
+"freeze-dried-bogurtlen-kova-dondurularak-kurutulmus-bogurtlen",
+"freeze-dried-mandalina-kova-dondurularak-kurutulmus-mandalina-1",
+"freeze-dried-muz-kova-dondurularak-kurutulmus-muz",
+"freeze-dried-elma-kova-dondurularak-kurutulmus-elma",
+"freeze-dried-ejder-meyvesi-kova-dondurularak-kurutulmus-ejder-meyvesi",
+"freeze-dried-kova-6li-paket-cilek-mango-bogurtlen-seftali-i̇ncir-muz-cilek-karisimi",
+"freeze-dried-kayisi-kova-donduralarak-kurutulmus-kayisi",
+"freeze-dried-mango-kova-3-lu-paket",
+"fruwy-freeze-dried-i̇ncir-3-lu-kova",
+"freeze-dried-cilek-kova-3lu-paket",
+"freeze-dried-sebze-mix-kova-dondurularak-kurutulmus-sebze-mix",
+"freeze-dried-mango-kova-3-lu-paket-1",
+"freeze-dried-i̇ncir-kova-3lu-paket",
+"freeze-dried-cilek-kova-3lu-paket-1",
+"freeze-dried-trabzon-hurmasi"
+]
+},
+"melmond": {
+"title": "MELMOND",
+"handles": [
+"sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi",
+"sutlu-cikolatali-freeze-dried-cilek-draje",
+"beyaz-cikolatal-freeze-dried-cilek-draje",
+"sutlu-cikolata-kaplamali-mango-sekerlemesi",
+"sutlu-cikolatali-freeze-dried-ahududu-draje",
+"sutlu-cikolata-kapli-i̇nfuze-edilmis-ananas-draje",
+"bitter-cikolata-kapli-visne-serit",
+"bitter-cikolata-kapli-portakal-serit",
+"bitter-cikolatali-freeze-dried-ahududu-draje",
+"sutlu-cikolatali-freeze-dried-bogurtlen-draje",
+"bitter-cikolatali-freeze-dried-cilek-draje",
+"bitter-cikolatali-freeze-dried-bogurtlen-draje",
+"beyaz-cikolatali-freeze-dried-ahududu-draje",
+"sutlu-cikolata-kapli-i̇nfuze-edilmis-cilek-draje",
+"beyaz-cikolatali-freeze-dried-bogurtlen-draje",
+"sutlu-cikolata-kapli-bogurtlen-serit",
+"bitter-cikolata-kapli-elma-ve-tarcin-serit",
+"sutlu-cikolata-kapli-cilek-serit",
+"freeze-dried-cilek-draje-sutlu-bitter-beyaz-3lu-paket",
+"sutlu-cikolatali-freeze-dried-muz-draje",
+"freeze-dried-ahududu-draje-sutlu-bitter-beyaz-3lu-paket",
+"sutlu-cikolata-kaplamali-hindistan-cevizi-serlemesi-3lu-paket",
+"bitter-cikolatali-freeze-dried-muz-draje",
+"infuze-draje-4lu-paket",
+"cikolata-kapli-meyve-seritleri-5li-paket",
+"freeze-dried-bogurtlen-draje-sutlu-bitter-beyaz-3lu-paket",
+"beyaz-cikolatali-freeze-dried-muz-draje"
+]
+},
+"stick-cikolatalar": {
+"title": "Stick Çikolatalar",
+"handles": [
+"bitter-cikolata-kapli-visne-serit",
+"bitter-cikolata-kapli-portakal-serit",
+"sutlu-cikolata-kapli-bogurtlen-serit",
+"bitter-cikolata-kapli-elma-ve-tarcin-serit",
+"sutlu-cikolata-kapli-cilek-serit",
+"cikolata-kapli-meyve-seritleri-5li-paket"
+]
+},
+"sutlu-cikolata": {
+"title": "Sütlü Çikolata",
+"handles": [
+"sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi",
+"sutlu-cikolatali-freeze-dried-cilek-draje",
+"sutlu-cikolata-kaplamali-mango-sekerlemesi",
+"sutlu-cikolatali-freeze-dried-ahududu-draje",
+"sutlu-cikolata-kapli-i̇nfuze-edilmis-ananas-draje",
+"sutlu-cikolatali-freeze-dried-bogurtlen-draje",
+"sutlu-cikolata-kapli-i̇nfuze-edilmis-cilek-draje",
+"sutlu-cikolata-kapli-bogurtlen-serit",
+"bitter-cikolata-kapli-elma-ve-tarcin-serit",
+"sutlu-cikolata-kapli-cilek-serit",
+"sutlu-cikolatali-freeze-dried-muz-draje",
+"sutlu-cikolata-kaplamali-hindistan-cevizi-serlemesi-3lu-paket",
+"infuze-draje-4lu-paket"
+]
+},
+"cikolatali-infuze-drajeler": {
+"title": "Çikolatalı İnfüze Drajeler",
+"handles": [
+"sutlu-cikolata-kaplamali-hindistan-cevizi-sekerlemesi",
+"sutlu-cikolata-kaplamali-mango-sekerlemesi",
+"sutlu-cikolata-kapli-i̇nfuze-edilmis-ananas-draje",
+"sutlu-cikolata-kapli-i̇nfuze-edilmis-cilek-draje",
+"sutlu-cikolata-kaplamali-hindistan-cevizi-serlemesi-3lu-paket",
+"infuze-draje-4lu-paket"
+]
+}
+}
+}

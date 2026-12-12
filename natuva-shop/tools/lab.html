@@ -1,0 +1,20 @@
+<!doctype html><html data-base="../"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#e9dfd0}canvas{width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../js/three.min.js"></script>
+<script>window.NATUVA_DATA={p3d:{
+'suyu-720':{shape:'b720',label:'suyu-720',liquid:'#3a0b1f'},
+'suyu-250':{shape:'b250',label:'suyu-250',liquid:'#4d0f26'},
+'minikler':{shape:'b250',label:'minikler',liquid:'#4d0f26'},
+'eksi':{shape:'dorica',label:'eksi',liquid:'#c98a33',glass:'#f1f5e8'},
+'marmelat':{shape:'jarM',label:'marmelat',liquid:'#3b0c22'},
+'tursu-sade-500':{shape:'jar500',label:'tursu-sade-500',content:'koruk'},
+'tursu-acili-500':{shape:'jar500',label:'tursu-acili-500',content:'koruk-acili'},
+'tursu-sade-300':{shape:'jar300',label:'tursu-sade-300',content:'koruk'},
+'tursu-acili-300':{shape:'jar300',label:'tursu-acili-300',content:'koruk-acili'},'misir-unu':{shape:'box',front:'mu-front',back:'mu-back',side:'mu-side',side2:'mu-side2',top:'mu-top',dims:[14,19,5.9]}}};</script>
+<script src="../js/n3d.js"></script>
+<script>
+const st=new N3D.Stage(document.getElementById('c'),{pointer:false});
+const ids=Object.keys(NATUVA_DATA.p3d);
+const ry=+(new URLSearchParams(location.search).get('ry')||-0.3);
+Promise.all(ids.map((id,i)=>st.add('s'+i,id,{x:-.8+(i%5)*.4,y:i<5?.45:-.45,s:.36,ry,real:true,o:1,float:0,auto:0}))).then(()=>{for(const k in st.slots){const s=st.slots[k];s.cur={...s.tgt};} setTimeout(()=>{window.READY=1},300)}).catch(e=>{document.title='ERR '+e.message});
+</script></body></html>

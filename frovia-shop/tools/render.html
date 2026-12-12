@@ -1,0 +1,16 @@
+<!doctype html><html data-base="../"><head><meta charset="utf-8"><title>render</title></head><body>
+<script src="../js/vendor/three.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/viewer3d.js"></script>
+<script>
+// Her ürün için yatay bir kare şeridi (sprite) üretir: kartlarda fareyle döndürme için.
+window.renderStrip = async function (id, o) {
+  const shots = (await SadefViewer.snapshot([id], Object.assign({}, o, { w: o.w * 2, h: o.h * 2 })))[id]; // 2x çizip küçült: pürüzsüz kenar
+  const imgs = await Promise.all(shots.map((s) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = s; })));
+  const c = document.createElement('canvas'); c.width = o.w * imgs.length; c.height = o.h;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; imgs.forEach((im, k) => g.drawImage(im, k * o.w, 0, o.w, o.h));
+  const one = document.createElement('canvas'); one.width = o.w; one.height = o.h;
+  const g1 = one.getContext('2d'); g1.imageSmoothingQuality = 'high'; g1.drawImage(imgs[o.still], 0, 0, o.w, o.h);
+  return { strip: c.toDataURL('image/webp', 0.84), still: one.toDataURL('image/webp', 0.86) };
+};
+</script></body></html>
