@@ -1,6 +1,6 @@
 # BerkAI · Turkish Coffee Lady videosu: metin (taslak 3)
 
-Hedef süre: ~5 dk. Kanalda en iyi tutan video 5:36'lık Genç Anadolu.
+Hedef süre: ~5,5 dk. Kanalda en iyi tutan video 5:36'lık Genç Anadolu.
 Bu taslak senin son mesajındaki gerçek bilgilere göre yazıldı.
 - "Anlaştık / sattık" cümlesi yok.
 - Fiyat rakamı yok.
@@ -137,6 +137,10 @@ Tat değiştirince bütün sayfanın rengi değişiyor.
 [EKRAN: ürün sayfası, 360° dönen kutu, ön/yan/arka]
 Ürün sayfasında kutuyu çeviriyorsun: önü, yanı, arkası.
 
+[EKRAN: solda masaüstü, sağda telefon; sonra sadece telefon: paket, kaşık, kutu, tat değişimi]
+[YAZI: Telefonda]
+Telefonda da aynısı. Paket açılıyor, kaşık giriyor, kutu geliyor. Tat değiştirince renk değişiyor.
+
 [AVATAR]
 Bu 1,5 aydır böyle gidiyor. Mailden yazıyorlar, Instagram'dan yazıyorum. Ne istiyorlarsa ekliyorum, yeni linki gönderiyorum.
 
@@ -165,7 +169,17 @@ Bu da geçiş. Dört görseli verdim, "kahve dökülsün, tek bir video gibi gö
 
 [YAZI: 2 + 20 + 1 + 25 = 48 kredi]
 Ekranda gördüğünüz dördü toplam 48 kredi.
-Ama bunlar tutanlar. Bu site için 44 video, 70'e yakın görsel ürettim. Hepsi yaklaşık 1.080 kredi.
+
+[EKRAN: "Higgsfield'da hangi model, ne için?" kartı. Satırlar tek tek geliyor.]
+Hangi modeli ne için kullandım, onu da söyleyeyim:
+Ürün görselleri Nano Banana 2 ve 2.1. En çok bunu kullandım, 28 görsel.
+Arka planlar ve İstanbul manzarası GPT Image 2.6.
+Küçük düzeltmeler Seedream 5.5. Türkçe yazıyorsun, düzeltiyor.
+Videoların çoğu Kling 3.0, 29 video. 13 tane de Magi 2 ile denedim.
+Tek parça geçiş videosu Higgsfield Isekai.
+
+[EKRAN: "44 video · ~70 görsel · ~1.080 kredi" kartı]
+Ama ekranda gördükleriniz tutanlar. Bu site için 44 video, 70'e yakın görsel ürettim. Hepsi yaklaşık 1.080 kredi.
 
 [EKRAN: Higgsfield fiyat sayfası, Artı paketi vurgulu]
 [YAZI: Artı · 49 $ / ay · 1.000 kredi]
