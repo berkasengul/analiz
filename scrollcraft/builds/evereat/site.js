@@ -8,8 +8,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-sc-act="pan"], .hero[data-sc-act]'), function (a) {
       a.setAttribute('data-sc-span', '0.02');
     });
-    var hl = document.querySelector('.hero__lbl');
-    if (hl) hl.removeAttribute('data-sc-cue');
+    Array.prototype.forEach.call(document.querySelectorAll('.hero [data-sc-cue]'), function (c) { c.removeAttribute('data-sc-cue'); });
   }
   if (window.ScrollCraft) ScrollCraft.mount(document.body);
 
@@ -33,14 +32,15 @@
     var el = document.getElementById(id);
     if (!el) return;
     var y = el.hasAttribute('data-rail-item') ? railTarget(el) : null;
-    if (y === null) y = el.getBoundingClientRect().top + scrollY - (el.classList.contains('hero') ? 0 : 0);
-    if (el.id === 'besin' || el.id === 'kutu-plaka') y = el.getBoundingClientRect().top + scrollY - 40;
+    if (y === null) y = el.getBoundingClientRect().top + scrollY;
+    if (!el.hasAttribute('data-sc-act') && !el.hasAttribute('data-rail-item')) y -= 20;
+    if (el.id === 'premium' || el.id === 'daily' || el.id === 'kesit') y += 2;
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     if (reduce && el.hasAttribute('data-rail-item')) {
       setTimeout(function () { el.scrollIntoView({ block: 'nearest', inline: 'center' }); }, 30);
     }
     if (focus) {
-      var b = el.querySelector('.lbl__add, h2, h1');
+      var b = el.querySelector('.card__add, h2, h1');
       if (b) setTimeout(function () { b.focus({ preventScroll: true }); }, reduce ? 0 : 650);
     }
   }
@@ -53,7 +53,7 @@
   });
 
   /* ---------------------------------------------------------- index -- */
-  var idxBtn = document.querySelector('.bar__idx');
+  var idxBtn = document.querySelector('.hdr__idx');
   var idx = document.getElementById('dizin');
   function setIdx(open) {
     idx.hidden = !open;
@@ -63,7 +63,7 @@
   idxBtn.addEventListener('click', function () { setIdx(idx.hidden); });
   idx.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-jump]');
-    if (a) { ev.preventDefault(); setIdx(false); jumpTo(a.getAttribute('data-jump'), true); idxBtn.blur(); return; }
+    if (a) { ev.preventDefault(); setIdx(false); jumpTo(a.getAttribute('data-jump'), true); return; }
     if (ev.target === idx || ev.target.closest('[data-idx-close]')) { setIdx(false); idxBtn.focus(); }
   });
   document.addEventListener('keydown', function (ev) {
@@ -118,10 +118,11 @@
     $('[data-box-count]').textContent = box.length;
     $('[data-box-tl]').textContent = fmt(t);
     $('[data-box-total]').textContent = fmt(t);
-    $('[data-box-fill]').style.transform = 'scaleX(' + Math.min(t / FREE, 1) + ')';
-    $('[data-box-ship]').textContent = t === 0 ? '500 TL ve üzeri siparişte kargo ücretsiz.'
-      : (t >= FREE ? 'Kargo ücretsiz.' : 'Ücretsiz kargoya ' + fmt(FREE - t) + ' TL kaldı.');
-    $('[data-box-meta]').textContent = box.length ? box.length + ' parça' : 'Henüz boş';
+    var r = 'scaleX(' + Math.min(t / FREE, 1) + ')';
+    $('[data-box-fill]').style.transform = r; $('[data-box-bar]').style.transform = r;
+    $('[data-box-ship]').textContent = t === 0 ? '500 ₺ ve üzeri siparişte kargo ücretsiz.'
+      : (t >= FREE ? 'Kargo ücretsiz.' : 'Ücretsiz kargoya ' + fmt(FREE - t) + ' ₺ kaldı.');
+    $('[data-box-meta]').textContent = box.length ? box.length + ' ürün' : 'Henüz boş';
     $('[data-box-empty]').hidden = box.length > 0;
     var list = $('[data-box-list]');
     list.textContent = '';
@@ -129,8 +130,10 @@
       var li = document.createElement('li');
       var im = new Image(); im.src = 'assets/fruit/' + it.fruit + '.webp'; im.alt = '';
       var n = document.createElement('span');
-      n.textContent = it.name + ' · ' + (it.line === 'daily' ? 'Daily' : 'Premium') + ' · ' + it.g + ' g';
-      var p = document.createElement('span'); p.textContent = fmt(it.price) + ' TL'; p.className = 'sc-nums';
+      n.textContent = it.name;
+      var sm = document.createElement('small'); sm.textContent = (it.line === 'daily' ? 'Daily · poşet' : 'Premium · teneke') + ' · ' + it.g + ' g';
+      n.appendChild(sm);
+      var p = document.createElement('span'); p.textContent = fmt(it.price) + ' ₺'; p.className = 'sc-nums';
       var x = document.createElement('button'); x.type = 'button'; x.textContent = 'çıkar';
       x.setAttribute('aria-label', it.name + ' kutudan çıkar');
       x.addEventListener('click', function () { box.splice(i, 1); save(); redrawHeap(); render(); });
@@ -141,7 +144,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-add]'), function (b) {
       var c = box.filter(function (it) { return it.id === b.getAttribute('data-add'); }).length;
       b.classList.toggle('is-in', c > 0);
-      b.textContent = c ? '+ kutuya (' + c + ')' : '+ kutuya';
+      var sp = b.querySelector('span'); if (sp) sp.textContent = c ? 'Kutuda (' + c + ')' : 'Kutuya ekle';
     });
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(box)); } catch (e) {} }
@@ -177,8 +180,63 @@
       tin.classList.remove('is-bump'); void tin.offsetWidth; tin.classList.add('is-bump');
     });
   });
-  document.querySelector('[data-box-open]').addEventListener('click', function () { jumpTo('kutu-plaka', true); });
+  document.querySelector('[data-box-open]').addEventListener('click', function () { jumpTo('kutu', true); });
 
   redrawHeap();
   render();
+
+  /* ------------------------------------------------- hero pedestals -- */
+  var peds = Array.prototype.slice.call(document.querySelectorAll('[data-ped]'));
+  var pillAdd = document.querySelector('.pill__add');
+  var cur = 2;
+  function pick(i) {
+    var vis = peds.filter(function (p) { return p.offsetParent !== null; });
+    if (!vis.length) return;
+    if (peds[i].offsetParent === null) i = peds.indexOf(vis[Math.floor(vis.length / 2)]);
+    cur = i;
+    peds.forEach(function (p, k) { p.classList.toggle('is-on', k === i); p.setAttribute('aria-pressed', String(k === i)); });
+    var src = document.querySelector('[data-add="' + peds[i].getAttribute('data-ped') + '"].card__add');
+    if (!src) return;
+    ['data-add', 'data-name', 'data-line', 'data-g', 'data-price', 'data-fruit', 'aria-label'].forEach(function (k) {
+      pillAdd.setAttribute(k, src.getAttribute(k));
+    });
+    $('[data-pill-name]').textContent = src.getAttribute('data-name');
+    $('[data-pill-meta]').textContent = (src.getAttribute('data-line') === 'daily' ? 'Daily' : 'Premium') + ' · ' + src.getAttribute('data-g') + ' g';
+    $('[data-pill-price]').textContent = src.getAttribute('data-price') + ',00';
+    render();
+  }
+  peds.forEach(function (p, k) { p.addEventListener('click', function () { pick(k); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ped-step]'), function (b) {
+    b.addEventListener('click', function () {
+      var vis = peds.filter(function (p) { return p.offsetParent !== null; });
+      var j = vis.indexOf(peds[cur]);
+      j = (j + (+b.getAttribute('data-ped-step')) + vis.length) % vis.length;
+      pick(peds.indexOf(vis[j]));
+    });
+  });
+  pick(2);
+
+  /* ------------------------------------- header, nav, peak steps -- */
+  var hdr = document.querySelector('.hdr');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.hdr__nav a'));
+  var secs = navLinks.map(function (a) { return document.getElementById(a.getAttribute('data-jump')); });
+  var peak = document.getElementById('kesit');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('[data-steps] li'));
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = scrollY, vh = innerHeight;
+    hdr.classList.toggle('is-stuck', y > vh * 0.6);
+    var on = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= vh * 0.4) on = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle('is-on', i === on); });
+    var p = parseFloat(getComputedStyle(peak).getPropertyValue('--sc-p')) || 0;
+    var r = peak.getBoundingClientRect();
+    var live = r.top < vh && r.bottom > 0;
+    var k = !live ? -1 : (p < 0.38 ? 0 : (p < 0.66 ? 1 : 2));
+    steps.forEach(function (s, i) { s.classList.toggle('is-on', i === k); });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', function () { pick(cur); onScroll(); });
+  onScroll();
 })();
