@@ -152,10 +152,10 @@ def seg_hf(name, t0, dur, media, ui_hold, model, spec, credits, sub=None, freeze
         wr.write(c)
     wr.close(); print(name, "ok")
 
-def seg_plan(name):
+def seg_plan(name, dur=7.0):
     src = f"{SRC}/higgs_plan.mp4"
     fr = list(reader(src, 12.2, 3.0, (1910, 958)))
-    n = int(7.0 * FPS); wr = Writer(f"{OUT}/{name}.mp4")
+    n = int(dur * FPS); wr = Writer(f"{OUT}/{name}.mp4")
     art = (744, 360, 1166, 650)       # Artı kartı (kaynak koordinat)
     lab = chip("Artı · 49 $ / ay · 1.000 kredi", F("InterTight800", 36))
     for i in range(n):
@@ -176,14 +176,14 @@ def seg_plan(name):
         wr.write(c)
     wr.close(); print(name, "ok")
 
-def seg_sum(name):
+def seg_sum(name, dur=6.5):
     """2 + 20 + 1 + 25 = 48 kredi kartı, Higgsfield'dan 4 küçük kare ile."""
     thumbs = []
     for t, r in [(20, (10, 128, 1460, 938)), (34, (108, 112, 1362, 818)), (48, (10, 128, 1460, 938)), (84, (108, 112, 1362, 818))]:
         f = next(reader(f"{SRC}/higgs_site.mp4", t, .05, (1896, 960)))
         thumbs.append(f[r[1]:r[3], r[0]:r[2]])
     vals = ["2", "20", "1", "25"]; names = ["Nano Banana 2.1", "Kling 3.0", "Seedream 5.5", "Higgsfield Isekai"]
-    n = int(6.5 * FPS); wr = Writer(f"{OUT}/{name}.mp4")
+    n = int(dur * FPS); wr = Writer(f"{OUT}/{name}.mp4")
     tw, th = 400, 225; gap = 44; X0 = (W - (4 * tw + 3 * gap)) // 2; Y0 = 250
     for i in range(n):
         t = i / FPS; c = BG.copy()
