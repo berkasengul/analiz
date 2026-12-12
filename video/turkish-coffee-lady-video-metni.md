@@ -7,7 +7,18 @@ Hedef süre: ~6,5 dk (Genç Anadolu videosu 5:36'ydı).
 
 ## Genç Anadolu videosundan çıkan dersler
 
-Elimde retention grafiği yok: vidIQ'ya bağlı kanal Doksan Dokuz, BerkAI değil. O yüzden aşağıdakiler videonun metnine ve senin "ortada izleyici düştü" notuna dayanıyor. Studio'dan retention grafiğinin ekran görüntüsünü atarsan kesinleştiririm.
+Gerçek retention verisi (vidIQ, BerkAI, 25 Kasım – 12 Aralık). Video 5:36; ortalama izlenme %33,6 ile kanalın en iyisi (diğer uzun videolar %20–29).
+
+| An | İzleyen | Videoda o an | Sonuç |
+|---|---|---|---|
+| 0:00–0:17 | %97 → %65 | Kanca, sonra "Önce ofisi tanıyın" | İlk 17 sn'de üçte biri gidiyor; ofis tanıtımı çok erken |
+| 0:34–1:14 | ~%52, düz | Müşteri ekibi firmayı buluyor, ürünler | İyi tutuyor |
+| **1:14–2:35** | **%50 → %32** | **Site turu, iki kez** | **En büyük kayıp: kalanların üçte biri burada gidiyor** |
+| 2:35–3:55 | ~%33, düz, hatta hafif artış | Firmanın istekleri, ilk hâli, "hangisini beğendiniz?" | Hikâye ve çatışma izletiyor |
+| 3:55–4:45 | %34 → %30 | Mail, fiyat | Yavaş düşüş |
+| 5:12–5:36 | %28 → %17 | Kapanış | Normal |
+
+Sonuç: izleyiciyi site turu kaçırıyor, müşteriyle yaşanan hikâye tutuyor. Bu metin de buna göre kuruldu.
 
 | Genç Anadolu'da | Neden düşürüyor | Bu videoda |
 |---|---|---|
