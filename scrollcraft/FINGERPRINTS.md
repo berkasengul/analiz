@@ -28,6 +28,7 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
+| evereat | Gallery / catalog | Object index drawer that jumps into pan rails (solves rail progress per object) | Object one as layered planes: blurred far fruit, packshot, near fruit, museum label | pin 1.3 > pan 2.2 > pin peak 3.2 > pan 2.4 > flow count > flow plate; 6 acts, ~11 vh | Inquiry plate typeset as a label, listing the visitor's box with real total | Fruit box: '+ kutuya' throws the fruit into a fixed tin that heaps up, with real TL total and free-shipping band | Pale gallery wall, crimson peak room | 4500 |
 
 *(empty: your first build has nothing to clear, so build whatever the interview
 points at. From the second onwards, this table is the constraint.)*
@@ -41,7 +42,9 @@ reusing: a grammar, a nav treatment, a close pattern, a signature move, an
 act-count-and-length band. The shared columns are what the next build inherits
 as a constraint, so writing them down is the whole point.
 
-Nothing is taken yet.
+- Gallery / catalog grammar with an object-index drawer (evereat).
+- Fixed collecting container as signature move (evereat). Do not reuse a cart-like collector.
+- Close as a label-typeset inquiry plate (evereat).
 
 ---
 
