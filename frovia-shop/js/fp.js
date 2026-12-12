@@ -55,6 +55,7 @@ window.FP = (() => {
     document.body.dataset.theme = chs[i].dataset.theme || 'dark';
     document.body.classList.toggle('fp-end', i === chs.length - 1);
     const name = chs[i].dataset.ch;
+    document.body.dataset.ch = name;
     if (prev !== undefined) history.replaceState(history.state, '', i ? '#' + name : location.pathname + location.search);
     document.dispatchEvent(new CustomEvent('fp:change', { detail: { i, prev, dir: prev === undefined ? 0 : Math.sign(i - prev), name } }));
   }

@@ -453,14 +453,14 @@ def crumbs(base, trail):
 # ------------------------------------------------------------------ anasayfa
 # Anasayfa tam ekran bölümlerden oluşur (js/fp.js). Arka planlar (.fpb) ve içerik (.fpf) iki ayrı
 # şeritte kayar; aradaki tek WebGL tuvalinde (stage3d) poşet bölümden bölüme yolculuk eder (js/home.js).
-# Kaide sahnesi: yeşil duvar, altın çerçeveli daire ve beş kütük (img/site/hero-stage.webp, 1672×941; kaynak
-# tools/.cache/src/hero-photo.png). Her kütüğün üst yüzeyinin orta x'i ve y'si fotoğraftan ölçüldü; poşet boyu
-# (px) kütüğün genişliğine göre seçildi. Ortadaki büyük kütük seçili üründür; tıklanan ürün oraya döner (karusel).
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-# GEÇİCİ: müşterinin sahne görseli gelince kaideler ölçülecek
-PODIUM = [('kivi', 148, 716, 292), ('elma', 452, 727, 336), ('cilek', 830, 742, 392),
-          ('portakal', 1217, 727, 336), ('fistikli-dondurma', 1523, 714, 292)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]   # etiketlerin orta noktası
+# Kaide sahnesi: turkuaz duvar, şeftali yay ve beş renkli silindir kaide (img/site/hero-stage.webp, 1672×941;
+# kaynak tools/.cache/src/hero-photo.png, müşteriden). Her kaidenin üst yüzeyinin orta x'i ve y'si fotoğraftan
+# ölçüldü; poşet boyu (px) kaidenin genişliğine göre seçildi. Ortadaki geniş mor kaide seçili üründür; tıklanan
+# ürün oraya döner (karusel). Kaide renkleri ürünle eşleşir: pembe-çilek, sarı-elma, turuncu-portakal, turkuaz-kivi.
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 520
+PODIUM = [('cilek', 200, 658, 286), ('elma', 493, 617, 300), ('fistikli-dondurma', 828, 671, 366),
+          ('portakal', 1172, 615, 300), ('kivi', 1475, 641, 290)]
+PODIUM_LBL = [(200, 752), (493, 728), (828, 780), (1172, 726), (1475, 746)]   # etiketlerin orta noktası (kaide yüzü)
 PODIUM_C = 2
 # kaidenin üstünde dönen yörünge: poşetin önünden geçen yay + ok (3D olduğunu belli eder)
 ORB = ('<span class="hero__orb" aria-hidden="true"><svg viewBox="0 0 200 48">'
@@ -536,7 +536,7 @@ def home(items, by, base=''):
       <img class="hero__poster" src="{base}img/site/hero-packs.webp" alt="" width="{PODIUM_W}" height="{PODIUM_H}">
       <div class="hero__gl" data-gl aria-hidden="true"></div>
       {spots}
-      <h1 class="hero__title" style="top:max({pct(150, PODIUM_H)}, calc(var(--hdr) + 14px))"><span class="ln"><span>Tazeliği</span></span><span class="ln"><span><em>yeniden tanımlıyoruz.</em></span></span></h1>
+      <h1 class="hero__title" style="top:max({pct(96, PODIUM_H)}, calc(var(--hdr) + 14px))"><span class="ln"><span>Tazeliği</span></span><span class="ln"><span><em>yeniden tanımlıyoruz.</em></span></span></h1>
       {lbls}
       <div class="hero__bar" style="top:{pct(884, PODIUM_H)}">
         <button class="hero__arr hero__arr--l" type="button" data-hero-step="-1" aria-label="Önceki ürün">{ARR_L}</button>

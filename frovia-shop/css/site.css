@@ -1905,7 +1905,7 @@ body.is-fp[data-theme="dark"] .hdr .hdr__cart .hdr__count { background: #0b3d2e;
 .chb--hero { background: #0b4434; }
 .hero--fb .hero__title { color: #14684c; text-shadow: none; font-size: 4.1cqw; }
 .hero--fb .hero__title em { color: #0b3d2e; text-shadow: none; }
-.hero--fb .hero__hint { color: rgba(255, 255, 255, .78); }
+.hero--fb .hero__hint { color: rgba(11, 61, 46, .78); }
 .hero--fb .hero__go { box-shadow: 0 18px 40px -18px rgba(0, 20, 0, .7); }
 .hero--fb .hero__go i { color: var(--red); }
 .badge--out { background: #1a1a1a; color: #fff; }
@@ -1962,3 +1962,13 @@ body.is-fp.pg-home[data-theme="dark"] .hdr:not(.is-stuck) .hdr__logo img { displ
   .hdr .hdr__logo img, .pg-home .hdr:not(.is-stuck) .hdr__logo img, .is-fpg .hdr__logo img,
   body.is-fp.pg-home[data-theme="dark"] .hdr:not(.is-stuck) .hdr__logo img { height: 46px; }
 }
+/* Frovia: açık turkuaz kaide sahnesinde koyu header */
+body.pg-home[data-ch="anasayfa"] .hdr:not(.is-stuck) .hdr__nav a { color: #0b3d2e; text-shadow: 0 1px 10px rgba(255, 255, 255, .45); }
+body.pg-home[data-ch="anasayfa"] .hdr:not(.is-stuck) .hdr__logo img { content: url("../img/site/frovia-logo.webp"); filter: none; }
+body.pg-home[data-ch="anasayfa"] .hdr:not(.is-stuck) .hdr__btn:not(.hdr__cart) { color: #0b3d2e; }
+body.pg-home[data-ch="anasayfa"] .hdr:not(.is-stuck) .hdr__soc { color: #8a6326; }
+body.pg-home[data-ch="anasayfa"] .fpcount, body.pg-home[data-ch="anasayfa"] .fpdots button { color: #0b3d2e; }
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) { .hero--fb .hero__title { grid-auto-flow: column; gap: 0; font-size: 3.7cqw; } }
+body.is-fp.pg-home[data-ch="anasayfa"] .hdr:not(.is-stuck) .hdr__nav a { color: #0b3d2e !important; text-shadow: 0 1px 10px rgba(255, 255, 255, .45) !important; }
+@media (max-width: 760px) { .hero__go [data-hero-go-t] { display: none !important; } .hero__go { max-width: calc(100vw - 32px); } .hero__go b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+.hero--fb .hero__title .ln + .ln { margin-left: -.14em; }
