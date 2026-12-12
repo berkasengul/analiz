@@ -30,6 +30,12 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 - **Dokuru:** dokuru.tr'de iyi bir mağaza ve ayrıca kurumsal bir site var.
 - **Gourmet Çelebi, Richnut, Pinduk:** Siteleri dolu ve aktif.
 
+## Yapılan demolar
+
+| Firma | Canlı önizleme |
+|---|---|
+| Freshbak Crispy | https://freshbak.netlify.app |
+
 ## Öneri
 
 1. **Nutmaster:** Sitesi en zayıf aday; satış yapan bir mağazası yok. Sadef'teki altyapıya bir kavanoz 3D modeli eklenirse "fındık ezmesi vitrini" kurulabilir.
