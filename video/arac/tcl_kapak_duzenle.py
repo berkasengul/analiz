@@ -40,16 +40,19 @@ ya = (cv2.GaussianBlur(ykeep.astype(np.float32) / 255, (0, 0), 1.2))[..., None]
 img = np.clip(img * (1 - ya) + orig * ya, 0, 255).astype(np.uint8)
 cv2.imwrite('mask_proje.png', m)
 
-# 2) kişiyi netleştir (sadece kişi maskesi içinde)
+# 2) kişi: doğal gün ışığı (parlamayı azalt, tonu nötrle, hafif netlik)
 pm = cv2.imread('pmask.png', 0).astype(np.float32) / 255
 pm = cv2.GaussianBlur(pm, (0, 0), 3)[..., None]
-lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32); L = lab[..., 0]
-fine = L + 1.1 * (L - cv2.GaussianBlur(L, (0, 0), 1.0))           # ince ayrıntı
-clar = fine + 0.35 * (fine - cv2.GaussianBlur(fine, (0, 0), 12))   # yerel kontrast
-lab2 = lab.copy(); lab2[..., 0] = np.clip(clar, 0, 255)
-sharp = cv2.cvtColor(lab2.astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
-sharp = cv2.addWeighted(sharp, 1.0, sharp, 0, 4)                    # hafif parlaklık
-img = np.clip(img * (1 - pm) + sharp * pm, 0, 255).astype(np.uint8)
+lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32)
+L, A_, B_ = lab[..., 0], lab[..., 1] - 128, lab[..., 2] - 128
+L = L + 0.55 * (L - cv2.GaussianBlur(L, (0, 0), 1.0))           # hafif netlik
+L = L + 0.10 * (L - cv2.GaussianBlur(L, (0, 0), 14))            # az yerel kontrast
+k = 158.0; L = np.where(L > k, k + (L - k) * 0.70, L)            # parlak alanları bastır (ceket, alın)
+L = 124 + (L * 0.97 - 124) * 1.06                                                     # genel pozlama biraz aşağı
+A_ = A_ * 0.88 - 1.0; B_ = B_ * 0.80 - 4.0                       # daha az sarı/turuncu, gün ışığı nötr
+lab2 = np.stack([np.clip(L, 0, 255), np.clip(A_ + 128, 0, 255), np.clip(B_ + 128, 0, 255)], -1)
+nat = cv2.cvtColor(lab2.astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
+img = np.clip(img * (1 - pm) + nat * pm, 0, 255).astype(np.uint8)
 
 # 3) Higgsfield logosu
 pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)).convert('RGBA')
