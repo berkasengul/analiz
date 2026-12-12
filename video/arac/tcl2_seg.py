@@ -322,6 +322,27 @@ def seg_models(name, dur=11.0):
         wr.write(c)
     wr.close(); print(name, "ok")
 
+def seg_tips(name, reveal=(1.64, 6.73, 12.76), dur=19.0):
+    rows = [("1", "Yeni ürün çıkaran markaya bak", "Yeni ürünün sayfası yoksa orada iş var"),
+            ("2", "Teklif yazma, demo gönder", "Siteyi mailin içine koy"),
+            ("3", "\"Komple değiştir\" derlerse bozulma", "Telefonu açtılarsa ilgileniyorlar")]
+    wr = Writer(f"{OUT}/{name}.mp4")
+    hd = chip("Sen nasıl yaparsın?", F("InterTight800", 46), fg=INK, bg=LIME, pad=(30, 16), radius=16)
+    for i in range(int(dur * FPS)):
+        t = i / FPS; c = BG.copy()
+        overlay_rgba(c, hd, (W - hd.shape[1]) / 2, 90, ease(t / .4))
+        for k, (n, a1, a2) in enumerate(rows):
+            a = ease((t - reveal[k]) / .45)
+            if a <= 0: continue
+            im = Image.new("RGBA", (1400, 170), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle([0, 0, 1399, 169], 22, fill=(255, 255, 255, 16), outline=(255, 255, 255, 34), width=2)
+            d.text((44, 18), n, font=F("Anton", 110), fill=LIME + (255,))
+            d.text((170, 30), a1, font=F("InterTight800", 50), fill=CREAM + (255,))
+            d.text((170, 100), a2, font=F("InterTight500", 34), fill=(190, 180, 165, 255))
+            overlay_rgba(c, np.asarray(im), (W - 1400) / 2 + int(50 * (1 - a)), 230 + k * 200, a)
+        wr.write(c)
+    wr.close(); print(name, "ok")
+
 if __name__ == "__main__":
     hs, es = f"{SRC}/higgs_site.mp4", f"{SRC}/eski_site.mp4"
     IMG = (10, 128, 1460, 938); VID = (108, 112, 1362, 818)
@@ -358,6 +379,7 @@ if __name__ == "__main__":
       "phone_side": lambda: seg_phone("phone_side", 2.0, 8.0, side=(hs, 91.5, (0, 100, 1896, 960), "Masaüstü")),
       "phone_shop": lambda: seg_phone("phone_shop", 38.5, 10.5),
       "models": lambda: seg_models("models"),
+      "tips": lambda: seg_tips("tips"),
     }
     want = sys.argv[1:] or list(jobs)
     for k in want: jobs[k]()
