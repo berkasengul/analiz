@@ -1,7 +1,12 @@
-# BerkAI · Turkish Coffee Lady videosu: metin (taslak 2)
+# BerkAI · Turkish Coffee Lady videosu: metin (taslak 3)
 
-Hedef süre: ~5,5 dk. Kanalda en iyi tutan video 5:36'lık Genç Anadolu.
-`[TEYİT]` yazan yerler emin olmadığım bilgiler; sen onaylamadan videoya girmez.
+Hedef süre: ~5 dk. Kanalda en iyi tutan video 5:36'lık Genç Anadolu.
+Bu taslak senin son mesajındaki gerçek bilgilere göre yazıldı.
+- "Anlaştık / sattık" cümlesi yok.
+- Fiyat rakamı yok.
+- Higgsfield kredileri Higgsfield'ın kendi fiyat hesabından alındı.
+
+`[KARAR]` yazan yerlerde bir seçim yapman gerekiyor.
 
 ---
 
@@ -15,177 +20,219 @@ Hedef süre: ~5,5 dk. Kanalda en iyi tutan video 5:36'lık Genç Anadolu.
 | Satış ekibi | 8:22 | %27,9 | %47 | 2:00–4:00 arası anlatımda yavaş düşüş, sonrası düz |
 | Stadyum | 6:25 | %27,2 | %33 | Giriş zayıf. 1:05'te tek bir yükseliş, sonra teknik anlatımda düşüş |
 | GPT-6 Astra | 5:32 | %29,3 | %49 | — |
-| 3D web sitesi (nasıl para kazanılır) | 8:01 | %24,5 | %44 | — |
+| 3D web sitesi (Turkish Coffee Lady ilk site) | 8:01 | %24,5 | %44 | — |
 | Animasyon kanalı | 9:01 | %22,7 | %46 | 1:00'dan sonra uzun, düz bir düşüş |
 | 17 çalışanlı ekip | 9:07 | %21,5 | %46 | 1:40–4:30 rakam ve liste anlatımında %42 → %21 |
-| Pijama sitesi (Beni kopyala) | 10:59 | %19,6 | **%34** | En kötü giriş: özellik sayımı + "bu videoda önce şunu, sonra bunu" |
+| Pijama sitesi | 10:59 | %19,6 | **%34** | En kötü giriş: özellik sayımı + "bu videoda önce şunu, sonra bunu" |
 
 ### İzleyici nerede kaçıyor?
-1. **"Bu videoda şunu, şunu, şunu anlatacağım" cümlesi.** Pijama ve stadyum videolarında bu cümleden hemen sonra en sert düşüş var (1. dakikada %33–34).
-2. **Site turu, yani "tıklıyorum, şu var, bu var".** Genç Anadolu'da 1:14–2:35 arası kalanların üçte biri gitti.
-3. **Teknik anlatım.** Stadyumda "site üç parçadan oluşuyor, OpenStreetMap, 3D Warehouse" kısmında %49'dan %24'e düştü.
-4. **Kuru rakam ve madde listesi.** 17 çalışan videosunda "konu ekibi şunu buldu, 485 ortalama, 213 cümle…" kısmında %42'den %21'e düştü.
+1. **"Bu videoda şunu, şunu anlatacağım" cümlesi.** Bu cümleden hemen sonra 1. dakikada %33–34'e düşüyor.
+2. **Site turu ("tıklıyorum, şu var, bu var").** Genç Anadolu'da 1:14–2:35 arasında kalanların üçte biri gitti.
+3. **Teknik anlatım.** Stadyumda %49'dan %24'e.
+4. **Kuru rakam ve madde listesi.** 17 çalışan videosunda %42'den %21'e.
 
-### İzleyici nerede kalıyor, hatta geri sarıyor?
-1. **Ekranda tek bir somut "vay" anı.** Stadyumda 1:05'te "bilet al'a basıyorum, kamera stadın içine giriyor" anında izleyici %33'ten %51'e çıktı; geri sarıp tekrar izlemişler. Satış ekibinde de 3D ofis göründüğü an yükseliyor.
-2. **Müşteriyle yaşanan gerçek hikâye.** Genç Anadolu'da "firma şunu istedi, düzelttik" ve "ilk hâli mi, şimdiki mi?" kısmı (2:35–3:55) düz gitti, hatta biraz yükseldi.
-3. **Gerçek bir aracın kullanımını göstermek.** Brevo'dan mail gönderme, Netlify'a yükleme ve sık sorulan sorular kısımları yükseldi.
-4. **Videonun yarısına gelen sonuna kadar kalıyor.** Bütün videolarda %45'ten sonra grafik düz gidiyor. Asıl savaş 0:30 ile 2:30 arasında.
+### İzleyici nerede kalıyor?
+1. **Ekranda tek bir somut "vay" anı.** Stadyumda 1:05'te %33'ten %51'e çıktı; izleyiciler geri sarıp tekrar izlemiş.
+2. **Müşteriyle yaşanan gerçek hikâye.** Genç Anadolu'da "firma şunu istedi, düzelttik" kısmı düz gitti, hatta yükseldi.
+3. **Gerçek bir aracın kullanımı.** Brevo, Netlify ve sık sorulan sorular kısımları yükseldi.
+4. **Videonun yarısına gelen sonuna kadar kalıyor.** Asıl savaş 0:30 ile 2:30 arasında.
 
 ### Bu metnin kuralları
-- İlk 20 saniye: görüntü + sonuç + "ama". Gündem cümlesi yok.
-- Site turu yok. Siteyi müşterinin her isteğiyle birlikte, "istedi → bak şimdi böyle" diye göster.
-- Teknik detay yok. Higgsfield kısmında bile sadece ne yaptığımı söyle, ekranda göster.
-- Süs cümlesi yok. Her cümle ya olanı anlatıyor, ya ekrandakini, ya işe yarayan bir şey söylüyor, ya da soru soruyor.
-- Konuşur gibi yaz: "bak", "açıkçası", "şunu söyleyeyim", yarım cümleler.
+- Gündem cümlesi yok. İlk 20 saniye: görüntü, olan şey ve bir "ama".
+- Site turu yok. Yeni site, ilk siteyle karşılaştırılarak "ilk sitede şöyleydi, şimdi böyle" diye gösteriliyor.
+- Teknik detay yok. Higgsfield'da sadece ne yazdığım, ne çıktığı ve kaç kredi tuttuğu var.
+- Süs cümlesi yok.
+- Uydurma yok. Bilmediğim bir şey (marka ne hissetti, kaç gün sürdü) metne girmiyor.
+
+---
+
+## Higgsfield kredi hesabı (Higgsfield'ın kendi fiyat hesabıyla)
+
+### Videoda açıp gösterdiğin 4 şey
+| Ne | Model / ayar | Kredi |
+|---|---|---|
+| Görsel: İstanbul penceresinde paket | Nano Banana 2.1 · 2K | **2** |
+| Video: el paketi alıyor, kaşık kahveye giriyor | Kling 3.0 · Pro · 8 sn · 1080p · sesli | **20** |
+| Görsel: kutu + paket ("Bold yazısı okunmuyor, sağa kaydır") | Seedream 5.5 · 1K | **1** |
+| Video: kahve dökülme geçişi, 4 referans görsel | Higgsfield Isekai (cameo) · 10 sn · 1080p | **25** |
+| **Toplam** | | **48 kredi** |
+
+48 kredi, 49 dolarlık Artı paketinde (1.000 kredi) yaklaşık **2,4 dolar** ediyor.
+
+### Bütün proje (28 Kasım – 8 Aralık, Higgsfield geçmişinden)
+| Ne | Adet | Kredi |
+|---|---|---|
+| Video: Kling 3.0 (29 tane, çoğu Pro 8–10 sn) + Magi 2 (13) + Isekai (1) + Motion Control (1) | **44 video** | ~955 |
+| Görsel: Nano Banana 2 / 2.1 (çoğu 4K), GPT Image, Seedream, arka plan silme | **~70 görsel** | ~125 |
+| **Toplam** | | **~1.080 kredi** |
+
+Yani bütün görüntüler Artı paketinin bir aylık kredisinden biraz fazlasına çıktı: ~53 dolar.
+
+Videoda söylenecek dürüst cümle: "Ekranda gördüğünüz dördü 48 kredi. Ama tutanlar bunlar. Toplamda 44 video ürettim, bir aylık paketin hepsi gitti."
 
 ---
 
 ## METİN
 
-Kısaltmalar: **[AVATAR]** HeyGen'de konuşan sen · **[EKRAN]** site kaydı / görsel · **[YAZI]** ekrandaki kısa yazı.
+Kısaltmalar:
+- **[AVATAR]** HeyGen'de konuşan sen.
+- **[EKRAN]** kayıt veya görsel.
+- **[YAZI]** ekrandaki kısa yazı.
 
 ### 1 · Giriş (0:00–0:20)
-[EKRAN: yeni site açılıyor. Paket yırtılıyor, kaşık kahveye giriyor, kutu İstanbul manzarasının önüne geliyor.]
+[EKRAN: yeni site. Paket, kaşık, dökülen kahve, kutu.]
 
 Arkadaşlar, bu bir web sitesi.
-Amerika'daki bir kahve markasına yaptık ve anlaştık. Haftaya teslim ediyoruz.
+Amerika'daki bir Türk kahvesi markası için yapıyorum.
 
 [AVATAR]
-Ama ilk yaptığımız site bu değildi.
-İlkini gördüler, beğendiler. Sonra bir liste gönderdiler.
+Ama ilk yaptığım site bu değildi.
+İlkini gördüler, numaralarını bıraktılar. Telefonda konuştuk ve şunu dediler: "Tasarımı komple değiştir."
 
-Bir de şunu söyleyeyim: bu görüntülerin hiçbiri kamerayla çekilmedi. Nasıl yaptığımı göstereceğim.
+[EKRAN: yeni sitenin paket sahnesi]
+Bir de şu var: bu görüntülerin hiçbiri kamerayla çekilmedi.
 
-### 2 · Marka (0:20–0:45)
-[EKRAN: ofis, müşteri bölmesi; 3–4 sn]
+### 2 · Marka ve eski site (0:20–0:45)
+[EKRAN: markanın şu anki sitesi]
 
-Markayı yine yapay zekâ ofisim buldu.
-Turkish Coffee Lady. Amerika'da Türk kahvesi satıyorlar, bir kahve kamyonuyla başlamışlar. Şimdi yeni bir ürün çıkarıyorlar: kutuda soğuk Türk kahvesi.
+Markayı bundan bir iki ay önce Claude buldu. Turkish Coffee Lady. Amerika'da Türk kahvesi satıyorlar.
+Bu, şu an kullandıkları site.
+[YAZI: Şu anki site]
+Açar açmaz 5 dolarlık indirim penceresi geliyor. Ürünler düz bir listede duruyor.
+Yeni çıkardıkları kutu kahveyi anlatan bir sayfa yok.
 
-[EKRAN: markanın şu anki sitesi; 5 sn]
-Bu da şu anki siteleri. Açınca ilk gördüğün şey 5 dolarlık indirim penceresi.
-Yeni kutuyu ise sitenin hiçbir yerinde bulamıyorsun.
+### 3 · İlk site ve mail (0:45–1:15)
+[EKRAN: ilk site. Kaideler, kutular, "Şehrini bul" testi]
 
-### 3 · İlk site (0:45–1:10)
-[EKRAN: ilk site. Kutu kaideye iniyor, arkada şehir; testte bir şık seçiliyor; 10 sn]
+Ben de bunu yaptım. İlk site.
+Beş tat, her kutu kendi şehrinin önünde. Nasıl yaptığımı ayrı bir videoda anlattım, linki yukarıda.
+[YAZI: İlk site · videosu yukarıda ↗]
 
-İlk siteyi böyle yaptık.
-Beş tat var, her kutu kendi şehrinin önünde duruyor. Bir de küçük bir test koyduk: kahveni nasıl içiyorsun, ona göre kutun geliyor.
+Maili ben attım. Siteyi de içine koydum.
+Maili gördüler. İletişime geçeyim diye telefon numaralarını bıraktılar.
 
-Linki markaya gönderdik. `[TEYİT: Maili ofis mi attı, sen mi?]`
-Cevap geldi: "Çok beğendik."
-Ama arkasından bir liste.
+### 4 · Telefon: "komple değiştir" (1:15–1:40)
+[AVATAR]
+Aradım, detaylı konuştuk.
+Siteyi beğenmişler ama istedikleri şey başka. Tasarımın komple değişmesini istediler.
+Yani baştan yapacağım.
 
-### 4 · Liste (1:10–2:40)
-Her istekte önce ilk site, sonra yeni site gösterilir; değişim ekranda görünür.
-`[TEYİT: Aşağıdaki istekler iki site arasındaki farktan çıkardığım tahminler. Müşterinin gerçek mesajını at, ona göre düzelteyim.]`
+Şunu söyleyeyim: "beğenmedik" diyen biri telefon numarası bırakmaz. "Değiştir" diyorsa, ilgileniyor demektir.
+
+### 5 · İlk site → yeni site (1:40–2:40)
+Her satırda önce ilk site 1–2 sn, sonra yeni site. Sadece fark gösterilir, tur yok.
+
+[EKRAN: ilk sitenin karanlık açılışı → yeni sitenin aydınlık açılışı]
+İlk site karanlıktı. Yenisi gündüz, İstanbul manzarası.
+
+[EKRAN: ilk sitede 5 kutu → yeni sitede paket ve tek kutu]
+İlkinde beş kutu vardı. Yenisinde önce paket geliyor, kaydırdıkça kaşık giriyor, kahve dökülüyor, sonra kutu.
+
+[EKRAN: Istanbul / Mardin / Aegean düğmesi, renk değişiyor]
+Tat değiştirince bütün sayfanın rengi değişiyor.
+
+[EKRAN: ürün kartları, fiyatlar, yılbaşı paketi]
+İlk sitede satın alma yoktu. Şimdi her ürünün fiyatı var, sepete ekleniyor. Yılbaşı paketi bile var.
+
+[EKRAN: ürün sayfası, 360° dönen kutu, ön/yan/arka]
+Ürün sayfasında kutuyu çeviriyorsun: önü, yanı, arkası.
 
 [AVATAR]
-Açıkçası listeyi ilk okuduğumda biraz bozuldum. Çünkü bu, siteyi baştan yapıyoruz demek.
+Bu 1,5 aydır böyle gidiyor. Mailden yazıyorlar, Instagram'dan yazıyorum. Ne istiyorlarsa ekliyorum, yeni linki gönderiyorum.
 
-[EKRAN: ilk site → yeni site]
-İlk istek: "Şu an satışta tek ürünümüz var, Bold Istanbul. Beş kutuyu birden koymayın."
-Bak, şimdi site direkt Bold Istanbul ile açılıyor. Diğerleri aşağıda "yakında" diye duruyor.
-
-[EKRAN: mağaza, fiyatlar, sepete ekle]
-İkinci istek: "Site satış yapsın."
-İlk sitede satın alma yoktu. Şimdi fiyatı var, sepete ekliyorsun.
-
-[EKRAN: yılbaşı paketi]
-Üçüncü istek: yılbaşı.
-Kurucunun kitabı ve bir kutu kahve, hediye paketi. Ön siparişle satılıyor.
-
-[EKRAN: kurucunun hikâyesi, kamyondan bugüne]
-Dördüncü istek: "Bizim hikâyemiz de olsun."
-Kahve kamyonuyla başladıkları günden bugüne kadar.
-
-[EKRAN: ilk sitenin karanlık açılışı → yeni sitenin İstanbul manzarası]
-Beşincisi: ilk site çok karanlıktı. Daha sıcak bir şey istediler.
-Ben de açılışa İstanbul'u koydum.
-
-[AVATAR]
-Bir şey fark ettim. Bu liste "beğenmedik" demek değil. "Alacağız ama böyle olsun" demek.
-Liste geliyorsa müşteri zaten almaya yakındır.
-
-### 5 · Bu görüntüler nasıl yapıldı? (2:40–3:50)
+### 6 · Bu görüntüler nasıl yapıldı? (2:40–3:55)
 Videonun ortasındaki yeni merak burası. Önceki videolarda izleyicinin en çok kaçtığı yere denk geliyor.
 
-[EKRAN: yeni sitenin açılışı tekrar, yavaş]
+[EKRAN: yeni sitenin paket sahnesi, yavaş]
+Baştaki konuya geleyim. Bu paket, kaşık, dökülen kahve… Hiçbiri çekilmedi.
+Elimde sadece ürünlerin fotoğrafı vardı. Hepsini Higgsfield'da yaptım.
 
-Şimdi baştaki soruya gelelim.
-Bu paket, bu kaşık, dökülen kahve… Hiçbiri çekilmedi.
-Elimde sadece kutunun ve paketin fotoğrafı vardı.
+[EKRAN: Higgsfield · görsel 1 açılıyor, sağda model satırı vurgulu]
+[YAZI: Nano Banana 2.1 · 2K · 2 kredi]
+Önce paketin fotoğrafını yükledim. İstanbul'a bakan bir pencere, masada cezve dedim. Bu çıktı. 2 kredi.
 
-Hepsini Higgsfield'da yaptım.
+[EKRAN: Higgsfield · Kling videosu oynuyor]
+[YAZI: Kling 3.0 · 8 sn · 20 kredi]
+Sonra bunu videoya çevirdim. Bir el paketi alıyor, kaşık kahveye giriyor. 8 saniye, 20 kredi.
 
-[EKRAN: Higgsfield ekran kaydı, her adım ~8 sn]
-Önce ürünün fotoğrafını yüklüyorsun. Önemli olan bu, çünkü her sahnede etiket aynı kalıyor. Yazılar, nazar boncuğu, hiçbiri bozulmuyor.
-Sonra ne istediğini yazıyorsun. Ben şunu yazdım: "Kutu, İstanbul'a bakan bir pencerenin önünde, yanında cezve."
-Çıkan görüntüyü videoya çeviriyorsun. Sitede kaydırdıkça o video ilerliyor. `[TEYİT: Açılıştaki kaydırma sahneleri Higgsfield videosu mu? Hangi model?]`
+[EKRAN: Higgsfield · Seedream görseli, Türkçe prompt görünüyor]
+[YAZI: Seedream 5.5 · 1 kredi]
+Bak, Türkçe yazıyorum: "Paketteki Bold yazısı okunmuyor, biraz sağa kaydır." Düzeltti. 1 kredi.
 
-`[TEYİT: Toplam kaç kredi harcadın? Rakam varsa: "Bütün sahneler ___ kredi tuttu."]`
+[EKRAN: Higgsfield · Isekai geçiş videosu, 4 referans görsel]
+[YAZI: Higgsfield Isekai · 4 referans · 25 kredi]
+Bu da geçiş. Dört görseli verdim, "kahve dökülsün, tek bir video gibi gözüksün" dedim. 25 kredi.
+
+[YAZI: 2 + 20 + 1 + 25 = 48 kredi]
+Ekranda gördüğünüz dördü toplam 48 kredi.
+Ama bunlar tutanlar. Bu site için 44 video, 70'e yakın görsel ürettim. Hepsi yaklaşık 1.080 kredi.
+
+[EKRAN: Higgsfield fiyat sayfası, Artı paketi vurgulu]
+[YAZI: Artı · 49 $ / ay · 1.000 kredi]
+Ben 49 dolarlık Artı paketini kullanıyorum, ayda 1.000 kredi veriyor. Yani bu sitenin bütün görüntüleri bir aylık paketten biraz fazlasına çıktı.
 
 [AVATAR]
 Linki sabitlenmiş yoruma koydum.
 Açık konuşayım: o linkten girerseniz bana da komisyon geliyor. Size ek bir ücreti yok.
 
-### 6 · Anlaşma (3:50–4:25)
-[EKRAN: iki site yan yana]
-
-Yeni siteyi gönderdik. Bu sefer cevap "beğendik" değildi.
-"Anlaştık."
-
-`[TEYİT: Fiyatı söylüyor muyuz? Söylersek: "Bu siteyi ___'a sattık."]`
-
+### 7 · Şu an neredeyiz? (3:55–4:20)
 [AVATAR]
-Bu işten çıkardığım şey şu:
-İlk site sadece kapıyı açtı. Anlaşmayı, onların istediklerini yaptığımız ikinci site getirdi.
-Bir de yurt dışı. Ben de "Amerikalı marka beni ne yapsın" diye düşünüyordum. Demoyu gönderdim, cevap verdiler.
+Peki sattım mı? Daha değil.
+Para konusunu henüz konuşmadık. Önce istediklerini bitireceğim, sonra fiyat vereceğim.
 
-### 7 · Sorular (4:25–4:55)
-Satış ekibi videosunda bu bölüm yükselmişti.
-`[TEYİT: Cevapları sen ver; uydurmayayım.]`
+`[KARAR: Fiyatı videoda söylüyor muyuz?]`
+- **A (önerim).** Rakam söyleme, soruyu izleyiciye sor: "Siz olsanız bu siteye ne fiyat verirdiniz? Yoruma yazın." Yorum getirir, markaya vereceğin fiyatı da açık etmez.
+- **B.** "Aklımda 30 bin TL civarı bir fiyat var." Marka videoyu görürse pazarlık payın gider. Ayrıca kanal kuralımız "fiyat rakamı verme" diyor.
 
-"Abi İngilizce bilmeden olur mu?" Maili de siteyi de Claude İngilizce yazdı. `[TEYİT]`
-"Kaç gün sürdü?" İlk site ___ gün, yenisi ___ gün. `[TEYİT]`
-
-### 8 · Sen nasıl yaparsın (4:55–5:15)
+### 8 · Sen nasıl yaparsın (4:20–4:45)
 [EKRAN: 3 satırlık kart]
 
 Üç şey söyleyeyim.
 Bir: yeni ürün çıkaran markaya bak. Yeni ürünün sayfası yoksa orada iş var.
-İki: teklif yazma, demo gönder. Kendi ürününü sitede görünce cevap veriyorlar.
-Üç: liste gelince bozulma. Yap, geri gönder.
+İki: teklif yazma, demo gönder. Ben de mailin içine siteyi koydum, dönüş öyle geldi.
+Üç: "komple değiştir" derlerse bozulma. Telefonu açtılarsa ilgileniyorlar demektir.
 
-### 9 · Kapanış (5:15–5:35)
-[EKRAN: iki site yan yana]
+### 9 · Kapanış (4:45–5:05)
+[EKRAN: üç site yan yana. Şu anki site / ilk site / yeni site]
 
-Solda ilk site, sağda yeni site. Siz hangisini seçerdiniz? Yorumlara yazın.
+Solda şu an kullandıkları site, ortada ilk yaptığım, sağda yenisi. Siz hangisini seçerdiniz? Yorumlara yazın.
 
 [AVATAR]
-Haftaya teslim ediyoruz. Sitenin markanın kendi adresinde açıldığı anı da göstereceğim.
+Fiyatı verip anlaşırsak o kısmı da çekeceğim.
 Higgsfield linki yorumda. Görüşürüz.
 
 ---
 
 ## Başlık önerileri
-1. Amerikalı Kahve Markasına Web Sitesi Sattım (İlkini Beğenmediler)
-2. Yapay Zekâ Ofisim Amerika'dan Müşteri Buldu
-3. Kamerasız Reklam Filmi Gibi Web Sitesi: Claude + Higgsfield
+1. Amerikalı Kahve Markası Sitemi Gördü ve Aradı: "Komple Değiştir"
+2. Bu Web Sitesindeki Görüntülerin Hiçbiri Çekilmedi (Claude + Higgsfield)
+3. Yapay Zekâyla Amerikalı Markaya Site Yapıyorum: 1,5 Ay Sonra Neredeyiz?
 
-Kapak: solda ilk site (karanlık), sağda yeni site (İstanbul). Ortada ok, üstte "ANLAŞTIK ✓".
+Kapak önerisi:
+- Solda ilk site (karanlık), sağda yeni site (paket ve kahve).
+- Ortada bir ok.
+- Üstte kısa yazı: "KOMPLE DEĞİŞTİR".
 
 ## Sabitlenmiş yorum
-> Videodaki sahneleri yaptığım Higgsfield: [AFFİLİATE LİNK]
+> Videodaki bütün görüntüleri Higgsfield'da yaptım 👉 https://higgsfield.ai?fpr=brkai
 > (Affiliate link: bu linkten girerseniz bana komisyon gelir, size ek ücret yok.)
-> İlk site mi, yeni site mi? 👇
+> İlk siteyi nasıl yaptığımı anlattığım video: https://youtu.be/VAe_ILYuC1U
+> Soru: Siz olsanız bu siteye ne fiyat verirdiniz? 👇
+
+## Açıklamanın ilk satırları
+> Claude ile Amerikalı bir kahve markasına web sitesi yapıyorum. Higgsfield ile kamerasız ürün videoları ve kredi hesabı.
+> Higgsfield (affiliate): https://higgsfield.ai?fpr=brkai
+> İlk site videosu: https://youtu.be/VAe_ILYuC1U
+> Not: Videoda HeyGen ile oluşturulmuş yapay zekâ avatarı ve ses kullanılmıştır.
 
 ## Shorts (aynı malzemeden)
-1. "Bu görüntülerin hiçbiri çekilmedi": 5. bölüm.
-2. "Müşteri siteyi beğendi, sonra liste gönderdi": 3. ve 4. bölüm.
-3. "Hangisi daha iyi?": iki site yan yana + kapanış sorusu.
+1. "Bu görüntülerin hiçbiri çekilmedi, toplam 48 kredi": 6. bölüm.
+2. "Siteyi gördüler, aradılar: komple değiştir": 3. ve 4. bölüm.
+3. "Hangisini seçerdiniz?": üç site yan yana + kapanış sorusu.
 
-## HeyGen avatar parçaları
-Toplam ~45–55 sn: 1, 4, 5, 6 ve 9. bölümlerdeki [AVATAR] satırları.
-Üretmeden önce güncel bakiye ve kredi tahmini sana söylenecek; önce 1 kısa test parçası üretilecek.
+## Ses ve avatar (HeyGen)
+- Anlatıcı sesi: HeyGen'deki "Berkay" ses klonu (kanalın eski ElevenLabs sesiyle aynı kaynak).
+- Avatar: HeyGen "BerkAİ" avatar grubu. 1, 4, 5, 6, 7 ve 9. bölümlerdeki [AVATAR] satırları; toplam ~50 sn.
+- Bakiye: 600 kredi (Creator).
+- Üretmeden önce kredi tahmini sana söylenecek. Önce 1 kısa test parçası üretilecek.
+- YouTube'da "değiştirilmiş veya yapay içerik" kutusu işaretlenecek.
