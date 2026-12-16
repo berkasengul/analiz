@@ -105,20 +105,8 @@ sz = fit_size("MİKROFON", 900, 190)
 text(c, "KAMERA", cxr, 400, sz, WHITE); text(c, "MİKROFON", cxr, 580, sz, WHITE); text(c, "YOK!", cxr, 760, int(sz * 1.15), YELLOW)
 save(c, "nasil-yapiyorum-kapak-v5-d.jpg")
 
-# 5-6) HeyGen'de aynı kimlikle üretilen yeni pozlar (poz/sasirma.png, poz/kollar.png; 3840x2160)
-def pose_canvas(path, x0, y0, h):
-    im = Image.open(path).convert("RGBA"); w = h * 16 / 9
-    return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((2000, 1125), Image.LANCZOS)
-
-if os.path.exists(f"{D}/poz/sasirma.png"):
-    c = pose_canvas(f"{D}/poz/sasirma.png", 820, 120, 1500); vignette(c, True, 140)
-    logo_row(c, [ORB, CL], 470, 230, 120)
-    sz = fit_size("KAMERA YOK", 820, 170)
-    text(c, "KAMERA YOK", 470, 360, sz, WHITE); text(c, "VİDEO VAR!", 470, 530, sz, YELLOW)
-    save(c, "nasil-yapiyorum-kapak-v5-e.jpg")
-if os.path.exists(f"{D}/poz/kollar.png"):
-    c = pose_canvas(f"{D}/poz/kollar.png", 1060, 150, 1500); vignette(c, True, 170)
-    logo_row(c, [ORB, CL], 330, 250, 110)
-    sz = fit_size("BU VİDEOYU", 600, 150)
-    text(c, "BU VİDEOYU", 330, 380, sz, WHITE); text(c, "CLAUDE", 330, 530, int(sz * 1.25), YELLOW); text(c, "YAPTI", 330, 710, int(sz * 1.25), YELLOW)
-    save(c, "nasil-yapiyorum-kapak-v5-f.jpg")
+# 5) Orijinal poz: KAMERA YOK / VİDEO VAR! (HeyGen'de üretilen yeni pozlar beğenilmedi, kullanılmıyor)
+c = bg(); logo_row(c, [YT, ORB, CL], 612, 288, 160)
+sz = fit_size("KAMERA YOK", 900, 190)
+text(c, "KAMERA YOK", 612, 500, sz, WHITE); text(c, "VİDEO VAR!", 612, 680, sz, YELLOW)
+save(c, "nasil-yapiyorum-kapak-v5-e.jpg")

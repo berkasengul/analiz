@@ -17,9 +17,8 @@ Kapaklar (1920x1080, `arac/nyv5_kapak.py` ile kullanıcının "KAMERAM BİLE YOK
 - `nasil-yapiyorum-kapak-v5-b.jpg`: HeyGen + Claude, BU BEN DEĞİLİM! + "HeyGen AI AVATAR" etiketi
 - `nasil-yapiyorum-kapak-v5-c.jpg`: HeyGen + Claude, sohbet balonu ("6 dakikalık video yap") + TEK MESAJ = VİDEO
 - `nasil-yapiyorum-kapak-v5-d.jpg`: ayna görüntü (yüz solda), KAMERA MİKROFON YOK!
-- `nasil-yapiyorum-kapak-v5-e.jpg`: yeni poz (ayakta, eller önde), KAMERA YOK VİDEO VAR!
-- `nasil-yapiyorum-kapak-v5-f.jpg`: yeni poz (belden yukarı, hafif gülümseme), BU VİDEOYU CLAUDE YAPTI
-- e ve f'deki pozlar HeyGen'de kapaktaki yüzden "look remix" ile üretildi (4K, görsel başına 6 kredi, toplam 12; 373 → 361). Şaşkın ifade ve işaret etme gibi pozlar istendi ama model sakin pozlar verdi.
+- `nasil-yapiyorum-kapak-v5-e.jpg`: orijinal poz, YouTube + HeyGen + Claude, KAMERA YOK VİDEO VAR!
+- Not: HeyGen'de "look remix" ile 2 yeni poz denendi (12 kredi, 373 → 361). Beğenilmedi, kullanılmıyor.
 YouTube'un "Test et ve karşılaştır" özelliğiyle ilk üçü birlikte denenebilir.
 `nasil-yapiyorum-kapak-2.jpg` kullanılmamalı, çünkü üzerinde "37 KREDİ" yazıyor.
 
