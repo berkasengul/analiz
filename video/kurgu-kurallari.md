@@ -1,25 +1,68 @@
 # BerkAI video kurgu kuralları (izleyici tutma)
 
-Bu kurallar TCL v3'ün (9:10, 138 izlenme) ölçülen sorunlarından çıktı. Her yeni videoda montajdan önce bu listeye bakılır.
+Her yeni videoda montajdan önce bu listeye bakılır. Montaj aracı: `video/arac/bv_kurgu.py`.
 
-## v3'te ölçülenler
-- Görüntü ortalama **6,6 sn**'de bir değişiyor. 73 çekimin bazıları 16–20 sn boyunca aynı ekranda kalıyor.
-- **Müzik yok, efekt sesi yok, zoom yok.** Ses kesintisiz tek düze bir yapay zekâ sesi.
-- Avatar 106 satırın sadece 10'unda tam ekran.
-- Girişin 0:30–0:38 arası "bu videoda şunu göstereceğim" diye boş geçiyor. Hemen ardından 50 sn marka geçmişi geliyor (0:39–1:27), yani asıl iş 1:27'de başlıyor.
+## Verilerden çıkanlar (YouTube Studio, Aralık 2026)
+
+**"Yapay Zekâ Ofisim İlk Müşterisini Buldu" (5:36), kanalın en iyisi**
+- Ortalama tutma **%39,7**. İlk 30 sn'de %53,6 kalıyor.
+- **Düşüş:** 0:00–0:30 arası ofis ve ekip tek tek tanıtılıyor. 1:41–2:45 arası aynı ürün özellikleri tekrar sayılıyor (%44,5 → %33,3).
+- **Yükseliş:** 2:51–3:45'te "itiraf edeyim, müşteri beğenmedi" (benzer videolara göre +%34), ardından solda/sağda önce-sonra karşılaştırması. 4:25'te "15.000 liraya sattım" cümlesi.
+
+**"Claude ile 35.000 TL'lik Web Sitesi" (9:11)**
+- Ortalama tutma **%34,3**. İlk 28 sn'de %58,8 kalıyor, yani açılış güçlü.
+- **Düşüş:**
+  - 0:39'da "önce baştan anlatayım": -5,9 puan.
+  - 3:40–4:30 arası 50 sn'lik katalog turu (ürün fiyatları, hediye kartı, KVKK): benzer videolara göre -%35,9, en büyük kayıp.
+  - 4:55'te videonun ortasında abone isteği.
+  - Başlıktaki vaat (fiyat) 8:43'e kadar ertelendi. Araya 2 dakikalık kredi hesabı girdi.
+- **Yükseliş:**
+  - 1:39–2:01: "kutuyu 3B yaptı" ve "teklif yazmadım, siteyi mailin içine koydum" (+%70, kanalın zirvesi).
+  - 2:40'ta kahvenin döküldüğü hareketli sahne (+5,9).
+  - 7:59'da birebir mail şablonu (+3,9).
+
+**v3 kurgu ölçümü:** görüntü ortalama 6,6 sn'de bir değişiyor, bazı yerlerde aynı ekran 16–20 sn kalıyor. Müzik, efekt sesi ve zoom yok.
 
 ## Kurallar
-1. **İlk 5 saniye:** sonuç + vaat. "Arkadaşlar, bu bir web sitesi" gibi ısınma cümlesi yok. İlk cümle: "Bu siteye 35.000 TL fiyat verdim ve tek bir fotoğraf çekmedim."
-2. **İlk 30 saniye:** "bu videoda şunları göstereceğim" listesi yok. Onun yerine tek bir açık soru bırakılır: "Sonunda 3 siteyi yan yana koyacağım."
-3. **Görüntü değişimi:** en geç **3 sn**'de bir. Aynı ekran sürüyorsa punch-in zoom (%110–120), kaydırma ya da yeni bir yazı gelir.
-4. **Uzunluk:** bu kanal için **5–6 dk**. En çok izlenen video 5:36. Arka plan bilgisi en fazla 15 sn.
-5. **Ses katmanı:**
-   - Alçak bir müzik yatağı (konuşmanın -22 dB altında).
-   - Her kesimde whoosh.
-   - Rakam ve sonuçlarda "ding/hit" efekti.
-   - Önemli cümleden önce 0,3 sn sessizlik.
-6. **Yazılar:** her cümlede kelime kelime animasyonlu altyazı. Anahtar kelime sarı ve büyük.
-7. **Pattern interrupt:** her 20–30 sn'de bir kırılma olur: avatar tam ekran, ekran kaydına geçiş, bir sayı kartı ya da önce/sonra karşılaştırması.
-8. **Ara kancalar:** her bölüm "ama burada bir sorun çıktı…" gibi bir sonraki bölüme bağlanır. Beğen / abone ol hatırlatması değer verildikten sonra yapılır, bölüm başında değil.
-9. **Bitiş:** ödül (3 site yan yana) son 30 sn'de verilir, uzun veda yapılmaz. Bitiş ekranında bir sonraki video önerilir.
-10. **Başlık ve kapak:** bir hikâye ve sonuç anlatır. "Yapay Zekâ Ofisim İlk Müşterisini Buldu" (3.409 izlenme), "Claude ile … Web Sitesi" kalıbından iyi çalıştı.
+
+### Yapı (5–6 dk şablonu)
+1. **0:00–0:20 · Soğuk açılış.**
+   - Selam yok. "Arkadaşlar", "bugün sizlere", "bu videoda şunları göstereceğim" yok.
+   - İlk 3 sn'de bitmiş sonuç tam ekran oynar, ses alttan akar.
+   - Tek cümlelik net bir vaat verilir. Başlıktaki vaat ilk 20 sn'de karşılanır.
+2. **Kısa bağlam + ilk sorun.** Geçmiş en fazla 15 sn. "Önce baştan anlatayım" diye geriye sarılmaz.
+3. **Kriz ve dönüşüm.** Hata, ret, "ilk denemede patladı" anı saklanmaz, öne çıkarılır. Sorun gösterilir, çözüm ~10 sn sonra gelir.
+4. **Kopyalanabilir tek sır.** Bir prompt, bir mail şablonu ya da bir ayar. Ekranda 5 sn net durur.
+5. **Ödül anı.** Önce/sonra yan yana, ardından rakam.
+6. **Kapanış.** Tek bir tartışma sorusu sorulur, abone ve link çağrısı sadece son 10 sn'de yapılır.
+
+### Bölümler arası
+- **Açık döngü:** her bölüm bir köprü cümlesiyle biter, örneğin "Tasarım bitti ama mobilde dağıldı…" ya da "Site hazır, peki müşteri ne dedi?" Kronolojik "önce şunu açtım, sonra bunu yazdım" anlatımı yapılmaz.
+- **Katalog turu yok:** sitenin sayfaları tek tek gezilmez. En şaşırtıcı 2 sahne gösterilir, en fazla 20 sn.
+- **Uzun hesap yok:** maliyet tek cümlede söylenir. Konu maliyetse en fazla 40 sn.
+
+### Ekran
+- **%70 ekran kaydı, %30 avatar.** Avatar varsayılan olarak köşede, yuvarlak pencerede (PiP).
+- **Tam ekran avatar** sadece bölüm geçişlerinde, 3–4 sn ve tek vurucu cümle için kullanılır. Hiçbir zaman 10 sn'yi geçmez.
+- **Görüntü 4–8 sn'de bir değişir.** Aynı kare 8 sn'den uzun kalmaz. Yeni görüntü yoksa yavaş zoom ya da punch-in (%120–140) yapılır.
+- **Her ~20 sn'de bir tetikleyici:**
+  - büyük tek kelime ya da rakam ("Hata!", "35.000 TL", "49 kredi") + pop/whoosh sesi
+  - önce/sonra
+  - tam ekran geçiş
+
+### Ses
+- **Cümle arası boşluk:** 0,12–0,18 sn. HeyGen'in 0,3–0,5 sn'lik duraksamaları kesilir.
+- **Hız:** seslendirme 1.08, bütün video 1.10x.
+- **Müzik yatağı:** konuşmanın ~-24 dB altında, konuşurken kısılır (ducking).
+- **Efektler:** kesimlerde hafif whoosh, büyük yazılarda pop, rakam ve sonuçlarda vuruş.
+- **Seviye:** -14 LUFS.
+
+### Dil (yapay hissettirmemesi için)
+- Kısa cümleler, konuşma dili. Kahve içerken arkadaşına anlatır gibi.
+- Virgüllerle uzayan ürün ve özellik listeleri okunmaz. En fazla 2 öğe söylenir, gerisi ekranda kalır.
+- "Bir de şu var", "arkadaşlar", "değerli izleyiciler" gibi kalıplar kullanılmaz.
+- İngilizce adlar telaffuz sözlüğünden geçer, Whisper ile geri dinlenir.
+
+### Başlık ve kapak
+- Başlık bir hikâye ve sonuç anlatır, vaat ilk 20 sn'de karşılanır.
+- Kapakta en fazla 3–4 kelime olur, yüz gerçek fotoğraftan gelir.
