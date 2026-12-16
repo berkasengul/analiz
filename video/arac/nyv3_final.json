@@ -1,0 +1,9 @@
+[
+ ["N", "Bu video toplam otuz altı krediye çıktı.", "Bu video: *36 kredi*", "credit3", 0, {"src": "final2", "pop": "36 KREDİ"}],
+ ["N", "Otuz ikisi avatar, dördü seslendirme. Kurgu için hiç kredi gitmedi.", "Avatar *32* · ses *4* · kurgu *0*", "credit3", null, {"src": "final2"}],
+ ["N", "Altı yüz krediyle ayda yaklaşık on altı tane böyle beş dakikalık video çıkar.", "600 kredi ≈ *16 video*", "credit3", null, {"src": "final2"}],
+ ["N", "Kendin deneyeceksen üç tavsiyem var.", "*3 tavsiye*", "tips", 0, {"src": "final2"}],
+ ["N", "Önce panelden tek bir kısa video yap. Sistemi anlamanın en hızlı yolu bu.", "1 · Önce *panelden dene*", "tips", null, {"src": "final2"}],
+ ["N", "Sonra aynısını Claude'a yaptır ve kurallarını yazmaya başla.", "2 · Sonra *Claude'a yaptır*", "tips", null, {"src": "final2"}],
+ ["N", "Bir de ilk günden okunuş sözlüğü hazırla. Yabancı isimler en çok seslendirmede bozuluyor.", "3 · *Okunuş sözlüğü*", "tips", null, {"src": "final2"}]
+]
