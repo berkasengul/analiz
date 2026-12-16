@@ -12,7 +12,12 @@ v5'te "Sen de yap" bölümü (01:59–05:32) izleyici rahat anlasın diye yavaş
 
 Her ekran çekiminin üstünde "ADIM n/4" etiketi duruyor. Bölüm 0-5 ve kapanış v2/v3'ten aynen kaldı. Senaryo: `nyv5_script.py` (arac klasöründe).
 
-Kapak: `nasil-yapiyorum-kapak.jpg` (BU BEN DEĞİLİM). Giriş aynı kaldığı için hâlâ uyuyor.
+Kapaklar (1920x1080, `arac/nyv5_kapak.py` ile kullanıcının "KAMERAM BİLE YOK!" kapağından üretildi; HeyGen logosu heygen.com'daki resmi SVG'den):
+- `nasil-yapiyorum-kapak-v5.jpg` (ana): YouTube + HeyGen + Claude, KAMERAM BİLE YOK!
+- `nasil-yapiyorum-kapak-v5-b.jpg`: HeyGen + Claude, BU BEN DEĞİLİM! + "HeyGen AI AVATAR" etiketi
+- `nasil-yapiyorum-kapak-v5-c.jpg`: HeyGen + Claude, sohbet balonu + TEK MESAJ = VİDEO
+- `nasil-yapiyorum-kapak-v5-d.jpg`: ayna görüntü (yüz solda), KAMERA MİKROFON YOK!
+YouTube'un "Test et ve karşılaştır" özelliğiyle ilk üçü birlikte denenebilir.
 `nasil-yapiyorum-kapak-2.jpg` kullanılmamalı, çünkü üzerinde "37 KREDİ" yazıyor.
 
 ## Başlık (önerilen)
