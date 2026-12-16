@@ -66,3 +66,15 @@ Her yeni videoda montajdan önce bu listeye bakılır. Montaj aracı: `video/ara
 ### Başlık ve kapak
 - Başlık bir hikâye ve sonuç anlatır, vaat ilk 20 sn'de karşılanır.
 - Kapakta en fazla 3–4 kelime olur, yüz gerçek fotoğraftan gelir.
+
+### Göster, anlatma (izleyiciye bir şey ver)
+- Her cümlenin arkasında **gerçek bir ekran** olur: panel kaydı, gerçek sohbet, gerçek dosya, gerçek sonuç. Sadece ikon ve kartla geçen "boş anlatım" yapılmaz.
+- "Nasıl yapıyorum" videoları **adım adım** gider: tıklanan yer, yazılan metin, çıkan sonuç. Her adımda izleyici "bunu ben de yapabilirim" diyebilmeli.
+- Kanalın kendi geçmişi ve başarısızlıkları (izlenmeyen video vb.) konu dışıysa anlatılmaz.
+- Panel ekranları için kullanıcıdan ekran kaydı istenir; panel ekranı taklit edilmez, uydurulmaz.
+
+### Avatar ayarı (göz kayması, yapay ağız)
+- HeyGen avatar videosu: **Avatar 6 Pro** (`heygen-avatar-6`), `motion_expressiveness: less`.
+- motion prompt: "Eyes stay steady and locked on the camera lens, natural relaxed blinks, no eye darting or sideways glances. Calm face, subtle natural mouth movement, very small head nods, no hand gestures."
+- Maliyet (Aralık 2026 testi, 10 sn): Turbo 3 kredi, Pro 6 kredi. Varsayılan ayarda kaş kalkıyor, gözler yukarı kayıyor, ağız abartılı açılıyor.
+- Fotoğraf avatarının sınırı bu; en doğal sonuç için 2 dk'lık gerçek videodan **dijital ikiz** yapılır.
