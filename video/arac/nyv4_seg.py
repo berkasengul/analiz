@@ -24,7 +24,8 @@ def privacy(rv, f, t):
             _blur(f, 772, 842, 622, 1282)
     else:
         f = np.array(f)
-        if t < 25: _blur(f, 412, 482, 1300, 1436)     # "Sırada ne var, <ad>?"
+        if t >= 190: _blur(f, 262, 304, 1250, 1580)     # tarayıcı panelinde video sahibinin adı
+        if t < 25: _blur(f, 412, 482, 1262, 1450)     # "Sırada ne var, <ad>?"
         if t < 16: _blur(f, 716, 754, 816, 1256)      # "Beklemede <başka bir işin adı>"
     return f
 
@@ -56,7 +57,6 @@ SHOTS = {l["seg"]: l for l in LINES.values() if "rv" in l}
 
 def shot(seg):
     l = SHOTS[seg]; rv, rng = l["rv"], l["rec"]; r0, r1, area = SH[l["name"]]
-    if l["name"] == "l6_17": rng = [(182.0, 189.5)]          # sonrası tarayıcıda oynatma, sağ panel
     path = REC[rv]; RW_, RH_ = S.probe(path)
     d = NEED[seg]; total = int((d + .5) * FPS); L = sum(b - a for a, b in rng)
     def src_t(i):  # çıktı karesi → kayıt zamanı (aralıklar uç uca, satır süresine sığdırılır)
@@ -82,6 +82,8 @@ def shot(seg):
         c = S.BG.copy(); s = min(aw / w, ah / h); ow, oh = int(w * s), int(h * s)
         ox, oy = ax + (aw - ow) // 2, ay + (ah - oh) // 2
         c[oy:oy + oh, ox:ox + ow] = cv2.resize(crop, (ow, oh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+        if l.get("step"): put(c, chip(l["step"], 30), 36, 30)                                  # v5: adım etiketi
+        if l.get("hint"): put(c, chip(l["hint"], 30, fg=INK, bg=CREAM), 36, 96, ap(i / FPS, .25))   # v5: tıklanan yer
         wr.write(c)
     if gen: gen.close()
     wr.close(); print(seg, "ok", round(d, 1), rv, rng, f"x{L / d:.1f}")

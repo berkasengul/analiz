@@ -37,7 +37,7 @@ SEC6 = [
     ("N", "Claude önce metni yazıyor, sonra HeyGen'de avatarımı ve ses klonumu buluyor.", "Metin → *avatar + ses*", "r", 0, R("rec4", (38.0, 80.0))),
     ("N", "Göndermeden önce soruyor: yaklaşık on iki kredi, üreteyim mi? Evet diyorum.", "≈ 12 kredi? *Evet*", "r", 0, R("rec4", (80.0, 98.0))),
     ("N", "Videoyu HeyGen'e kendisi gönderiyor ve bitmesini bekliyor. Yaklaşık iki dakika sürdü.", "Bekleme: *≈ 2 dakika*", "r", 0, R("rec4", (98.0, 182.0))),
-    ("N", "Sonuç yaklaşık on yedi saniyelik bir video, on bir kredi. İşte o video.", "17 sn · *11 kredi*", "r", 0, R("rec4", (182.0, 196.0), pop="11 KREDİ")),
+    ("N", "Sonuç yaklaşık on yedi saniyelik bir video, on bir kredi. İşte o video.", "17 sn · *11 kredi*", "r", 0, R("rec4", (182.0, 189.5), pop="11 KREDİ")),
     ("N", "Şu an karşınızda konuşuyorum ama kameranın önüne hiç geçmedim. Sadece bir fotoğrafımı ve kısa bir ses kaydımı verdim.", "▶ Claude'un ürettiği *test videosu*", "demo", 0, dict(x="demo_a.wav")),
     ("N", "Claude'un ilk yaptığı şey kurallarımı okumak oldu. Ses hızı, okunuş sözlüğü, sakin avatar ayarı, hepsi bir dosyada.", "Önce *kurallarımı okudu*", "rules4", 0, NW),
     ("N", "Bu dosyayı bir kere yazıyorsun, her video aynı ayarlarla çıkıyor. Şablonunu açıklamaya koydum.", "Şablon: *açıklamada*", "rules4", None, NW),

@@ -1,0 +1,5 @@
+[
+ ["N", "Bu bölüm toplam otuz krediye çıktı.", "Bu bölüm: *30 kredi*", "credit5", 0, {"src": "final5", "pop": "30 KREDİ"}],
+ ["N", "On biri canlı test videosu, dördü kıyafet denemesi, on beşi ses ve avatar.", "Test *11* · kıyafet *4* · ses+avatar *15*", "credit5", null, {"src": "final5"}],
+ ["N", "Kurgu için yine hiç kredi gitmedi.", "Kurgu: *0 kredi*", "credit5", null, {"src": "final5"}]
+]
