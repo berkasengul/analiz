@@ -1,12 +1,13 @@
 # NYV: bölüm seslerini (HeyGen TTS, kelime zamanlı) satırlara böler, satır içi uzun duraklamaları kısaltır.
-# Kullanım: python3 nyv_split.py <kök>   (kök/tts/sec_N.json|wav, hazır sesler kök/tts/<x>.wav)
+# Kullanım: python3 nyv_split.py <kök> [senaryo_modülü]   (kök/tts/sec_N.json|wav, hazır sesler kök/tts/<x>.wav)
 import json, re, sys, os, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import nyv_script as scr
+import importlib
 ROOT = sys.argv[1]
+scr = importlib.import_module(sys.argv[2] if len(sys.argv) > 2 else 'nyv_script')
 SPOKEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nyv_spoken.json')))
 MAXGAP = 0.22   # satır içi en uzun sessizlik (cümle arası); kurgu-kurallari: 0.12–0.18 hedef + doğal nefes
-HEAD, TAIL = 0.04, 0.08
+HEAD, TAIL = 0.03, 0.06   # sessizliğin başladığı noktaya eklenen pay (Aralık 2026: cümle sonu kesiliyordu)
 
 def toks(t): return [w for w in re.split(r'\s+', t) if re.search(r'\w', w)]
 def norm(w): return re.sub(r'[^\w]', '', w.lower())
@@ -17,13 +18,47 @@ def fade(seg, sr):
         seg[:f] *= r; seg[-f:] *= r[::-1]
     return seg
 
+# HeyGen kelime zamanları sesi erken bitiriyor (gerçek sessizlik end_time'dan 0.2–0.3 sn sonra başlıyor).
+# Bu yüzden kesim noktası zaman damgasından değil, sesin gerçekten sustuğu yerden bulunur.
+QUIET = 40   # tepe seviyesinin bu kadar dB altı = sessiz
+def envelope(audio, sr):
+    a = audio.mean(1) if audio.ndim > 1 else audio
+    w = int(.01 * sr); n = len(a) // w
+    e = 20 * np.log10(np.sqrt((a[:n * w].reshape(n, w) ** 2).mean(1)) + 1e-9)
+    return e, np.percentile(e, 99)
+def quiet_after(env, pk, t, limit):
+    i0 = int(t * 100); i1 = max(i0 + 1, min(len(env), int(limit * 100)))
+    for i in range(i0, i1 - 2):
+        if (env[i:i + 3] < pk - QUIET).all(): return i / 100
+    return (i0 + int(np.argmin(env[i0:i1]))) / 100        # hiç susmuyorsa en sessiz an
+def quiet_before(env, pk, t, limit):
+    i1 = int(t * 100); i0 = max(0, min(i1 - 1, int(limit * 100)))
+    for i in range(i1, i0 + 2, -1):
+        if (env[i - 3:i] < pk - QUIET).all(): return i / 100
+    return (i0 + int(np.argmin(env[i0:i1 + 1]))) / 100
+
+def align(W, env, pk):
+    # Bazı HeyGen çıktılarında kelime zamanları sesten ~0.22 sn önde (sec_main, ilk videoda sec_3).
+    # Konuşma maskesini zaman damgalarıyla en iyi örtüşen kaymayı bulup kelimelere uygular.
+    sp = env > pk - 35; m = np.zeros(len(env), bool)
+    for x in W: m[int(x['start_time'] * 100):int(x['end_time'] * 100)] = True
+    sc = {d: (np.roll(m, d) == sp).mean() for d in range(-40, 41)}
+    d = max(sc, key=sc.get) / 100
+    return [dict(x, start_time=x['start_time'] + d, end_time=x['end_time'] + d) for x in W], d
+
 def cut(audio, sr, W, i0, i1, lo, hi):
-    a = max(lo, W[i0]['start_time'] - HEAD); b = min(hi, W[i1]['end_time'] + TAIL)
+    env, pk = cut.env
+    e1, s0 = W[i1]['end_time'], W[i0]['start_time']
+    prev_end = quiet_after(env, pk, lo, s0) if i0 > 0 else 0          # önceki satırın sesi gerçekte burada bitiyor
+    next_on = quiet_before(env, pk, hi, e1) if i1 + 1 < len(W) else len(env) / 100   # sonraki satırın sesi burada başlıyor
+    a = max(prev_end, quiet_before(env, pk, s0, lo) - HEAD)
+    b = min(next_on, quiet_after(env, pk, e1, hi) + TAIL)
     pieces, cur = [], a
     for k in range(i0, i1):
         e, s = W[k]['end_time'], W[k + 1]['start_time']
         if s - e > MAXGAP + 0.03:
-            pieces.append((cur, e + MAXGAP / 2)); cur = s - MAXGAP / 2
+            qe, qs = quiet_after(env, pk, e, s), quiet_before(env, pk, s, e)
+            if qs - qe > MAXGAP: pieces.append((cur, qe + .07)); cur = qs - .04
     pieces.append((cur, b))
     # satır içi kelime zamanları (kesilen boşluklar düşülmüş)
     wt, acc = [], 0.0
@@ -53,16 +88,18 @@ SRC = {}
 for key in sorted({src(l) for l in L} - {'x'}):
     if not os.path.exists(f'{ROOT}/tts/sec_{key}.json'): print('YOK (atlandı):', key); continue
     W = json.load(open(f'{ROOT}/tts/sec_{key}.json'))['words']; a, sr = sf.read(f'{ROOT}/tts/sec_{key}.wav')
-    SRC[key] = (W, a, sr, ranges(W, [l for l in L if src(l) == key]))
+    EP = envelope(a, sr); W, d = align(W, *EP); print(f'sec_{key}: kelime zamanı kayması {d:+.2f} sn')
+    SRC[key] = (W, a, sr, ranges(W, [l for l in L if src(l) == key]), EP)
 for l in L:
     k = src(l)
     if k == 'x':
         clip, csr = sf.read(f'{ROOT}/tts/{l["x"]}')
         if clip.ndim > 1: clip = clip.mean(1)
     elif k in SRC:
-        W, audio, sr, rng = SRC[k]; i0, i1 = rng[l['name']]
-        lo = (W[i0 - 1]['end_time'] + W[i0]['start_time']) / 2 if i0 > 0 else 0
-        hi = (W[i1]['end_time'] + W[i1 + 1]['start_time']) / 2 if i1 + 1 < len(W) else 1e9
+        W, audio, sr, rng, _ = SRC[k]; i0, i1 = rng[l['name']]
+        lo = W[i0 - 1]['end_time'] if i0 > 0 else 0          # önceki satırın son kelimesi
+        hi = W[i1 + 1]['start_time'] if i1 + 1 < len(W) else len(audio) / sr   # sonraki satırın ilk kelimesi
+        cut.env = SRC[k][4]
         clip = cut(audio, sr, W, i0, i1, lo, hi); csr = sr; l = dict(l, words=cut.words)
     else: continue
     sf.write(f'{ROOT}/lines/{l["name"]}.wav', clip, csr)

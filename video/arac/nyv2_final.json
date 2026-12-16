@@ -1,0 +1,33 @@
+[
+ [
+  "N",
+  "Bu video toplam yirmi üç krediye çıktı.",
+  "Bu video: *23 kredi*",
+  "credit2",
+  0,
+  {
+   "src": "final",
+   "pop": "23 KREDİ"
+  }
+ ],
+ [
+  "N",
+  "Altı yüz krediyle ayda yaklaşık yirmi altı tane böyle video çıkar.",
+  "600 kredi ≈ *26 video*",
+  "credit2",
+  null,
+  {
+   "src": "final"
+  }
+ ],
+ [
+  "N",
+  "Kredinin çoğunu avatar yiyor. O yüzden avatarı sadece gerektiği yerde gösteriyorum.",
+  "Kredinin çoğu: *avatar*",
+  "credit2",
+  null,
+  {
+   "src": "final"
+  }
+ ]
+]

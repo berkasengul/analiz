@@ -3,7 +3,7 @@
 #   - her yeni satırda küçük yakınlaşma sıçraması (punch-in), parça değişiminde "punch" geçişi + whoosh
 #   - pop yazı (büyük yazı + ses efekti), alt yazı (*vurgu* lime), müzik yatağı (konuşmada kısılır), -14 LUFS
 # Girdi: lines.json (satırlar: name, sec, mode N/A/F, cap, seg, off, dur, [zoom], [pop]); lines/<name>.wav
-#        avatar: tek video + offsets.json (satır adı → [başlangıç sn, süre]) — sadece A/F satırları için
+#        avatar: tek video + offsets.json (satır adı → [başlangıç sn, süre, ([satır sn, başlangıç sn], ...)]) — sadece A/F satırları için
 # Kullanım:
 #   python3 bv_kurgu.py <ayar.json> plan            → zaman çizelgesi, need.json (parça süreleri), ses karışımı
 #   python3 bv_kurgu.py <ayar.json> chunk <k> <K>   → görüntüyü K parçaya bölüp k'ncısını üret (paralel çalıştırılabilir)
@@ -165,7 +165,10 @@ SHADOW = np.zeros((AD + 40, AD + 40, 1), np.float32); cv2.circle(SHADOW, (AD // 
 SHADOW = cv2.GaussianBlur(SHADOW, (0, 0), 12)[..., None] * .55
 AVF = P(CFG["avatar"])
 def av_frame(name, t_in):
-    o, d = OFFS[name]; return rd(AVF).get(o + min(max(0.0, t_in), d + .3))
+    v = OFFS[name]; o, d = v[0], v[1]
+    for tb, ob in (v[2] if len(v) > 2 else []):   # parçalı eşleme: satır içi duraklama kısaltılınca kayma değişir
+        if t_in >= tb: o = ob
+    return rd(AVF).get(o + min(max(0.0, t_in), d + .3))
 FACE = CFG.get("face", [0.49, 0.30, 0.36])   # avatar karesinde yüz merkezi (x, y oranı) ve kırpma yüksekliği oranı
 def corner(c, fr, fa):
     h, w = fr.shape[:2]; side = int(h * FACE[2] * 1.6); cx = int(w * FACE[0]); cy = int(h * FACE[1] + side * .18)

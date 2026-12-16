@@ -1,30 +1,28 @@
-# "Videolarımı nasıl yapıyorum" — başlık, açıklama, kapak
+# "Videolarımı nasıl yapıyorum" (2. sürüm, adım adım) — başlık, açıklama, kapak
 
-Kapak: `nasil-yapiyorum-kapak.jpg` (BU BEN DEĞİLİM, önerilen) · yedek: `nasil-yapiyorum-kapak-2.jpg` (37 KREDİ)
+Video: `nasil-yapiyorum-v2.mp4` (2:38, 1920x1080, -14 LUFS)
+
+Kapak: `nasil-yapiyorum-kapak.jpg` (BU BEN DEĞİLİM). Giriş aynı kaldığı için bu kapak hâlâ uyuyor.
+`nasil-yapiyorum-kapak-2.jpg` kullanılmamalı: üzerinde "37 KREDİ" yazıyor, bu sürüm 23 kredi.
 
 ## Başlık (önerilen)
 
-Kamera Yok, Mikrofon Yok: Videolarımı Yapay Zekâyla Nasıl Yapıyorum?
+Videolarımı Nasıl Yapıyorum? HeyGen + Claude, Adım Adım
 
 Yedekler:
+- Kamera Yok, Mikrofon Yok: HeyGen Panelinde Sıfırdan Video (Adım Adım)
 - HeyGen ile Ayda Kaç Video Çıkar? Avatar, Ses Klonu ve Kredi Hesabı
-- Bu Videoda Konuşan Ben Değilim: HeyGen Avatar + Ses Klonu (37 Kredi)
-
-Kapakta "BU BEN DEĞİLİM" yazdığı için başlıkta aynı cümleyi tekrar etmemek daha iyi; önerilen başlık bu yüzden "Kamera Yok, Mikrofon Yok".
 
 ## Açıklama
 
-Bu videoda konuşan ben değilim. Yüz tek bir fotoğraftan yapılmış bir HeyGen avatarı, ses de kendi sesimin klonu. Yorumlarda en çok sorulanları cevapladım: avatar nasıl hazırlanıyor, ses nasıl klonlanıyor, metni kim yazıyor ve standart HeyGen planıyla ayda kaç video çıkıyor.
+Bu videoda konuşan ben değilim. Yüz tek bir fotoğraftan yapılmış bir HeyGen avatarı, ses de kendi sesimin klonu. Bu sefer anlatmak yerine gösteriyorum: HeyGen panelinin içi, avatar ve kıyafetler, ses, projeler, sıfırdan bir video ve Claude'un yaptığı kısım. Sonunda bu videonun kaç krediye çıktığını ve 600 krediyle ayda kaç video çıktığını hesaplıyorum.
 
-Bu videonun kaç krediye çıktığını da sonda söylüyorum.
-
-00:00 Bu videoda konuşan ben değilim
-00:22 Avatar: tek fotoğraf, birkaç kıyafet
-01:03 Ses klonu ve okunuş sözlüğü
-02:10 Senaryo ve kurgu: Claude
-03:17 Creator planı: ayda kaç video?
-03:41 Son videom neden izlenmedi?
-04:36 Kendi kanalını açacaksan: sıra
+00:00 Kamera yok, mikrofon yok
+00:18 HeyGen avatarı: tek fotoğraf, birkaç kıyafet
+00:38 Ses, projeler ve Creator planı
+01:11 Sıfırdan video: adım adım
+01:50 Claude'un yaptığı kısım
+02:21 Bu video kaç krediye çıktı?
 
 Kullandığım araçlar:
 HeyGen (avatar + ses): https://www.heygen.com
@@ -41,4 +39,5 @@ Bu videodaki görüntü ve ses yapay zekâyla üretilmiştir (HeyGen avatarı ve
 
 - YouTube Studio → "Değiştirilmiş veya yapay içerik" kutusunu **Evet** işaretle (gerçekçi avatar + klon ses).
 - Abonelik çağrısı sadece videonun sonunda; açıklamaya ayrıca eklenmedi.
-- Bu videonun HeyGen maliyeti: 37 kredi (7 bölüm seslendirmesi + 2 ek ses + 84 sn Turbo avatar videosu = 28). Kalan: 448/600.
+- Ekran kaydından çıkarılanlar: hesap menüsü (e-posta görünüyordu), indirilenler listesi (kişisel dosya adı), tekrar eden plan ekranı, metnin ikinci kez yazılışı, eski test videosu sayfası. Bekleme ekranı hızlandırıldı.
+- Bu videonun HeyGen maliyeti: 23 kredi (seslendirme 2 dk 20 sn + 28 sn Pro avatar videosu). Ayrıca öncesinde 9 kredilik avatar ayarı denemesi yapıldı. Kalan: 416/600.

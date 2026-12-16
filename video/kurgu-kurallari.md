@@ -56,6 +56,8 @@ Her yeni videoda montajdan önce bu listeye bakılır. Montaj aracı: `video/ara
 - **Müzik yatağı:** konuşmanın ~-24 dB altında, konuşurken kısılır (ducking).
 - **Efektler:** kesimlerde hafif whoosh, büyük yazılarda pop, rakam ve sonuçlarda vuruş.
 - **Seviye:** -14 LUFS.
+- **Cümle sonu kesilmez.** HeyGen'in kelime zamanları bazı seslendirmelerde sesten ~0,22 sn önde gidiyor (Aralık 2026'da 9 dosyanın 7'sinde). Satırlar bu zamanlara göre kesilince son hece kayboluyordu. `nyv_split.py` artık kaymayı kendisi ölçüp düzeltiyor ve kesimi sesin gerçekten sustuğu yere koyuyor. Satır sesleri sonradan değişirse avatarı yeniden üretmeden `av_hizala.py` ile dudak senkronu yeniden hizalanır.
+- **Ekran kaydının kendi sesi** (ses önizlemesi, test videosu) sadece tam cümle olarak kullanılır. Kesim, konuşmanın başladığı yerden en az 0,1 sn önce başlar.
 
 ### Dil (yapay hissettirmemesi için)
 - Kısa cümleler, konuşma dili. Kahve içerken arkadaşına anlatır gibi.
@@ -72,6 +74,7 @@ Her yeni videoda montajdan önce bu listeye bakılır. Montaj aracı: `video/ara
 - "Nasıl yapıyorum" videoları **adım adım** gider: tıklanan yer, yazılan metin, çıkan sonuç. Her adımda izleyici "bunu ben de yapabilirim" diyebilmeli.
 - Kanalın kendi geçmişi ve başarısızlıkları (izlenmeyen video vb.) konu dışıysa anlatılmaz.
 - Panel ekranları için kullanıcıdan ekran kaydı istenir; panel ekranı taklit edilmez, uydurulmaz.
+- Ekran kaydında gizli kalacaklar: hesap menüsü ve e-posta (o kısım hiç kullanılmaz), ana sayfadaki "Welcome, <ad>", tarayıcının sol alttaki link balonu, başka işlerin/müşterilerin proje adları, indirilenler listesi, görev çubuğu. `nyv2_seg.py` içindeki `privacy()` bunları kare kare bulup bulanıklaştırıyor; yeni kayıtta şablonlar yeniden alınır.
 
 ### Avatar ayarı (göz kayması, yapay ağız)
 - HeyGen avatar videosu: **Avatar 6 Pro** (`heygen-avatar-6`), `motion_expressiveness: less`.
