@@ -17,7 +17,7 @@ A = köşede avatar, N = sadece ekran, F = tam ekran avatar. Ekran kaynakları: 
 | 8 | N | rec3 "Create a new look" → Look Studio, yazılan komut | İkinci adım kıyafet ve ortam. Yeni görünüm deyip ne istediğini Türkçe yazıyorsun. |
 | 9 | N | rec3 iki sonuç + "4 KREDİ" | Gece ışıklı bir oda, siyah gömlek yazdım. On saniyede iki seçenek geldi, dört kredi tuttu. |
 | 10 | N | rec2 "Özel bağdaştırıcı ekle" | Üçüncü adım Claude'u HeyGen'e bağlamak. Ayarlar, eklentiler, özel bağdaştırıcı ekle. |
-| 11 | N | adres yakın plan: mcp.heygen.com/mcp/v1 | Sunucu adresine bunu yazıp devam diyorsun, sonra HeyGen hesabına izin veriyorsun. |
+| 11 | N | adres yakın plan: mcp.heygen.com/mcp/v1 | Sunucu adresine bunu yazıp devam diyorsun, bağlantı kuruluyor. (Seslendirmede böyle: izin ekranı kayıtta yoktu, gösterilmeyen adım söylenmedi.) |
 | 12 | N | eklentiler listesi, HEYGEN satırı (kenar çubuğu kırpılmış) | Artık listede HeyGen var. Bu kısmı bir kere yapıyorsun. |
 | 13 | A | rec4 yeni oturum, klasör seçimi | Dördüncü adım asıl kısım. Claude'da kanal klasörümü açıp tek bir mesaj yazıyorum. |
 | 14 | N | rec4 mesajın tamamı | Konuyu, süreyi, hangi avatarı ve sesi kullanacağını yazıyorum. Bir de göndermeden önce krediyi sormasını istiyorum. |

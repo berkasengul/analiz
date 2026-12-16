@@ -77,11 +77,16 @@ def ranges(W, ls):
     pos, rng = 0, {}
     for l in ls:
         tk = toks(SPOKEN.get(l['text'], l['text'])); n = len(tk)
-        got = [norm(w['text']) for w in W[pos:pos + n]]
-        if norm(tk[0]) != got[0] or norm(tk[-1]) != got[-1]:
-            sys.exit(f'UYUMSUZ {l["name"]}: {tk[0]}..{tk[-1]} <> {got[0]}..{got[-1]}')
+        nt = [norm(w) for w in tk]
+        def ok(p): return [norm(w['text']) for w in W[p:p + n]] == nt
+        if not ok(pos):   # kaynakta bu sürümde kullanılmayan satırlar olabilir (ör. v4'te çıkarılan v2/v3 satırları): ileride ara
+            p2 = next((p for p in range(pos, len(W) - n + 1) if ok(p)), None)
+            if p2 is None:
+                got = [norm(w['text']) for w in W[pos:pos + n]]
+                sys.exit(f'UYUMSUZ {l["name"]}: {tk[0]}..{tk[-1]} <> {got[0]}..{got[-1]}')
+            print(f'  {l["name"]}: kaynakta {p2 - pos} kelime atlandı'); pos = p2
         rng[l['name']] = (pos, pos + n - 1); pos += n
-    assert pos == len(W), (pos, len(W))
+    if pos != len(W): print(f'  kaynağın son {len(W) - pos} kelimesi kullanılmadı')
     return rng
 def src(l): return 'x' if 'x' in l else str(l.get('src', l['sec']))
 SRC = {}
