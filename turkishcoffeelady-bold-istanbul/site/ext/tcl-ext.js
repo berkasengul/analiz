@@ -1225,8 +1225,16 @@ const Stage = (() => {
       // a chosen view (front, side, back) holds the piece still and turns it there
       if (v.yawT != null) { v.yaw += (v.yawT - v.yaw) * Math.min(1, dt * 4.5); }
       v.holdS = (v.holdS || 0) + ((v.hold ? 1 : 0) - (v.holdS || 0)) * Math.min(1, dt * 3);
-      const sway = v.spin ? (t + v.t0) * (0.35 + v.hover * 0.5) : Math.sin((t + v.t0) * 0.55) * (v.opt.sway ?? 0.5) + v.hover * 0.3;
-      const base = sway * (1 - v.holdS);
+      let base;
+      if (v.spin) {
+        // turntable: turns on its own, slows while hovered, and when a view is chosen it comes round
+        // to the nearest full turn instead of jumping back
+        const T = Math.PI * 2;
+        v.spinA = ((v.spinA || 0) % T + T) % T;
+        if (v.hold || v.el.classList.contains("is-drag")) v.spinA += ((v.spinA > Math.PI ? T : 0) - v.spinA) * Math.min(1, dt * 3);
+        else v.spinA += dt * (v.opt.spinSpeed ?? 0.42) * (1 - v.hover * 0.6);
+        base = v.spinA;
+      } else base = (Math.sin((t + v.t0) * 0.55) * (v.opt.sway ?? 0.5) + v.hover * 0.3) * (1 - v.holdS);
       v.pivot.rotation.y = v.yaw + base + v.drag;
       v.pivot.rotation.z = 0;
       let sc = 1, lift = Math.sin((t + v.t0) * 1.2) * 0.006;
@@ -2615,7 +2623,7 @@ function urunVis() {
   // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
   const grid = hero.querySelector(".pp-grid") || hero;
   grid.prepend(stage);
-  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, stone: true, plinthR: 1.55, cine: true, fit: 1.1, wpad: 0.5, elev: 7, sway: 0.12, fov: 20 });
+  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, stone: true, plinthR: 1.55, cine: true, fit: 1.1, wpad: 0.5, elev: 7, spin: !reduce, sway: 0.12, fov: 20 });
   // look closer: turn to a side, move in on the print, drag along it
   const tr = lang() === "tr";
   const V = [["front", tr ? "Ön" : "Front", 0], ["side", tr ? "Yan" : "Side", -Math.PI / 2], ["back", tr ? "Arka" : "Back", Math.PI]];
