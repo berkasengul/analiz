@@ -64,7 +64,7 @@ const T = {
     bag: {
       title: "Your bag", empty: "Your bag is empty.", browse: "Browse the shop", subtotal: "Subtotal", checkout: "Secure checkout",
       note: "Payment is completed on the Turkish Coffee Lady secure checkout. Shipping and taxes are calculated there.",
-      remove: "Remove", open: (n) => `Open bag, ${n} items`,
+      remove: "Remove", open: (n) => `Open bag, ${n} ${n === 1 ? "item" : "items"}`,
     },
     pages: {
       all: ["All products", "Coffee for the cezve and the fridge, the founder's book, and the table around the cup."],
@@ -1894,7 +1894,7 @@ function pageProduct(p) {
 
 function lightbox(src, alt) {
   const L = T[lang()];
-  const box = h("div", { class: "x-lb", role: "dialog", "aria-label": alt, onclick: () => close() },
+  const box = h("div", { class: "x-lb", role: "dialog", "aria-modal": "true", "aria-label": alt, onclick: () => close() },
     h("img", { src: U(src), alt }),
     h("button", { class: "x-lb__x", type: "button", "aria-label": L.page.close }, "×"));
   const close = () => { box.classList.remove("is-on"); setTimeout(() => box.remove(), 400); removeEventListener("keydown", esc); };
@@ -1907,8 +1907,13 @@ function lightbox(src, alt) {
 
 /* ------------------------------------------------------------------ bag drawer */
 let bagEl = null;
-function openBag() { renderBag(); requestAnimationFrame(() => bagEl.classList.add("is-open")); bagEl.querySelector(".x-bag__x").focus(); }
-function closeBag() { bagEl && bagEl.classList.remove("is-open"); }
+let bagFrom = null;
+function openBag() { bagFrom = document.activeElement; renderBag(); bagEl.inert = false; requestAnimationFrame(() => { bagEl.classList.add("is-open"); requestAnimationFrame(() => bagEl.querySelector(".x-bag__x").focus()); }); }
+function closeBag() {
+  if (!bagEl || !bagEl.classList.contains("is-open")) return;
+  bagEl.classList.remove("is-open"); bagEl.setAttribute("aria-hidden", "true"); bagEl.inert = true;
+  if (bagFrom && bagFrom.isConnected) bagFrom.focus({ preventScroll: true });
+}
 function renderBag() {
   const L = T[lang()].bag;
   if (!bagEl) {
@@ -1919,19 +1924,19 @@ function renderBag() {
   const lines = Bag.lines();
   bagEl.replaceChildren(
     h("button", { class: "x-bag__scrim", type: "button", tabindex: "-1", "aria-label": T[lang()].page.close, onclick: closeBag }),
-    h("aside", { class: "x-bag__panel", "aria-label": L.title },
+    h("aside", { class: "x-bag__panel", role: "dialog", "aria-modal": "true", "aria-label": L.title },
       h("header", { class: "x-bag__head" }, h("h2", {}, L.title), h("button", { class: "x-bag__x", type: "button", "aria-label": T[lang()].page.close, onclick: closeBag }, "×")),
       lines.length
         ? h("ul", { class: "x-bag__lines" }, lines.map((x, i) => {
           const p = BY[x.slug];
           return h("li", {},
-            h("a", { class: "x-bag__img", href: prodHref(p), onclick: closeBag, style: `--a:${p.theme[0]};--b:${p.theme[1]}` }, h("img", { src: U(p.img), alt: "" })),
+            h("a", { class: "x-bag__img", href: prodHref(p), tabindex: "-1", "aria-hidden": "true", onclick: closeBag, style: `--a:${p.theme[0]};--b:${p.theme[1]}` }, h("img", { src: U(p.img), alt: "" })),
             h("div", { class: "x-bag__mid" },
               h("a", { href: prodHref(p), onclick: closeBag }, nm(p)),
               h("span", {}, money(x.price)),
               h("div", { class: "x-qty x-qty--sm" },
-                h("button", { type: "button", "aria-label": "−", onclick: () => Bag.set(i, x.qty - 1) }, "−"), h("output", { class: "x-qty__n" }, String(x.qty)),
-                h("button", { type: "button", "aria-label": "+", onclick: () => Bag.set(i, x.qty + 1) }, "+"))),
+                h("button", { type: "button", "aria-label": `${lang() === "tr" ? "Azalt" : "Decrease quantity"}: ${nm(p)}`, onclick: () => Bag.set(i, x.qty - 1) }, "−"), h("output", { class: "x-qty__n", "aria-live": "polite" }, String(x.qty)),
+                h("button", { type: "button", "aria-label": `${lang() === "tr" ? "Artır" : "Increase quantity"}: ${nm(p)}`, onclick: () => Bag.set(i, x.qty + 1) }, "+"))),
             h("button", { class: "x-bag__rm", type: "button", onclick: () => Bag.set(i, 0) }, L.remove));
         }))
         : h("div", { class: "x-bag__empty" }, h("p", {}, L.empty), h("a", { class: "x-btn x-btn--light", href: "#/magaza", onclick: closeBag }, L.browse, arrow())),
@@ -1947,6 +1952,7 @@ function syncBagBtn() {
   const b = document.querySelector(".header .cart-btn");
   if (!b) return;
   const n = Bag.count();
+  document.documentElement.classList.toggle("x-has-bag", n > 0);
   let c = b.querySelector(".x-bag-n");
   if (!c) { c = h("span", { class: "x-bag-n", "aria-hidden": "true" }); b.append(c); }
   if (c.textContent !== String(n)) c.textContent = n;
@@ -1969,14 +1975,14 @@ const LEGAL = {
   address: "Altıntepe Mah. İstasyon Yolu Sok. No: 3/1, 34840 İstanbul, Türkiye",
   email: "hello@turkishcoffeelady.com",
   phone: "+1 (202) 670-4360",
-  updated: { tr: "2 Aralık 2026", en: "December 2, 2026" },
+  updated: { tr: "17 Aralık 2026", en: "December 17, 2026" },
   store: "https://turkishcoffeelady.com/policies/",
 };
 const lWho = () => LEGAL.entity || LEGAL.brand;
-const LEGAL_PAGES = ["kvkk", "gizlilik", "cerez", "kosullar", "iade"];
+const LEGAL_PAGES = ["kvkk", "gizlilik", "cerez", "kosullar", "iade", "erisilebilirlik"];
 const LEGAL_T = {
-  tr: { kvkk: "KVKK Aydınlatma Metni", gizlilik: "Gizlilik Politikası", cerez: "Çerez ve Depolama Politikası", kosullar: "Kullanım Koşulları", iade: "Teslimat ve İade", eyebrow: "Yasal", updated: "Son güncelleme", contact: "İletişim" },
-  en: { kvkk: "Personal Data Notice (KVKK)", gizlilik: "Privacy Policy", cerez: "Cookie & Storage Policy", kosullar: "Terms of Use", iade: "Shipping & Returns", eyebrow: "Legal", updated: "Last updated", contact: "Contact" },
+  tr: { kvkk: "KVKK Aydınlatma Metni", gizlilik: "Gizlilik Politikası", cerez: "Çerez ve Depolama Politikası", kosullar: "Kullanım Koşulları", iade: "Teslimat ve İade", erisilebilirlik: "Erişilebilirlik Beyanı", eyebrow: "Yasal", updated: "Son güncelleme", contact: "İletişim" },
+  en: { kvkk: "Personal Data Notice (KVKK)", gizlilik: "Privacy Policy", cerez: "Cookie & Storage Policy", kosullar: "Terms of Use", iade: "Shipping & Returns", erisilebilirlik: "Accessibility Statement", eyebrow: "Legal", updated: "Last updated", contact: "Contact" },
 };
 const lMail = () => h("a", { href: `mailto:${LEGAL.email}` }, LEGAL.email);
 const lExt = (href, t) => h("a", { href, target: "_blank", rel: "noopener" }, t);
@@ -2104,6 +2110,31 @@ function legalBody(id, l) {
       lP(lExt(LEGAL.store + "refund-policy", "Full refund policy"))),
     lSec("Shipping", lP("For delivery times, regions and costs see the ", lExt(LEGAL.store + "shipping-policy", "shipping policy"), ". The Holiday Bundle on pre-order ships after December 23, 2026.")),
     lSec("Help", lP("For any question about an order, write to ", lMail(), " with your order number.")),
+  ];
+  if (id === "erisilebilirlik") return tr ? [
+    lP(`${LEGAL.brand} olarak sitemizi engelli bireyler dahil herkesin rahatça kullanabilmesini istiyoruz. Site, Web İçeriği Erişilebilirlik Yönergeleri (WCAG) 2.1 AA düzeyi esas alınarak düzenlenmiştir. Bu, ABD’deki Engelli Amerikalılar Yasası (ADA) kapsamında da kabul gören standarttır.`),
+    lSec("Neler yaptık", lUl([
+      "Tüm sayfalar klavyeyle gezilebilir; odaklanılan öğe belirgin bir çerçeveyle gösterilir. Her sayfanın başında “İçeriğe geç” bağlantısı vardır.",
+      "Görsellerin metin karşılıkları, düğme ve bağlantıların okunabilir adları vardır; sayfalar başlık düzeniyle ekran okuyuculara uygundur.",
+      "Metin renkleri arka planlarıyla yeterli kontrastta seçilmiştir.",
+      "Cihazınızda “hareketi azalt” açıksa animasyonlar, 3D dönüşler ve otomatik oynayan videolar durdurulur. Ana sayfadaki önizleme videosunu bir düğmeyle durdurabilirsiniz.",
+      "Belgesel ve kısa film YouTube üzerinden altyazılı izlenebilir.",
+      "Ödeme ve sepet adımları, kendi erişilebilirlik standartlarını uygulayan Shopify tarafından sunulur.",
+    ])),
+    lSec("Bilinen sınırlar", lP("Ürünlerin 3D görünümleri görsel bir sunumdur; aynı bilgiler (ürün adı, içerik, fiyat) sayfada yazılı olarak da yer alır. YouTube oynatıcısının erişilebilirliği YouTube’un sorumluluğundadır.")),
+    lSec("Geri bildirim", lP("Sitede erişmekte zorlandığınız bir içerik olursa lütfen ", lMail(), " adresine yazın veya ", LEGAL.phone, " numarasını arayın. Size iki iş günü içinde dönüş yapar, içeriği uygun bir biçimde sunarız.")),
+  ] : [
+    lP(`${LEGAL.brand} wants everyone, including people with disabilities, to be able to use this website with ease. The site has been built to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, the standard generally used for websites under the Americans with Disabilities Act (ADA).`),
+    lSec("What we have done", lUl([
+      "Every page can be used with a keyboard alone, with a clearly visible focus outline. Each page starts with a “Skip to content” link.",
+      "Images have text alternatives, buttons and links have readable names, and pages use a heading structure that works with screen readers.",
+      "Text colours have sufficient contrast against their backgrounds.",
+      "If “reduce motion” is on in your device settings, animations, 3D turning and autoplaying video are stopped. The preview video on the home page can be paused with a button.",
+      "The documentary and the short film can be watched with captions on YouTube.",
+      "Checkout and the cart are provided by Shopify, which maintains its own accessibility standards.",
+    ])),
+    lSec("Known limitations", lP("The 3D product views are a visual presentation; the same information (product name, contents, price) is also given as text on the page. The accessibility of the YouTube player is the responsibility of YouTube.")),
+    lSec("Feedback", lP("If any part of the site is hard for you to use, please write to ", lMail(), " or call ", LEGAL.phone, ". We will reply within two business days and provide the content in a form that works for you.")),
   ];
   return [];
 }
@@ -2250,11 +2281,16 @@ function secCinema() {
   const bar = h("i");
   const muteBtn = h("button", { type: "button", class: "x-cin__btn x-cin__mute", "aria-label": c.unmute, html: ico(MUTED) });
   const closeBtn = h("button", { type: "button", class: "x-cin__btn x-cin__close", "aria-label": c.close }, h("span", {}, c.close), h("b", { "aria-hidden": "true" }, "×"));
-  const frame = h("div", { class: "x-cin__frame", role: "button", tabindex: "0", "aria-label": `${c.title} · ${c.cta}` },
+  const PAUSE = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z", PLAY = "M8 5v14l11-7z";
+  // WCAG 2.2.2: the silent preview loops, so it gets a visible pause control; mute and close only exist while it is open
+  const pauseBtn = h("button", { type: "button", class: "x-cin__btn x-cin__pause", "aria-label": reduce ? c.play : c.pause, html: ico(reduce ? PLAY : PAUSE) });
+  muteBtn.inert = true; closeBtn.inert = true;
+  // the frame itself is mouse-only; keyboard and screen readers use the "Watch with sound" button and the controls
+  const frame = h("div", { class: "x-cin__frame", tabindex: "-1" },
     video, poster,
     h("div", { class: "x-cin__shade", "aria-hidden": "true" }),
     h("span", { class: "x-cin__chip", "aria-hidden": "true" }, h("span", { class: "x-cin__ico", html: ico(SOUND) }), c.cta),
-    h("div", { class: "x-cin__ui" }, muteBtn, closeBtn),
+    h("div", { class: "x-cin__ui" }, muteBtn, closeBtn), pauseBtn,
     h("div", { class: "x-cin__bar", "aria-hidden": "true" }, bar));
   const wrap = h("div", { class: "x-cin__wrap" }, frame);
   const sec = h("section", { class: "x-sec x-cin", id: "x-cinema" },
@@ -2263,7 +2299,7 @@ function secCinema() {
       h("div", {}, h("p", {}, c.lead), h("button", { type: "button", class: "x-link x-cin__go", onclick: () => openIt() }, c.cta, arrow()))),
     wrap);
 
-  let ifr = null, yt = null, open = false, muted = true, seen = false, state = -1, dur = 104;
+  let ifr = null, yt = null, open = false, muted = true, seen = false, state = -1, dur = 104, held = false;
   const quiet = reduce;
   const build = () => {
     if (ifr) return;
@@ -2280,6 +2316,8 @@ function secCinema() {
         state = info.playerState;
         if (state === 1 && !seen) { seen = true; sec.classList.add("is-live"); }
         frame.classList.toggle("is-paused", open && state === 2);
+        const paused = state !== 1; pauseBtn.innerHTML = ico(paused ? PLAY : PAUSE);
+        pauseBtn.setAttribute("aria-label", paused ? c.play : c.pause);
       }
       if (typeof info.muted === "boolean") setMuted(info.muted, true);
     });
@@ -2292,7 +2330,10 @@ function secCinema() {
     if (!fromPlayer && yt) { if (m) yt.cmd("mute"); else { yt.cmd("unMute"); yt.cmd("setVolume", [100]); } }
   };
   const place = (r) => Object.assign(frame.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
-  const onKey = (e) => { if (e.key === "Escape") closeIt(); };
+  const onKey = (e) => {
+    if (e.key === "Escape") closeIt();
+    if (e.key === "Tab") trapTab(e, [muteBtn, closeBtn, pauseBtn]);
+  };
   function openIt() {
     if (open) return;
     build();
@@ -2303,6 +2344,8 @@ function secCinema() {
     document.documentElement.classList.add("x-cin-lock");
     frame.classList.add("is-open");
     frame.setAttribute("data-lenis-prevent", "");
+    frame.setAttribute("role", "dialog"); frame.setAttribute("aria-modal", "true"); frame.setAttribute("aria-label", c.title);
+    muteBtn.inert = false; closeBtn.inert = false;
     Object.assign(frame.style, { top: "0px", left: "0px", width: "100vw", height: "100dvh" });
     setMuted(false);
     yt.cmd("seekTo", [0, true]);
@@ -2316,6 +2359,8 @@ function secCinema() {
     removeEventListener("keydown", onKey);
     setMuted(true);
     frame.classList.remove("is-open", "is-paused");
+    ["role", "aria-modal", "aria-label"].forEach((a) => frame.removeAttribute(a));
+    muteBtn.inert = true; closeBtn.inert = true;
     place(wrap.getBoundingClientRect());
     const done = () => {
       frame.classList.remove("is-fixed");
@@ -2325,7 +2370,7 @@ function secCinema() {
       if (quiet && yt) yt.cmd("pauseVideo");
     };
     reduce ? done() : setTimeout(done, 750);
-    frame.focus({ preventScroll: true });
+    sec.querySelector(".x-cin__go").focus({ preventScroll: true });
   }
   frame.addEventListener("click", (e) => {
     if (e.target.closest(".x-cin__btn")) return;
@@ -2335,10 +2380,15 @@ function secCinema() {
   });
   frame.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === frame) { e.preventDefault(); frame.click(); } });
   closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closeIt(); });
+  pauseBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); build();
+    const play = state !== 1; held = !play;
+    yt.cmd(play ? "playVideo" : "pauseVideo");
+  });
   muteBtn.addEventListener("click", (e) => { e.stopPropagation(); setMuted(!muted); if (yt && state !== 1) yt.cmd("playVideo"); });
   // load when it comes near, pause while it is off screen
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting) { if (!quiet) { build(); yt.cmd("playVideo"); } }
+    if (en.isIntersecting) { if (!quiet && !held) { build(); yt.cmd("playVideo"); } }
     else if (yt && !open) yt.cmd("pauseVideo");
   }, { rootMargin: "300px 0px" }).observe(sec);
   return sec;
@@ -2508,7 +2558,7 @@ function footLegal() {
 function buyWays() {
   const l = lang(), can = BY["bold-istanbul-can"], bun = BY["brew-your-dream"], tr = l === "tr";
   const way = (cls, k, t, sub, price, badge, btn) => h("div", { class: `x-way ${cls}` },
-    h("p", { class: "x-way__k" }, k), h("h3", { class: "x-way__t" }, t), h("p", { class: "x-way__sub" }, sub),
+    h("p", { class: "x-way__k" }, k), h("h2", { class: "x-way__t" }, t), h("p", { class: "x-way__sub" }, sub),
     h("div", { class: "x-way__row" }, h("strong", { class: "x-way__price" }, price), badge), btn);
   return h("div", { class: "x-ways" },
     way("x-way--can", tr ? "Tek kutu" : "Single can", "Bold Istanbul", tr ? "Buzlu Türk kahvesi · 250 ml" : "Iced Turkish coffee · 8.5 fl oz",
@@ -2608,7 +2658,7 @@ function chooser() {
   const l = lang();
   const close = () => { box.classList.remove("is-on"); setTimeout(() => box.remove(), 350); removeEventListener("keydown", esc); };
   const esc = (e) => e.key === "Escape" && close();
-  const box = h("div", { class: "x-choose", role: "dialog", "aria-label": l === "tr" ? "Bold Istanbul satın al" : "Buy Bold Istanbul" },
+  const box = h("div", { class: "x-choose", role: "dialog", "aria-modal": "true", "aria-label": l === "tr" ? "Bold Istanbul satın al" : "Buy Bold Istanbul" },
     h("button", { class: "x-choose__scrim", type: "button", tabindex: "-1", "aria-label": T[l].page.close, onclick: close }),
     h("div", { class: "x-choose__panel" },
       h("header", { class: "x-choose__head" },
@@ -2649,6 +2699,7 @@ function check() {
   contactMap();
   footLegal();
   notice();
+  a11y();
   setTimeout(hdr, 60);
 }
 const queue = () => { if (!raf) raf = requestAnimationFrame(check); };
@@ -2681,3 +2732,73 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
+
+
+/* ------------------------------------------------------------------ accessibility (WCAG 2.1 AA, the ADA standard) */
+function trapTab(e, els) {
+  const f = els.filter((x) => x && !x.inert && !x.disabled && x.getClientRects().length);
+  if (!f.length) return;
+  e.preventDefault();
+  const i = f.indexOf(document.activeElement);
+  f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1)].focus();
+}
+// Tab stays inside whichever dialog is open
+const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), input, select, textarea, [tabindex="0"]';
+addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const dlg = document.querySelector(".x-bag.is-open .x-bag__panel, .x-choose.is-on, .x-lb.is-on");
+  if (dlg) trapTab(e, [...dlg.querySelectorAll(FOCUSABLE)]);
+});
+// blocks that fade in on scroll show at once when the keyboard reaches them
+document.addEventListener("focusin", (e) => { const fx = e.target.closest && e.target.closest(".x-fx, .tcl-fx"); if (fx) fx.classList.add("is-on"); });
+
+const A11Y = {
+  tr: { skip: "İçeriğe geç", h1: "Bold Istanbul soğuk Türk kahvesi · Turkish Coffee Lady" },
+  en: { skip: "Skip to content", h1: "Bold Istanbul iced Turkish coffee · Turkish Coffee Lady" },
+};
+function a11y() {
+  const t = A11Y[lang()], main = document.querySelector("main");
+  // a skip link, first in the tab order
+  let sk = document.querySelector(".x-skip");
+  if (!sk) {
+    sk = h("a", { class: "x-skip", href: "#icerik", onclick: (e) => {
+      e.preventDefault();
+      const m = document.querySelector("main");
+      if (!m) return;
+      m.setAttribute("tabindex", "-1");
+      m.focus();
+    } });
+    document.body.prepend(sk);
+  }
+  if (sk.textContent !== t.skip) sk.textContent = t.skip;
+  if (!main) return;
+  if (!main.id) main.id = "icerik";
+  // every page has one main heading; the home page's is for screen readers only
+  const sr = main.querySelector(":scope > .x-sr-h1");
+  const other = [...document.querySelectorAll("h1")].some((x) => !x.classList.contains("x-sr-h1"));
+  if (other) sr && sr.remove();
+  else if (!sr) main.prepend(h("h1", { class: "x-sr-h1 x-sr" }, t.h1));
+  else if (sr.textContent !== t.h1) sr.textContent = t.h1;
+  domOrder(main);
+  // reduced motion: looping background videos stay still
+  if (reduce) document.querySelectorAll("video[loop]").forEach((v) => { v.autoplay = false; if (!v.paused) v.pause(); });
+}
+// The home sections are laid out with CSS `order`; screen readers and Tab follow the DOM, so our sections are moved
+// to sit right before the element drawn after them (WCAG 1.3.2, 2.4.3). The site's own sections are never moved.
+function domOrder(main) {
+  const ours = (e) => e.matches(".x-sec, .x-foot, .x-page, .x-pg, .x-sr-h1");
+  const kids = [...main.children].filter((e) => e.matches(".x-sr-h1") || getComputedStyle(e).display !== "none");
+  const pos = new Map(kids.map((e, i) => [e, [e.matches(".x-sr-h1") ? -1e9 : e.getBoundingClientRect().top, i]]));
+  const want = kids.slice().sort((a, b) => pos.get(a)[0] - pos.get(b)[0] || pos.get(a)[1] - pos.get(b)[1]);
+  let anchor = null;
+  for (let i = want.length - 1; i >= 0; i--) {
+    const el = want[i];
+    if (ours(el)) {
+      if (anchor ? el.nextElementSibling !== anchor : main.lastElementChild !== el) {
+        // moving a block keeps its focus and its animation state
+        main.insertBefore(el, anchor);
+      }
+    }
+    anchor = el;
+  }
+}
