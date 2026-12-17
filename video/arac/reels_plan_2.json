@@ -1,0 +1,317 @@
+{
+ "av1_len": 5.0,
+ "av2": 31.2,
+ "total": 36.2,
+ "shots": [
+  [
+   0.0,
+   5.0,
+   "A",
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   5.0,
+   6.7,
+   "S",
+   "r_l6_05",
+   3.5,
+   [
+    440,
+    120,
+    1480,
+    940
+   ],
+   "1 · HeyGen'de avatar"
+  ],
+  [
+   6.7,
+   7.8,
+   "S",
+   "r_l6_06",
+   4.4,
+   [
+    440,
+    120,
+    1480,
+    940
+   ],
+   "1 · Avatar: fotoğraf"
+  ],
+  [
+   7.8,
+   8.95,
+   "S",
+   "r_l6_08",
+   4.0,
+   [
+    440,
+    50,
+    1480,
+    870
+   ],
+   "1 · Avatar: kısa video"
+  ],
+  [
+   8.95,
+   12.0,
+   "S",
+   "r_l6_10",
+   1.0,
+   [
+    440,
+    120,
+    1480,
+    940
+   ],
+   "1 · Avatar: 30 sn ses → ses klonu"
+  ],
+  [
+   12.0,
+   13.5,
+   "S",
+   "r_l6_16",
+   3.2,
+   [
+    230,
+    200,
+    1660,
+    820
+   ],
+   "2 · Claude ↔ HeyGen"
+  ],
+  [
+   13.5,
+   16.65,
+   "S",
+   "r_l6_17",
+   1.0,
+   [
+    0,
+    110,
+    1320,
+    1070
+   ],
+   "2 · Ayarlar → Bağdaştırıcı ekle"
+  ],
+  [
+   16.65,
+   21.2,
+   "M",
+   "prompt5",
+   5.0,
+   [
+    100,
+    140,
+    1150,
+    830
+   ],
+   "3 · Claude'a tek mesaj",
+   {
+    "lines": [
+     "HeyGen bağlantısını kullanarak benim için kısa bir test videosu yapacağız.",
+     "Konu: \"Kamerasız video nasıl yapılır?\" Türkçe, samimi bir dille, 20 saniyeyi geçmesin.",
+     "HeyGen'deki \"BerkAI\" avatarımı siyah tişörtlü görünümüyle ve kendi ses klonumla kullan.",
+     "Göndermeden önce bunun kaç kredi tutacağını söyle ve onayımı bekle."
+    ],
+    "marks": [
+     [
+      18.45,
+      "Konu: \"Kamerasız video nasıl yapılır?\""
+     ],
+     [
+      19.08,
+      "20 saniyeyi geçmesin."
+     ],
+     [
+      20.03,
+      "\"BerkAI\" avatarımı siyah tişörtlü"
+     ],
+     [
+      20.78,
+      "kendi ses klonumla"
+     ]
+    ]
+   }
+  ],
+  [
+   21.2,
+   22.6,
+   "S",
+   "r_l6_28",
+   1.0,
+   [
+    500,
+    60,
+    1420,
+    830
+   ],
+   "4 · Claude metni yazıyor"
+  ],
+  [
+   22.6,
+   24.2,
+   "S",
+   "r_l6_29",
+   4.4,
+   [
+    330,
+    280,
+    1450,
+    610
+   ],
+   "4 · Krediyi soruyor → Evet",
+   {
+    "zoom": [
+     1.5,
+     0.6517857142857143,
+     0.2727272727272727
+    ],
+    "hold": true
+   }
+  ],
+  [
+   24.2,
+   25.95,
+   "S",
+   "r_l6_32",
+   2.8,
+   [
+    420,
+    40,
+    1500,
+    1080
+   ],
+   "4 · Video HeyGen'de hazır"
+  ],
+  [
+   25.95,
+   28.2,
+   "S",
+   "r_l1_00",
+   1.0,
+   [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "5 · Ekranı ben kaydediyorum",
+   {
+    "rec": true
+   }
+  ],
+  [
+   28.2,
+   29.8,
+   "S",
+   "edit2",
+   0.5,
+   [
+    520,
+    170,
+    1320,
+    790
+   ],
+   "5 · Kurgu + altyazı: Claude"
+  ],
+  [
+   29.8,
+   31.2,
+   "S",
+   "whisper",
+   1.3,
+   [
+    880,
+    50,
+    1880,
+    680
+   ],
+   "5 · Son kontrol: Claude"
+  ],
+  [
+   31.2,
+   "end",
+   "A",
+   null,
+   null,
+   null,
+   null
+  ]
+ ],
+ "pops": [
+  [
+   0.1,
+   3.3,
+   [
+    [
+     "KAMERA",
+     "W"
+    ],
+    [
+     "YOK",
+     "Y"
+    ]
+   ],
+   170,
+   380
+  ],
+  [
+   3.35,
+   5.0,
+   [
+    [
+     "NASIL",
+     "W"
+    ],
+    [
+     "YAPTIM?",
+     "Y"
+    ]
+   ],
+   160,
+   380
+  ],
+  [
+   32.4,
+   33.8,
+   [
+    [
+     "30 KREDİ",
+     "Y"
+    ]
+   ],
+   170,
+   330
+  ],
+  [
+   33.8,
+   36.2,
+   [
+    [
+     "KAYDET",
+     "Y"
+    ]
+   ],
+   170,
+   330
+  ]
+ ],
+ "subs": [
+  [
+   31.3,
+   33.8,
+   "6 dakikalık video",
+   500
+  ],
+  [
+   34.3,
+   36.2,
+   "denerken lazım olur",
+   500
+  ]
+ ],
+ "tags": []
+}
