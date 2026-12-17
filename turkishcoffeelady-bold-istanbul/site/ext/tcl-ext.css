@@ -1540,7 +1540,7 @@ main > .x-sr-h1 { order: -2; }
 .x-skip:focus, .x-skip:focus-visible { transform: none; outline: 2px solid #c9a467; outline-offset: 3px; }
 main[tabindex="-1"]:focus { outline: none; }
 /* the short film's pause control is always there, quiet until hovered or focused */
-.x-cin__pause { position: absolute; left: clamp(16px, 3vw, 30px); bottom: clamp(18px, 3vw, 32px); z-index: 3; min-width: 42px; height: 42px; padding: 0; background: rgba(12, 10, 8, 0.55); color: #f5efe4; }
+.x-cin__pause { position: absolute; right: clamp(16px, 3vw, 30px); bottom: clamp(18px, 3vw, 32px); z-index: 3; min-width: 42px; height: 42px; padding: 0; background: rgba(12, 10, 8, 0.55); color: #f5efe4; }
 .x-cin__pause svg { width: 16px; height: 16px; }
 .x-cin__pause:focus-visible, .x-cin__btn:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 3px; }
 /* keyboard focus is always visible, also on the site's own controls */
