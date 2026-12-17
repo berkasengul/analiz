@@ -152,11 +152,11 @@ const DECADE = [
 ];
 
 const ICED = [
-  { id: "bold-istanbul", bg: ["#0c3a96", "#3f8dff"], name: "Bold Istanbul", note: { en: "Dark & rich", tr: "Koyu ve yoğun" }, city: { en: "Galata, the Maiden's Tower and the Bosphorus", tr: "Galata, Kız Kulesi ve Boğaz" }, wall: "fon/bold-istanbul-duvar.webp", c1: "#14285a", c2: "#2f6cc0", live: true },
-  { id: "silky-mardin", bg: ["#06707f", "#2fd0cf"], name: "Silky Mardin", note: { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, city: { en: "The stone arches of Mardin", tr: "Mardin'in taş kemerleri" }, wall: "fon/silky-mardin-duvar.webp", c1: "#0f4a63", c2: "#2f95bd" },
-  { id: "piney-aegean", bg: ["#9c1d58", "#ff6aa6"], name: "Piney Aegean", note: { en: "Mastic gum & Aegean herbs", tr: "Damla sakızı ve Ege otları" }, city: { en: "İzmir's Clock Tower", tr: "İzmir Saat Kulesi" }, wall: "fon/piney-aegean-duvar.webp", c1: "#6a1f40", c2: "#d0628c" },
-  { id: "minty-cappadocia", bg: ["#8a5a00", "#f5bd2e"], name: "Minty Cappadocia", note: { en: "Mint & cardamom", tr: "Nane ve kakule" }, city: { en: "The fairy chimneys of Cappadocia", tr: "Kapadokya peribacaları" }, wall: "fon/minty-cappadocia-duvar.webp", c1: "#5a430c", c2: "#d2a32e" },
-  { id: "pistachio-zeugma", bg: ["#386812", "#9fd148"], name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, city: { en: "The mosaics of Zeugma", tr: "Zeugma mozaikleri" }, wall: "fon/pistachio-zeugma-duvar.webp", c1: "#33461a", c2: "#86a83c" },
+  { id: "bold-istanbul", name: "Bold Istanbul", note: { en: "Dark & rich", tr: "Koyu ve yoğun" }, city: { en: "Galata, the Maiden's Tower and the Bosphorus", tr: "Galata, Kız Kulesi ve Boğaz" }, wall: "fon/bold-istanbul-duvar.webp", c1: "#14285a", c2: "#2f6cc0", live: true },
+  { id: "silky-mardin", name: "Silky Mardin", note: { en: "Milky & creamy", tr: "Sütlü ve kremsi" }, city: { en: "The stone arches of Mardin", tr: "Mardin'in taş kemerleri" }, wall: "fon/silky-mardin-duvar.webp", c1: "#0f4a63", c2: "#2f95bd" },
+  { id: "piney-aegean", name: "Piney Aegean", note: { en: "Mastic gum & Aegean herbs", tr: "Damla sakızı ve Ege otları" }, city: { en: "İzmir's Clock Tower", tr: "İzmir Saat Kulesi" }, wall: "fon/piney-aegean-duvar.webp", c1: "#6a1f40", c2: "#d0628c" },
+  { id: "minty-cappadocia", name: "Minty Cappadocia", note: { en: "Mint & cardamom", tr: "Nane ve kakule" }, city: { en: "The fairy chimneys of Cappadocia", tr: "Kapadokya peribacaları" }, wall: "fon/minty-cappadocia-duvar.webp", c1: "#5a430c", c2: "#d2a32e" },
+  { id: "pistachio-zeugma", name: "Pistachio Zeugma", note: { en: "Mild pistachio", tr: "Hafif fıstık" }, city: { en: "The mosaics of Zeugma", tr: "Zeugma mozaikleri" }, wall: "fon/pistachio-zeugma-duvar.webp", c1: "#33461a", c2: "#86a83c" },
 ];
 
 /* ------------------------------------------------------------------ products added in Shopify
@@ -579,112 +579,6 @@ const Stage = (() => {
     const sh = shadowPlane(1.1, 0.5); sh.position.y = -lv + 0.002; g.add(sh);
     return g;
   }
-  // a slab of natural travertine: a low, slightly oval stone with a hand-cut, chipped edge
-  let slabTex = null;
-  function slabTexture() {
-    if (slabTex) return slabTex;
-    const N = 1024, c = document.createElement("canvas"), b = document.createElement("canvas");
-    c.width = c.height = b.width = b.height = N;
-    const g = c.getContext("2d"), k = b.getContext("2d");
-    let seed = 19; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    g.fillStyle = "#e6d6b8"; g.fillRect(0, 0, N, N);
-    k.fillStyle = "#808080"; k.fillRect(0, 0, N, N);
-    // soft warm banding of the stone
-    for (let i = 0; i < 46; i++) {
-      const y = rnd() * N, hgt = 8 + rnd() * 60, o = 0.012 + rnd() * 0.025, warm = rnd() < 0.5;
-      g.fillStyle = warm ? `rgba(190,150,100,${o})` : `rgba(250,244,230,${o * 1.4})`;
-      g.beginPath(); g.moveTo(0, y);
-      for (let x = 0; x <= N; x += 32) g.lineTo(x, y + Math.sin(x * 0.006 + i) * 10 + (rnd() - 0.5) * 4);
-      g.lineTo(N, y + hgt); g.lineTo(0, y + hgt); g.closePath(); g.fill();
-    }
-    // pores: small elongated pits, darker in colour and lower in the bump map
-    for (let i = 0; i < 2400; i++) {
-      const x = rnd() * N, y = rnd() * N, w = 1.5 + rnd() * (rnd() < 0.1 ? 18 : 6), hh = 1.2 + rnd() * 2.6;
-      g.fillStyle = `rgba(${105 + rnd() * 40},${80 + rnd() * 30},${52 + rnd() * 24},${0.32 + rnd() * 0.36})`;
-      g.beginPath(); g.ellipse(x, y, w, hh, (rnd() - 0.5) * 0.3, 0, Math.PI * 2); g.fill();
-      k.fillStyle = `rgba(20,20,20,${0.5 + rnd() * 0.4})`;
-      k.beginPath(); k.ellipse(x, y, w, hh, 0, 0, Math.PI * 2); k.fill();
-    }
-    for (let i = 0; i < 9000; i++) { const v = 100 + rnd() * 70; k.fillStyle = `rgba(${v},${v},${v},0.35)`; k.fillRect(rnd() * N, rnd() * N, 2, 2); }
-    const mk = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
-    slabTex = { map: mk(c, true), bump: mk(b, false) };
-    return slabTex;
-  }
-  function makeStone() {
-    // a round travertine disc, the kind a launch shot stands a can on: flat honed top, eased
-    // edge, the pores of the stone running around the wall
-    const g = new THREE.Group(), t = slabTexture();
-    const R = 0.25, H = PLINTH_H, e = 0.016, pts = [];
-    pts.push(new THREE.Vector2(0, 0));
-    for (let i = 0; i <= 6; i++) { const a = (i / 6) * (Math.PI / 2); pts.push(new THREE.Vector2(R - e + Math.sin(a) * e, -e + Math.cos(a) * e)); }
-    for (let i = 1; i < 6; i++) pts.push(new THREE.Vector2(R, -e - ((H - 2 * e) * i) / 6));
-    for (let i = 0; i <= 6; i++) { const a = (i / 6) * (Math.PI / 2); pts.push(new THREE.Vector2(R - e + Math.cos(a) * e, -H + e - Math.sin(a) * e)); }
-    pts.push(new THREE.Vector2(0, -H));
-    pts.reverse(); // lathe faces point outward when the profile runs from the base up
-    const geo = new THREE.LatheGeometry(pts, 160);
-    const p = geo.attributes.position, uv = geo.attributes.uv;
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x);
-      if (y > -0.0005 && r < R - e * 0.5) uv.setXY(i, x * 1.1 + 0.5, z * 1.1 + 0.5);
-      else uv.setXY(i, (a / (Math.PI * 2)) * 5, y * 5);
-    }
-    geo.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 2, color: 0xe2d5bf, roughness: 0.72, metalness: 0, envMapIntensity: 0.45 });
-    g.add(new THREE.Mesh(geo, mat));
-    const sh = shadowPlane(0.76, 0.8); sh.position.y = -H + 0.002; g.add(sh);
-    const ao = shadowPlane(0.6, 1); ao.position.y = -H + 0.003; ao.material.color.setRGB(0.25, 0.25, 0.25); g.add(ao);
-    return g;
-  }
-  // a roasted coffee bean: an oval with a flat face and the S-shaped crease down it
-  function makeBean() {
-    const geo = new THREE.SphereGeometry(1, 40, 28);
-    const p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      if (y > 0) y *= 0.45;                       // the flat face
-      const cx = Math.sin(z * 2.4) * 0.16;         // the crease wanders like an S
-      const d = Math.exp(-Math.pow((x - cx) / 0.11, 2));
-      if (y > 0) y -= d * 0.32 * (1 - Math.abs(z) * 0.6);
-      p.setXYZ(i, x * 0.66, y * 0.5, z);
-    }
-    geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x3e1f0d, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.35, emissive: 0x1c0c04, emissiveIntensity: 0.5 }));
-    const b = new THREE.Group();
-    m.scale.setScalar(0.068);
-    m.position.y = 0.016;
-    b.add(m);
-    const sh = shadowPlane(0.2, 0.95); sh.position.y = 0.001; b.add(sh);
-    return b;
-  }
-  // cold-can condensation: beads of water as a height map, glossier than the print around them
-  let dewTex = null;
-  function dewTexture() {
-    if (dewTex) return dewTex;
-    const N = 1024, h = document.createElement("canvas"), r = document.createElement("canvas");
-    h.width = h.height = r.width = r.height = N;
-    const x = h.getContext("2d"), y = r.getContext("2d");
-    x.fillStyle = "#000"; x.fillRect(0, 0, N, N);
-    y.fillStyle = "#4d4d4d"; y.fillRect(0, 0, N, N);
-    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const drop = (cx, cy, rad, sy = 1) => {
-      const gr = x.createRadialGradient(cx - rad * 0.25, cy - rad * 0.3, 0, cx, cy, rad);
-      gr.addColorStop(0, "#fff"); gr.addColorStop(0.7, "#bbb"); gr.addColorStop(1, "rgba(0,0,0,0)");
-      x.fillStyle = gr; x.beginPath(); x.ellipse(cx, cy, rad, rad * sy, 0, 0, Math.PI * 2); x.fill();
-      y.fillStyle = "#151515"; y.beginPath(); y.ellipse(cx, cy, rad * 0.9, rad * sy * 0.9, 0, 0, Math.PI * 2); y.fill();
-    };
-    for (let i = 0; i < 900; i++) drop(rnd() * N, rnd() * N, 1 + rnd() * 2);
-    for (let i = 0; i < 170; i++) drop(rnd() * N, rnd() * N, 3 + rnd() * 4, 1.1 + rnd() * 0.3);
-    for (let i = 0; i < 12; i++) {
-      // a few beads that have run: a trail and a heavier drop at its foot
-      const cx = rnd() * N, cy = rnd() * N * 0.8, len = 30 + rnd() * 90;
-      x.strokeStyle = "rgba(200,200,200,.8)"; x.lineWidth = 3; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + (rnd() - 0.5) * 6, cy + len); x.stroke();
-      y.strokeStyle = "#1a1a1a"; y.lineWidth = 4; y.beginPath(); y.moveTo(cx, cy); y.lineTo(cx, cy + len); y.stroke();
-      drop(cx, cy + len, 6 + rnd() * 3, 1.25);
-    }
-    const mk = (c) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.4, 1.8); t.anisotropy = 8; return t; };
-    dewTex = { bump: mk(h), rough: mk(r) };
-    return dewTex;
-  }
   function shadowPlane(w = 1.2, o = 0.42) {
     const c = document.createElement("canvas");
     c.width = c.height = 128;
@@ -828,9 +722,7 @@ const Stage = (() => {
       geo.setIndex(idx);
       geo.computeVertexNormals();
       const map = o.wrap ? wrap(tex(o.wrap)) : tex(`ext/img/can-${id}${isBack ? "-back" : ""}.webp`);
-      const dew = o.dew === false ? null : dewTexture();
-      const m = new THREE.MeshStandardMaterial({ map, roughness: dew ? 1 : 0.3, metalness: 0.22, envMapIntensity: dew ? 1.05 : 0.9, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.16,
-        ...(dew ? { bumpMap: dew.bump, bumpScale: 0.7, roughnessMap: dew.rough } : {}) });
+      const m = new THREE.MeshStandardMaterial({ map, roughness: 0.3, metalness: 0.22, envMapIntensity: 0.9, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.16 });
       g.add(new THREE.Mesh(geo, m));
     }
     const yTop = H - (rows[0][0] - y0) * k;
@@ -1116,14 +1008,7 @@ const Stage = (() => {
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
     el.prepend(cv);
     const view = { el, cv, ctx: cv.getContext("2d"), scene, camera, pivot, kind, opt, spin: opt.spin ?? false, yaw: opt.yaw || 0, drag: 0, vel: 0, hover: 0, t0: Math.random() * 10, base: 0 };
-    if (opt.plinth) { view.plinth = cine(opt.stone ? makeStone() : makePlinth(), opt.cine); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
-    if (opt.beans) {
-      // beans spilled at the foot of the slab and one resting on its edge; they stay put while the can changes
-      const k = opt.plinthR || 1, gy = -PLINTH_H;
-      view.beans = new THREE.Group();
-      opt.beans.forEach(([x, z, ry, onTop, tilt]) => { const b = makeBean(); b.position.set(x * k, onTop ? 0 : gy, z * k); b.rotation.set(tilt || 0, ry, 0); view.beans.add(b); });
-      scene.add(view.beans);
-    }
+    if (opt.plinth) { view.plinth = cine(makePlinth(), opt.cine); if (opt.plinthR) view.plinth.scale.set(opt.plinthR, 1, opt.plinthR); view.plinth.visible = false; scene.add(view.plinth); }
     const ready = () => {
       const obj = cine(build(kind, opt), opt.cine);
       if (opt.norm) norm(obj);
@@ -1225,16 +1110,8 @@ const Stage = (() => {
       // a chosen view (front, side, back) holds the piece still and turns it there
       if (v.yawT != null) { v.yaw += (v.yawT - v.yaw) * Math.min(1, dt * 4.5); }
       v.holdS = (v.holdS || 0) + ((v.hold ? 1 : 0) - (v.holdS || 0)) * Math.min(1, dt * 3);
-      let base;
-      if (v.spin) {
-        // turntable: turns on its own, slows while hovered, and when a view is chosen it comes round
-        // to the nearest full turn instead of jumping back
-        const T = Math.PI * 2;
-        v.spinA = ((v.spinA || 0) % T + T) % T;
-        if (v.hold || v.el.classList.contains("is-drag")) v.spinA += ((v.spinA > Math.PI ? T : 0) - v.spinA) * Math.min(1, dt * 3);
-        else v.spinA += dt * (v.opt.spinSpeed ?? 0.42) * (1 - v.hover * 0.6);
-        base = v.spinA;
-      } else base = (Math.sin((t + v.t0) * 0.55) * (v.opt.sway ?? 0.5) + v.hover * 0.3) * (1 - v.holdS);
+      const sway = v.spin ? (t + v.t0) * (0.35 + v.hover * 0.5) : Math.sin((t + v.t0) * 0.55) * (v.opt.sway ?? 0.5) + v.hover * 0.3;
+      const base = sway * (1 - v.holdS);
       v.pivot.rotation.y = v.yaw + base + v.drag;
       v.pivot.rotation.z = 0;
       let sc = 1, lift = Math.sin((t + v.t0) * 1.2) * 0.006;
@@ -1244,29 +1121,7 @@ const Stage = (() => {
         sc *= 0.9 + 0.1 * e; lift += (1 - e) * 0.05;
         if (p >= 1) v.intro = null;
       }
-      if (v.sw && v.opt.swap === "fly") {
-        // flavour change, after the cooler reference: the can lifts and leans out to one side,
-        // shrinking into depth; the next one sweeps in from the other side and settles with a
-        // small overshoot. The hand-over happens out at the edge, where the eye is on the colour
-        const k = v.sw, D = 1.3, cut = 0.4, dir = k.dir || 1;
-        if (k.t === 0) v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "start", dur: D } }));
-        k.t += dt;
-        const p = Math.min(1, k.t / D);
-        let u;
-        if (p < cut) { const q = p / cut; u = -(q * q * q); }
-        else {
-          if (!k.done) { k.go(); k.done = true; v.el.dispatchEvent(new CustomEvent("x-swap", { detail: { phase: "mid" } })); }
-          const q = (p - cut) / (1 - cut), c1 = 1.15, c3 = c1 + 1, b = 1 + c3 * Math.pow(q - 1, 3) + c1 * Math.pow(q - 1, 2);
-          u = 1 - b;
-        }
-        const a = Math.abs(u);
-        v.pivot.position.x = u * 1.35 * dir;
-        v.pivot.rotation.z = -u * 0.55 * dir;
-        v.pivot.rotation.y += u * 2.2 * dir;
-        sc *= 1 - 0.38 * Math.min(1, a);
-        lift = Math.min(1, a) * 0.32;
-        if (p >= 1) { v.sw = null; v.pivot.position.x = 0; v.pivot.rotation.z = 0; }
-      } else if (v.sw) {
+      if (v.sw) {
         // product change: one unhurried turn, always at full size and on the same spot; the
         // next piece takes over while the old one is edge-on, so the change itself is never seen
         const k = v.sw, D = 1.5;
@@ -1280,7 +1135,7 @@ const Stage = (() => {
       }
       v.pivot.scale.setScalar(sc);
       v.pivot.position.y = lift;
-      if (v.shadow) v.shadow.scale.setScalar(Math.max(0.05, 0.75 + 0.25 * sc - lift * 2));
+      if (v.shadow) v.shadow.scale.setScalar(0.75 + 0.25 * sc - lift * 2);
       // views under the fixed header frame the piece below it, with a constant inset, so
       // scrolling moves the piece with the page instead of squeezing it
       if (v.ins === undefined && v.opt.clipTop) { if (r.top > -2) v.ins = Math.max(0, Math.min(headerH, headerH - r.top)); }
@@ -1337,7 +1192,7 @@ const Stage = (() => {
         if (view.tok !== tok) return;
         if (reduce) return run();
         if (view.sw && !view.sw.done) view.sw.go = run;
-        else view.sw = { t: 0, done: false, go: run, dir: opt.dir || 1 };
+        else view.sw = { t: 0, done: false, go: run };
       });
     };
     profiles || (kind !== "can" && kind !== "bundle") ? go() : (view.pending = go);
@@ -1387,82 +1242,94 @@ function stageSeal(live, s) {
 }
 
 function secIced(L) {
-  const s = L.iced, l = lang(), tr = l === "tr";
-  const t = tr
-    ? { eyebrow: "Buzlu Türk kahvesi", spec: "250 ml · Sıfır şeker", view: "Ürünü incele", pre: "Ön sipariş", soon: "Yakında", notify: "Haber ver" }
-    : { eyebrow: "Iced Turkish coffee", spec: "8.5 fl oz · Zero sugar", view: "View the product", pre: "Pre-order", soon: "Coming soon", notify: "Get notified" };
-  const stage = h("div", { class: "x-iq__stage", title: s.hint });
-  const seal = h("div", { class: "x-iq__seal", "aria-hidden": "true" });
-  stage.append(seal);
-  const city = h("div", { class: "x-iq__city", "aria-hidden": "true" });
-  const name = h("h2", { class: "x-iq__name" });
-  const note = h("p", { class: "x-iq__note" });
-  const spec = h("p", { class: "x-iq__spec" }, t.spec);
-  const act = h("div", { class: "x-iq__act" });
-  const tabs = h("ul", { class: "x-iq__tabs", role: "list" });
-  const sec = h("section", { class: "x-sec x-show x-iq", id: "x-shop" },
-    city, h("div", { class: "x-iq__light", "aria-hidden": "true" }),
-    h("div", { class: "x-iq__main" },
-      h("div", { class: "x-iq__copy" },
-        h("p", { class: "x-iq__eyebrow" }, t.eyebrow),
-        h("div", { class: "x-iq__flavor", "aria-live": "polite" }, name, note, spec),
-        act),
-      stage),
-    h("nav", { class: "x-iq__nav", "aria-label": s.title }, tabs));
-  let cur = -1, view = null, ing = null, shown = false;
-  // each flavour stands in its own colour; its city shows through faintly
-  const tone = (p) => `--b1:${p.bg[0]};--b2:${p.bg[1]};--plate:url("${plate(p)}")`;
-  const plate = (p) => U(`fon/iced-${p.id}${innerWidth < 700 ? "-m" : ""}.webp`);
-  ICED.forEach((p) => { const im = new Image(); im.decoding = "async"; im.src = plate(p); });
-  // the next flavour's city opens out from the can in a widening circle, then becomes the room
-  function wipe(p, done) {
-    const r = stage.getBoundingClientRect(), R = sec.getBoundingClientRect();
-    if (reduce || !r.width) return done();
-    const cx = r.left - R.left + r.width / 2, cy = r.top - R.top + r.height * 0.5;
-    const w = h("div", { class: "x-iq__city x-iq__wipe", "aria-hidden": "true", style: tone(p) });
-    sec.insertBefore(w, city.nextSibling);
-    const far = Math.hypot(Math.max(cx, R.width - cx), Math.max(cy, R.height - cy));
-    w.animate([{ clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(${far}px at ${cx}px ${cy}px)` }], { duration: 1000, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" })
-      .onfinish = () => { done(); requestAnimationFrame(() => w.remove()); };
-  }
+  const s = L.iced, l = lang();
+  const stage = h("div", { class: "x-show__stage", title: s.hint, "data-hover": "" });
+  const beam = h("div", { class: "x-show__beam", "aria-hidden": "true" });
+  const notes = h("div", { class: "x-show__notes", "aria-hidden": "true" });
+  const seal = h("div", { class: "x-show__seal" });
+  const wallA = h("div", { class: "x-show__wall" }), wallB = h("div", { class: "x-show__wall" });
+  const wipe = h("div", { class: "x-show__wipe", "aria-hidden": "true" });
+  const name = h("h3", { class: "x-show__name" });
+  const note = h("p", { class: "x-show__note" });
+  const city = h("p", { class: "x-show__city" });
+  const status = h("p", { class: "x-show__status" });
+  const act = h("div", { class: "x-show__act" });
+  const list = h("ul", { class: "x-show__list", role: "list" });
+  const sec = h("section", { class: "x-sec x-show", id: "x-shop" },
+    wipe, wallA, wallB, h("div", { class: "x-show__veil", "aria-hidden": "true" }),
+    h("div", { class: "x-show__grid" },
+      h("div", { class: "x-show__copy" },
+        h("h2", { class: "x-show__title" }, s.title),
+        h("p", { class: "x-show__lead" }, s.lead),
+        h("div", { class: "x-show__flavor", "aria-live": "polite" }, name, note, city),
+        status, act),
+      h("div", { class: "x-show__set" }, beam, stage, seal, notes),
+      h("div", { class: "x-show__side" }, list, h("p", { class: "x-show__size" }, s.size))));
+  let cur = -1, front = wallA, view = null, wipeT = 0;
   const openBold = () => zoomTo(stage, "#/urun", ICED[0].c1, "cut/bold-istanbul.webp");
-  function pick(i) {
+  function pick(i, btn) {
     if (i === cur) return;
-    const p = ICED[i], prev = cur, dir = prev < 0 || i > prev ? 1 : -1;
+    const p = ICED[i], first = cur < 0;
     cur = i;
-    const room = () => {
-      sec.style.setProperty("--c1", p.c1);
-      sec.style.setProperty("--c2", p.c2);
-      city.style.cssText = tone(p);
-    };
-    if (prev < 0 || !shown) room(); else wipe(p, room);
-    const [adj, ...rest] = p.name.split(" ");
-    name.replaceChildren(h("span", {}, adj), h("span", {}, rest.join(" ")));
+    // colour wipe from the pressed swatch
+    if (!first && !reduce) {
+      const r = (btn || list).getBoundingClientRect(), sr = sec.getBoundingClientRect();
+      wipe.style.setProperty("--wx", `${r.left + r.width * 0.15 - sr.left}px`);
+      wipe.style.setProperty("--wy", `${r.top + r.height / 2 - sr.top}px`);
+      wipe.style.background = `linear-gradient(160deg, ${p.c2} 0%, ${p.c1} 78%)`;
+      wipe.classList.remove("is-run"); void wipe.offsetWidth; wipe.classList.add("is-run");
+      clearTimeout(wipeT);
+      wipeT = setTimeout(() => { sec.style.setProperty("--c1", p.c1); sec.style.setProperty("--c2", p.c2); }, 650);
+    } else { sec.style.setProperty("--c1", p.c1); sec.style.setProperty("--c2", p.c2); }
+    const back = front === wallA ? wallB : wallA;
+    back.style.backgroundImage = `url("${U(p.wall)}")`;
+    back.classList.add("is-on");
+    front.classList.remove("is-on");
+    front = back;
+    name.replaceChildren(flavorName(p.name));
     note.textContent = p.note[l];
+    city.textContent = p.city[l];
+    status.replaceChildren(p.live ? s.live : h("span", { class: "x-soon" }, s.soon));
     act.replaceChildren(...(p.live
-      ? [h("a", { class: "x-iq__btn", href: "#/urun", onclick: (e) => { e.preventDefault(); openBold(); } }, t.view, arrow()),
-        h("a", { class: "x-iq__link", href: "#/p/brew-your-dream" }, t.pre)]
-      : [h("span", { class: "x-iq__soon" }, t.soon), h("a", { class: "x-iq__link", href: "#/iletisim" }, t.notify)]));
-    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-    seal.replaceChildren(stageSeal(!!p.live, { fresh: tr ? "Yeni" : "New", badge: t.soon }));
+      ? [h("a", { class: "x-btn x-btn--light", href: "#/urun", onclick: (e) => { e.preventDefault(); openBold(); } }, s.view, arrow()),
+        h("a", { class: "x-btn x-btn--ghost", href: "#/p/brew-your-dream" }, s.pre)]
+      : [h("a", { class: "x-btn x-btn--ghost", href: "#/iletisim" }, s.notify, arrow())]));
+    seal.replaceChildren(stageSeal(p.live, s));
+    // short facts drawn out from the can on fine lines
+    const F = l === "tr" ? [["Hacim", "250 ml"], ["Şeker", "Sıfır"], ["Tat", p.note[l]]] : [["Volume", "8.5 fl oz"], ["Sugar", "Zero"], ["Taste", p.note[l]]];
+    notes.replaceChildren(...F.map(([k, v], n) => h("div", { class: `x-cn x-cn--${n === 0 ? "l" : "r"}`, style: `--i:${n}` },
+      h("i", { class: "x-cn__dot" }), h("i", { class: "x-cn__line" }), h("span", { class: "x-cn__txt" }, h("small", {}, k), h("b", {}, v)))));
+    list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    sec.classList.toggle("is-soon", !p.live);
     sec.classList.remove("is-swap"); void sec.offsetWidth; sec.classList.add("is-swap");
-    if (view) Stage.swap(view, "can", { id: p.id, dir });
+    if (view) Stage.swap(view, "can", { id: p.id });
   }
   ICED.forEach((p, i) => {
     const [adj, ...rest] = p.name.split(" ");
-    tabs.append(h("li", {},
-      h("button", { type: "button", class: "x-iq__tab", "aria-label": `${p.name}${p.live ? "" : `, ${t.soon}`}`, onclick: () => (i === 0 && cur === 0 ? openBold() : pick(i)) },
-        h("span", { class: "x-iq__thumb", "aria-hidden": "true" }, h("img", { src: U(`ext/img/thumb/can-${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
-        h("span", { class: "x-iq__tt" }, h("span", { class: "x-iq__cityname" }, p.name),
-          h("span", { class: `x-iq__tag${p.live ? " is-new" : ""}` }, p.live ? (tr ? "Yeni" : "New") : t.soon)))));
+    list.append(h("li", {},
+      h("button", { type: "button", class: "x-pick", style: `--sw:${p.c2};--sw1:${p.c1}`, "aria-label": `${p.name}, ${p.live ? s.fresh : s.badge}`, onclick: (e) => (i === 0 && cur === 0 ? openBold() : pick(i, e.currentTarget)) },
+        h("span", { class: "x-pick__can", "aria-hidden": "true" }, h("img", { src: U(`ext/img/thumb/can-${p.id}.webp`), alt: "", loading: "lazy", decoding: "async" })),
+        h("span", { class: "x-pick__txt" },
+          h("span", { class: "x-pick__adj" }, adj),
+          h("span", { class: "x-pick__city" }, rest.join(" ")),
+          h("span", { class: "x-pick__note" }, p.note[l])),
+        p.live ? h("span", { class: "x-tag x-tag--new" }, s.fresh) : h("span", { class: "x-tag x-tag--soon" }, s.badge))));
   });
   pick(0);
+  // anchor each fact to the can's edge at its own height, whatever the screen
+  const AT = [0.5, 0.7, 0.34];
+  const place = (pr) => {
+    const sr = stage.getBoundingClientRect(), nr = notes.getBoundingClientRect();
+    notes.querySelectorAll(".x-cn").forEach((el, n) => {
+      const q = pr(n === 0 ? -0.2 : 0.2, AT[n], 0);
+      el.style.translate = `${Math.round(q.x + sr.left - nr.left)}px ${Math.round(q.y + sr.top - nr.top)}px`;
+    });
+  };
   sec._3d = () => {
     Stage.preload(ICED.map((p) => ({ kind: "can", id: p.id })));
-    shown = true;
-    view = Stage.add(stage, "can", { id: ICED[cur].id, swap: "fly", plinth: true, stone: true, plinthR: 1.6,
-      beans: [[-0.32, 0.05, 0.6, false, 0], [-0.12, 0.16, 2.1, true, 0], [0.31, 0.08, -0.5, false, 0.12]], cine: true, fit: 1.06, wpad: 0.62, elev: 9, sway: 0, yawLim: 0.5, ly: 0.02, fov: 18,
-      onClick: () => { if (ICED[cur].live) openBold(); } });
+    swapFx(stage);
+    view = Stage.add(stage, "can", { id: ICED[cur].id, plinth: true, cine: true, fit: 1.12, wpad: 0.9, elev: 4, sway: 0.32, ly: 0, fov: 20, onClick: () => (ICED[cur].live ? openBold() : status.animate([{ transform: "translateX(0)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], { duration: 360 })) });
+    view.onFrame = place;
   };
   return sec;
 }
@@ -2239,174 +2106,11 @@ const run3d = (root) => {
   root.querySelectorAll("*").forEach((el) => el._3d && el._3d());
 };
 
-/* ------------------------------------------------------------------ home: short film (YouTube), plays muted in a
-   cinemascope frame; a click opens it full screen with sound. The link comes from Theme settings (window.__YT.film2). */
-const CIN = {
-  tr: { eyebrow: "Kısa film · 1:44", title: "Türk kahvesi 500 yıl önce dünyayı nasıl değiştirdi?", lead: "Turkish Coffee Lady'den kısa bir film. Tıkla; tam ekran ve sesli açılsın.", cta: "Sesli izle", close: "Kapat", mute: "Sesi kapat", unmute: "Sesi aç", pause: "Durdur", play: "Oynat" },
-  en: { eyebrow: "Short film · 1:44", title: "How did Turkish coffee change the world 500 years ago?", lead: "A short film by Turkish Coffee Lady. Click to watch it full screen, with sound.", cta: "Watch with sound", close: "Close", mute: "Mute", unmute: "Unmute", pause: "Pause", play: "Play" },
-};
-const ytIdOf = (u) => {
-  u = String(u || "").trim();
-  if (!u) return null;
-  const m = u.match(/(?:[?&]v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);
-  return m ? m[1] : /^[\w-]{11}$/.test(u) ? u : null;
-};
-const cinId = () => (window.__YT ? ytIdOf(window.__YT.film2) : "o63oOu4L7rc");
-
-// talks to a YouTube embed through postMessage (the iframe API without loading its script)
-function ytBridge(ifr, onInfo) {
-  let ready = false, n = 0;
-  const q = [];
-  const post = (m) => { try { ifr.contentWindow && ifr.contentWindow.postMessage(JSON.stringify(m), "*"); } catch (e) { /* not loaded yet */ } };
-  const onMsg = (e) => {
-    if (e.source !== ifr.contentWindow) return;
-    let d;
-    try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
-    if (!d || !d.event) return;
-    if (!ready) { ready = true; q.splice(0).forEach(post); }
-    if (d.info && onInfo) onInfo(d.info);
-  };
-  addEventListener("message", onMsg);
-  const t = setInterval(() => { if (ready || ++n > 50 || !ifr.isConnected) return clearInterval(t); post({ event: "listening", id: "x-cin", channel: "widget" }); }, 400);
-  return {
-    cmd(func, args = []) { const m = { event: "command", func, args }; ready ? post(m) : q.push(m); },
-    stop() { removeEventListener("message", onMsg); clearInterval(t); },
-  };
-}
-
-function secCinema() {
-  const id = cinId();
-  if (!id) return null;
-  const c = CIN[lang()];
-  const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const SOUND = "M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z";
-  const MUTED = "M4 9v6h4l5 4V5L8 9H4zm16.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z";
-  const video = h("div", { class: "x-cin__video", "aria-hidden": "true" });
-  const poster = h("img", { class: "x-cin__poster", src: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, alt: "", decoding: "async",
-    // maxresdefault does not exist for every video; YouTube then answers with a 120 px grey placeholder
-    onload: (e) => { if (e.target.naturalWidth <= 120 && !e.target.dataset.f) { e.target.dataset.f = 1; e.target.classList.add("is-hq"); e.target.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } },
-    onerror: (e) => { if (!e.target.dataset.f) { e.target.dataset.f = 1; e.target.classList.add("is-hq"); e.target.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } } });
-  const bar = h("i");
-  const muteBtn = h("button", { type: "button", class: "x-cin__btn x-cin__mute", "aria-label": c.unmute, html: ico(MUTED) });
-  const closeBtn = h("button", { type: "button", class: "x-cin__btn x-cin__close", "aria-label": c.close }, h("span", {}, c.close), h("b", { "aria-hidden": "true" }, "×"));
-  const PAUSE = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z", PLAY = "M8 5v14l11-7z";
-  // WCAG 2.2.2: the silent preview loops, so it gets a visible pause control; mute and close only exist while it is open
-  const pauseBtn = h("button", { type: "button", class: "x-cin__btn x-cin__pause", "aria-label": reduce ? c.play : c.pause, html: ico(reduce ? PLAY : PAUSE) });
-  muteBtn.inert = true; closeBtn.inert = true;
-  // the frame itself is mouse-only; keyboard and screen readers use the "Watch with sound" button and the controls
-  const frame = h("div", { class: "x-cin__frame", tabindex: "-1" },
-    video, poster,
-    h("div", { class: "x-cin__shade", "aria-hidden": "true" }),
-    h("span", { class: "x-cin__chip", "aria-hidden": "true" }, h("span", { class: "x-cin__ico", html: ico(SOUND) }), c.cta),
-    h("div", { class: "x-cin__ui" }, muteBtn, closeBtn), pauseBtn,
-    h("div", { class: "x-cin__bar", "aria-hidden": "true" }, bar));
-  const wrap = h("div", { class: "x-cin__wrap" }, frame);
-  const sec = h("section", { class: "x-sec x-cin", id: "x-cinema" },
-    h("header", { class: "x-cin__head x-art__head" },
-      h("div", { class: "x-cin__t" }, h("p", { class: "x-cin__eyebrow" }, c.eyebrow), h("h2", {}, c.title)),
-      h("div", {}, h("p", {}, c.lead), h("button", { type: "button", class: "x-link x-cin__go", onclick: () => openIt() }, c.cta, arrow()))),
-    wrap);
-
-  let ifr = null, yt = null, open = false, muted = true, seen = false, state = -1, dur = 104, held = false;
-  const quiet = reduce;
-  const build = () => {
-    if (ifr) return;
-    const o = encodeURIComponent(location.origin);
-    ifr = h("iframe", {
-      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=${quiet ? 0 : 1}&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=${o}`,
-      title: c.title, allow: "autoplay; encrypted-media; picture-in-picture", referrerpolicy: "strict-origin-when-cross-origin", tabindex: "-1",
-    });
-    video.append(ifr);
-    yt = ytBridge(ifr, (info) => {
-      if (typeof info.duration === "number" && info.duration > 0) dur = info.duration;
-      if (typeof info.currentTime === "number") bar.style.transform = `scaleX(${Math.min(1, info.currentTime / dur)})`;
-      if (typeof info.playerState === "number") {
-        state = info.playerState;
-        if (state === 1 && !seen) { seen = true; sec.classList.add("is-live"); }
-        frame.classList.toggle("is-paused", open && state === 2);
-        const paused = state !== 1; pauseBtn.innerHTML = ico(paused ? PLAY : PAUSE);
-        pauseBtn.setAttribute("aria-label", paused ? c.play : c.pause);
-      }
-      if (typeof info.muted === "boolean") setMuted(info.muted, true);
-    });
-    if (!quiet) yt.cmd("playVideo");
-  };
-  const setMuted = (m, fromPlayer) => {
-    muted = m;
-    muteBtn.innerHTML = ico(m ? MUTED : SOUND);
-    muteBtn.setAttribute("aria-label", m ? c.unmute : c.mute);
-    if (!fromPlayer && yt) { if (m) yt.cmd("mute"); else { yt.cmd("unMute"); yt.cmd("setVolume", [100]); } }
-  };
-  const place = (r) => Object.assign(frame.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
-  const onKey = (e) => {
-    if (e.key === "Escape") closeIt();
-    if (e.key === "Tab") trapTab(e, [muteBtn, closeBtn, pauseBtn]);
-  };
-  function openIt() {
-    if (open) return;
-    build();
-    open = true;
-    place(wrap.getBoundingClientRect());
-    frame.classList.add("is-fixed");
-    void frame.offsetWidth;
-    document.documentElement.classList.add("x-cin-lock");
-    frame.classList.add("is-open");
-    frame.setAttribute("data-lenis-prevent", "");
-    frame.setAttribute("role", "dialog"); frame.setAttribute("aria-modal", "true"); frame.setAttribute("aria-label", c.title);
-    muteBtn.inert = false; closeBtn.inert = false;
-    Object.assign(frame.style, { top: "0px", left: "0px", width: "100vw", height: "100dvh" });
-    setMuted(false);
-    yt.cmd("seekTo", [0, true]);
-    yt.cmd("playVideo");
-    addEventListener("keydown", onKey);
-    setTimeout(() => closeBtn.focus({ preventScroll: true }), 400);
-  }
-  function closeIt() {
-    if (!open) return;
-    open = false;
-    removeEventListener("keydown", onKey);
-    setMuted(true);
-    frame.classList.remove("is-open", "is-paused");
-    ["role", "aria-modal", "aria-label"].forEach((a) => frame.removeAttribute(a));
-    muteBtn.inert = true; closeBtn.inert = true;
-    place(wrap.getBoundingClientRect());
-    const done = () => {
-      frame.classList.remove("is-fixed");
-      frame.removeAttribute("style");
-      frame.removeAttribute("data-lenis-prevent");
-      document.documentElement.classList.remove("x-cin-lock");
-      if (quiet && yt) yt.cmd("pauseVideo");
-    };
-    reduce ? done() : setTimeout(done, 750);
-    sec.querySelector(".x-cin__go").focus({ preventScroll: true });
-  }
-  frame.addEventListener("click", (e) => {
-    if (e.target.closest(".x-cin__btn")) return;
-    if (!open) return openIt();
-    if (!yt) return;
-    yt.cmd(state === 1 ? "pauseVideo" : "playVideo");
-  });
-  frame.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === frame) { e.preventDefault(); frame.click(); } });
-  closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closeIt(); });
-  pauseBtn.addEventListener("click", (e) => {
-    e.stopPropagation(); build();
-    const play = state !== 1; held = !play;
-    yt.cmd(play ? "playVideo" : "pauseVideo");
-  });
-  muteBtn.addEventListener("click", (e) => { e.stopPropagation(); setMuted(!muted); if (yt && state !== 1) yt.cmd("playVideo"); });
-  // load when it comes near, pause while it is off screen
-  new IntersectionObserver(([en]) => {
-    if (en.isIntersecting) { if (!quiet && !held) { build(); yt.cmd("playVideo"); } }
-    else if (yt && !open) yt.cmd("pauseVideo");
-  }, { rootMargin: "300px 0px" }).observe(sec);
-  return sec;
-}
-
 function mount() {
   const main = document.querySelector("main");
   const L = T[lang()];
   main.querySelectorAll(":scope > .x-sec, :scope > .x-foot").forEach((s) => { Stage.remove(s); s.remove(); });
-  const secs = [secIced(L), secGround(), secHoliday(L), secCinema(), secDecade(L), xFoot()].filter(Boolean); // Turkish Bazaar and Hasan Kale live under Products
+  const secs = [secIced(L), secGround(), secHoliday(L), secDecade(L), xFoot()]; // Turkish Bazaar and Hasan Kale live under Products
   secs.forEach((s) => s.querySelectorAll("h2, .x-tile, .x-hol__buy, .x-decade__lead, .x-foot__cols").forEach((el) => el.classList.add("x-fx")));
   main.append(...secs);
   secs.forEach((s) => s._3d && s._3d());
@@ -2593,7 +2297,6 @@ function urunBuy() {
   document.querySelectorAll('.pp-breadcrumb a[href="#flavors"]').forEach((a) => a.setAttribute("href", "#/"));
   urunVis();
   uvLabels();
-  document.querySelectorAll(".x-urun .pp-copy h1").forEach((t) => { const n = [...t.childNodes].reverse().find((c) => c.nodeType === 3 && c.textContent.trim()); if (n && /\.\s*$/.test(n.textContent)) n.textContent = n.textContent.replace(/\.\s*$/, ""); });
   if (prev && prev.classList.contains("x-ubuy") && prev.dataset.lang === l) return;
   document.querySelectorAll(".x-ubuy").forEach((e) => e.remove());
   const el = h("div", { class: "x-ubuy", "data-lang": l }, buyWays(),
@@ -2623,7 +2326,7 @@ function urunVis() {
   // inside the grid so phones can stack it above the copy; on desktop it is placed against the hero
   const grid = hero.querySelector(".pp-grid") || hero;
   grid.prepend(stage);
-  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, stone: true, plinthR: 1.55, cine: true, fit: 1.1, wpad: 0.5, elev: 7, spin: !reduce, sway: 0.12, fov: 20 });
+  const view = Stage.add(stage, "can", { id: "bold-istanbul", norm: true, clipTop: true, plinth: true, cine: true, fit: 1.14, elev: 4, sway: 0.28, fov: 20 });
   // look closer: turn to a side, move in on the print, drag along it
   const tr = lang() === "tr";
   const V = [["front", tr ? "Ön" : "Front", 0], ["side", tr ? "Yan" : "Side", -Math.PI / 2], ["back", tr ? "Arka" : "Back", Math.PI]];
