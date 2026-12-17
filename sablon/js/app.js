@@ -8,7 +8,7 @@
   const D = window.SADEF_DATA || { products: [] };
   const BASE = document.documentElement.dataset.base || '';
   const SHOP = D.shop || ''; // boşsa demo: ödeme adımı henüz bağlı değil
-  const FREE = 450;
+  const FREE = D.freeShip || 0; // marka.FREE_SHIP; 0: ücretsiz kargo eşiği yok
   const byId = {};
   D.products.forEach((p) => { byId[p.id] = p; });
 
@@ -95,7 +95,9 @@
     $('[data-cart-foot]', cartEl).hidden = !n;
     $('[data-ship]', cartEl).hidden = !n;
     $('[data-cart-total]', cartEl).textContent = fmt(total);
-    const left = FREE - total, ship = $('[data-ship]', cartEl);
+    const ship = $('[data-ship]', cartEl);
+    if (!FREE) ship.hidden = true;
+    const left = FREE - total;
     ship.classList.toggle('is-free', left <= 0);
     $('[data-ship-text]', cartEl).innerHTML = left <= 0 ? '<b>Kargonuz ücretsiz!</b> Siparişiniz özenle paketlenip gönderilir.'
       : `Ücretsiz kargo için <b>${fmt(left)}</b> daha ekleyin.`;

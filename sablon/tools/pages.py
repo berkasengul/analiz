@@ -792,7 +792,9 @@ def inside(it, base):
     ticks = [(f'{a} {b}', '') for a, b in (it.get('facts') or [])]
     nut = it.get('nut')
     if nut:
-        ticks.append((M.PDP['nut_tick'], f'100 gramında {fmt_n(nut["kcal"])} kcal, {fmt_n(nut["lif"])} g lif, {fmt_n(nut["seker"])} g şeker (meyvenin kendi şekeri).'))
+        nt = M.PDP.get('nut_line')  # marka.py: '100 gramında {kcal} kcal…' biçiminde; yoksa freeze dry meyve metni
+        ticks.append((M.PDP['nut_tick'], nt(nut) if callable(nt) else
+                      f'100 gramında {fmt_n(nut["kcal"])} kcal, {fmt_n(nut["lif"])} g lif, {fmt_n(nut["seker"])} g şeker (meyvenin kendi şekeri).'))
     if origin_tick():
         ticks.append(origin_tick())
     desc = (it['d'] or [''])[0]
@@ -817,7 +819,7 @@ def inside(it, base):
 
 
 def fmt_n(v):
-    return (f'{v:.1f}'.rstrip('0').rstrip('.') if isinstance(v, float) else str(v)).replace('.', ',')
+    return (f'{v:.3f}'.rstrip('0').rstrip('.') if isinstance(v, float) else str(v)).replace('.', ',')
 
 
 def showcase(it, items, base, shop=False):
@@ -889,10 +891,11 @@ def product(it, items, base='../'):
     desc_html = ''.join(f'<p>{E(x)}</p>' for x in desc)
     nut = ''
     if it.get('nut'):
-        rows = [('Enerji', f"{fmt_n(it['nut']['kcal'])} kcal / {fmt_n(it['nut']['kj'])} kJ")]
+        nu = it['nut']
+        rows = [('Enerji', f"{fmt_n(nu['kcal'])} kcal" + (f" / {fmt_n(nu['kj'])} kJ" if nu.get('kj') is not None else ''))]
         for lab, k in [('Yağ', 'yag'), ('Doymuş yağ', 'doymus'), ('Karbonhidrat', 'karb'), ('Şekerler', 'seker'), ('Lif', 'lif'), ('Protein', 'protein'), ('Tuz', 'tuz')]:
-            if k in it['nut']:
-                rows.append((lab, f"{fmt_n(it['nut'][k])} g"))
+            if k in nu:
+                rows.append((lab, f"{fmt_n(nu[k])} {nu.get('tuz_birim', 'g') if k == 'tuz' else 'g'}"))
         trs = ''.join(f'<tr{" class=sub" if l in ("Doymuş yağ", "Şekerler") else ""}><th scope="row">{l}</th><td>{v}</td></tr>' for l, v in rows)
         nut = f'''<details class="acc"><summary>Besin değerleri (100 g){icon('plus', 18)}</summary><div class="acc__body">
           <table class="ntab"><tbody>{trs}</tbody></table>

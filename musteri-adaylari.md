@@ -9,7 +9,7 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 | **Nutmaster** (Fatsa / Ordu) | Fındık ve fıstık ezmesi, kremalar (kavanoz) | nutmaster.com.tr: 2021 tarihli tek sayfalık Wix sitesi. 5 görsel var; ürün listesi, sepet ve fiyat yok. | +90 452 424 03 52 · Instagram @nutmastertr · Fatsa OSB, Mehmet Akif Beşik Sk. No:5 |
 | **Kral Pestil / Büyükbayraktar Gıda** (Gümüşhane, 1974'ten beri) | Pestil, köme, pestil tatlıları (kutu ve paket) | kralpestil.com yeni ve şık bir tanıtım sitesi, ama online satış yok. Ürünler Migros'ta satılıyor. | +90 456 242 23 78 · export@kralpestil.com |
 | **Pol's Freeze Fresh** (Ermenek / Karaman) | Freeze dry meyve poşetleri (Sadef ile birebir aynı ürün tipi) | pols.com.tr kurumsal bir site. Tüketiciye satış yapacak bir mağazası yok; polsfreezefresh.com adresi boşta, satışa çıkarılmış durumda. | +90 312 287 76 57 · 0850 216 76 57 · info@pols.com.tr · Instagram @polsgurme |
-| **Fındıkcım** | Fındık ezmesi (Trendyol markası) | findikcim.com.tr açılmıyor ("upstream request failed" hatası veriyor). | Trendyol mağazasından ya da Instagram'dan bulmak gerekiyor |
+| **Fındıkcım** (Bulancak / Giresun) | Fındık ezmeleri, fındık, krokan, çikolata | findikcim.com.tr Aralık 2026'da yeniden açıldı: PlatinMarket hazır şablonu. Demo yapıldı (`findikcim-shop`). | +90 454 315 18 13 · WhatsApp +90 532 622 00 28 · findikcim@findikcim.com.tr · Instagram @findikcim |
 | **Freezya** | Freeze dry meyve (idefix'te 6 ürün) | Kendi sitesi yok; freezya.com başka birine ait (bir oyun sitesi). | idefix mağaza sayfası; Instagram hesabı bulunamadı |
 
 ## B: Şablon sitesi olanlar (yükseltme teklifi)

@@ -246,7 +246,7 @@ def write_data(items):
         o['av'] = it['av']
     fruits = {it['id']: dict(t=it['short'], col=it['c'], dark=it['dk']) for it in ITEMS}
     js = ('/* Otomatik üretildi: tools/build.py — elle düzenlemeyin. */\n'
-          f'window.SADEF_DATA={json.dumps({"products": out, "collections": COLLECTIONS, "fruits": fruits, "shop": "", "site": M.SITE, "cartKey": M.CART_KEY}, ensure_ascii=False)};\n')
+          f'window.SADEF_DATA={json.dumps({"products": out, "collections": COLLECTIONS, "fruits": fruits, "shop": "", "site": M.SITE, "cartKey": M.CART_KEY, "freeShip": M.FREE_SHIP or 0}, ensure_ascii=False)};\n')
     open(P('js', 'data.js'), 'w', encoding='utf-8').write(js)
     cols = {h: {'title': t, 'handles': [i['id'] for i in items if h in i['col']]} for h, t in COLLECTIONS.items()}
     json.dump({'items': items, 'collections': cols, 'order': ORDER}, open(P('tools', 'catalog.json'), 'w', encoding='utf-8'),

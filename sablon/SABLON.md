@@ -83,4 +83,14 @@ cp -r sablon yeni-firma-shop && cd yeni-firma-shop
 | `js/fp.js` | Tam ekran slayt motoru. |
 | `js/app.js` | Sepet, arama, mağaza filtresi, ürün sergisi. |
 
-Şablonla kurulan siteler: `../evereat-shop` (Ever Eat).
+## Notlar
+
+- `FREE_SHIP = 0` ise sepetteki ücretsiz kargo çubuğu ve ürün sayfasındaki kargo satırı gizlenir.
+- Besin tablosunda `kj`, `doymus`, `seker`, `lif`, `tuz` isteğe bağlıdır. Etikette tuz mg yazıyorsa
+  `tuz_birim='mg'`. Ürün sayfasındaki özet cümle `PDP['nut_line']` ile değiştirilebilir (varsayılan
+  freeze dry meyve cümlesidir).
+- Ürün fotoğrafı düz zeminde çekilmişse paket `rembg` ile ayrılabilir (örnek: `../findikcim-shop/tools/prep.py`).
+- Hazır sahnenin önündeki süsleri değiştirmek için örnek: `../findikcim-shop/tools/scene.py`
+  (meyveler silinir, yerine müşterinin fotoğrafından kesilen fındıklar konur).
+
+Şablonla kurulan siteler: `../evereat-shop` (Ever Eat), `../findikcim-shop` (Fındıkcım).
