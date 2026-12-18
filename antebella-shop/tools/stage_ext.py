@@ -111,7 +111,7 @@ def extend_mirror(im):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
-def extend_rows(im, bands, feather=90, fall=.1):
+def extend_rows(im, bands, feather=45, fall=.1):
     """Raf/tezgâh sahneleri için: yanlar, her satırın temiz bir sütun aralığındaki ortanca rengiyle yatay olarak devam eder.
     Duvar, raf kenarı, ışık şeridi ve tezgâh yatay çizgiler olduğundan sahne doğal biçimde genişler (bulanık leke kalmaz).
     bands: [(y0, y1, x0, x1), ...] — y0..y1 satırları için örnek alınacak nesnesiz sütunlar (orijinal piksel).
@@ -162,7 +162,7 @@ def extend_rows(im, bands, feather=90, fall=.1):
     yb = np.arange(b).astype(np.float32)[:, None, None]
     full[t + h:] = bot[None] * (1 - .1 * np.clip(yb / b, 0, 1))
     # orijinalin üst/alt kenarı bu renge yumuşakça geçer (kenara değen yapraklar kesik görünmez)
-    fe = 150
+    fe = 1                                   # üst kenar olduğu gibi kalır (yapraklar silikleşmez)
     mt = (np.clip(1 - np.arange(h) / fe, 0, 1) ** 1.6)[:, None, None]
     mb = (np.clip(1 - np.arange(h)[::-1] / 40, 0, 1) ** 1.6)[:, None, None]
     out = out * (1 - mt) + top[None] * mt

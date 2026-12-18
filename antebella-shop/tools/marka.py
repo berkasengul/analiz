@@ -50,6 +50,11 @@ RECOLOR = dict(hue=96, sat=0.9, light_hue=44, light_sat=0.7)
 # Freshbak'in çilek kırmızısı → fıstık zarının mor-kırmızısı
 OVERRIDES = {'#c8202f': '#9c2f45', '#d8333a': '#a8384e', '#e2394e': '#b5465a', '#b02a4a': '#7a2236'}
 EXTRA_CSS = '''
+/* vitrin ekran yüksekliğini tam doldurur: üstte/altta uzatma (bulanıklık) hiç görünmez; geniş ekranda yanlar
+   raf/tezgâh satırlarıyla net devam eder (STAGE_EXT 'rows'), dar ekranda yanlardan kırpılır */
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  .hero--jar .hero__stage { --sw: calc(100vh * 1.7768); bottom: 0; }
+}
 .hero--jar .hero__title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero--jar .hero__hint { color: rgba(80, 45, 20, .7); }
 '''
