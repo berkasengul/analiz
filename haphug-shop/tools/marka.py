@@ -217,5 +217,6 @@ ABOUT = dict(
 CONTACT_LEAD = 'Sipariş, toptan satış ve iş birliği talepleriniz için WhatsApp hattımızdan (0258 263 09 20) yazabilir ya da info@haphug.com adresine e-posta gönderebilirsiniz.'
 
 EXTRA_CSS = '''
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) { .hero__title .ln > span { color: #fff !important; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); } .hero__title em { text-shadow: 0 1px 14px rgba(255, 255, 255, .6); } }
 .hdr__logo { background: #fff; border-radius: 999px; padding: 10px 20px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }
 '''
