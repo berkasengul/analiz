@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""
+Teslim klasörünü üretir: her firma için teslim/<firma>/MESAJLAR.md ve eposta-taslak.eml, en üstte README.md.
+
+  python3 teslim/firmalar.py
+
+Yeni firma eklemek için FIRMALAR listesine bir sözlük ekleyip betiği yeniden çalıştırın. Zipler (site ve önizleme)
+aynı klasöre elle konur. Köşeli parantezli yerler ([DEMO LİNKİ], [Adınız], [Telefonunuz]) göndermeden önce doldurulur.
+"""
+import os
+from email import charset as _cs
+from email.header import Header
+from email.mime.text import MIMEText
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+IMZA = '[Adınız]\n[Telefonunuz]'
+
+FIRMALAR = [
+    dict(
+        key='antebella', ad='Antebella / Antepsan Kuruyemiş', yer='Gaziantep', urun='Antep fıstığı ezmesi, kremalar, sos',
+        site='antebella.com.tr (boş) · satış: antepsanshop.com (Ticimax)',
+        durum='antebella.com.tr içi boş eski bir sayfa (satış yok), antepsan.com.tr mağazaya yönlendiriyor, satış hazır bir '
+              'Ticimax şablonu olan antepsanshop.com’da yapılıyor. Antebella markasının kendine ait, markayı öne çıkaran bir sitesi yok.',
+        demo='antebella-site.zip',
+        iletisim=[
+            ('E-posta (genel)', 'info@antepsan.com.tr', 'antepsan.com kurumsal sitesinde yazıyor; ilk mail buraya'),
+            ('E-posta (e-ticaret)', 'e-ticaret@antepsan.com.tr', 'antepsanshop.com’da yazıyor; aynı maile CC'),
+            ('E-posta (eski not)', 'info@inovagida.com', 'Önceki araştırmadan; güncelliği doğrulanmadı'),
+            ('Instagram', '@antebella.tr', 'https://instagram.com/antebella.tr'),
+            ('Facebook', 'antepsankuruyemis', 'https://facebook.com/antepsankuruyemis'),
+            ('LinkedIn', 'Antepsan şirket sayfası', 'https://linkedin.com/company/antepsanik'),
+            ('WhatsApp', '+90 533 155 92 91', 'Mağaza sitesindeki WhatsApp hattı (müşteri hizmetleri)'),
+            ('Telefon', '0342 238 20 20 · 444 87 27', 'Merkez ve çağrı hattı'),
+            ('Adres', '5. OSB 83524 Nolu Cd. No:14, Şehitkamil / Gaziantep', ''),
+        ],
+        to='info@antepsan.com.tr', cc='e-ticaret@antepsan.com.tr',
+        konu='Antebella için hazırladığım site tasarımı: 1 dakikalık önizleme',
+        eposta='''Merhaba Antepsan ekibi,
+
+Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret siteleri tasarlıyorum.
+
+Antebella ürünlerini incelerken markanın kendi sitesinin (antebella.com.tr) boş kaldığını, satışın ise hazır şablonlu antepsanshop.com üzerinden yapıldığını gördüm. Antebella gibi güçlü ambalajı olan bir markanın, kendi kimliğini taşıyan bir vitrine ihtiyacı olduğunu düşündüm ve sizin için örnek bir site hazırladım:
+
+👉 [DEMO LİNKİ]
+
+Sitede neler var:
+- Anasayfada Antebella logolu taş vitrinde, kaidelerin üzerinde dönen 3D kavanozlar
+- 14 ürününüzün tamamı; her ürüne ait özel arka plan (fıstık, kaju, fındık, kakao)
+- Fiyatlar, besin değerleri ve içindekiler sizin mağazanızdaki bilgilerle birebir
+- Sepet, mobil uyumlu tasarım, Gaziantep ve fıstık hikâyesi sayfası
+
+Mevcut Ticimax mağazanız ödeme ve kargo için olduğu gibi kalabilir; bu site markanın vitrini olarak çalışıp siparişi oraya yönlendirebilir ya da kendi mağazanız olarak kurulabilir.
+
+Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isterim.
+
+Saygılarımla,
+''' + IMZA,
+        dm=('@antebella.tr', 'Merhaba Antebella ekibi 👋 Kavanozlarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Logolu taş vitrinde dönen kavanozlar, her ürüne özel arka plan ve sepet var; fiyatlar ve içerikler sizin mağazanızdaki gibi. '
+            'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
+        wa=('+90 533 155 92 91', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Antebella için 3D kavanoz vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Bu hat müşteri hizmetleriyse, linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
+    ),
+    dict(
+        key='moms', ad="Mom's Natural Foods / Minimal Gıda", yer='Gebze, Kocaeli', urun='Granola, granola bites, cookie',
+        site='momsnaturalfoods.com.tr (ikas hazır şablon, ©2023)',
+        durum='momsnaturalfoods.com.tr satış yapan bir ikas mağazası ama hazır şablon (telif yılı 2023); granola poşetleri düz beyaz '
+              'zeminli fotoğraflarla, sıradan bir ürün ızgarasında duruyor. Markanın sıcak “anne mutfağı” hikâyesi sitede öne çıkmıyor.',
+        demo='moms-site.zip',
+        iletisim=[
+            ('E-posta', 'mom@momsnaturalfoods.com.tr', 'Sitenin iletişim ve künye bölümünde yazıyor'),
+            ('Instagram', '@momsnaturalfoods', 'https://instagram.com/momsnaturalfoods'),
+            ('YouTube', 'Mom’s Natural Foods kanalı', 'https://www.youtube.com/channel/UC4nw8j3NUAmBuUe3gt8vc7w'),
+            ('Telefon', '0212 281 28 00', 'Sitedeki telefon'),
+            ('WhatsApp', '—', 'Sitede WhatsApp hattı yok'),
+            ('Adres', 'Güzeller OSB, Alp Tegin Sok. No:7, Gebze / Kocaeli', 'Üretici: Minimal Gıda Sanayi ve Ticaret A.Ş.'),
+        ],
+        to='mom@momsnaturalfoods.com.tr', cc='',
+        konu="Mom's granolaları için hazırladığım site tasarımı: 1 dakikalık önizleme",
+        eposta='''Merhaba Mom's ekibi,
+
+Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret siteleri tasarlıyorum.
+
+Granolalarınızı incelerken ürünlerin ve hikâyenizin mevcut hazır şablonda hak ettiği kadar öne çıkmadığını düşündüm ve Mom's için örnek bir site hazırladım:
+
+👉 [DEMO LİNKİ]
+
+Sitede neler var:
+- Anasayfada orman sahnesinde, kütük kaideler üzerinde dönen 3D granola poşetleri
+- Granola, Bites ve Cookie serilerinden 11 ürün; her ürüne ait renkli bir sahne
+- Fiyatlar, besin değerleri ve içindekiler sizin sitenizdeki bilgilerle birebir
+- Paketi sürükleyip çevirme (ön/arka yüz), sepet, mobil uyumlu tasarım ve Hikayemiz sayfası
+
+Mevcut ikas mağazanız ödeme ve kargo için olduğu gibi kalabilir; bu tasarım mağazanıza tema olarak uygulanabilir ya da ayrı bir vitrin olarak çalışabilir.
+
+Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isterim.
+
+Saygılarımla,
+''' + IMZA,
+        dm=('@momsnaturalfoods', "Merhaba Mom's ekibi 👋 Granolalarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n"
+            'Kütük kaidelerde dönen poşetler, her ürüne özel sahne ve sepet var; fiyatlar ve içerikler sizin sitenizdeki gibi. '
+            'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
+        wa=None,
+    ),
+    dict(
+        key='mixmey', ad='Mixmey (İlbak Holding)', yer='Beşiktaş / İstanbul · fabrika Ereğli / Konya', urun='Meyve barlar, Jelimey ayıcıkları',
+        site='mixmey.com (kendi yazılımı, satış var)',
+        durum='mixmey.com satış yapıyor ama ürünler düz paket görselleriyle, kampanya bannerları ve uzun bir menü arasında kayboluyor; '
+              'rengârenk ambalajlar ve “meyvenin bar hali” fikri sayfada bir deneyime dönüşmüyor. Marka büyük (fuarlar, ihracat, zincir '
+              'marketler); mail pazarlama / e-ticaret sorumlusuna ulaşmalı.',
+        demo='mixmey-site.zip',
+        iletisim=[
+            ('E-posta', 'info@mixmey.com', 'Sitedeki genel adres; ilk mail buraya'),
+            ('E-posta (ihracat)', 'export@mixmey.com', 'Yalnızca ihracat için; CC’ye koyma'),
+            ('Instagram', '@mixmeymeyvebar', 'https://www.instagram.com/mixmeymeyvebar/'),
+            ('Facebook', 'mixmeymeyvebar', 'https://www.facebook.com/mixmeymeyvebar/'),
+            ('LinkedIn', 'Mixmey şirket sayfası', 'https://www.linkedin.com/company/mixmey · pazarlama müdürünü buradan bulabilirsin'),
+            ('YouTube', '@mixmeytr', 'https://www.youtube.com/@mixmeytr'),
+            ('Telefon', '+90 212 800 52 52', 'Genel merkez'),
+            ('WhatsApp', '—', 'Sitede WhatsApp hattı yok'),
+            ('Adres', 'Balmumcu Mah. Barbaros Bulvarı Morbasan Sk. Koza İş Mrkz. C Blok No:14 K:12, Beşiktaş / İstanbul', 'Fabrika: OSB 1. Cadde No:12, Ereğli / Konya'),
+        ],
+        to='info@mixmey.com', cc='',
+        konu='Mixmey için hazırladığım 3D site tasarımı: 1 dakikalık önizleme',
+        eposta='''Merhaba Mixmey ekibi,
+
+Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret siteleri tasarlıyorum.
+
+Mixmey'in rengârenk ambalajları ve “meyvenin bar hali” fikri bence internette çok daha etkileyici anlatılabilir. Bunu göstermek için Mixmey'e özel örnek bir site hazırladım:
+
+👉 [DEMO LİNKİ]
+
+Sitede neler var:
+- Anasayfada kütük kaidelerin üzerinde dönen 3D meyve barlar; kaydırdıkça meyve değişiyor
+- 11 meyve bar ve 3 Jelimey; her ürüne kendi renginde bir sahne, paketi sürükleyip çevirme
+- Fiyatlar, içindekiler ve besin değerleri sitenizdeki bilgilerle birebir
+- Sepet, mobil uyumlu tasarım, Hakkımızda ve İletişim sayfaları
+
+Mevcut altyapınız (ödeme, kargo, kampanyalar) olduğu gibi kalabilir; tasarım mevcut sitenize uygulanabilir ya da kampanya/vitrin sitesi olarak çalışabilir.
+
+Bu e-postayı pazarlama veya e-ticaret tarafındaki ilgili kişiye iletebilirseniz çok sevinirim. Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isterim.
+
+Saygılarımla,
+''' + IMZA,
+        dm=('@mixmeymeyvebar', 'Merhaba Mixmey ekibi 👋 Ambalajlarınıza bayıldım ve Mixmey için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Kütük kaidelerde dönen meyve barlar, her ürüne kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. '
+            'Bakıp ne düşündüğünüzü söylerseniz sevinirim. Bu konuyla pazarlama tarafında kim ilgileniyor, öğrenebilir miyim?'),
+        wa=None,
+    ),
+]
+
+
+def hatirlatma(f):
+    return (f'Merhaba, geçen hafta gönderdiğim {f["ad"].split(" /")[0].split(" (")[0]} site önizlemesini görme fırsatınız oldu mu? '
+            'Link hâlâ açık: [DEMO LİNKİ]\nİsterseniz telefonda 10 dakikada kısaca gösterebilirim. İyi çalışmalar,\n[Adınız]')
+
+
+def md(f):
+    L = [f'# {f["ad"]} ({f["yer"]})', '',
+         f'**Ürünler:** {f["urun"]}  ', f'**Mevcut site:** {f["site"]}  ',
+         f'**Demo dosyası:** `{f["demo"]}` (Netlify’a sürükle-bırak) · önizleme görselleri: `{f["key"]}-onizleme.zip`', '',
+         '**Durum tespiti:** ' + f['durum'], '', '## İletişim bilgileri', '', '| Kanal | Adres | Not |', '|---|---|---|']
+    L += [f'| {a} | {b} | {c} |' for a, b, c in f['iletisim']]
+    L += ['', '## 1) E-posta', '', f'**Kime:** {f["to"]}' + (f'  \n**CC:** {f["cc"]}' if f['cc'] else ''),
+          f'**Konu:** {f["konu"]}', '', '`eposta-taslak.eml` dosyasını açınca bu mail taslak olarak gelir (Outlook / Apple Mail / Thunderbird).', '',
+          '```text', f['eposta'], '```', '',
+          f'## 2) Instagram DM ({f["dm"][0]})', '', '```text', f['dm'][1], '```', '']
+    n = 3
+    if f['wa']:
+        L += [f'## 3) WhatsApp ({f["wa"][0]})', '', '```text', f['wa'][1], '```', '']
+        n = 4
+    L += [f'## {n}) Hatırlatma (3–4 gün sonra cevap gelmezse, e-posta)', '', f'**Konu:** Ynt: {f["konu"]}', '',
+          '```text', hatirlatma(f), '```', '']
+    return '\n'.join(L)
+
+
+def eml(f):
+    cs = _cs.Charset('utf-8')
+    cs.body_encoding = None   # gövde 8bit: dosya metin düzenleyicide de okunur
+    m = MIMEText(f['eposta'], 'plain', cs)
+    m['To'] = f['to']
+    if f['cc']:
+        m['Cc'] = f['cc']
+    m['Subject'] = Header(f['konu'], 'utf-8')
+    m['X-Unsent'] = '1'
+    return m.as_string()
+
+
+def main():
+    rows = []
+    for f in FIRMALAR:
+        d = os.path.join(HERE, f['key'])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'MESAJLAR.md'), 'w').write(md(f))
+        open(os.path.join(d, 'eposta-taslak.eml'), 'w').write(eml(f))
+        get = lambda k: next((b for a, b, c in f['iletisim'] if a.startswith(k)), '—')
+        rows.append(f'| [{f["ad"]}]({f["key"]}/MESAJLAR.md) | {f["urun"]} | {f["to"]} | {get("Instagram")} | {get("WhatsApp")} | {get("Telefon")} | ☐ | ☐ | ☐ |')
+    head = ['# Gönderilmeye hazır firmalar', '',
+            'Her firmanın klasöründe: `<firma>-site.zip` (Netlify’a yüklenecek site), `<firma>-onizleme.zip` (ekran görüntüleri),',
+            '`MESAJLAR.md` (iletişim bilgileri + e-posta, Instagram DM, varsa WhatsApp ve hatırlatma mesajı) ve `eposta-taslak.eml`',
+            '(açınca alıcısı ve konusu dolu bir taslak mail olarak açılır).', '',
+            '**Gönderim sırası:**', '',
+            '1. `<firma>-site.zip`’i Netlify’a yükle (app.netlify.com → Add new site → Deploy manually → zip’i sürükle).',
+            '2. Çıkan linki mesajlardaki **[DEMO LİNKİ]** yerine yapıştır; **[Adınız]** ve **[Telefonunuz]** alanlarını doldur.',
+            '3. Önce e-postayı, aynı gün Instagram DM’i (ve varsa WhatsApp’ı) gönder. 3–4 gün cevap yoksa hatırlatmayı at.', '',
+            'Demolar gizli: arama motorlarına kapalı, linki yalnızca mesaj attığın kişi görür.', '',
+            '| Firma | Ürünler | E-posta | Instagram | WhatsApp | Telefon | Mail | DM | Hatırlatma |',
+            '|---|---|---|---|---|---|---|---|---|']
+    open(os.path.join(HERE, 'README.md'), 'w').write('\n'.join(head + rows) + '\n')
+    print('\n'.join(f['key'] for f in FIRMALAR))
+
+
+if __name__ == '__main__':
+    main()

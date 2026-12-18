@@ -23,8 +23,9 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 | Freshbak Crispy (Bakioğlu Holding) | Freeze dry meyve | Eski tarz şablon | +90 232 864 22 00 · Instagram @freshbakcrispy |
 | Frovia | Freeze dry dondurma | Hazır şablon | info@frovia.com.tr · Instagram @frovia.tr |
 | Natuva (Trabzon) | Kokulu üzüm ürünleri, hediye kutuları | Şablon, telif yılı 2023 | Instagram @natuvakokuluzum |
-| Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir Ticimax mağazasında (antepsanshop.com). Demo yapıldı (`antebella-shop`). | info@antepsan.com.tr · e-ticaret@antepsan.com.tr · Instagram @antebella.tr · WhatsApp +90 533 155 92 91 · mesajlar: `iletisim-mesajlari.md` |
-| Mom's Natural Foods / Minimal Gıda (Gebze) | Granola, granola bites, cookie (kraft poşet) | momsnaturalfoods.com.tr: ikas hazır şablonu, telif yılı 2023. Demo yapıldı (`moms-shop`). | mom@momsnaturalfoods.com.tr · 0212 281 28 00 · Instagram @momsnaturalfoods · mesajlar: `iletisim-mesajlari.md` |
+| Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir Ticimax mağazasında (antepsanshop.com). Demo yapıldı (`antebella-shop`). | info@antepsan.com.tr · e-ticaret@antepsan.com.tr · Instagram @antebella.tr · WhatsApp +90 533 155 92 91 · mesajlar: `teslim/antebella` |
+| Mom's Natural Foods / Minimal Gıda (Gebze) | Granola, granola bites, cookie (kraft poşet) | momsnaturalfoods.com.tr: ikas hazır şablonu, telif yılı 2023. Demo yapıldı (`moms-shop`). | mom@momsnaturalfoods.com.tr · 0212 281 28 00 · Instagram @momsnaturalfoods · mesajlar: `teslim/moms` |
+| Mixmey / İlbak Holding (İstanbul, fabrika Konya Ereğli) | Meyve barlar, Jelimey | mixmey.com: kendi yazılımı, satış var; tasarım sıradan, ürünler düz görsellerle. Demo yapıldı (`mixmey-shop`). | info@mixmey.com · +90 212 800 52 52 · Instagram @mixmeymeyvebar · mesajlar: `teslim/mixmey` |
 
 ## C: Sitesi iyi olanlar (şimdilik geç)
 

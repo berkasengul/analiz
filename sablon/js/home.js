@@ -55,7 +55,7 @@
     const kc = x.f.find((r) => /kcal/.test(r[0])), lf = x.f.find((r) => /lif/.test(r[1]));
     const name = x.t.toLocaleLowerCase('tr');
     let val, pre, lbl, sub;
-    if (kc) { val = kc[0].replace(/[^0-9,]/g, ''); pre = '~'; lbl = 'kalori'; sub = `(1 paket ${name}, ${net})`; }
+    if (kc) { val = kc[0].replace(/[^0-9,]/g, ''); pre = '~'; lbl = 'kalori'; sub = `(${kc[1]}: ${name})`; }
     else if (lf) { val = lf[0].replace(/[^0-9,]/g, ''); pre = ''; lbl = 'g lif'; sub = `(100 g ${name} içinde)`; }
     else return;
     n.dataset.to = parseInt(val, 10); n.dataset.txt = val; n.dataset.pre = pre; n.textContent = pre + val;
