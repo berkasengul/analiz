@@ -1,0 +1,785 @@
+{
+"items": [
+{
+"id": "granola-cilek-chia",
+"handle": "granola-cilek-chia",
+"t": "Çilek & Chia Granola 280 g (2’li paket)",
+"short": "Çilek & Chia",
+"sub": "2×280 g · granola",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Granola",
+"fruit": "Çilek & Chia",
+"fk": "granola-cilek-chia",
+"col": [
+"granola"
+],
+"qty": 1,
+"p": 250.0,
+"c": 500.0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf ezmesi + sızma zeytinyağı + çilek + badem + hindistan cevizi + ceviz.",
+"Şeker yerine elma suyuyla tatlandırılır, sızma zeytinyağıyla fırınlanır. Koruyucu, tatlandırıcı, renklendirici ve aroma kullanılmaz. Alerjen uyarısı: gluten içerir, badem içerir."
+],
+"tx": "granola-cilek-chia",
+"col_hex": "#d75260",
+"tile": "#d23a4a",
+"dk": "#50161c",
+"facts": [
+[
+"2 × 280 g",
+"2’li paket"
+],
+[
+"13,2 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 460,
+"kj": 1923,
+"yag": 23,
+"doymus": 6,
+"karb": 59,
+"seker": 19.3,
+"lif": 13.2,
+"protein": 12,
+"tuz": 0.01
+},
+"net": "2 × 280 g",
+"use": [
+"Kahvaltıda yoğurdun ya da sütün üzerine.",
+"Smoothie kâsesine, meyve salatasına çıtırlık katar.",
+"Ara öğünde avuç avuç, paketten.",
+"Tatlı yerine: akşam yemeğinden sonra bir kâse."
+],
+"src": "https://momsnaturalfoods.com.tr/2li-cilek-chia-granola-280g",
+"ar": 0.6642,
+"n": 4,
+"ni": -1,
+"bgc": "#331114",
+"bgl": "#f7a1aa",
+"life": 1
+},
+{
+"id": "granola-kakao-findik",
+"handle": "granola-kakao-findik",
+"t": "Kakao & Fındık Granola 280 g (2’li paket)",
+"short": "Kakao & Fındık",
+"sub": "2×280 g · granola",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Granola",
+"fruit": "Kakao & Fındık",
+"fk": "granola-kakao-findik",
+"col": [
+"granola"
+],
+"qty": 1,
+"p": 250.0,
+"c": 500.0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + fındık + yulaf ezmesi + sızma zeytinyağı + hindistan cevizi + buğday rüşeymi + yulaf kepeği + keten tohumu + kakao.",
+"Şeker yerine elma suyuyla tatlandırılır, sızma zeytinyağıyla fırınlanır. Koruyucu, tatlandırıcı, renklendirici ve aroma kullanılmaz. Alerjen uyarısı: gluten içerir, fındık içerir."
+],
+"tx": "granola-kakao-findik",
+"col_hex": "#6e5345",
+"tile": "#5a3b2c",
+"dk": "#221611",
+"facts": [
+[
+"2 × 280 g",
+"2’li paket"
+],
+[
+"13,8 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 422,
+"kj": 1764,
+"yag": 14.2,
+"doymus": 3.4,
+"karb": 68.6,
+"seker": 16.8,
+"lif": 13.8,
+"protein": 10.7,
+"tuz": 0.04
+},
+"net": "2 × 280 g",
+"use": [
+"Kahvaltıda yoğurdun ya da sütün üzerine.",
+"Smoothie kâsesine, meyve salatasına çıtırlık katar.",
+"Ara öğünde avuç avuç, paketten.",
+"Tatlı yerine: akşam yemeğinden sonra bir kâse."
+],
+"src": "https://momsnaturalfoods.com.tr/2li-kakao-findik-granola-2x280g",
+"ar": 0.6642,
+"n": 4,
+"ni": -1,
+"bgc": "#33251e",
+"bgl": "#f7d3c2",
+"life": 1
+},
+{
+"id": "granola-yaban-mersini",
+"handle": "granola-yaban-mersini",
+"t": "Yaban Mersini Granola 280 g (2’li paket)",
+"short": "Yaban Mersini",
+"sub": "2×280 g · granola",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Granola",
+"fruit": "Yaban Mersini",
+"fk": "granola-yaban-mersini",
+"col": [
+"granola"
+],
+"qty": 1,
+"p": 250.0,
+"c": 500.0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf ezmesi + kuru yaban mersini (blueberry) + hindistan cevizi + fındık + buğday rüşeymi + yulaf kepeği + badem + ceviz + ay çekirdeği + kabak çekirdeği + keten tohumu.",
+"Şeker yerine elma suyuyla tatlandırılır, sızma zeytinyağıyla fırınlanır. Koruyucu, tatlandırıcı, renklendirici ve aroma kullanılmaz. Alerjen uyarısı: gluten içerir, fındık içerir."
+],
+"tx": "granola-yaban-mersini",
+"col_hex": "#4d65af",
+"tile": "#3550a4",
+"dk": "#141e3e",
+"facts": [
+[
+"2 × 280 g",
+"2’li paket"
+],
+[
+"11 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 458,
+"kj": 1914,
+"yag": 21.5,
+"doymus": 4.7,
+"karb": 59.6,
+"seker": 19.6,
+"lif": 11,
+"protein": 11.9,
+"tuz": 0.02
+},
+"net": "2 × 280 g",
+"use": [
+"Kahvaltıda yoğurdun ya da sütün üzerine.",
+"Smoothie kâsesine, meyve salatasına çıtırlık katar.",
+"Ara öğünde avuç avuç, paketten.",
+"Tatlı yerine: akşam yemeğinden sonra bir kâse."
+],
+"src": "https://momsnaturalfoods.com.tr/yaban-mersinli-granola-2x280g",
+"ar": 0.6628,
+"n": 4,
+"ni": -1,
+"bgc": "#141b33",
+"bgl": "#aabcf7",
+"life": 1
+},
+{
+"id": "granola-muz-ceviz",
+"handle": "granola-muz-ceviz",
+"t": "Muz & Ceviz Granola 280 g (2’li paket)",
+"short": "Muz & Ceviz",
+"sub": "2×280 g · granola",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Granola",
+"fruit": "Muz & Ceviz",
+"fk": "granola-muz-ceviz",
+"col": [
+"granola"
+],
+"qty": 1,
+"p": 250.0,
+"c": 500.0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf ezmesi + muz + ceviz + sızma zeytinyağı + hindistan cevizi + yulaf kepeği + buğday rüşeymi + ay çekirdeği + tarçın.",
+"Şeker yerine elma suyuyla tatlandırılır, sızma zeytinyağıyla fırınlanır. Koruyucu, tatlandırıcı, renklendirici ve aroma kullanılmaz. Alerjen uyarısı: gluten içerir, ceviz içerir."
+],
+"tx": "granola-muz-ceviz",
+"col_hex": "#e4be39",
+"tile": "#e0b51e",
+"dk": "#55450b",
+"facts": [
+[
+"2 × 280 g",
+"2’li paket"
+],
+[
+"8,4 g",
+"lif / 100 g"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 434,
+"kj": 1812,
+"yag": 15,
+"doymus": 4,
+"karb": 67,
+"seker": 17.5,
+"lif": 8.4,
+"protein": 11,
+"tuz": 0.01
+},
+"net": "2 × 280 g",
+"use": [
+"Kahvaltıda yoğurdun ya da sütün üzerine.",
+"Smoothie kâsesine, meyve salatasına çıtırlık katar.",
+"Ara öğünde avuç avuç, paketten.",
+"Tatlı yerine: akşam yemeğinden sonra bir kâse."
+],
+"src": "https://momsnaturalfoods.com.tr/2li-muz-ceviz-granola-280g",
+"ar": 0.6642,
+"n": 4,
+"ni": -1,
+"bgc": "#33290a",
+"bgl": "#f7e08f",
+"life": 1
+},
+{
+"id": "granola-yer-fistigi",
+"handle": "granola-yer-fistigi",
+"t": "Yer Fıstıklı Granola 280 g (2’li paket)",
+"short": "Yer Fıstıklı",
+"sub": "2×280 g · yüksek proteinli granola",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Granola",
+"fruit": "Yer Fıstıklı",
+"fk": "granola-yer-fistigi",
+"col": [
+"granola"
+],
+"qty": 1,
+"p": 250.0,
+"c": 500.0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf ezmesi + sızma zeytinyağı + yer fıstığı + kakao + keten tohumu.",
+"Şeker yerine elma suyuyla tatlandırılır, sızma zeytinyağıyla fırınlanır. Koruyucu, tatlandırıcı, renklendirici ve aroma kullanılmaz. Ambalajdaki ibare: glutensiz, yüksek proteinli. Alerjen uyarısı (ürün sayfasındaki): gluten içerir, fındık içerir."
+],
+"tx": "granola-yer-fistigi",
+"col_hex": "#986e44",
+"tile": "#8a5a2b",
+"dk": "#342210",
+"facts": [
+[
+"2 × 280 g",
+"2’li paket"
+],
+[
+"Vegan",
+"ambalajda"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "2 × 280 g",
+"use": [
+"Kahvaltıda yoğurdun ya da sütün üzerine.",
+"Smoothie kâsesine, meyve salatasına çıtırlık katar.",
+"Ara öğünde avuç avuç, paketten.",
+"Tatlı yerine: akşam yemeğinden sonra bir kâse."
+],
+"src": "https://momsnaturalfoods.com.tr/2li-yer-fistikli-granola-2x280g",
+"ar": 0.6628,
+"n": 1,
+"ni": -1,
+"bgc": "#332314",
+"bgl": "#f7d0a9"
+},
+{
+"id": "bites-kakao-findik",
+"handle": "bites-kakao-findik",
+"t": "Glutensiz Kakao & Fındık Granola Bites 40 g",
+"short": "Kakao & Fındık Bites",
+"sub": "40 g · granola bites",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Bites",
+"fruit": "Kakao & Fındık Bites",
+"fk": "bites-kakao-findik",
+"col": [
+"bites"
+],
+"qty": 1,
+"p": 49.9,
+"c": 99.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Glutensiz yulaf ezmesi + elma suyu konsantresi + sızma zeytinyağı + kakao + fındık + hindistan cevizi + keten tohumu.",
+"Alerjen bilgisi: fındık. İz miktarda yer fıstığı, badem, ceviz içerebilir."
+],
+"tx": "bites-kakao-findik",
+"col_hex": "#7d5c4b",
+"tile": "#6b4632",
+"dk": "#291b13",
+"facts": [
+[
+"40 g",
+"tek paket"
+],
+[
+"Glutensiz",
+"ambalajda"
+],
+[
+"Vegan",
+"ambalajda"
+]
+],
+"nut": {
+"kcal": 482,
+"kj": 2024,
+"yag": 21.2,
+"doymus": 5.6,
+"karb": 64.7,
+"seker": 17,
+"lif": 6.2,
+"protein": 11.2,
+"tuz": 0.01
+},
+"net": "40 g",
+"use": [
+"Çantada, ofiste, okulda: tek paket, tek öğün arası.",
+"Spordan önce ya da sonra.",
+"Çayın, kahvenin yanında."
+],
+"src": "https://momsnaturalfoods.com.tr/glutensiz-granola-bites-kakao-findik",
+"ar": 0.7723,
+"n": 4,
+"ni": -1,
+"bgc": "#33241c",
+"bgl": "#f7d2be",
+"life": 1
+},
+{
+"id": "bites-yaban-mersini",
+"handle": "bites-yaban-mersini",
+"t": "Glutensiz Yaban Mersini & Yemiş Granola Bites 40 g",
+"short": "Yaban Mersini Bites",
+"sub": "40 g · granola bites",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Bites",
+"fruit": "Yaban Mersini Bites",
+"fk": "bites-yaban-mersini",
+"col": [
+"bites"
+],
+"qty": 1,
+"p": 49.9,
+"c": 99.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Glutensiz yulaf ezmesi + elma suyu konsantresi + sızma zeytinyağı + yüksek mavi yemiş + hindistan cevizi + fındık + badem + ceviz + ay çekirdeği + keten tohumu + kuş üzümü + tarçın.",
+"Alerjen bilgisi: badem, ceviz, fındık. İz miktarda yer fıstığı içerebilir."
+],
+"tx": "bites-yaban-mersini",
+"col_hex": "#4762a6",
+"tile": "#2e4d9a",
+"dk": "#111d3b",
+"facts": [
+[
+"40 g",
+"tek paket"
+],
+[
+"Glutensiz",
+"ambalajda"
+],
+[
+"Vegan",
+"ambalajda"
+]
+],
+"nut": {
+"kcal": 482,
+"kj": 2024,
+"yag": 22.4,
+"doymus": 6.2,
+"karb": 62.4,
+"seker": 18.6,
+"lif": 7.7,
+"protein": 11.5,
+"tuz": 0.01
+},
+"net": "40 g",
+"use": [
+"Çantada, ofiste, okulda: tek paket, tek öğün arası.",
+"Spordan önce ya da sonra.",
+"Çayın, kahvenin yanında."
+],
+"src": "https://momsnaturalfoods.com.tr/glutensiz-granola-bites-yaban-mersini-yemis",
+"ar": 0.7198,
+"n": 4,
+"ni": -1,
+"bgc": "#141c33",
+"bgl": "#a9bff7",
+"life": 1
+},
+{
+"id": "bites-yer-fistigi",
+"handle": "bites-yer-fistigi",
+"t": "Glutensiz Yer Fıstığı & Kakao Granola Bites 40 g",
+"short": "Yer Fıstığı Bites",
+"sub": "40 g · granola bites",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Bites",
+"fruit": "Yer Fıstığı Bites",
+"fk": "bites-yer-fistigi",
+"col": [
+"bites"
+],
+"qty": 1,
+"p": 49.9,
+"c": 99.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Glutensiz yulaf ezmesi + elma suyu konsantresi + sızma zeytinyağı + yer fıstığı + kakao + keten tohumu.",
+"Alerjen bilgisi: yer fıstığı. İz miktarda badem, ceviz, fındık içerebilir."
+],
+"tx": "bites-yer-fistigi",
+"col_hex": "#cf7752",
+"tile": "#c8643a",
+"dk": "#4c2616",
+"facts": [
+[
+"40 g",
+"tek paket"
+],
+[
+"Glutensiz",
+"ambalajda"
+],
+[
+"Vegan",
+"ambalajda"
+]
+],
+"nut": null,
+"net": "40 g",
+"use": [
+"Çantada, ofiste, okulda: tek paket, tek öğün arası.",
+"Spordan önce ya da sonra.",
+"Çayın, kahvenin yanında."
+],
+"src": "https://momsnaturalfoods.com.tr/glutensiz-granola-bites-yer-fistigi-kakao",
+"ar": 0.7863,
+"n": 4,
+"ni": -1,
+"bgc": "#331b12",
+"bgl": "#f7bca3",
+"life": 1
+},
+{
+"id": "cookie-badem-kakao",
+"handle": "cookie-badem-kakao",
+"t": "Glutensiz Badem & Cacao Nibs Cookie 50 g",
+"short": "Badem & Cacao Nibs",
+"sub": "50 g · cookie",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Cookie",
+"fruit": "Badem & Cacao Nibs",
+"fk": "cookie-badem-kakao",
+"col": [
+"cookie"
+],
+"qty": 1,
+"p": 49.9,
+"c": 99.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf unu + hindistan cevizi + sızma zeytinyağı + badem + kakao + keten tohumu + kakao nibs + vanilya yağı + tuz.",
+"Ambalajdaki ibare: rafine şeker ilavesiz, sızma zeytinyağıyla fırınlanır."
+],
+"tx": "cookie-badem-kakao",
+"col_hex": "#8a6e52",
+"tile": "#7a5a3a",
+"dk": "#2e2216",
+"facts": [
+[
+"50 g",
+"tek paket"
+],
+[
+"Glutensiz",
+"ambalajda"
+],
+[
+"Vegan",
+"ambalajda"
+]
+],
+"nut": {
+"kcal": 418,
+"kj": 1756,
+"yag": 20.8,
+"doymus": 4.7,
+"karb": 60.4,
+"seker": 22.6,
+"lif": 10.7,
+"protein": 8.1,
+"tuz": 0.5
+},
+"net": "50 g",
+"use": [
+"Çantada, ofiste, okulda: tek paket, tek öğün arası.",
+"Spordan önce ya da sonra.",
+"Çayın, kahvenin yanında."
+],
+"src": "https://momsnaturalfoods.com.tr/badem-kakaolu-cookie",
+"ar": 1.1974,
+"n": 4,
+"ni": -1,
+"bgc": "#33271c",
+"bgl": "#f7dabe",
+"life": 1
+},
+{
+"id": "cookie-kakao-ceviz",
+"handle": "cookie-kakao-ceviz",
+"t": "Glutensiz Kakao & Ceviz Cookie 50 g",
+"short": "Kakao & Ceviz",
+"sub": "50 g · cookie",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Cookie",
+"fruit": "Kakao & Ceviz",
+"fk": "cookie-kakao-ceviz",
+"col": [
+"cookie"
+],
+"qty": 1,
+"p": 49.9,
+"c": 99.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf unu + hindistan cevizi + sızma zeytinyağı + ceviz + kakao tozu + keten tohumu + vanilya yağı + tuz.",
+"Ambalajdaki ibare: yüksek lif (high fiber)."
+],
+"tx": "cookie-kakao-ceviz",
+"col_hex": "#ca5240",
+"tile": "#c33a26",
+"dk": "#4a160e",
+"facts": [
+[
+"50 g",
+"tek paket"
+],
+[
+"Glutensiz",
+"ambalajda"
+],
+[
+"Vegan",
+"ambalajda"
+]
+],
+"nut": null,
+"net": "50 g",
+"use": [
+"Çantada, ofiste, okulda: tek paket, tek öğün arası.",
+"Spordan önce ya da sonra.",
+"Çayın, kahvenin yanında."
+],
+"src": "https://momsnaturalfoods.com.tr/glutensiz-brownie-cookie",
+"ar": 1.0687,
+"n": 1,
+"ni": -1,
+"bgc": "#33130d",
+"bgl": "#f7a698"
+},
+{
+"id": "cookie-limon-hindistan",
+"handle": "cookie-limon-hindistan",
+"t": "Glutensiz Limon & Hindistan Cevizi Cookie 50 g",
+"short": "Limon & Hindistan Cevizi",
+"sub": "50 g · cookie",
+"b": "Mom's",
+"k": "pouch",
+"kl": "Cookie",
+"fruit": "Limon & Hindistan Cevizi",
+"fk": "cookie-limon-hindistan",
+"col": [
+"cookie"
+],
+"qty": 1,
+"p": 49.9,
+"c": 99.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçerisinde neler var? Elma suyu + yulaf unu + hindistan cevizi + sızma zeytinyağı + badem + chia tohumu + limon yağı + tuz.",
+"Ambalajdaki ibare: rafine şeker ilavesiz, sızma zeytinyağıyla fırınlanır."
+],
+"tx": "cookie-limon-hindistan",
+"col_hex": "#e9cf39",
+"tile": "#e6c81e",
+"dk": "#574c0b",
+"facts": [
+[
+"50 g",
+"tek paket"
+],
+[
+"Glutensiz",
+"ambalajda"
+],
+[
+"Vegan",
+"ambalajda"
+]
+],
+"nut": {
+"kcal": 419,
+"kj": 1760,
+"yag": 22.4,
+"doymus": 11.6,
+"karb": 57.6,
+"seker": 24.8,
+"lif": 10.2,
+"protein": 6.9,
+"tuz": 0.6
+},
+"net": "50 g",
+"use": [
+"Çantada, ofiste, okulda: tek paket, tek öğün arası.",
+"Spordan önce ya da sonra.",
+"Çayın, kahvenin yanında."
+],
+"src": "https://momsnaturalfoods.com.tr/glutensiz-hindistan-cevizli-limonlu-cookie",
+"ar": 1.1972,
+"n": 4,
+"ni": -1,
+"bgc": "#332c0a",
+"bgl": "#f7e790",
+"life": 1
+}
+],
+"collections": {
+"granola": {
+"title": "Granolalar",
+"handles": [
+"granola-cilek-chia",
+"granola-kakao-findik",
+"granola-yaban-mersini",
+"granola-muz-ceviz",
+"granola-yer-fistigi"
+]
+},
+"bites": {
+"title": "Granola bites",
+"handles": [
+"bites-kakao-findik",
+"bites-yaban-mersini",
+"bites-yer-fistigi"
+]
+},
+"cookie": {
+"title": "Cookie’ler",
+"handles": [
+"cookie-badem-kakao",
+"cookie-kakao-ceviz",
+"cookie-limon-hindistan"
+]
+}
+},
+"order": [
+"granola-cilek-chia",
+"granola-kakao-findik",
+"granola-yaban-mersini",
+"granola-muz-ceviz",
+"granola-yer-fistigi",
+"bites-kakao-findik",
+"bites-yaban-mersini",
+"bites-yer-fistigi",
+"cookie-badem-kakao",
+"cookie-kakao-ceviz",
+"cookie-limon-hindistan"
+]
+}

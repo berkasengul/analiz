@@ -1,0 +1,1021 @@
+{
+"items": [
+{
+"id": "ezme-320",
+"handle": "ezme-320",
+"t": "Antep Fıstık Ezmesi 320 g",
+"short": "Fıstık ezmesi",
+"sub": "320 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Fıstık ezmesi",
+"fruit": "Fıstık ezmesi",
+"fk": "ezme-320",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 659.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Antep fıstığının yoğun lezzeti kıvamlı ve dolgun bir yapıda: %70 Antep fıstığı.",
+"Ekmeğe sürülür; kek, kurabiye ve sütlü tatlılarda dolgu, dondurma ve meyvenin üzerinde süs olur.",
+"İçindekiler: Antep fıstığı (%70), şeker, bitkisel yağ (pamuk, ayçiçek), emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "ezme-320",
+"col_hex": "#728e44",
+"tile": "#5f7f2a",
+"dk": "#243010",
+"facts": [
+[
+"%70",
+"Antep fıstığı"
+],
+[
+"Aflatoksin",
+"analizli"
+],
+[
+"320 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 528,
+"yag": 27,
+"karb": 42,
+"protein": 13,
+"kj": 2211,
+"doymus": 3.3,
+"lif": 5.2,
+"tuz": 0.1,
+"tuz_birim": "g",
+"seker": 41
+},
+"net": "320 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/fistik-ezmesi-320-gr",
+"ar": 0.6934,
+"n": 4,
+"ni": -1,
+"bgc": "#273313",
+"bgl": "#dbf7a7",
+"life": 1
+},
+{
+"id": "ezme-parcacikli",
+"handle": "ezme-parcacikli",
+"t": "Antep Fıstık Ezmesi (Parçacıklı) 200 g",
+"short": "Parçacıklı ezme",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Fıstık ezmesi",
+"fruit": "Parçacıklı ezme",
+"fk": "ezme-parcacikli",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 549,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Antep fıstığı ezmesi fıstık parçacıklarıyla: her kaşıkta dolgun bir doku ve çıtır bir his.",
+"İçindekiler: Antep fıstığı (%70), şeker, bitkisel yağ (pamuk, ayçiçek), emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "ezme-parcacikli",
+"col_hex": "#7f9847",
+"tile": "#6d8a2e",
+"dk": "#293411",
+"facts": [
+[
+"%70",
+"Antep fıstığı"
+],
+[
+"Parçacıklı",
+"çıtır doku"
+],
+[
+"200 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 528,
+"yag": 27,
+"karb": 42,
+"protein": 13,
+"kj": 2211,
+"doymus": 3.3,
+"lif": 5.2,
+"tuz": 0.1,
+"tuz_birim": "g",
+"seker": 41
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/fistik-ezmesi-200-gr",
+"ar": 0.8047,
+"n": 5,
+"ni": -1,
+"bgc": "#293313",
+"bgl": "#dff7a7",
+"life": 1
+},
+{
+"id": "ezme-sekersiz",
+"handle": "ezme-sekersiz",
+"t": "Antep Fıstık Ezmesi 200 g (İlave Şeker İçermez)",
+"short": "Şekersiz ezme",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Fıstık ezmesi",
+"fruit": "Şekersiz ezme",
+"fk": "ezme-sekersiz",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 469.95,
+"c": 519.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"İlave şeker içermeyen Antep fıstığı ezmesi: %70 Antep fıstığı ve %20 prebiyotik lif, tatlandırıcı olarak maltitol.",
+"İçindekiler: Antep fıstığı (%70), prebiyotik lif (%20), tatlandırıcı (maltitol), bitkisel yağ (pamuk, ayçiçek), emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "ezme-sekersiz",
+"col_hex": "#98ae53",
+"tile": "#8aa33c",
+"dk": "#343e17",
+"facts": [
+[
+"%70",
+"Antep fıstığı"
+],
+[
+"%20",
+"prebiyotik lif"
+],
+[
+"0",
+"ilave şeker"
+]
+],
+"nut": {
+"kcal": 508,
+"yag": 27,
+"karb": 42,
+"protein": 13,
+"kj": 2127,
+"doymus": 2.8,
+"lif": 1.5,
+"tuz": 0.2,
+"tuz_birim": "g",
+"seker": 27
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/fistik-ezmesi-200-gr-sekersiz",
+"ar": 0.8076,
+"n": 4,
+"ni": -1,
+"bgc": "#2b3314",
+"bgl": "#e5f7aa",
+"life": 1
+},
+{
+"id": "krema-320",
+"handle": "krema-320",
+"t": "Antep Fıstık Kreması 320 g",
+"short": "Fıstık kreması",
+"sub": "320 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Fıstık kreması",
+"fruit": "Fıstık kreması",
+"fk": "krema-320",
+"col": [
+"krema"
+],
+"qty": 1,
+"p": 399.95,
+"c": 470,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Antep fıstığının lezzeti pürüzsüz, kremamsı bir dokuda: %30 Antep fıstığı.",
+"Kahvaltıda ekmeğe sürülür, krepe eşlik eder; cheesecake, kurabiye ve kekte dolgu ya da süs olur.",
+"İçindekiler: Antep fıstığı (%30), şeker, bitkisel yağ (pamuk, ayçiçek), yağsız süt tozu, emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "krema-320",
+"col_hex": "#a7be55",
+"tile": "#9bb53e",
+"dk": "#3b4518",
+"facts": [
+[
+"%30",
+"Antep fıstığı"
+],
+[
+"Kremsi",
+"sürülebilir"
+],
+[
+"320 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 576,
+"yag": 40,
+"karb": 40,
+"protein": 13,
+"kj": 2395,
+"doymus": 7.3,
+"lif": 3.5,
+"tuz": 0.26,
+"tuz_birim": "g",
+"seker": 38
+},
+"net": "320 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/fistik-kremasi-320-gr",
+"ar": 0.6934,
+"n": 5,
+"ni": -1,
+"bgc": "#2c3313",
+"bgl": "#e6f7a6",
+"life": 1
+},
+{
+"id": "krema-200",
+"handle": "krema-200",
+"t": "Antep Fıstık Kreması 200 g",
+"short": "Fıstık kreması 200 g",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Fıstık kreması",
+"fruit": "Fıstık kreması 200 g",
+"fk": "krema-200",
+"col": [
+"krema"
+],
+"qty": 1,
+"p": 269.95,
+"c": 309.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Antep fıstığının eşsiz lezzeti kremsi ve pürüzsüz bir formda: %30 Antep fıstığı.",
+"İçindekiler: Antep fıstığı (%30), şeker, bitkisel yağ (pamuk, ayçiçek), yağsız süt tozu, emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "krema-200",
+"col_hex": "#aec35e",
+"tile": "#a3bb48",
+"dk": "#3e471b",
+"facts": [
+[
+"%30",
+"Antep fıstığı"
+],
+[
+"Kremsi",
+"sürülebilir"
+],
+[
+"200 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 576,
+"yag": 40,
+"karb": 40,
+"protein": 13,
+"kj": 2395,
+"doymus": 7.3,
+"lif": 3.5,
+"tuz": 0.26,
+"tuz_birim": "g",
+"seker": 38
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/fistik-kremasi",
+"ar": 0.8037,
+"n": 5,
+"ni": -1,
+"bgc": "#2d3315",
+"bgl": "#e9f7ab",
+"life": 1
+},
+{
+"id": "krema-sekersiz",
+"handle": "krema-sekersiz",
+"t": "Antep Fıstık Kreması 200 g (İlave Şeker İçermez)",
+"short": "Şekersiz krema",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Fıstık kreması",
+"fruit": "Şekersiz krema",
+"fk": "krema-sekersiz",
+"col": [
+"krema"
+],
+"qty": 1,
+"p": 249.95,
+"c": 288.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İlave şeker içermeyen Antep fıstığı kreması; tatlandırıcı olarak maltitol.",
+"İçindekiler: yağsız süt tozu, bitkisel yağ (pamuk, ayçiçek), Antep fıstığı (%15), tatlandırıcı (maltitol), emülgatör (ayçiçek lesitini), aroma verici (Antep fıstığı aroması, vanilin)."
+],
+"tx": "krema-sekersiz",
+"col_hex": "#5295c1",
+"tile": "#3a86b8",
+"dk": "#163346",
+"facts": [
+[
+"%15",
+"Antep fıstığı"
+],
+[
+"0",
+"ilave şeker"
+],
+[
+"200 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 586,
+"yag": 43,
+"karb": 31,
+"protein": 16,
+"kj": 2435,
+"doymus": 8.4,
+"lif": 6,
+"tuz": 0.41,
+"tuz_birim": "g",
+"seker": 17
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/fistik-kremasi-200-gr-sekersiz",
+"ar": 0.8086,
+"n": 5,
+"ni": -1,
+"bgc": "#122633",
+"bgl": "#a3d7f7",
+"life": 1
+},
+{
+"id": "kaju",
+"handle": "kaju",
+"t": "Kaju Kreması 200 g",
+"short": "Kaju kreması",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Kuruyemiş kreması",
+"fruit": "Kaju kreması",
+"fk": "kaju",
+"col": [
+"kuruyemis"
+],
+"qty": 1,
+"p": 189.95,
+"c": 234.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kajunun yumuşak lezzeti sürülebilir bir kremada: %50 kaju.",
+"İçindekiler: kaju (%50), şeker, bitkisel yağ (pamuk, ayçiçek), yağsız süt tozu, emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "kaju",
+"col_hex": "#cf5c55",
+"tile": "#c8463e",
+"dk": "#4c1b18",
+"facts": [
+[
+"%50",
+"kaju"
+],
+[
+"Kremsi",
+"sürülebilir"
+],
+[
+"200 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 597,
+"yag": 44,
+"karb": 35,
+"protein": 15,
+"kj": 2496,
+"doymus": 9.6,
+"lif": 0.6,
+"tuz": 0.62,
+"tuz_birim": "g",
+"seker": 26
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/kaju-kremasi-200-gr",
+"ar": 0.8037,
+"n": 5,
+"ni": -1,
+"bgc": "#331311",
+"bgl": "#f7a8a1",
+"life": 1
+},
+{
+"id": "kakaolu-findik",
+"handle": "kakaolu-findik",
+"t": "Kakaolu Fındık Kreması 320 g",
+"short": "Kakaolu fındık",
+"sub": "320 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Kuruyemiş kreması",
+"fruit": "Kakaolu fındık",
+"fk": "kakaolu-findik",
+"col": [
+"kuruyemis"
+],
+"qty": 1,
+"p": 240,
+"c": 324.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Fındık ve kakao bir arada: %35 fındık, %5 kakao tozu.",
+"İçindekiler: fındık (%35), şeker, yağsız süt tozu, bitkisel yağ (pamuk, ayçiçek), kakao tozu (%5), emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "kakaolu-findik",
+"col_hex": "#7d5244",
+"tile": "#6b3a2a",
+"dk": "#291610",
+"facts": [
+[
+"%35",
+"fındık"
+],
+[
+"%5",
+"kakao"
+],
+[
+"320 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 581,
+"yag": 40,
+"karb": 42,
+"protein": 13,
+"kj": 2420,
+"doymus": 6.3,
+"lif": 1.0,
+"tuz": 0.3,
+"tuz_birim": "g",
+"seker": 33
+},
+"net": "320 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/kakaolu-findik-kremasi-320-gr",
+"ar": 0.6982,
+"n": 5,
+"ni": -1,
+"bgc": "#331e17",
+"bgl": "#f7c4b0",
+"life": 1
+},
+{
+"id": "badem",
+"handle": "badem",
+"t": "Badem Kreması 200 g",
+"short": "Badem kreması",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Kuruyemiş kreması",
+"fruit": "Badem kreması",
+"fk": "badem",
+"col": [
+"kuruyemis"
+],
+"qty": 1,
+"p": 189.95,
+"c": 229.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Bademin zarif lezzeti pürüzsüz bir kremada: %40 badem.",
+"İçindekiler: badem (%40), yağsız süt tozu, şeker, bitkisel yağ (pamuk, ayçiçek), emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "badem",
+"col_hex": "#4880a2",
+"tile": "#2f6f95",
+"dk": "#122a39",
+"facts": [
+[
+"%40",
+"badem"
+],
+[
+"Kremsi",
+"sürülebilir"
+],
+[
+"200 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 558,
+"yag": 41,
+"karb": 35,
+"protein": 17,
+"kj": 2428,
+"doymus": 6.5,
+"lif": 1.8,
+"tuz": 0.5,
+"tuz_birim": "g",
+"seker": 28
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/badem-kremasi-200-gr",
+"ar": 0.8047,
+"n": 5,
+"ni": -1,
+"bgc": "#122633",
+"bgl": "#a4d8f7",
+"life": 1
+},
+{
+"id": "findik",
+"handle": "findik",
+"t": "Fındık Kreması 200 g",
+"short": "Fındık kreması",
+"sub": "200 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Kuruyemiş kreması",
+"fruit": "Fındık kreması",
+"fk": "findik",
+"col": [
+"kuruyemis"
+],
+"qty": 1,
+"p": 219.95,
+"c": 274.95,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Fındığın lezzeti kremsi bir dokuda: %50 fındık.",
+"İçindekiler: fındık (%50), şeker, yağsız süt tozu, bitkisel yağ (pamuk, ayçiçek), emülgatör (ayçiçek lesitini), aroma verici (vanilin)."
+],
+"tx": "findik",
+"col_hex": "#477d5b",
+"tile": "#2e6b45",
+"dk": "#11291a",
+"facts": [
+[
+"%50",
+"fındık"
+],
+[
+"Kremsi",
+"sürülebilir"
+],
+[
+"200 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 592,
+"yag": 44,
+"karb": 33,
+"protein": 13,
+"kj": 2481,
+"doymus": 5.6,
+"lif": 5.8,
+"tuz": 0.24,
+"tuz_birim": "g",
+"seker": 19
+},
+"net": "200 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/findik-kremasi-200-gr",
+"ar": 0.8037,
+"n": 5,
+"ni": -1,
+"bgc": "#193320",
+"bgl": "#b5f7c9",
+"life": 1
+},
+{
+"id": "bomba",
+"handle": "bomba",
+"t": "Bomba: Fıstık Ezmesi & Kakaolu Fındık Kreması 320 g",
+"short": "Bomba",
+"sub": "320 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Mix ve sos",
+"fruit": "Bomba",
+"fk": "bomba",
+"col": [
+"mix"
+],
+"qty": 1,
+"p": 399.95,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Aynı kavanozda iki lezzet: %70 Antep fıstığı ezmesi ile %35 fındıklı kakaolu fındık kreması, %45–%55 oranında.",
+"Kahvaltıda ekmeğe, krepe ve waffle’a sürülür."
+],
+"tx": "bomba",
+"col_hex": "#8a6e44",
+"tile": "#7a5a2a",
+"dk": "#2e2210",
+"facts": [
+[
+"%45",
+"fıstık ezmesi"
+],
+[
+"%55",
+"kakaolu fındık kreması"
+],
+[
+"320 g",
+"net miktar"
+]
+],
+"nut": null,
+"net": "320 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/antebella-bomba-fistik-ezmesi-kakaolu-findik-kremasi-320-g",
+"ar": 0.6934,
+"n": 2,
+"ni": -1,
+"bgc": "#332615",
+"bgl": "#f7d6ac"
+},
+{
+"id": "super-mix",
+"handle": "super-mix",
+"t": "Süper Mix: Fıstık Kreması & Kakaolu Fındık Kreması 320 g",
+"short": "Süper Mix",
+"sub": "320 g · kavanoz",
+"b": "Antebella",
+"k": "jar",
+"kl": "Mix ve sos",
+"fruit": "Süper Mix",
+"fk": "super-mix",
+"col": [
+"mix"
+],
+"qty": 1,
+"p": 209.95,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Yarısı Antep fıstığı kreması, yarısı kakaolu fındık kreması: aynı kavanozda iki krema, %50–%50.",
+"Kahvaltıda ekmeğe, krepe ve waffle’a sürülür."
+],
+"tx": "super-mix",
+"col_hex": "#988a52",
+"tile": "#8a7a3a",
+"dk": "#342e16",
+"facts": [
+[
+"%50",
+"fıstık kreması"
+],
+[
+"%50",
+"kakaolu fındık kreması"
+],
+[
+"320 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 562,
+"yag": 36,
+"karb": 43,
+"protein": 14,
+"kj": 2340,
+"doymus": 2.9,
+"lif": 2.8,
+"tuz": 0.3,
+"tuz_birim": "g",
+"seker": 38
+},
+"net": "320 g",
+"use": [
+"Kahvaltıda ekmeğe, krepe ya da waffle’a sürülür.",
+"Kek, kurabiye, cheesecake ve pasta tariflerinde dolgu ya da krema olarak."
+],
+"src": "https://www.antepsanshop.com/antebella-super-mix-fistik-kremasi-kakaolu-findik-kremasi-320-g",
+"ar": 0.6943,
+"n": 4,
+"ni": -1,
+"bgc": "#332b17",
+"bgl": "#f7e3b1",
+"life": 1
+},
+{
+"id": "sos-320",
+"handle": "sos-320",
+"t": "Antep Fıstıklı Sos 320 g (Waffle, Krep, Pankek)",
+"short": "Fıstıklı sos",
+"sub": "320 g · şişe",
+"b": "Antebella",
+"k": "jar",
+"kl": "Mix ve sos",
+"fruit": "Fıstıklı sos",
+"fk": "sos-320",
+"col": [
+"mix"
+],
+"qty": 1,
+"p": 229.9,
+"c": 249.9,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Waffle, krep ve pankek için akışkan Antep fıstıklı sos, şişesinden doğrudan sıkılır.",
+"İçindekiler: şeker, bitkisel yağ (pamuk, ayçiçek), Antep fıstığı (%11), peynir altı suyu tozu, yağsız süt tozu, emülgatör (ayçiçek lesitini), aroma verici (Antep fıstığı aroması, vanilin)."
+],
+"tx": "sos-320",
+"col_hex": "#45603d",
+"tile": "#2c4a22",
+"dk": "#111c0d",
+"facts": [
+[
+"%11",
+"Antep fıstığı"
+],
+[
+"Sıkılabilir",
+"şişe"
+],
+[
+"320 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 590,
+"yag": 40,
+"karb": 47,
+"protein": 9.9,
+"doymus": 5.6,
+"lif": 1.4,
+"tuz": 0.26,
+"tuz_birim": "g",
+"seker": 47
+},
+"net": "320 g",
+"use": [
+"Waffle, krep ve pankekin üzerine gezdirilir.",
+"Dondurma, meyve ve sütlü tatlıların üzerinde."
+],
+"src": "https://www.antepsanshop.com/antebella-antep-fistikli-sos-waffle-krep-pankek-sos-320-g",
+"ar": 0.2363,
+"n": 1,
+"ni": -1,
+"bgc": "#22331b",
+"bgl": "#cdf7bb"
+},
+{
+"id": "sos-700",
+"handle": "sos-700",
+"t": "Antep Fıstıklı Waffle Sos 700 g",
+"short": "Waffle sos 700 g",
+"sub": "700 g · şişe",
+"b": "Antebella",
+"k": "jar",
+"kl": "Mix ve sos",
+"fruit": "Waffle sos 700 g",
+"fk": "sos-700",
+"col": [
+"mix"
+],
+"qty": 1,
+"p": 349.95,
+"c": 464.95,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Waffle, krep ve dondurma için Antep fıstıklı sos, 700 g’lık büyük şişede.",
+"İçindekiler: şeker, bitkisel yağ (pamuk, ayçiçek), Antep fıstığı, peynir altı suyu tozu, yağsız süt tozu, emülgatör (ayçiçek lesitini), aroma verici (Antep fıstığı aroması, vanilin)."
+],
+"tx": "sos-700",
+"col_hex": "#3e5737",
+"tile": "#24401c",
+"dk": "#0e180b",
+"facts": [
+[
+"700 g",
+"net miktar"
+],
+[
+"Sıkılabilir",
+"şişe"
+],
+[
+"Waffle",
+"ve krep için"
+]
+],
+"nut": {
+"kcal": 590,
+"yag": 40,
+"karb": 47,
+"protein": 9.9,
+"doymus": 5.6,
+"lif": 1.4,
+"tuz": 0.26,
+"tuz_birim": "g",
+"seker": 47
+},
+"net": "700 g",
+"use": [
+"Waffle, krep ve pankekin üzerine gezdirilir.",
+"Dondurma, meyve ve sütlü tatlıların üzerinde."
+],
+"src": "https://www.antepsanshop.com/antep-fistikli-waffle-sos-700-gr",
+"ar": 0.2168,
+"n": 5,
+"ni": -1,
+"bgc": "#22331a",
+"bgl": "#cdf7ba",
+"life": 1
+}
+],
+"collections": {
+"ezme": {
+"title": "Fıstık ezmeleri",
+"handles": [
+"ezme-320",
+"ezme-parcacikli",
+"ezme-sekersiz"
+]
+},
+"krema": {
+"title": "Fıstık kremaları",
+"handles": [
+"krema-320",
+"krema-200",
+"krema-sekersiz"
+]
+},
+"kuruyemis": {
+"title": "Kuruyemiş kremaları",
+"handles": [
+"kaju",
+"kakaolu-findik",
+"badem",
+"findik"
+]
+},
+"mix": {
+"title": "Mix ve soslar",
+"handles": [
+"bomba",
+"super-mix",
+"sos-320",
+"sos-700"
+]
+}
+},
+"order": [
+"ezme-320",
+"ezme-parcacikli",
+"ezme-sekersiz",
+"krema-320",
+"krema-200",
+"krema-sekersiz",
+"kaju",
+"kakaolu-findik",
+"badem",
+"findik",
+"bomba",
+"super-mix",
+"sos-320",
+"sos-700"
+]
+}

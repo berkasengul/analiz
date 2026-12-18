@@ -1,0 +1,782 @@
+{
+ "items": [
+  {
+   "id": "uzum-suyu-720",
+   "name": "%100 Kokulu Üzüm Suyu 720 ml",
+   "cat": "icecek",
+   "col": "#5a1a33",
+   "short": "Pestisitsiz Isabella üzümünden, şeker ve katkı eklenmeden.",
+   "tags": [
+    "cok-satan",
+    "sekersiz"
+   ],
+   "price": 460,
+   "old": 575,
+   "desc": "Karadeniz köylerinde, evlerin önündeki asmalarda pestisitsiz yetişen kokulu üzümler (Isabella) elle toplanır, doğal yöntemle sıkılır. Şeker, tatlandırıcı ya da koruyucu eklenmez; pastörize edilmeden şişelenir. Soğuk için, buzla, bir dal biberiyeyle ya da ılık bir kış içeceği olarak.",
+   "photos": [
+    {
+     "b": "img/p/uzum-suyu-720-0-1200.webp",
+     "s": "img/p/uzum-suyu-720-0-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-720-1-1200.webp",
+     "s": "img/p/uzum-suyu-720-1-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-720-2-1200.webp",
+     "s": "img/p/uzum-suyu-720-2-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-720-3-1200.webp",
+     "s": "img/p/uzum-suyu-720-3-600.webp"
+    }
+   ],
+   "p3d": "suyu-720",
+   "still": "img/p/uzum-suyu-720-3d.webp"
+  },
+  {
+   "id": "uzum-suyu-250",
+   "name": "%100 Kokulu Üzüm Suyu 250 ml",
+   "cat": "icecek",
+   "col": "#6b1f3a",
+   "short": "Tek içimlik; çantada, ofiste, yolda.",
+   "tags": [
+    "sekersiz"
+   ],
+   "price": 176,
+   "old": 220,
+   "desc": "Aynı saf kokulu üzüm suyu, tek içimlik şişede. Çantaya, beslenmeye, ofis buzdolabına. Şeker ve katkı eklenmeden; içinde yalnızca üzümün kendi şekeri var.",
+   "photos": [
+    {
+     "b": "img/p/uzum-suyu-250-0-1200.webp",
+     "s": "img/p/uzum-suyu-250-0-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-250-1-1200.webp",
+     "s": "img/p/uzum-suyu-250-1-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-250-2-1200.webp",
+     "s": "img/p/uzum-suyu-250-2-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-250-3-1200.webp",
+     "s": "img/p/uzum-suyu-250-3-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-250-4-1200.webp",
+     "s": "img/p/uzum-suyu-250-4-600.webp"
+    }
+   ],
+   "p3d": "suyu-250",
+   "still": "img/p/uzum-suyu-250-3d.webp"
+  },
+  {
+   "id": "uzum-suyu-minikler",
+   "name": "%100 Kokulu Üzüm Suyu Minikler 250 ml",
+   "cat": "icecek",
+   "col": "#d9533f",
+   "short": "Beslenme çantalarının yeni yıldızı. Şeker ilavesiz.",
+   "tags": [
+    "yeni",
+    "sekersiz"
+   ],
+   "price": 176,
+   "old": 220,
+   "desc": "Minikler serisi, çocuklar için tasarlanmış neşeli etiketiyle %100 kokulu üzüm suyu. Şeker ilavesiz, koruyucusuz; beslenme çantasına gönül rahatlığıyla.",
+   "photos": [
+    {
+     "b": "img/p/uzum-suyu-minikler-0-1200.webp",
+     "s": "img/p/uzum-suyu-minikler-0-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-minikler-1-1200.webp",
+     "s": "img/p/uzum-suyu-minikler-1-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-minikler-2-1200.webp",
+     "s": "img/p/uzum-suyu-minikler-2-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-minikler-3-1200.webp",
+     "s": "img/p/uzum-suyu-minikler-3-600.webp"
+    },
+    {
+     "b": "img/p/uzum-suyu-minikler-4-1200.webp",
+     "s": "img/p/uzum-suyu-minikler-4-600.webp"
+    }
+   ],
+   "p3d": "minikler",
+   "still": "img/p/uzum-suyu-minikler-3d.webp"
+  },
+  {
+   "id": "marmelat",
+   "name": "Geleneksel Kokulu Üzüm Marmelatı 250 g",
+   "cat": "kahvalti",
+   "col": "#5f4a85",
+   "short": "Buhar kazanında, katkısız pişirilen geleneksel marmelat.",
+   "tags": [
+    "cok-satan"
+   ],
+   "price": 350,
+   "old": 438,
+   "desc": "Kokulu üzüm ve kendi suyu, buhar kazanında yavaşça pişirilir. Katkı maddesi ve koruyucu içermez. Kahvaltıda, tahin yanında, kurabiye arasında ya da peynirle.",
+   "photos": [
+    {
+     "b": "img/p/marmelat-0-1200.webp",
+     "s": "img/p/marmelat-0-600.webp"
+    },
+    {
+     "b": "img/p/marmelat-1-1200.webp",
+     "s": "img/p/marmelat-1-600.webp"
+    },
+    {
+     "b": "img/p/marmelat-2-1200.webp",
+     "s": "img/p/marmelat-2-600.webp"
+    },
+    {
+     "b": "img/p/marmelat-3-1200.webp",
+     "s": "img/p/marmelat-3-600.webp"
+    },
+    {
+     "b": "img/p/marmelat-4-1200.webp",
+     "s": "img/p/marmelat-4-600.webp"
+    },
+    {
+     "b": "img/p/marmelat-5-1200.webp",
+     "s": "img/p/marmelat-5-600.webp"
+    }
+   ],
+   "p3d": "marmelat",
+   "still": "img/p/marmelat-3d.webp"
+  },
+  {
+   "id": "koruk-eksisi",
+   "name": "Koruk Ekşisi 250 ml",
+   "cat": "mutfak",
+   "col": "#5f8a37",
+   "short": "Salata, sarma ve yemeklere doğal ekşilik.",
+   "tags": [],
+   "price": 244,
+   "old": 305,
+   "desc": "Olgunlaşmamış kokulu üzümden (koruk) elde edilen katkısız ekşi. Salatalara, yaprak sarmaya, kebaplara; limon yerine doğal bir ekşilik.",
+   "photos": [
+    {
+     "b": "img/p/koruk-eksisi-0-1200.webp",
+     "s": "img/p/koruk-eksisi-0-600.webp"
+    },
+    {
+     "b": "img/p/koruk-eksisi-1-1200.webp",
+     "s": "img/p/koruk-eksisi-1-600.webp"
+    },
+    {
+     "b": "img/p/koruk-eksisi-2-1200.webp",
+     "s": "img/p/koruk-eksisi-2-600.webp"
+    },
+    {
+     "b": "img/p/koruk-eksisi-3-1200.webp",
+     "s": "img/p/koruk-eksisi-3-600.webp"
+    }
+   ],
+   "p3d": "eksi",
+   "still": "img/p/koruk-eksisi-3d.webp"
+  },
+  {
+   "id": "sade-koruk-tursusu-500",
+   "name": "Sade Koruk Turşusu 500 g",
+   "cat": "tursu",
+   "col": "#3f6b52",
+   "short": "Kütür kütür, geleneksel sade koruk turşusu.",
+   "tags": [
+    "cok-satan"
+   ],
+   "price": 444.8,
+   "old": 556,
+   "desc": "Kokulu üzüm koruğu, kaya tuzu ve defne yaprağıyla Karadeniz usulü kurulur. Kütür kütür; kahvaltıda, mezelerde, sarmaların arasında.",
+   "photos": [
+    {
+     "b": "img/p/sade-koruk-tursusu-500-0-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-500-0-600.webp"
+    },
+    {
+     "b": "img/p/sade-koruk-tursusu-500-1-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-500-1-600.webp"
+    },
+    {
+     "b": "img/p/sade-koruk-tursusu-500-2-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-500-2-600.webp"
+    },
+    {
+     "b": "img/p/sade-koruk-tursusu-500-3-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-500-3-600.webp"
+    },
+    {
+     "b": "img/p/sade-koruk-tursusu-500-4-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-500-4-600.webp"
+    }
+   ],
+   "p3d": "tursu-sade-500",
+   "still": "img/p/sade-koruk-tursusu-500-3d.webp"
+  },
+  {
+   "id": "acili-koruk-tursusu-500",
+   "name": "Acılı Koruk Turşusu 500 g",
+   "cat": "tursu",
+   "col": "#c2432a",
+   "short": "Acı sevenler için Karadeniz usulü koruk turşusu.",
+   "tags": [],
+   "price": 444.8,
+   "old": 556,
+   "desc": "Sade koruk turşusunun acı biberle buluşan hali. Katkısız, fermente; sofraların iddialı lezzeti.",
+   "photos": [
+    {
+     "b": "img/p/acili-koruk-tursusu-500-0-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-500-0-600.webp"
+    },
+    {
+     "b": "img/p/acili-koruk-tursusu-500-1-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-500-1-600.webp"
+    },
+    {
+     "b": "img/p/acili-koruk-tursusu-500-2-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-500-2-600.webp"
+    },
+    {
+     "b": "img/p/acili-koruk-tursusu-500-3-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-500-3-600.webp"
+    },
+    {
+     "b": "img/p/acili-koruk-tursusu-500-4-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-500-4-600.webp"
+    }
+   ],
+   "p3d": "tursu-acili-500",
+   "still": "img/p/acili-koruk-tursusu-500-3d.webp"
+  },
+  {
+   "id": "sade-koruk-tursusu-300",
+   "name": "Sade Koruk Turşusu 300 g",
+   "cat": "tursu",
+   "col": "#3f6b52",
+   "short": "Tanışmalık boy: sade koruk turşusu.",
+   "tags": [
+    "yeni"
+   ],
+   "price": 259,
+   "old": 325,
+   "desc": "Koruk turşusuyla tanışmak için ideal boy. Kaya tuzu, sarımsak ve defne yaprağı; katkı yok.",
+   "photos": [
+    {
+     "b": "img/p/sade-koruk-tursusu-300-0-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-300-0-600.webp"
+    },
+    {
+     "b": "img/p/sade-koruk-tursusu-300-1-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-300-1-600.webp"
+    },
+    {
+     "b": "img/p/sade-koruk-tursusu-300-2-1200.webp",
+     "s": "img/p/sade-koruk-tursusu-300-2-600.webp"
+    }
+   ],
+   "p3d": "tursu-sade-300",
+   "still": "img/p/sade-koruk-tursusu-300-3d.webp"
+  },
+  {
+   "id": "acili-koruk-tursusu-300",
+   "name": "Acılı Koruk Turşusu 300 g",
+   "cat": "tursu",
+   "col": "#c2432a",
+   "short": "Tanışmalık boy: acılı koruk turşusu.",
+   "tags": [
+    "yeni"
+   ],
+   "price": 259,
+   "old": 345,
+   "desc": "Acılı koruk turşusu, tanışmalık boyda. Acı biber ve sarımsakla, katkısız.",
+   "photos": [
+    {
+     "b": "img/p/acili-koruk-tursusu-300-0-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-300-0-600.webp"
+    },
+    {
+     "b": "img/p/acili-koruk-tursusu-300-1-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-300-1-600.webp"
+    },
+    {
+     "b": "img/p/acili-koruk-tursusu-300-2-1200.webp",
+     "s": "img/p/acili-koruk-tursusu-300-2-600.webp"
+    }
+   ],
+   "p3d": "tursu-acili-300",
+   "still": "img/p/acili-koruk-tursusu-300-3d.webp"
+  },
+  {
+   "id": "misir-unu",
+   "name": "Ata Tohumu Mısır Unu 1000 g",
+   "cat": "mutfak",
+   "col": "#c9902a",
+   "short": "Su değirmeninde öğütülmüş, katkısız ve glutensiz.",
+   "tags": [
+    "glutensiz"
+   ],
+   "price": 199,
+   "old": 249,
+   "desc": "Doğu Karadeniz köylerinde ilaçsız yetişen ata tohumu mısırlar, su değirmeninde taş ile öğütülür, elenir. Katkısız ve glutensiz; mısır ekmeği, kuymak ve pepeçura için.",
+   "photos": [
+    {
+     "b": "img/p/misir-unu-0-1200.webp",
+     "s": "img/p/misir-unu-0-600.webp"
+    },
+    {
+     "b": "img/p/misir-unu-1-1200.webp",
+     "s": "img/p/misir-unu-1-600.webp"
+    },
+    {
+     "b": "img/p/misir-unu-2-1200.webp",
+     "s": "img/p/misir-unu-2-600.webp"
+    },
+    {
+     "b": "img/p/misir-unu-3-1200.webp",
+     "s": "img/p/misir-unu-3-600.webp"
+    }
+   ],
+   "p3d": "misir-unu",
+   "still": "img/p/misir-unu-3d.webp"
+  },
+  {
+   "id": "pepecura-paketi",
+   "name": "Kendin Yap Pepeçura Paketi",
+   "cat": "mutfak",
+   "col": "#6b2440",
+   "short": "Kokulu üzüm suyu + ata tohumu mısır unu: pepeçura evde.",
+   "tags": [
+    "tarif"
+   ],
+   "price": 600,
+   "old": 824,
+   "desc": "Karadeniz’in geleneksel tatlısı pepeçura için gereken her şey: %100 kokulu üzüm suyu ve ata tohumu mısır unu, tarifiyle birlikte. Tek tencere, yirmi dakika.",
+   "photos": [
+    {
+     "b": "img/p/pepecura-paketi-0-1200.webp",
+     "s": "img/p/pepecura-paketi-0-600.webp"
+    },
+    {
+     "b": "img/p/pepecura-paketi-1-1200.webp",
+     "s": "img/p/pepecura-paketi-1-600.webp"
+    },
+    {
+     "b": "img/p/pepecura-paketi-2-1200.webp",
+     "s": "img/p/pepecura-paketi-2-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "tanisma-paketi",
+   "name": "Tanışma Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Üzüm suları, marmelat ve mısır unuyla NATUVA’yı tanıyın.",
+   "tags": [
+    "cok-satan"
+   ],
+   "price": 1578,
+   "old": 1973,
+   "desc": "Karadeniz’in bereketli topraklarında yetişen pestisitsiz kokulu üzümlerle hazırladığımız %100 doğal meyve sularımız, kokulu üzüm marmelatımız ve ata tohumu, katkısız mısır unumuzla tanışmaya ne dersiniz?",
+   "photos": [
+    {
+     "b": "img/p/tanisma-paketi-0-1200.webp",
+     "s": "img/p/tanisma-paketi-0-600.webp"
+    },
+    {
+     "b": "img/p/tanisma-paketi-1-1200.webp",
+     "s": "img/p/tanisma-paketi-1-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "lezzet-dalgalari",
+   "name": "Lezzet Dalgaları Hediye Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Üzüm suyu, mısır unu ve marmelatlı bronz paket.",
+   "tags": [],
+   "price": 739.2,
+   "old": 924,
+   "desc": "",
+   "photos": [
+    {
+     "b": "img/p/lezzet-dalgalari-0-1200.webp",
+     "s": "img/p/lezzet-dalgalari-0-600.webp"
+    },
+    {
+     "b": "img/p/lezzet-dalgalari-1-1200.webp",
+     "s": "img/p/lezzet-dalgalari-1-600.webp"
+    },
+    {
+     "b": "img/p/lezzet-dalgalari-2-1200.webp",
+     "s": "img/p/lezzet-dalgalari-2-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "tatli-esinti",
+   "name": "Tatlı Esinti Hediye Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Minikler, 250 ml, Mor Meyveler ve marmelat.",
+   "tags": [],
+   "price": 1275.2,
+   "old": 1594,
+   "desc": "Paket İçeriği: %100 Kokulu Üzüm Suyu Minikler 250 ml %100 Kokulu Üzüm Suyu 250 ml %100 Mor Meyveler 720 ml Kokulu Üzüm Marmelatı 250 G 2 Adet Bronz Paket 1 NATUVA Çanta",
+   "photos": [
+    {
+     "b": "img/p/tatli-esinti-0-1200.webp",
+     "s": "img/p/tatli-esinti-0-600.webp"
+    },
+    {
+     "b": "img/p/tatli-esinti-1-1200.webp",
+     "s": "img/p/tatli-esinti-1-600.webp"
+    },
+    {
+     "b": "img/p/tatli-esinti-2-1200.webp",
+     "s": "img/p/tatli-esinti-2-600.webp"
+    },
+    {
+     "b": "img/p/tatli-esinti-3-1200.webp",
+     "s": "img/p/tatli-esinti-3-600.webp"
+    },
+    {
+     "b": "img/p/tatli-esinti-4-1200.webp",
+     "s": "img/p/tatli-esinti-4-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "gizemli-paket",
+   "name": "Gizemli Hediye Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Fermente ve katkısız lezzetlerden bir seçki.",
+   "tags": [],
+   "price": 1253.6,
+   "old": 1567,
+   "desc": "",
+   "photos": [
+    {
+     "b": "img/p/gizemli-paket-0-1200.webp",
+     "s": "img/p/gizemli-paket-0-600.webp"
+    },
+    {
+     "b": "img/p/gizemli-paket-1-1200.webp",
+     "s": "img/p/gizemli-paket-1-600.webp"
+    },
+    {
+     "b": "img/p/gizemli-paket-2-1200.webp",
+     "s": "img/p/gizemli-paket-2-600.webp"
+    },
+    {
+     "b": "img/p/gizemli-paket-3-1200.webp",
+     "s": "img/p/gizemli-paket-3-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "asil-tatlar",
+   "name": "Asil Tatlar Hediye Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Üzüm suyu 720 ml, koruk ekşisi ve koruk turşusu.",
+   "tags": [],
+   "price": 1308.8,
+   "old": 1636,
+   "desc": "Paket İçeriği: %100 Kokulu Üzüm Suyu 720 ml Kokulu Üzüm Koruk Ekşisi 250 ml Kokulu Üzüm Koruk Turşusu 500 g 2 Adet Bronz Paket 1 NATUVA Çanta",
+   "photos": [
+    {
+     "b": "img/p/asil-tatlar-0-1200.webp",
+     "s": "img/p/asil-tatlar-0-600.webp"
+    },
+    {
+     "b": "img/p/asil-tatlar-1-1200.webp",
+     "s": "img/p/asil-tatlar-1-600.webp"
+    },
+    {
+     "b": "img/p/asil-tatlar-2-1200.webp",
+     "s": "img/p/asil-tatlar-2-600.webp"
+    },
+    {
+     "b": "img/p/asil-tatlar-3-1200.webp",
+     "s": "img/p/asil-tatlar-3-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "saf-enerji",
+   "name": "Saf Enerji Hediye Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "6 adet 250 ml %100 kokulu üzüm suyu.",
+   "tags": [],
+   "price": 1760,
+   "old": 2200,
+   "desc": "Hediye Paketi İçeriği 6 Adet 250 ml %100 Kokulu Üzüm Suyu (Şeker İlavesiz) 2 Adet Büyük Boy Hediye Paketi 1 Adet Büyük Boy Çanta",
+   "photos": [
+    {
+     "b": "img/p/saf-enerji-0-1200.webp",
+     "s": "img/p/saf-enerji-0-600.webp"
+    },
+    {
+     "b": "img/p/saf-enerji-1-1200.webp",
+     "s": "img/p/saf-enerji-1-600.webp"
+    },
+    {
+     "b": "img/p/saf-enerji-2-1200.webp",
+     "s": "img/p/saf-enerji-2-600.webp"
+    },
+    {
+     "b": "img/p/saf-enerji-3-1200.webp",
+     "s": "img/p/saf-enerji-3-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "gizli-tat-hazinesi",
+   "name": "Gizli Tat Hazinesi Hediye Paketi",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Üzüm suyu, turşu, ekşi, marmelat ve mısır unu bir arada.",
+   "tags": [
+    "cok-satan"
+   ],
+   "price": 1851.2,
+   "old": 2314,
+   "desc": "NATUVA'nın kokulu üzümleri Trabzon başta olmak üzere Karadeniz bölgesindeki illerden el ile hasat edilmektedir. Karadeniz'in köylerinde pestisitsiz yetişen, aroması ile fark yaratan ve \"İlaç üzüm\" olarak da bilinen bu sağlıklı değeri Türkiye'de ilk defa birbirinden çeşitli, lezzetli ve katkısız ürünüyle sofralarınıza u",
+   "photos": [
+    {
+     "b": "img/p/gizli-tat-hazinesi-0-1200.webp",
+     "s": "img/p/gizli-tat-hazinesi-0-600.webp"
+    },
+    {
+     "b": "img/p/gizli-tat-hazinesi-1-1200.webp",
+     "s": "img/p/gizli-tat-hazinesi-1-600.webp"
+    },
+    {
+     "b": "img/p/gizli-tat-hazinesi-2-1200.webp",
+     "s": "img/p/gizli-tat-hazinesi-2-600.webp"
+    },
+    {
+     "b": "img/p/gizli-tat-hazinesi-3-1200.webp",
+     "s": "img/p/gizli-tat-hazinesi-3-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "uzum-ruzgari",
+   "name": "Üzüm Rüzgarı Kurumsal Kutu",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Kurumsal hediye kutusu — yüksek adetlerde özel fiyat.",
+   "tags": [
+    "kurumsal"
+   ],
+   "price": 1380,
+   "old": 1695,
+   "desc": "Kurumsal siparişleriniz ve yüksek adetli alımlarınız için lütfen bizden özel fiyat teklifi talep edin. WhatsApp: 0501 357 06 61 · E-posta: info@natuva.com.tr Ekibinize, müşterilerinize ve iş ortaklarınıza yeni yılda doğanın içinden gelen, %100 doğal bir hediye sunmak istiyorsanız bu kutu tam size göre. Kokulu üzüm, böğürtlen ve narın buluştuğu Mor Meyveler, çocuklukta kalan tadıyla %100 Kokulu Üzüm Suyu ve kahvaltıların vazgeçilmezi Kokulu Üzüm Marmelatı, siyah kadife seperatörlü özel NATUVA kutusunda bir arada. Katkısız, sadece meyvenin kendi şekeriyle hazırlanan bu set, sağlıklı yaşamı önemseyen sevdikleriniz için ideal bir yeni yıl hediyesi. Kutu İçeriği: Mor Meyveler 250 ml %100 Kokulu Üzüm Suyu 250 ml Kokulu Üzüm Marmelatı 250 g Kokulu Üzüm Acılı Koruk Turşusu 300 g Siyah kadife seperatörlü NATUVA Hediye Kutusu Kurumsal ve toplu siparişleriniz için bize ulaşın, size özel çözümler su",
+   "photos": [
+    {
+     "b": "img/p/uzum-ruzgari-0-1200.webp",
+     "s": "img/p/uzum-ruzgari-0-600.webp"
+    },
+    {
+     "b": "img/p/uzum-ruzgari-1-1200.webp",
+     "s": "img/p/uzum-ruzgari-1-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "lezzet-harmani",
+   "name": "Lezzet Harmanı Kurumsal Kutu",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "En az 10 adet; üzüm suyu ve Mor Meyveler.",
+   "tags": [
+    "kurumsal"
+   ],
+   "price": 1590,
+   "old": 1980,
+   "desc": "Sevdiklerinize doğanın şifasından gelen, %100 doğal bir hediye sunmak istiyorsanız; Lezzet Harmanı Hediye Kutusu tam size göre! Bu özel kutu, %100 Kokulu Üzüm Suyu 720 ml ve Mor Meyveli Meyve suyu 250 ml ile ferahlatıcı bir içecek deneyimi sunuyor. İçeriğinde sadece meyvenin kendi şekeri bulunan bu içecek, sağlıklı ve",
+   "photos": [
+    {
+     "b": "img/p/lezzet-harmani-0-1200.webp",
+     "s": "img/p/lezzet-harmani-0-600.webp"
+    },
+    {
+     "b": "img/p/lezzet-harmani-1-1200.webp",
+     "s": "img/p/lezzet-harmani-1-600.webp"
+    },
+    {
+     "b": "img/p/lezzet-harmani-2-1200.webp",
+     "s": "img/p/lezzet-harmani-2-600.webp"
+    },
+    {
+     "b": "img/p/lezzet-harmani-3-1200.webp",
+     "s": "img/p/lezzet-harmani-3-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  },
+  {
+   "id": "dogal-guc",
+   "name": "Doğal Güç Kurumsal Kutu",
+   "cat": "hediye",
+   "col": "#9c855a",
+   "short": "Minikler ve 250 ml üzüm suyuyla kurumsal kutu.",
+   "tags": [
+    "kurumsal"
+   ],
+   "price": 1680,
+   "old": 2130,
+   "desc": "Doğal enerji dolu bir hediye sunmak isterseniz, Saf Enerji Hediye Kutusu tam size göre! Bu özel kutu, %100 Kokulu Üzüm Suyu Minikler 250 ml ve %100 Kokulu Üzüm Suyu 250 ml ile ferahlatıcı bir içecek deneyimi sunuyor. İçeriğinde sadece meyvenin kendi şekeri bulunan bu içecekler, çocuklar için sağlıklı ve keyifli bir alt",
+   "photos": [
+    {
+     "b": "img/p/dogal-guc-0-1200.webp",
+     "s": "img/p/dogal-guc-0-600.webp"
+    },
+    {
+     "b": "img/p/dogal-guc-1-1200.webp",
+     "s": "img/p/dogal-guc-1-600.webp"
+    },
+    {
+     "b": "img/p/dogal-guc-2-1200.webp",
+     "s": "img/p/dogal-guc-2-600.webp"
+    },
+    {
+     "b": "img/p/dogal-guc-3-1200.webp",
+     "s": "img/p/dogal-guc-3-600.webp"
+    }
+   ],
+   "p3d": null,
+   "still": null
+  }
+ ],
+ "cats": [
+  {
+   "id": "icecek",
+   "name": "Üzüm Suları"
+  },
+  {
+   "id": "kahvalti",
+   "name": "Marmelat"
+  },
+  {
+   "id": "tursu",
+   "name": "Koruk & Turşu"
+  },
+  {
+   "id": "mutfak",
+   "name": "Mutfak"
+  },
+  {
+   "id": "hediye",
+   "name": "Hediye Kutuları"
+  }
+ ],
+ "tags": {
+  "cok-satan": "Çok satan",
+  "yeni": "Yeni",
+  "sekersiz": "Şeker ilavesiz",
+  "glutensiz": "Glutensiz",
+  "tarif": "Tarifli",
+  "kurumsal": "Kurumsal"
+ },
+ "p3d": {
+  "suyu-720": {
+   "shape": "b720",
+   "label": "suyu-720",
+   "liquid": "#3a0b1f",
+   "id": "suyu-720"
+  },
+  "suyu-250": {
+   "shape": "b250",
+   "label": "suyu-250",
+   "liquid": "#4d0f26",
+   "id": "suyu-250"
+  },
+  "minikler": {
+   "shape": "b250",
+   "label": "minikler",
+   "liquid": "#4d0f26",
+   "id": "minikler"
+  },
+  "eksi": {
+   "shape": "dorica",
+   "label": "eksi",
+   "liquid": "#c98a33",
+   "glass": "#f1f5e8",
+   "id": "eksi"
+  },
+  "marmelat": {
+   "shape": "jarM",
+   "label": "marmelat",
+   "liquid": "#3b0c22",
+   "id": "marmelat"
+  },
+  "tursu-sade-500": {
+   "shape": "jar500",
+   "label": "tursu-sade-500",
+   "content": "koruk",
+   "id": "tursu-sade-500"
+  },
+  "tursu-acili-500": {
+   "shape": "jar500",
+   "label": "tursu-acili-500",
+   "content": "koruk-acili",
+   "id": "tursu-acili-500"
+  },
+  "tursu-sade-300": {
+   "shape": "jar300",
+   "label": "tursu-sade-300",
+   "content": "koruk",
+   "id": "tursu-sade-300"
+  },
+  "tursu-acili-300": {
+   "shape": "jar300",
+   "label": "tursu-acili-300",
+   "content": "koruk-acili",
+   "id": "tursu-acili-300"
+  },
+  "misir-unu": {
+   "shape": "box",
+   "front": "mu-front",
+   "back": "mu-back",
+   "side": "mu-side",
+   "side2": "mu-side2",
+   "top": "mu-top",
+   "dims": [
+    14,
+    19,
+    5.9
+   ],
+   "id": "misir-unu"
+  }
+ }
+}

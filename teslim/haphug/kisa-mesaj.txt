@@ -1,0 +1,5 @@
+Merhaba,
+
+Firmanız için 3D bir online mağaza tasarladık. Poşetleriniz sitede 3D sergileniyor; müşteri ürünü çevirip her yönden inceleyebiliyor.
+
+Göz atmak isterseniz: https://haphug.netlify.app

@@ -1,0 +1,1060 @@
+{
+"items": [
+{
+"id": "cilek",
+"handle": "cilek",
+"t": "Dokuru Original Çilek 15 g",
+"short": "Çilek",
+"sub": "15 g · çıtır çilek dilimleri",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Çilek",
+"fk": "cilek",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Çilek meyve cipsi. Üretiminde 150 gram taze çilek dilimleri kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "cilek",
+"col_hex": "#dd4c56",
+"tile": "#d8343f",
+"dk": "#521418",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"54 kcal",
+"1 kap"
+],
+[
+"150 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 360,
+"kj": 1520,
+"yag": 1.7,
+"doymus": 0.6,
+"karb": 74.5,
+"seker": 56.6,
+"lif": 15.2,
+"protein": 4.0,
+"tuz": "<0,1"
+},
+"net": "15 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-cilek-atistirmalik-meyve-cipsi",
+"ar": 1.3096,
+"n": 1,
+"ni": -1,
+"bgc": "#331012",
+"bgl": "#f79fa5"
+},
+{
+"id": "yaban-mersini",
+"handle": "yaban-mersini",
+"t": "Dokuru Original Yaban Mersini 20 g",
+"short": "Yaban Mersini",
+"sub": "20 g · çıtır yaban mersini",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Yaban Mersini",
+"fk": "yaban-mersini",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 219.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Yaban Mersini meyve cipsi. Üretiminde 200 gram taze yaban mersini kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "yaban-mersini",
+"col_hex": "#6067b2",
+"tile": "#4a52a8",
+"dk": "#1c1f40",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"76 kcal",
+"1 kap"
+],
+[
+"200 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 380,
+"kj": 1625,
+"yag": 0.5,
+"doymus": 0.1,
+"karb": 62.4,
+"seker": 50.4,
+"lif": 3.5,
+"protein": 4.2,
+"tuz": "<0,1"
+},
+"net": "20 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-yaban-mersini-atistirmalik-meyve-cipsi",
+"ar": 1.2998,
+"n": 1,
+"ni": -1,
+"bgc": "#1a1d33",
+"bgl": "#b9c0f7"
+},
+{
+"id": "bogurtlen",
+"handle": "bogurtlen",
+"t": "Dokuru Original Böğürtlen 15 g",
+"short": "Böğürtlen",
+"sub": "15 g · çıtır böğürtlen",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Böğürtlen",
+"fk": "bogurtlen",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Böğürtlen meyve cipsi. Üretiminde 150 gram taze böğürtlen kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "bogurtlen",
+"col_hex": "#7c4888",
+"tile": "#6a2f78",
+"dk": "#28122e",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"150 g",
+"taze meyveden"
+],
+[
+"0",
+"katkı maddesi"
+]
+],
+"nut": null,
+"net": "15 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-bogurtlen-atistirmalik-meyve-cipsi",
+"ar": 1.3047,
+"n": 1,
+"ni": -1,
+"bgc": "#2d1a33",
+"bgl": "#eab8f7"
+},
+{
+"id": "mango",
+"handle": "mango",
+"t": "Dokuru Original Mango 20 g",
+"short": "Mango",
+"sub": "20 g · çıtır mango dilimleri",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Mango",
+"fk": "mango",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Mango meyve cipsi. Üretiminde 200 gram taze mango dilimleri kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "mango",
+"col_hex": "#ebad37",
+"tile": "#e8a21c",
+"dk": "#583e0b",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"76 kcal",
+"1 kap"
+],
+[
+"200 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 380,
+"kj": 1615,
+"yag": 8.0,
+"doymus": 4.5,
+"karb": 78.7,
+"seker": 32.5,
+"lif": 18.4,
+"protein": 16.4,
+"tuz": 0.1
+},
+"net": "20 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-mango-atistirmalik-meyve-cipsi",
+"ar": 1.2998,
+"n": 1,
+"ni": -1,
+"bgc": "#33250a",
+"bgl": "#f7d591"
+},
+{
+"id": "portakal",
+"handle": "portakal",
+"t": "Dokuru Original Portakal 15 g",
+"short": "Portakal",
+"sub": "15 g · çıtır portakal dilimleri",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Portakal",
+"fk": "portakal",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Portakal meyve cipsi. Üretiminde 150 gram taze portakal dilimleri kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "portakal",
+"col_hex": "#f19835",
+"tile": "#ef8a1a",
+"dk": "#5b340a",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"55 kcal",
+"1 kap"
+],
+[
+"150 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 367,
+"kj": 1553,
+"yag": 0.0,
+"doymus": 0.0,
+"karb": 79.6,
+"seker": 56.9,
+"lif": 9.5,
+"protein": 7.4,
+"tuz": 0.0
+},
+"net": "15 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-portakal-atistirmalik-meyve-cipsi",
+"ar": 1.3086,
+"n": 1,
+"ni": -1,
+"bgc": "#331f09",
+"bgl": "#f7c68e"
+},
+{
+"id": "elma",
+"handle": "elma",
+"t": "Dokuru Original Elma 20 g",
+"short": "Elma",
+"sub": "20 g · çıtır elma dilimleri",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Elma",
+"fk": "elma",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Elma meyve cipsi. Üretiminde 200 gram taze elma dilimleri kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "elma",
+"col_hex": "#cf5853",
+"tile": "#c9413b",
+"dk": "#4c1916",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"73 kcal",
+"1 kap"
+],
+[
+"200 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 365,
+"kj": 1555,
+"yag": 0.7,
+"doymus": 0.2,
+"karb": 85.7,
+"seker": 74.5,
+"lif": 8.2,
+"protein": 0.5,
+"tuz": "<0,1"
+},
+"net": "20 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-elma-atistirmalik-meyve-cipsi",
+"ar": 1.2988,
+"n": 1,
+"ni": -1,
+"bgc": "#331513",
+"bgl": "#f7aba7"
+},
+{
+"id": "cennet-hurmasi",
+"handle": "cennet-hurmasi",
+"t": "Dokuru Original Cennet Hurması 25 g",
+"short": "Cennet Hurması",
+"sub": "25 g · çıtır cennet hurması",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Cennet Hurması",
+"fk": "cennet-hurmasi",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Cennet Hurması meyve cipsi. Üretiminde 250 gram taze cennet hurması kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "cennet-hurmasi",
+"col_hex": "#e88839",
+"tile": "#e5781e",
+"dk": "#572e0b",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"88 kcal",
+"1 kap"
+],
+[
+"250 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 352,
+"kj": 1504,
+"yag": 1.7,
+"doymus": 0.2,
+"karb": 57.4,
+"seker": 40.8,
+"lif": 12.4,
+"protein": 4.2,
+"tuz": 0.0
+},
+"net": "25 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-cennet-hurmasi-atistirmalik-meyve-cipsi",
+"ar": 1.3027,
+"n": 1,
+"ni": -1,
+"bgc": "#331d0b",
+"bgl": "#f7c192"
+},
+{
+"id": "mor-ejder",
+"handle": "mor-ejder",
+"t": "Dokuru Original Mor Ejder Meyvesi 30 g",
+"short": "Mor Ejder Meyvesi",
+"sub": "30 g · çıtır mor ejder meyvesi",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Mor Ejder Meyvesi",
+"fk": "mor-ejder",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 259.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Mor Ejder Meyvesi meyve cipsi. Üretiminde 300 gram taze mor ejder meyvesi kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "mor-ejder",
+"col_hex": "#c8448c",
+"tile": "#c02a7c",
+"dk": "#49102f",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"112 kcal",
+"1 kap"
+],
+[
+"300 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 373,
+"kj": 1580,
+"yag": 4.8,
+"doymus": 1.5,
+"karb": 68.8,
+"seker": 37.5,
+"lif": 13.6,
+"protein": 7.2,
+"tuz": 0.0
+},
+"net": "30 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-mor-ejder-meyvesi-atistirmalik-meyve-cipsi",
+"ar": 1.3047,
+"n": 1,
+"ni": -1,
+"bgc": "#331023",
+"bgl": "#f79ecf"
+},
+{
+"id": "beyaz-ejder",
+"handle": "beyaz-ejder",
+"t": "Dokuru Original Beyaz Ejder Meyvesi 30 g",
+"short": "Beyaz Ejder Meyvesi",
+"sub": "30 g · çıtır beyaz ejder meyvesi",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Beyaz Ejder Meyvesi",
+"fk": "beyaz-ejder",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 259.9,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Beyaz Ejder Meyvesi meyve cipsi. Üretiminde 300 gram taze beyaz ejder meyvesi kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "beyaz-ejder",
+"col_hex": "#db588d",
+"tile": "#d6417e",
+"dk": "#511930",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"117 kcal",
+"1 kap"
+],
+[
+"300 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 390,
+"kj": 1650,
+"yag": 7.9,
+"doymus": 2.2,
+"karb": 64.5,
+"seker": 47.1,
+"lif": 12.8,
+"protein": 9.3,
+"tuz": 0.0
+},
+"net": "30 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-beyaz-ejder-meyvesi-atistirmalik-meyve-cipsi",
+"ar": 1.3047,
+"n": 1,
+"ni": -1,
+"bgc": "#331320",
+"bgl": "#f7a8c8"
+},
+{
+"id": "ananas",
+"handle": "ananas",
+"t": "Dokuru Original Ananas 20 g",
+"short": "Ananas",
+"sub": "20 g · çıtır ananas",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Ananas",
+"fk": "ananas",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Ananas meyve cipsi. Üretiminde 200 gram taze ananas kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "ananas",
+"col_hex": "#e4bb39",
+"tile": "#e0b21e",
+"dk": "#55440b",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"73 kcal",
+"1 kap"
+],
+[
+"200 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 365,
+"kj": 1560,
+"yag": 0.5,
+"doymus": 0.2,
+"karb": 84.0,
+"seker": 70.9,
+"lif": 9.3,
+"protein": 2.5,
+"tuz": "<0,1"
+},
+"net": "20 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-ananas-atistirmalik-meyve-cipsi",
+"ar": 1.2773,
+"n": 1,
+"ni": -1,
+"bgc": "#33290b",
+"bgl": "#f7e092"
+},
+{
+"id": "muz",
+"handle": "muz",
+"t": "Dokuru Original Muz 25 g",
+"short": "Muz",
+"sub": "25 g · çıtır muz dilimleri",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Muz",
+"fk": "muz",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Muz meyve cipsi. Üretiminde 250 gram taze muz dilimleri kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "muz",
+"col_hex": "#e9c939",
+"tile": "#e6c21e",
+"dk": "#574a0b",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"90 kcal",
+"1 kap"
+],
+[
+"250 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 360,
+"kj": 1528,
+"yag": 0.4,
+"doymus": 0.1,
+"karb": 63.4,
+"seker": 38.1,
+"lif": 9.5,
+"protein": 4.2,
+"tuz": 0.0
+},
+"net": "25 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-muz-atistirmalik-meyve-cipsi",
+"ar": 1.3057,
+"n": 1,
+"ni": -1,
+"bgc": "#332c0b",
+"bgl": "#f7e693"
+},
+{
+"id": "incir",
+"handle": "incir",
+"t": "Dokuru Original İncir 25 g",
+"short": "İncir",
+"sub": "25 g · çıtır incir",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "İncir",
+"fk": "incir",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original İncir meyve cipsi. Üretiminde 250 gram taze incir kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "incir",
+"col_hex": "#8a527f",
+"tile": "#7a3a6e",
+"dk": "#2e162a",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"96 kcal",
+"1 kap"
+],
+[
+"250 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 384,
+"kj": 1628,
+"yag": 4.0,
+"doymus": 1.4,
+"karb": 79.1,
+"seker": 69.0,
+"lif": 10.1,
+"protein": 3.2,
+"tuz": "<0,1"
+},
+"net": "25 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-incir-atistirmalik-meyve-cipsi",
+"ar": 1.3057,
+"n": 1,
+"ni": -1,
+"bgc": "#331d2e",
+"bgl": "#f7c1ed"
+},
+{
+"id": "kayisi",
+"handle": "kayisi",
+"t": "Dokuru Original Kayısı 15 g",
+"short": "Kayısı",
+"sub": "15 g · çıtır kayısı",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Kayısı",
+"fk": "kayisi",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Kayısı meyve cipsi. Üretiminde 150 gram taze kayısı kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "kayisi",
+"col_hex": "#f1a644",
+"tile": "#ef9a2a",
+"dk": "#5b3b10",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"150 g",
+"taze meyveden"
+],
+[
+"0",
+"katkı maddesi"
+]
+],
+"nut": null,
+"net": "15 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-kayisi-atistirmalik-meyve-cipsi",
+"ar": 1.3047,
+"n": 1,
+"ni": -1,
+"bgc": "#33230d",
+"bgl": "#f7ce97"
+},
+{
+"id": "seftali",
+"handle": "seftali",
+"t": "Dokuru Original Şeftali 15 g",
+"short": "Şeftali",
+"sub": "15 g · çıtır şeftali",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Şeftali",
+"fk": "seftali",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Şeftali meyve cipsi. Üretiminde 150 gram taze şeftali kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "seftali",
+"col_hex": "#ee9c88",
+"tile": "#ec8f78",
+"dk": "#5a362e",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"48 kcal",
+"1 kap"
+],
+[
+"150 g",
+"taze meyveden"
+]
+],
+"nut": {
+"kcal": 320,
+"kj": 1360,
+"yag": 0.5,
+"doymus": 0.4,
+"karb": 69.5,
+"seker": 57.6,
+"lif": 7.8,
+"protein": 5.7,
+"tuz": "<0,1"
+},
+"net": "15 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-seftali-atistirmalik-meyve-cipsi",
+"ar": 1.3086,
+"n": 1,
+"ni": -1,
+"bgc": "#33211c",
+"bgl": "#f7c9be"
+},
+{
+"id": "kavun",
+"handle": "kavun",
+"t": "Dokuru Original Kavun 15 g",
+"short": "Kavun",
+"sub": "15 g · çıtır kavun",
+"b": "Dokuru",
+"k": "jar",
+"kl": "Meyve",
+"fruit": "Kavun",
+"fk": "kavun",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 179.9,
+"c": 0,
+"av": false,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"tukendi"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır Dokuru Original Kavun meyve cipsi. Üretiminde 150 gram taze kavun kullanılır.",
+"İçindekiler kısmında tek satır yazar: meyvenin kendisi. Şeker ilavesi, katkı maddesi ve koruyucu içermez."
+],
+"tx": "kavun",
+"col_hex": "#dbc952",
+"tile": "#d6c23a",
+"dk": "#514a16",
+"facts": [
+[
+"15 g",
+"net ağırlık"
+],
+[
+"150 g",
+"taze meyveden"
+],
+[
+"0",
+"katkı maddesi"
+]
+],
+"nut": null,
+"net": "15 g",
+"use": [
+"Kaptan doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://dokuru.tr/dokuru-original-kavun-atistirmalik-meyve-cipsi",
+"ar": 1.3086,
+"n": 1,
+"ni": -1,
+"bgc": "#332e12",
+"bgl": "#f7eca3"
+}
+],
+"collections": {
+"meyveler": {
+"title": "Meyve cipsleri",
+"handles": [
+"cilek",
+"yaban-mersini",
+"bogurtlen",
+"mango",
+"portakal",
+"elma",
+"cennet-hurmasi",
+"mor-ejder",
+"beyaz-ejder",
+"ananas",
+"muz",
+"incir",
+"kayisi",
+"seftali",
+"kavun"
+]
+}
+},
+"order": [
+"cilek",
+"yaban-mersini",
+"bogurtlen",
+"mango",
+"portakal",
+"elma",
+"cennet-hurmasi",
+"mor-ejder",
+"beyaz-ejder",
+"ananas",
+"muz",
+"incir",
+"kayisi",
+"seftali",
+"kavun"
+]
+}
