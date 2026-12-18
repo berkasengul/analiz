@@ -36,7 +36,7 @@ cp -r sablon yeni-firma-shop && cd yeni-firma-shop
    - `PODIUM_LBL`: ad ve fiyat etiketlerinin yeri.
    - `PODIUM_HZ`: ufuk çizgisi. Kaideler yukarıdan görünüyorsa kaidelerin 200–250 px üstü.
    - `STAGE_EXT`: geniş ekranda sahnenin dışının nasıl doldurulacağı. Doğal sahne (orman, bahçe) için
-     `'mirror'`, düz duvar için `'wall'`, diğerleri için `'edge'`.
+     `'mirror'`, düz duvar için `'wall'`, raf/tezgâh vitrinleri için `'rows'` (`STAGE_ROWS`: her satır aralığı için nesnesiz sütunlar; yanlar yatay devam eder, bulanık leke kalmaz), diğerleri için `'edge'`.
 4. **Renkler:** `RECOLOR = dict(hue=…, light_hue=…)` sitedeki bütün yeşil tonları markanın tonuna döndürür.
    - Örnek: `hue=350` şarap kırmızısı, `hue=215` lacivert, `hue=28` turuncu.
    - `light_hue=30` açık zeminleri kreme çevirir.
@@ -77,7 +77,7 @@ cp -r sablon yeni-firma-shop && cd yeni-firma-shop
 | `tools/theme.py` | `site.base.css` → `css/site.css` (RECOLOR, OVERRIDES, EXTRA_CSS). |
 | `tools/site.base.css` | Freshbak tasarımının CSS'i (elle düzenlenir, `css/site.css` üretilir). |
 | `tools/jar.py` | Kavanoz ve teneke dokusu ve silüet profili. |
-| `tools/stage_ext.py` | Sahnenin geniş ekran için genişletilmesi (edge, mirror, wall). |
+| `tools/stage_ext.py` | Sahnenin geniş ekran için genişletilmesi (edge, mirror, wall, rows). |
 | `js/viewer3d.js` | 3D poşet, kova ve kavanoz modelleri. |
 | `js/home.js` | Anasayfa slaytları ve tek tuvalde gezen 3D ürün. |
 | `js/fp.js` | Tam ekran slayt motoru. |

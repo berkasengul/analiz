@@ -111,6 +111,69 @@ def extend_mirror(im):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
+def extend_rows(im, bands, feather=90, fall=.1):
+    """Raf/tezgâh sahneleri için: yanlar, her satırın temiz bir sütun aralığındaki ortanca rengiyle yatay olarak devam eder.
+    Duvar, raf kenarı, ışık şeridi ve tezgâh yatay çizgiler olduğundan sahne doğal biçimde genişler (bulanık leke kalmaz).
+    bands: [(y0, y1, x0, x1), ...] — y0..y1 satırları için örnek alınacak nesnesiz sütunlar (orijinal piksel).
+    Kenara değen nesneler (yaprak, kâse) feather boyunca bu renge yumuşakça karışır. Üst/alt, extend_wall ile uzatılır."""
+    from scipy import ndimage as nd
+    l, t, r, b = EXT
+    a = np.asarray(im.convert('RGB')).astype(np.float32)
+    h, w = a.shape[:2]
+    prof = np.zeros((h, 3), np.float32)
+    for y0, y1, x0, x1 in bands:
+        prof[y0:y1] = np.median(a[y0:y1, x0:x1], axis=1)
+    prof = nd.gaussian_filter1d(prof, 2, axis=0, mode='nearest')
+    W = w + l + r
+    out = np.empty((h, W, 3), np.float32)
+    out[:] = prof[:, None, :]
+    # dışarı doğru çok hafif kararma: göz ortada kalır
+    X = np.arange(W)
+    d = np.maximum(np.maximum(l - X, X - (l + w - 1)), 0).astype(np.float32)
+    out *= (1 - fall * np.clip(d / max(l, r), 0, 1) ** 1.4)[None, :, None]
+    # taş dokusu: ince, yatayda uzun gren
+    rng = np.random.default_rng(11)
+    n = nd.gaussian_filter(rng.normal(0, 4.0, (h, W)), (.7, 2.2))[..., None]
+    out += np.where((d > 0)[None, :, None], n, 0)
+    # orijinalin kenarları profile yumuşakça geçer
+    xx = np.arange(w)
+    for dd in (xx, w - 1 - xx):
+        m = (np.clip(1 - dd / feather, 0, 1) ** 1.5)[None, :, None]
+        a = a * (1 - m) + prof[:, None, :] * m
+    out[:, l:l + w] = a
+    # üst ve alt: her sütunun kenar şeridindeki duvar/tezgâh rengi, yeşil yapraklar hariç, çok yumuşatılarak uzar
+    def edge(strip):
+        L = strip.mean(2)
+        thr = np.percentile(L, 70, axis=0)
+        m = (L >= thr[None, :])[..., None]
+        v = (strip * m).sum(0) / np.maximum(m.sum(0), 1)
+        leaf = v[:, 1] > v[:, 0] * .97                   # yaprak (yeşil) sütunları: komşu duvar rengini alır
+        if leaf.any() and not leaf.all():
+            idx = np.where(~leaf)[0]
+            v[leaf] = v[idx[np.abs(idx[None, :] - np.where(leaf)[0][:, None]).argmin(1)]]
+        return nd.gaussian_filter1d(v, 120, axis=0, mode='nearest')
+    # üst: sahnenin dış duvar rengi, tek ton (yapraklı köşe ve tavandaki ışık sızmaz); alt: tezgâh önü
+    top = np.broadcast_to(np.median(a[150:420, 700:1300].reshape(-1, 3), 0) * .93, (W, 3)).copy()
+    bot = edge(out[-30:])
+    H = h + t + b
+    full = np.empty((H, W, 3), np.float32)
+    yy = np.arange(t)[::-1].astype(np.float32)[:, None, None]          # orijinalden uzaklık
+    full[:t] = top[None] * (1 - .08 * np.clip(yy / t, 0, 1))
+    yb = np.arange(b).astype(np.float32)[:, None, None]
+    full[t + h:] = bot[None] * (1 - .1 * np.clip(yb / b, 0, 1))
+    # orijinalin üst/alt kenarı bu renge yumuşakça geçer (kenara değen yapraklar kesik görünmez)
+    fe = 150
+    mt = (np.clip(1 - np.arange(h) / fe, 0, 1) ** 1.6)[:, None, None]
+    mb = (np.clip(1 - np.arange(h)[::-1] / 40, 0, 1) ** 1.6)[:, None, None]
+    out = out * (1 - mt) + top[None] * mt
+    out = out * (1 - mb) + bot[None] * mb
+    full[t:t + h] = out
+    n = nd.gaussian_filter(rng.normal(0, 3.0, (H, W)), (.7, 1.4))[..., None]
+    outside = np.ones((H, W), bool); outside[t:t + h] = False
+    full = np.where(outside[..., None], full + n, full)
+    return Image.fromarray(np.clip(full, 0, 255).astype(np.uint8))
+
+
 if __name__ == '__main__':
     import sys
     extend(Image.open(sys.argv[1])).save(sys.argv[2], quality=88)

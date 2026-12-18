@@ -38,7 +38,7 @@ SOCIAL = [('ig_href', 'insta', 'Instagram'), ('yt_href', 'yt', 'YouTube'), ('li_
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'          # şeffaf PNG
 LOGO_CROP_H = 150          # üst menüde logonun yalnızca üst kısmı (slogan hariç); None ise tamamı
-STAGE_EXT = 'edge'      # geniş ekranda sahnenin dışı: 'edge' (kenar uzatma), 'mirror' (ayna, doğal sahneler), 'wall' (düz duvar)
+STAGE_EXT = 'edge'      # geniş ekranda sahnenin dışı: 'edge' (kenar uzatma), 'mirror' (ayna, doğal sahneler), 'wall' (düz duvar), 'rows' (raf/tezgâh: STAGE_ROWS ile satır satır yatay devam)
 HERO_PHOTO = 'hero-photo.png'   # anasayfa sahnesi, 1672×941 önerilir
 LOGO_W, LOGO_H = 150, 85   # üst menüde logo kutusu (oran)
 LOGO_FULL_W, LOGO_FULL_H = 170, 137

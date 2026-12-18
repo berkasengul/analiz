@@ -36,7 +36,8 @@ SOCIAL = [('ig_href', 'insta', 'Instagram')]
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'
 LOGO_CROP_H = None
-STAGE_EXT = 'wall'
+STAGE_EXT = 'rows'      # yanlar raf/tezgâh satırlarıyla yatay devam eder (tools/stage_ext.py extend_rows)
+STAGE_ROWS = [(0, 478, 1605, 1668), (478, 941, 2, 34)]   # (y0, y1, x0, x1): bu satırlar için nesnesiz sütunlar
 HERO_PHOTO = 'hero-vitrin.png'     # tools/scene.py üretir
 BG_IMG = 'bg/{id}.jpg'             # ürün sahneleri: tools/bgs.py
 LOGO_W, LOGO_H = 152, 42

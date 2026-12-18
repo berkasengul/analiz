@@ -218,7 +218,8 @@ def site_assets():
     fav.save(os.path.join(d, 'favicon.png'))
     # kaide sahnesi; geniş/kısa ekranlar için kenarlardan yumuşakça genişletilmiş -x sürümü (tools/stage_ext.py)
     import stage_ext
-    extend = {'edge': stage_ext.extend, 'mirror': stage_ext.extend_mirror, 'wall': stage_ext.extend_wall}[getattr(M, 'STAGE_EXT', 'edge')]
+    extend = {'edge': stage_ext.extend, 'mirror': stage_ext.extend_mirror, 'wall': stage_ext.extend_wall,
+              'rows': lambda im: stage_ext.extend_rows(im, M.STAGE_ROWS)}[getattr(M, 'STAGE_EXT', 'edge')]
     im = Image.open(S(M.HERO_PHOTO)).convert('RGB')
     if im.size != (M.PODIUM_W, M.PODIUM_H):
         im = im.resize((M.PODIUM_W, M.PODIUM_H), Image.LANCZOS)
