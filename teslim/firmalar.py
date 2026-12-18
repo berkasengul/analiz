@@ -236,6 +236,52 @@ Saygılarımla,
         wa=('0542 712 30 30', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Datça Köy Ürünleri için 3D vitrinli örnek bir mağaza sitesi hazırladım: [DEMO LİNKİ]\n\n'
             'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
     ),
+    dict(
+        key='dokuru', ad='Dokuru / Dokuru Atıştırmalık Gıda A.Ş.', yer='Milas, Muğla (ofis: Başakşehir, İstanbul)',
+        urun='Freeze dry (dondurularak kurutulmuş) meyve cipsleri, kapta 15–30 g',
+        site='dokuru.com.tr (WordPress bağlantı sayfası) + dokuru.tr (ikas mağaza) + kurumsal.dokuru.com.tr',
+        durum='Marka üç ayrı siteye dağılmış. Ana alan adı yalnızca bağlantı listesi; ikas mağazası temiz ama sıradan bir ızgara. '
+              'Renkli kaplar, “15 g kapta 150 g taze çilek” ve 50 yıllık meyvecilik hikâyesi hiçbir yerde öne çıkmıyor.',
+        demo='dokuru-site.zip',
+        iletisim=[
+            ('E-posta', 'bilgi@dokuru.com.tr', 'İletişim sayfası; kurumsal sitede de bu adres'),
+            ('E-posta (destek)', 'destek@dokuru.com.tr', 'dokuru.com.tr ana sayfası'),
+            ('Instagram', '@dokuru', 'https://www.instagram.com/dokuru/'),
+            ('WhatsApp', '0252 606 02 26', 'Sitedeki WhatsApp Destek Hattı düğmesi bu numaraya gidiyor (api.whatsapp.com/send?phone=902526060226)'),
+            ('Telefon', '0252 606 02 26', 'Fabrika / müşteri destek'),
+            ('Telefon', '0212 993 33 57', 'Kurumsal sitedeki danışma hattı (İstanbul)'),
+            ('LinkedIn', 'Dokuru', 'https://tr.linkedin.com/showcase/dokuru'),
+            ('TikTok / X / YouTube', '@dokuru · @dokurutr · @dokurutr', 'Sitenin alt kısmındaki bağlantılar'),
+            ('Adres', 'Ağaçlıhüyük Mh. Hacı Hüseyinler Mevkii Sk. No:70/1, Milas / Muğla', 'Dokuru Atıştırmalık Gıda San. ve Tic. A.Ş.'),
+        ],
+        to='bilgi@dokuru.com.tr', cc='destek@dokuru.com.tr',
+        konu='Dokuru için hazırladığım 3D mağaza tasarımı: 1 dakikalık önizleme',
+        eposta='''Merhaba Dokuru ekibi,
+
+Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret siteleri tasarlıyorum.
+
+Renkli kaplarınız ve “15 gramlık kapta 150 gram taze çilek” fikri çok güçlü; ama marka şu an üç ayrı siteye dağılmış durumda ve mağazada bunlar sıradan bir ürün ızgarasında kalıyor. Bunu göstermek için size özel örnek bir site hazırladım:
+
+👉 [DEMO LİNKİ]
+
+Sitede neler var:
+- Anasayfada kütük kaidelerin üzerinde dönen 3D Dokuru kapları
+- 15 meyve cipsi; her meyveye kendi renginde bir sahne, kabı sürükleyip çevirme
+- Freeze dry anlatımı ve 50 yıllık meyvecilik hikâyeniz
+- Fiyatlar ve stok durumu dokuru.tr’deki gibi; sepet, mobil uyumlu tasarım, Hikayemiz ve İletişim sayfaları
+
+Mevcut ikas altyapınız (ödeme, kargo, üyelik) olduğu gibi kalabilir; tasarım mağazanıza uygulanabilir ya da tek bir marka vitrini olarak çalışabilir.
+
+Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isterim.
+
+Saygılarımla,
+''' + IMZA,
+        dm=('@dokuru', 'Merhaba Dokuru ekibi 👋 Kaplarınıza bayıldım ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Kütük kaidelerde dönen kaplar, her meyveye kendi renginde sahne, freeze dry anlatımı ve sepet var; fiyatlar dokuru.tr’deki gibi. '
+            'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
+        wa=('0252 606 02 26', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Dokuru için 3D kap vitrinli örnek bir mağaza sitesi hazırladım: [DEMO LİNKİ]\n\n'
+            'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
+    ),
 ]
 
 

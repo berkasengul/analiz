@@ -19,3 +19,4 @@ Demolar gizli: arama motorlarına kapalı, linki yalnızca mesaj attığın kiş
 | [Mixmey (İlbak Holding)](mixmey/MESAJLAR.md) | Meyve barlar, Jelimey ayıcıkları | info@mixmey.com | @mixmeymeyvebar | — | +90 212 800 52 52 | ☐ | ☐ | ☐ |
 | [Antalya Reçelcisi / ANSU Gıda](antrec/MESAJLAR.md) | Reçeller (Gurme Serisi 290 g), ezmeler, tahin, pekmez | eticaret@ansugida.com | @antalya_recelcisi | 0538 223 07 07 | 0242 340 10 30 | ☐ | ☐ | ☐ |
 | [Datça Köy Ürünleri](datca/MESAJLAR.md) | Bal, zeytinyağı, çeşnili zeytinyağları, Datça bademi, şekersiz reçel, pekmez | info@datcakoyurunleri.com.tr | @datca_koy_urunleri | 0542 712 30 30 | 0252 712 30 30 · 0252 712 83 18 | ☐ | ☐ | ☐ |
+| [Dokuru / Dokuru Atıştırmalık Gıda A.Ş.](dokuru/MESAJLAR.md) | Freeze dry (dondurularak kurutulmuş) meyve cipsleri, kapta 15–30 g | bilgi@dokuru.com.tr | @dokuru | 0252 606 02 26 | 0252 606 02 26 | ☐ | ☐ | ☐ |

@@ -28,6 +28,8 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 | Mixmey / İlbak Holding (İstanbul, fabrika Konya Ereğli) | Meyve barlar, Jelimey | mixmey.com: kendi yazılımı, satış var; tasarım sıradan, ürünler düz görsellerle. Demo yapıldı (`mixmey-shop`). | info@mixmey.com · +90 212 800 52 52 · Instagram @mixmeymeyvebar · mesajlar: `teslim/mixmey` |
 | Antalya Reçelcisi / ANSU Gıda (Kepez, Antalya) | Reçeller (Gurme Serisi 290 g), ezmeler, tahin, pekmez | antalyarecelcisi.com: Ideasoft hazır şablonu. Demo yapıldı (`antrec-shop`). | eticaret@ansugida.com · 0242 340 10 30 · 0538 223 07 07 · Instagram @antalya_recelcisi · mesajlar: `teslim/antrec` |
 | Datça Köy Ürünleri (Datça, Muğla) | Bal, zeytinyağı, çeşnili zeytinyağı, badem, şekersiz reçel | datcakoyurunleri.com eski WordPress (©2021); satış ballibadem.com ikas varsayılan teması. Demo yapıldı (`datca-shop`). | info@datcakoyurunleri.com.tr · 0252 712 30 30 · WhatsApp 0542 712 30 30 · Instagram @datca_koy_urunleri · mesajlar: `teslim/datca` |
+| Dokuru / Dokuru Atıştırmalık Gıda A.Ş. (Milas, Muğla) | Freeze dry meyve cipsleri (kapta 15–30 g) | Marka üç siteye dağılmış: dokuru.com.tr bağlantı sayfası, dokuru.tr sıradan ikas mağazası, kurumsal alt alan adı. Demo yapıldı (`dokuru-shop`). | bilgi@dokuru.com.tr · destek@dokuru.com.tr · 0252 606 02 26 (WhatsApp) · 0212 993 33 57 · Instagram @dokuru · mesajlar: `teslim/dokuru` |
+| HapHug (haphug.com.tr) | Freeze dry meyve, toptan paketler, smoothie karışımları | ikas hazır teması. Sıradaki aday. | (bakılıyor) |
 
 ## C: Sitesi iyi olanlar (şimdilik geç)
 
