@@ -166,15 +166,14 @@ NEWS_H = ("Mom's bültenine katılın,", 'yeni lezzetlerden ve tariflerden ilk s
 PACK = 'paket'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('granola-muz-ceviz', 148, 716, 292), ('granola-yaban-mersini', 452, 727, 336), ('granola-cilek-chia', 830, 742, 392),
-          ('granola-kakao-findik', 1217, 727, 336), ('granola-yer-fistigi', 1523, 714, 292)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 520
+PODIUM = [('granola-muz-ceviz', 276, 667, 292), ('granola-yaban-mersini', 512, 693, 336), ('granola-cilek-chia', 835, 735, 392), ('granola-kakao-findik', 1158, 693, 336), ('granola-yer-fistigi', 1395, 667, 292)]
+PODIUM_LBL = [(276, 762), (512, 788), (835, 830), (1158, 788), (1395, 762)]
 PODIUM_C = 2
-PODIUM_RIM = '#fff3c4'
+PODIUM_RIM = '#ffe9c2'
 HERO_TITLE_TOP = 150
 HERO_BAR_TOP = 884
-HERO_BG = '#1d4a1e'
+HERO_BG = '#b08a5e'
 
 HOME_TITLE = "Mom's Natural Foods | Şeker ilavesiz granola, glutensiz bites ve cookie"
 HOME_DESC = "Mom's Natural Foods: elma suyuyla tatlandırılmış, sızma zeytinyağıyla fırınlanmış granolalar; glutensiz granola bites ve vegan cookie’ler."

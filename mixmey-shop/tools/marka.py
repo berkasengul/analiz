@@ -35,7 +35,7 @@ SOCIAL = [('ig_href', 'insta', 'Instagram'), ('yt_href', 'yt', 'YouTube')]
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'
 LOGO_CROP_H = None
-STAGE_EXT = 'edge'
+STAGE_EXT = 'mirror'
 HERO_PHOTO = 'hero-photo.png'        # şablonun kütük kaideli orman sahnesi
 LOGO_W, LOGO_H = 132, 44
 LOGO_FULL_W, LOGO_FULL_H = 180, 60
@@ -162,15 +162,14 @@ NEWS_H = ('Mixmey bültenine katılın,', 'yeni lezzetlerden ve kampanyalardan i
 PACK = 'paket'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('bar-muz', 148, 716, 292), ('bar-yaban-mersini', 452, 727, 336), ('bar-cilek', 830, 742, 392),
-          ('bar-ananas', 1217, 727, 336), ('bar-mango', 1523, 714, 292)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 600
+PODIUM = [('bar-muz', 249, 735, 250), ('bar-yaban-mersini', 501, 648, 280), ('bar-cilek', 835, 590, 268), ('bar-ananas', 1170, 648, 280), ('bar-mango', 1424, 733, 250)]
+PODIUM_LBL = [(249, 830), (501, 743), (835, 685), (1170, 743), (1424, 828)]
 PODIUM_C = 2
-PODIUM_RIM = '#fff3c4'
-HERO_TITLE_TOP = 150
+PODIUM_RIM = '#fff6d8'
+HERO_TITLE_TOP = 96
 HERO_BAR_TOP = 884
-HERO_BG = '#1d4a1e'
+HERO_BG = '#8fc1e8'
 
 HOME_TITLE = 'Mixmey | Meyvenin “bar” hali: vegan meyve barlar ve Jelimey'
 HOME_DESC = 'Mixmey: elmayla bir meyveyi buluşturan, şeker ilavesiz, vegan ve glutensiz meyve barlar; jelatinsiz Jelimey ayıcıkları.'

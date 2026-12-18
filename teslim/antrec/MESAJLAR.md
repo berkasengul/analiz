@@ -35,7 +35,7 @@ Gurme Serisi reçellerinizi incelerken o rengârenk kavanozların ve “60 derec
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D reçel kavanozları
+- Anasayfada turunç ağaçlı bir terasta, mermer kaidelerin üzerinde dönen 3D reçel kavanozları
 - Gurme Serisi’nden 18 reçel; her kavanoza kendi renginde bir sahne, kavanozu sürükleyip çevirme
 - Fiyatlar, içindekiler ve besin değerleri sitenizdeki bilgilerle birebir
 - Sepet, mobil uyumlu tasarım, Hakkımızda ve İletişim sayfaları
@@ -54,7 +54,7 @@ Saygılarımla,
 ```text
 Merhaba Antalya Reçelcisi ekibi 👋 Gurme Serisi kavanozlarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]
 
-Kütük kaidelerde dönen kavanozlar, her reçele kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
+Mermer kaidelerde dönen kavanozlar, her reçele kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
 ```
 
 ## 3) WhatsApp (0538 223 07 07)

@@ -36,7 +36,7 @@ SOCIAL = [('ig_href', 'insta', 'Instagram'), ('yt_href', 'yt', 'YouTube')]
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'
 LOGO_CROP_H = None
-STAGE_EXT = 'edge'
+STAGE_EXT = 'mirror'
 HERO_PHOTO = 'hero-photo.png'
 LOGO_W, LOGO_H = 170, 40
 LOGO_FULL_W, LOGO_FULL_H = 200, 47
@@ -165,15 +165,14 @@ NEWS_H = ('Antalya Reçelcisi bültenine katılın,', 'yeni reçellerden ve kamp
 PACK = 'kavanoz'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('kayisi', 148, 716, 272), ('visne', 452, 727, 312), ('cilek', 830, 742, 362),
-          ('gul', 1217, 727, 312), ('yaban-mersini', 1523, 714, 272)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 500
+PODIUM = [('kayisi', 252, 627, 272), ('visne', 503, 636, 300), ('cilek', 836, 650, 322), ('gul', 1167, 636, 300), ('yaban-mersini', 1420, 627, 272)]
+PODIUM_LBL = [(252, 722), (503, 731), (836, 745), (1167, 731), (1420, 722)]
 PODIUM_C = 2
-PODIUM_RIM = '#fff3c4'
-HERO_TITLE_TOP = 150
+PODIUM_RIM = '#ffe2b8'
+HERO_TITLE_TOP = 130
 HERO_BAR_TOP = 884
-HERO_BG = '#1d4a1e'
+HERO_BG = '#8a6a3e'
 
 HOME_TITLE = 'Antalya Reçelcisi | Gurme Serisi reçeller, %65 meyve'
 HOME_DESC = 'Antalya Reçelcisi: tam olgunlukta toplanan meyvelerden, vakumlu kazanlarda düşük ısıda pişirilen koruyucusuz reçeller.'
@@ -251,5 +250,6 @@ CONTACT_LEAD = 'Sipariş, kurumsal hediye ve bayilik talepleriniz için bizi ara
 
 # logo beyaz zemin için tasarlanmış: koyu sahnede okunması için beyaz bir kapsül
 EXTRA_CSS = '''
+.hero__title .ln span, .hero__title em { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 22px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); }
 .hdr__logo { background: #fff; border-radius: 999px; padding: 8px 18px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }
 '''

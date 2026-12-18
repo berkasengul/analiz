@@ -6,7 +6,7 @@ Bu site Freshbak tasarımıyla, `../sablon` şablonundan kuruldu. Markaya özgü
   - Meyve: çilek, vişne, karadut, kayısı, ahududu, böğürtlen, yaban mersini, nar, şeftali, sarı kiraz, ayva.
   - Yöresel: gül, bergamot kabuğu, kamkat, yeşil incir, patlıcan tatlısı.
   - Gurme: acı biberli çilek, süt reçeli.
-- **Açılış sahnesi:** şablonun orman sahnesi; beş kavanoz kütük kaidelerin üzerinde, ortada çilek reçeli.
+- **Açılış sahnesi:** turunç ağaçlı Akdeniz terası; beş kavanoz mermer kaidelerin üzerinde, ortada çilek reçeli. Başlık beyaz, gölgeli. Sahne bu site için üretildi (yapay zekâ görseli), geniş ekranda kenarlar aynalanarak tamamlanır.
 - **Slaytlar:** Yakından, Kavanozu çevir, Reçel nasıl pişer?, Sofrada, Tüm reçeller ve Bülten.
 - **Diğer sayfalar:** Mağaza (Meyve, Yöresel, Gurme), 18 ürün sayfası, Hakkımızda ve İletişim.
 
@@ -50,6 +50,6 @@ node tools/poster.js
 ```
 
 Kaynak görseller `tools/.cache/src` altında durur ve git'e girmez (`raw/`: ürün infografikleri, `img/`: prep çıktıları,
-`hero-photo.png`: orman sahnesi, `logo.png`: logo).
+`hero-photo.png`: turunç bahçeli teras sahnesi (bu site için üretildi), `logo.png`: logo).
 
 Demo özel paylaşım içindir. `robots.txt` bütün botları engeller ve her sayfada `noindex` var.

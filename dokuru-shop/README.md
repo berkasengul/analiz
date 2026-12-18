@@ -6,7 +6,7 @@ Bu site Freshbak tasarımıyla, `../sablon` şablonundan kuruldu. Markaya özgü
   - Çeşitler: çilek, yaban mersini, böğürtlen, mango, portakal, elma, cennet hurması, mor ejder, beyaz ejder,
     ananas, muz, incir, kayısı, şeftali, kavun.
   - Stokta olmayanlar dokuru.tr'deki gibi "tükendi" görünür.
-- **Açılış sahnesi:** şablonun orman sahnesi. Beş kap kütük kaidelerin üzerinde, ortada çilek.
+- **Açılış sahnesi:** nane yeşili stüdyo, havada uçuşan freeze dry meyveler; beş kap beyaz kaidelerin üzerinde, ortada çilek. Sahne bu site için üretildi (yapay zekâ görseli), geniş ekranda kenarlar aynalanarak tamamlanır.
 - **Slaytlar:** Yakından, Kabı çevir, Freeze dry, Her an, Tüm ürünler ve Bülten.
 - **Diğer sayfalar:** Mağaza, 15 ürün sayfası, Hikayemiz ve İletişim.
 
@@ -54,7 +54,7 @@ node tools/poster.js
 Kaynak görseller `tools/.cache/src` altında durur ve git'e girmez:
 - `raw/`: ürün fotoğrafları
 - `img/`: kesimler
-- `hero-photo.png`: orman sahnesi
+- `hero-photo.png`: nane yeşili stüdyo sahnesi (bu site için üretildi)
 - `logo.png`: logo
 
 Demo özel paylaşım içindir. `robots.txt` bütün botları engeller ve her sayfada `noindex` var.

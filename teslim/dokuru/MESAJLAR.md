@@ -38,7 +38,7 @@ Renkli kaplarınız ve “15 gramlık kapta 150 gram taze çilek” fikri çok g
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D Dokuru kapları
+- Anasayfada nane yeşili bir stüdyoda, beyaz kaidelerin üzerinde dönen 3D Dokuru kapları
 - 15 meyve cipsi; her meyveye kendi renginde bir sahne, kabı sürükleyip çevirme
 - Freeze dry anlatımı ve 50 yıllık meyvecilik hikâyeniz
 - Fiyatlar ve stok durumu dokuru.tr’deki gibi; sepet, mobil uyumlu tasarım, Hikayemiz ve İletişim sayfaları
@@ -57,7 +57,7 @@ Saygılarımla,
 ```text
 Merhaba Dokuru ekibi 👋 Kaplarınıza bayıldım ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]
 
-Kütük kaidelerde dönen kaplar, her meyveye kendi renginde sahne, freeze dry anlatımı ve sepet var; fiyatlar dokuru.tr’deki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
+Beyaz kaidelerde dönen kaplar, her meyveye kendi renginde sahne, freeze dry anlatımı ve sepet var; fiyatlar dokuru.tr’deki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
 ```
 
 ## 3) WhatsApp (0252 606 02 26)

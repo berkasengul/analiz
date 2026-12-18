@@ -37,7 +37,7 @@ Mixmey'in rengârenk ambalajları ve “meyvenin bar hali” fikri bence interne
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D meyve barlar; kaydırdıkça meyve değişiyor
+- Anasayfada elma bahçesinde, pastel kaidelerin üzerinde dönen 3D meyve barlar; kaydırdıkça meyve değişiyor
 - 11 meyve bar ve 3 Jelimey; her ürüne kendi renginde bir sahne, paketi sürükleyip çevirme
 - Fiyatlar, içindekiler ve besin değerleri sitenizdeki bilgilerle birebir
 - Sepet, mobil uyumlu tasarım, Hakkımızda ve İletişim sayfaları
@@ -56,7 +56,7 @@ Saygılarımla,
 ```text
 Merhaba Mixmey ekibi 👋 Ambalajlarınıza bayıldım ve Mixmey için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]
 
-Kütük kaidelerde dönen meyve barlar, her ürüne kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. Bu konuyla pazarlama tarafında kim ilgileniyor, öğrenebilir miyim?
+Elma bahçesinde pastel kaidelerde dönen meyve barlar, her ürüne kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. Bu konuyla pazarlama tarafında kim ilgileniyor, öğrenebilir miyim?
 ```
 
 ## 3) Hatırlatma (3–4 gün sonra cevap gelmezse, e-posta)

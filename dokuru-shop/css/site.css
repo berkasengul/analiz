@@ -1960,4 +1960,5 @@ body.is-fp.pg-home[data-theme="dark"] .hdr:not(.is-stuck) .hdr__logo img { displ
 }
 
 /* ---------- marka katmanı (marka.EXTRA_CSS) ---------- */
+.pg-home .hdr:not(.is-stuck) .hdr__nav a { color: #14502a !important; text-shadow: 0 1px 10px rgba(255, 255, 255, .7) !important; }
 .hdr__logo { background: #fff; border-radius: 999px; padding: 8px 18px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }

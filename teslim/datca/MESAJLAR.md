@@ -37,7 +37,7 @@ Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret sitel
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D bal kavanozları ve zeytinyağı şişeleri
+- Anasayfada denize bakan bir zeytinlikte, taş kaidelerin üzerinde dönen 3D bal kavanozları ve zeytinyağı şişeleri
 - Ballar, zeytinyağları, çeşnili yağlar ve şekersiz reçellerden 18 ürün; her ürüne kendi renginde bir sahne, şişeyi sürükleyip çevirme
 - “Taş mengeneden soğuk sıkıma” bölümü ve 1948’den bugüne hikâyeniz
 - Fiyatlar mağazanızdakiyle aynı; sepet, mobil uyumlu tasarım, Hikayemiz ve İletişim sayfaları
@@ -56,7 +56,7 @@ Saygılarımla,
 ```text
 Merhaba Datça Köy Ürünleri ekibi 👋 Balınız ve zeytinyağlarınız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]
 
-Kütük kaidelerde dönen kavanoz ve şişeler, 1948’den bugüne hikâyeniz ve sepet var; fiyatlar ballibadem.com’daki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
+Zeytinlikte taş kaidelerde dönen kavanoz ve şişeler, 1948’den bugüne hikâyeniz ve sepet var; fiyatlar ballibadem.com’daki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
 ```
 
 ## 3) WhatsApp (0542 712 30 30)

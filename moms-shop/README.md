@@ -6,7 +6,7 @@ Bu site Freshbak tasarımıyla, `../sablon` şablonundan kuruldu. Markaya özgü
   - 5 granola (2'li paket, 2 × 280 g): Çilek & Chia, Kakao & Fındık, Yaban Mersini, Muz & Ceviz, Yer Fıstıklı.
   - 3 glutensiz Granola Bites (40 g): Kakao & Fındık, Yaban Mersini, Yer Fıstığı & Kakao.
   - 3 cookie: Badem & Kakao, Kakao & Ceviz, Limon & Hindistan Cevizi.
-- **Açılış sahnesi:** Freshbak orman sahnesi; beş granola kütük kaidelerin üzerinde, ortada Çilek & Chia.
+- **Açılış sahnesi:** çiftlik mutfağı sahnesi (meşe tezgâh, pencereden bahçe ışığı); beş granola meşe kaidelerin üzerinde, ortada Çilek & Chia. Sahne bu site için üretildi (yapay zekâ görseli), geniş ekranda kenarlar uzatılarak tamamlanır.
 - **Slaytlar:** Yakından, Paketi çevir, Granola nasıl yapılır?, Her an, Tüm ürünler ve Bülten.
 - **Diğer sayfalar:** Mağaza (Granola, Bites, Cookie filtreleri), 11 ürün sayfası, Hikayemiz ve İletişim.
 
@@ -55,6 +55,6 @@ Kaynak görseller `tools/.cache/src` altında durur ve git'e girmez:
 
 - `raw/`: momsnaturalfoods.com.tr ürün görselleri (`<ürün adresi>__<sıra>`).
 - `img/`: `tools/prep.py` çıktıları.
-- `hero-photo.png`: Freshbak orman sahnesi; `logo.png`: Mom's logosu.
+- `hero-photo.png`: çiftlik mutfağı sahnesi; `logo.png`: Mom's logosu.
 
 Demo özel paylaşım içindir. `robots.txt` bütün botları engeller ve her sayfada `noindex` var.

@@ -35,7 +35,7 @@ SOCIAL = [('ig_href', 'insta', 'Instagram')]
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'
 LOGO_CROP_H = None
-STAGE_EXT = 'edge'
+STAGE_EXT = 'mirror'
 HERO_PHOTO = 'hero-photo.png'
 LOGO_W, LOGO_H = 78, 56
 LOGO_FULL_W, LOGO_FULL_H = 140, 101
@@ -137,14 +137,13 @@ PACK = 'şişe'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('kekik-bali', 148, 716, 262), ('limonlu', 452, 727, 336), ('cam-bali', 830, 742, 362),
-          ('soguk-sikim', 1217, 727, 352), ('cilek-receli', 1523, 714, 200)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]
+PODIUM = [('kekik-bali', 311, 685, 262), ('limonlu', 548, 605, 336), ('cam-bali', 835, 670, 362), ('soguk-sikim', 1137, 605, 352), ('cilek-receli', 1370, 690, 200)]
+PODIUM_LBL = [(311, 780), (548, 700), (835, 765), (1137, 700), (1370, 785)]
 PODIUM_C = 2
-PODIUM_RIM = '#fff3c4'
+PODIUM_RIM = '#ffd9a0'
 HERO_TITLE_TOP = 150
 HERO_BAR_TOP = 884
-HERO_BG = '#1d4a1e'
+HERO_BG = '#7a6a48'
 
 HOME_TITLE = 'Datça Köy Ürünleri | 1948’den beri Datça’dan bal, zeytinyağı ve reçel'
 HOME_DESC = 'Datça Köy Ürünleri: Yarımada’nın çam ve kekik balları, soğuk sıkım zeytinyağları, çeşnili zeytinyağları ve şekersiz reçeller.'

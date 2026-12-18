@@ -6,7 +6,7 @@ Bu site Freshbak tasarımıyla, `../sablon` şablonundan kuruldu. Markaya özgü
   - 7 klasik meyve bar (elma + yaban mersini, ahududu, böğürtlen, çilek, erik, vişne, şeftali), 24'lü paket.
   - 4 tropik meyve bar (elma + ananas, incir, muz, mango), 24'lü paket.
   - 3 Jelimey (klasik, ekşi, tropik), 35 g tek paket.
-- **Açılış sahnesi:** şablonun orman sahnesi; beş bar kütük kaidelerin üzerinde, ortada Çilek + Elma.
+- **Açılış sahnesi:** elma bahçesi sahnesi; beş bar pastel kaidelerin üzerinde, ortada Çilek + Elma. Sahne bu site için üretildi (yapay zekâ görseli), geniş ekranda kenarlar aynalanarak tamamlanır.
 - **Slaytlar:** Yakından, İçinde ne var?, Meyve bar nasıl yapılır?, Her an, Tüm ürünler ve Bülten.
 - **Diğer sayfalar:** Mağaza (Klasik, Tropik, Jelimey filtreleri), 14 ürün sayfası, Hakkımızda ve İletişim.
 
@@ -49,6 +49,6 @@ node tools/poster.js
 ```
 
 Kaynak görseller `tools/.cache/src` altında durur ve git'e girmez (`raw/`: mixmey.com ürün görselleri, `img/`:
-prep çıktıları, `hero-photo.png`: orman sahnesi, `logo.png`: Mixmey logosu).
+prep çıktıları, `hero-photo.png`: elma bahçesi sahnesi (bu site için üretildi), `logo.png`: Mixmey logosu).
 
 Demo özel paylaşım içindir. `robots.txt` bütün botları engeller ve her sayfada `noindex` var.

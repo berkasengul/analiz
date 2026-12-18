@@ -34,7 +34,7 @@ Granolalarınızı incelerken ürünlerin ve hikâyenizin mevcut hazır şablond
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada orman sahnesinde, kütük kaideler üzerinde dönen 3D granola poşetleri
+- Anasayfada çiftlik mutfağı sahnesinde, meşe kaideler üzerinde dönen 3D granola poşetleri
 - Granola, Bites ve Cookie serilerinden 11 ürün; her ürüne ait renkli bir sahne
 - Fiyatlar, besin değerleri ve içindekiler sizin sitenizdeki bilgilerle birebir
 - Paketi sürükleyip çevirme (ön/arka yüz), sepet, mobil uyumlu tasarım ve Hikayemiz sayfası
@@ -53,7 +53,7 @@ Saygılarımla,
 ```text
 Merhaba Mom's ekibi 👋 Granolalarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]
 
-Kütük kaidelerde dönen poşetler, her ürüne özel sahne ve sepet var; fiyatlar ve içerikler sizin sitenizdeki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
+Meşe kaidelerde dönen poşetler, her ürüne özel sahne ve sepet var; fiyatlar ve içerikler sizin sitenizdeki gibi. Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?
 ```
 
 ## 3) Hatırlatma (3–4 gün sonra cevap gelmezse, e-posta)

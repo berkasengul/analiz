@@ -40,7 +40,7 @@ SOCIAL = [('ig_href', 'insta', 'Instagram'), ('yt_href', 'yt', 'YouTube'), ('li_
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'
 LOGO_CROP_H = None
-STAGE_EXT = 'edge'
+STAGE_EXT = 'mirror'
 HERO_PHOTO = 'hero-photo.png'
 LOGO_W, LOGO_H = 120, 34
 LOGO_FULL_W, LOGO_FULL_H = 170, 49
@@ -128,15 +128,14 @@ NEWS_H = ('Dokuru bültenine katılın,', 'yeni lezzetlerden ve kampanyalardan i
 PACK = 'kap'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
-PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('mango', 148, 716, 200), ('yaban-mersini', 452, 727, 236), ('cilek', 830, 742, 272),
-          ('mor-ejder', 1217, 727, 236), ('portakal', 1523, 714, 200)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]
+PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 600
+PODIUM = [('mango', 241, 722, 132), ('yaban-mersini', 489, 696, 180), ('cilek', 835, 662, 218), ('mor-ejder', 1183, 696, 180), ('portakal', 1431, 722, 132)]
+PODIUM_LBL = [(241, 817), (489, 791), (835, 757), (1183, 791), (1431, 817)]
 PODIUM_C = 2
-PODIUM_RIM = '#fff3c4'
+PODIUM_RIM = '#ffffff'
 HERO_TITLE_TOP = 150
 HERO_BAR_TOP = 884
-HERO_BG = '#1d4a1e'
+HERO_BG = '#dcefe2'
 
 HOME_TITLE = 'Dokuru | Dondurularak kurutulmuş çıtır meyve cipsleri'
 HOME_DESC = 'Dokuru Original: freeze dry yöntemiyle dondurularak kurutulmuş çilek, yaban mersini, mango, ejder meyvesi ve daha fazlası. Şeker ilavesiz, katkısız.'
@@ -212,5 +211,6 @@ ABOUT = dict(
 CONTACT_LEAD = 'Sipariş, toptan, bayilik ve iş birliği talepleriniz için bizi arayabilir, WhatsApp’tan yazabilir ya da e-posta gönderebilirsiniz. Merkez ofis: Kayabaşı Mh. Ulubatlı Hasan Cd. No:2H/10, Başakşehir / İstanbul.'
 
 EXTRA_CSS = '''
+.pg-home .hdr:not(.is-stuck) .hdr__nav a { color: #14502a !important; text-shadow: 0 1px 10px rgba(255, 255, 255, .7) !important; }
 .hdr__logo { background: #fff; border-radius: 999px; padding: 8px 18px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }
 '''
