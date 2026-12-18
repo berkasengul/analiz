@@ -129,7 +129,7 @@ PACK = 'kap'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 600
-PODIUM = [('mango', 241, 722, 132), ('yaban-mersini', 489, 696, 180), ('cilek', 835, 662, 218), ('mor-ejder', 1183, 696, 180), ('portakal', 1431, 722, 132)]
+PODIUM = [('mango', 241, 722, 178), ('yaban-mersini', 489, 696, 243), ('cilek', 835, 662, 294), ('mor-ejder', 1183, 696, 243), ('portakal', 1431, 722, 178)]
 PODIUM_LBL = [(241, 817), (489, 791), (835, 757), (1183, 791), (1431, 817)]
 PODIUM_C = 2
 PODIUM_RIM = '#ffffff'

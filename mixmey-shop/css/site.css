@@ -1959,5 +1959,13 @@ body.is-fp.pg-home[data-theme="dark"] .hdr:not(.is-stuck) .hdr__logo img { displ
   .hero--fb .hero__title { top: 13% !important; font-size: 3.6cqw; grid-auto-flow: row; gap: 0; }
 }
 
+/* ---------- geniş ekran: sahne ekranı enine doldurur (en fazla %20'si üstten kırpılır), başlık tek satır, menünün hemen altında ---------- */
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+  .hero--jar .hero__stage { --sw: min(100vw, calc(100vh * 2.1322)); bottom: 0; }
+  .hero--jar .hero__title { grid-auto-flow: column; gap: 0; font-size: min(3.5cqw, 5.4vh);
+    top: calc(var(--hdr) + 6px - (100vh - var(--sw) * .5628)) !important; }
+  .hero--jar .hero__title .ln { padding-left: .12em; padding-right: .12em; }
+}
+
 /* ---------- marka katmanı (marka.EXTRA_CSS) ---------- */
 .hdr__logo { background: #fff; border-radius: 999px; padding: 8px 18px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }

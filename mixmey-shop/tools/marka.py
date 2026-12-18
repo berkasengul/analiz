@@ -163,7 +163,7 @@ PACK = 'paket'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 600
-PODIUM = [('bar-muz', 249, 735, 250), ('bar-yaban-mersini', 501, 648, 280), ('bar-cilek', 835, 590, 268), ('bar-ananas', 1170, 648, 280), ('bar-mango', 1424, 733, 250)]
+PODIUM = [('bar-muz', 249, 735, 290), ('bar-yaban-mersini', 501, 648, 300), ('bar-cilek', 835, 590, 262), ('bar-ananas', 1170, 648, 300), ('bar-mango', 1424, 733, 290)]
 PODIUM_LBL = [(249, 830), (501, 743), (835, 685), (1170, 743), (1424, 828)]
 PODIUM_C = 2
 PODIUM_RIM = '#fff6d8'

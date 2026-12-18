@@ -137,7 +137,7 @@ PACK = 'şişe'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('kekik-bali', 311, 685, 262), ('limonlu', 548, 605, 336), ('cam-bali', 835, 670, 362), ('soguk-sikim', 1137, 605, 352), ('cilek-receli', 1370, 690, 200)]
+PODIUM = [('kekik-bali', 311, 685, 280), ('limonlu', 548, 605, 290), ('cam-bali', 835, 670, 340), ('soguk-sikim', 1137, 605, 290), ('cilek-receli', 1370, 690, 215)]
 PODIUM_LBL = [(311, 780), (548, 700), (835, 765), (1137, 700), (1370, 785)]
 PODIUM_C = 2
 PODIUM_RIM = '#ffd9a0'
@@ -220,5 +220,6 @@ CONTACT_LEAD = 'Sipariş, toptan ve mağaza bilgisi için bizi arayabilir ya da 
 
 # logo koyu sahnede okunsun diye krem bir kapsül
 EXTRA_CSS = '''
+.hero__title .ln span, .hero__title em { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 22px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); }
 .hdr__logo { background: #fbf7ec; border-radius: 999px; padding: 4px 16px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }
 '''

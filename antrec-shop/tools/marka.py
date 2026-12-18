@@ -166,7 +166,7 @@ PACK = 'kavanoz'
 
 # ------------------------------------------------------------------ anasayfa (şablonun orman sahnesi, ölçüler aynı)
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 500
-PODIUM = [('kayisi', 252, 627, 272), ('visne', 503, 636, 300), ('cilek', 836, 650, 322), ('gul', 1167, 636, 300), ('yaban-mersini', 1420, 627, 272)]
+PODIUM = [('kayisi', 252, 627, 285), ('visne', 503, 636, 310), ('cilek', 836, 650, 330), ('gul', 1167, 636, 310), ('yaban-mersini', 1420, 627, 285)]
 PODIUM_LBL = [(252, 722), (503, 731), (836, 745), (1167, 731), (1420, 722)]
 PODIUM_C = 2
 PODIUM_RIM = '#ffe2b8'
