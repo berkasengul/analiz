@@ -6,7 +6,8 @@ fiyatın yanındaki eski fiyat, besin değeri tabloları 100 g, ürün açıklam
 infografikleri (içindekiler ve içerik oranları), antebella.com.tr (logo, sloganlar), mağaza künyesi.
 Ücretsiz kargo eşiği mağazada yazdığı gibi 750 TL.
 Görseller: tools/prep.py, mağazadaki stüdyo çekimlerinden kavanozu zeminden ayırır (tools/.cache/src/img).
-Sahne: yeşil zeminde kütük kaideler; öndeki süs Antebella görsellerinden kesilmiş Antep fıstıkları (tools/scene.py).
+Anasayfa sahnesi: renkli niş duvarı (hero-niche.png); kavanozlar nişlere oturur.
+Ürün sahneleri: tools/bgs.py, her ürünün kendi renginde zemin + içindeki kuruyemiş (Antebella infografiklerinden kesilmiş).
 """
 
 # ------------------------------------------------------------------ kimlik
@@ -35,8 +36,9 @@ SOCIAL = [('ig_href', 'insta', 'Instagram')]
 # ------------------------------------------------------------------ görseller (tools/.cache/src)
 LOGO = 'logo.png'
 LOGO_CROP_H = None
-STAGE_EXT = 'edge'
-HERO_PHOTO = 'hero-photo.png'      # tools/scene.py üretir
+STAGE_EXT = 'wall'
+HERO_PHOTO = 'hero-niche.png'      # renkli niş duvarı
+BG_IMG = 'bg/{id}.jpg'             # ürün sahneleri: tools/bgs.py
 LOGO_W, LOGO_H = 152, 42
 LOGO_FULL_W, LOGO_FULL_H = 180, 50
 IMG_PATTERN = 'img/{id}'
@@ -46,7 +48,12 @@ PRODUCT_URL = 'https://www.antepsanshop.com/{slug}'
 RECOLOR = dict(hue=96, sat=0.9, light_hue=44, light_sat=0.7)
 # Freshbak'in çilek kırmızısı → fıstık zarının mor-kırmızısı
 OVERRIDES = {'#c8202f': '#9c2f45', '#d8333a': '#a8384e', '#e2394e': '#b5465a', '#b02a4a': '#7a2236'}
-EXTRA_CSS = ''
+EXTRA_CSS = '''
+.hero--jar .hero__title { left: 53.4%; font-size: 3.5cqw; color: #fff; }
+.hero--jar .hero__title em { color: #fff6d8; text-shadow: 0 2px 0 rgba(120, 40, 20, .18), 0 6px 14px rgba(110, 40, 15, .25); }
+.hero--jar .hero__bar { left: 48.45%; }
+.hero--jar .hero__hint { color: rgba(90, 30, 20, .75); }
+'''
 
 # ------------------------------------------------------------------ ürünler
 def dark(h, k=.62):
@@ -195,16 +202,17 @@ LOGO_FULL_ALT = 'Antebella'
 NEWS_H = ('Antebella bültenine katılın,', 'yeni lezzetlerden ilk siz haberdar olun.')
 PACK = 'kavanoz'
 
-# ------------------------------------------------------------------ anasayfa: yeşil zeminde kütük kaideler
+# ------------------------------------------------------------------ anasayfa: renkli niş duvarı, kavanozlar nişlerde
 PODIUM_W, PODIUM_H, PODIUM_HZ = 1672, 941, 470
-PODIUM = [('sos-320', 148, 716, 262), ('krema-320', 452, 727, 214), ('ezme-320', 830, 742, 250),
-          ('kakaolu-findik', 1217, 727, 214), ('kaju', 1523, 714, 196)]
-PODIUM_LBL = [(148, 806), (452, 822), (830, 860), (1217, 822), (1523, 806)]
+# (ürün, orta x, taban y, yükseklik): nişlerin tabanı (sol alt kemer, sol üst kemer, daire, sağ üst eşkenar, sağ alt dalga)
+PODIUM = [('krema-320', 280, 868, 250), ('sos-320', 470, 418, 300), ('ezme-320', 810, 866, 262),
+          ('kakaolu-findik', 1300, 422, 236), ('kaju', 1351, 864, 240)]
+PODIUM_LBL = [(280, 905), (470, 448), (810, 905), (1300, 452), (1351, 905)]
 PODIUM_C = 2
 PODIUM_RIM = '#fff3c4'
-HERO_TITLE_TOP = 150
-HERO_BAR_TOP = 884
-HERO_BG = '#1e3516'
+HERO_TITLE_TOP = 72
+HERO_BAR_TOP = 908
+HERO_BG = '#f0896a'
 
 HOME_TITLE = 'Antebella | Antep fıstığı ezmesi, fıstık kreması ve kuruyemiş kremaları'
 HOME_DESC = 'Antepsan’dan Antebella: %70 Antep fıstığıyla fıstık ezmeleri, Antep fıstığı kremaları, kaju, badem ve fındık kremaları, waffle sosları.'

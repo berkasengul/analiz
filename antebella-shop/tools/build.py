@@ -189,7 +189,11 @@ def process_images(items):
         cut = Image.open(os.path.join(CACHE, f'{it["id"]}-cut.png'))
         c = cut.copy(); c.thumbnail((900, 900), Image.LANCZOS); c.save(os.path.join(d, 'cut.webp'), 'WEBP', quality=86, method=6)
         c = cut.copy(); c.thumbnail((420, 420), Image.LANCZOS); c.save(os.path.join(d, 'cut-s.webp'), 'WEBP', quality=82, method=6)
-        src = scene_bg(o)
+        bgf = getattr(M, 'BG_IMG', '') and S(M.BG_IMG.format(id=o['id']))
+        if bgf and os.path.exists(bgf):   # markaya özel ürün sahnesi (ör. tools/bgs.py üretir)
+            src = Image.open(bgf).convert('RGB').resize((1400, 1400), Image.LANCZOS)
+        else:
+            src = scene_bg(o)
         src.save(os.path.join(d, 'bg.webp'), 'WEBP', quality=80, method=6)
         s2 = src.copy(); s2.thumbnail((640, 640), Image.LANCZOS); s2.save(os.path.join(d, 'bg-s.webp'), 'WEBP', quality=76, method=6)
         src.resize((48, 48), Image.BOX).filter(ImageFilter.GaussianBlur(4)).save(os.path.join(d, 'bgb.webp'), 'WEBP', quality=90)

@@ -1958,3 +1958,9 @@ body.is-fp.pg-home[data-theme="dark"] .hdr:not(.is-stuck) .hdr__logo img { displ
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .hero--fb .hero__title { top: 13% !important; font-size: 3.6cqw; grid-auto-flow: row; gap: 0; }
 }
+
+/* ---------- marka katmanı (marka.EXTRA_CSS) ---------- */
+.hero--jar .hero__title { left: 53.4%; font-size: 3.5cqw; color: #fff; }
+.hero--jar .hero__title em { color: #fff6d8; text-shadow: 0 2px 0 rgba(120, 40, 20, .18), 0 6px 14px rgba(110, 40, 15, .25); }
+.hero--jar .hero__bar { left: 48.45%; }
+.hero--jar .hero__hint { color: rgba(90, 30, 20, .75); }

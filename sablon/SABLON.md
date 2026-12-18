@@ -91,6 +91,7 @@ cp -r sablon yeni-firma-shop && cd yeni-firma-shop
   freeze dry meyve cümlesidir).
 - Ürün fotoğrafı düz zeminde çekilmişse paket `rembg` ile ayrılabilir (örnek: `../findikcim-shop/tools/prep.py`).
 - Fotoğrafa basılmış rozetleri (kapağa taşan yıldız vb.) temizleme ve etiket deliklerini doldurma örneği: `../antebella-shop/tools/prep.py`.
+- Ürüne özel sahne: `marka.BG_IMG = 'bg/{id}.jpg'` verilirse build.py ürün arka planını bu dosyadan alır (yoksa renkten üretir). Örnek üretici: `../antebella-shop/tools/bgs.py`.
 - Hazır sahnenin önündeki süsleri değiştirmek için örnek: `../findikcim-shop/tools/scene.py`
   (meyveler silinir, yerine müşterinin fotoğrafından kesilen fındıklar konur).
 
