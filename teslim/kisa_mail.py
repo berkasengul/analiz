@@ -23,11 +23,11 @@ import firmalar as F  # noqa: E402
 EK = {
     'antebella': ('Kavanozlarınız', 'd-urun_ezme-320_html.jpg', None),
     'moms': ('Granola paketleriniz', 'd-urun_granola-cilek-chia_html.jpg', None),
-    'mixmey': ('Meyve barlarınız', 'd-urun_bar-cilek_html.jpg', None),
-    'antrec': ('Reçel kavanozlarınız', 'd-urun_cilek_html.jpg', None),
-    'datca': ('Kavanoz ve şişeleriniz', 'd-urun_cam-bali_html.jpg', 'https://poetic-tapioca-4a33a0.netlify.app'),
+    'mixmey': ('Meyve barlarınız', 'd-urun_bar-cilek_html.jpg', 'https://mixmey.netlify.app'),
+    'antrec': ('Reçel kavanozlarınız', 'd-urun_cilek_html.jpg', 'https://antalyarecelcisi.netlify.app'),
+    'datca': ('Kavanoz ve şişeleriniz', 'd-urun_cam-bali_html.jpg', 'https://ballibadem.netlify.app'),
     'dokuru': ('Meyve cipsi kaplarınız', 'd-urun_cilek_html.jpg', None),
-    'haphug': ('Poşetleriniz', 'd-urun_cilek_html.jpg', None),
+    'haphug': ('Poşetleriniz', 'd-urun_cilek_html.jpg', 'https://haphug.netlify.app'),
 }
 KONU = 'Firmanız için 3D online mağaza tasarımı'
 

@@ -2,4 +2,4 @@ Merhaba,
 
 Firmanız için 3D bir online mağaza tasarladık. Meyve barlarınız sitede 3D sergileniyor; müşteri ürünü çevirip her yönden inceleyebiliyor.
 
-Göz atmak isterseniz: [DEMO LİNKİ]
+Göz atmak isterseniz: https://mixmey.netlify.app
