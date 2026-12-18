@@ -36,7 +36,7 @@
 
 ## Instagram açıklaması (öneri)
 Sabah çantaya koyduğun muz, teneffüste bu hâlde mi? 🍌😕
-Madame Lyras Dondurularak Kurutulmuş Muz çantada ezilmez, istediğin an çıtır çıtır.
+Madame Lyras Dondurularak Kurutulmuş Muz çantanda dursun, istediğin an aç, çıtır çıtır ye.
 %100 doğal · katkısız · 16 g
 
 Bozulmasını bekleme, taze taze ye!
