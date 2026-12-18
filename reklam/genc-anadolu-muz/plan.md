@@ -26,3 +26,19 @@
 - Freeze-dried muz dilimleri gerçekte soluk krem rengi, gözenekli ve kuru. Görseller buna göre üretildi; ürün olduğundan farklı gösterilmiyor.
 - "taze taze ye" ürün için tazelik iddiası gibi okunabilir. Yayından önce firma onayı alınmalı.
 - Klip maliyeti (tahmin): 5 sn dikey klip başına 35 kredi (Seedance 2.5). 8 yapay zekâ sahnesi ≈ 280 kredi; 5–6. sahneler gerçek çekilirse ≈ 210 kredi.
+
+## Üretilen video (v1)
+- `muz-reels.mp4`: 1080x1920, 30 fps, 22,3 sn, -14 LUFS. Kapak: `muz-reels-kapak.jpg`.
+- Klipler: Kling 3.0, görselden video, 8 klip × 10 kredi = 80 Higgsfield kredisi (ilk tahmindeki Seedance 2.5 klip başına 35 krediydi; 102 kredilik bütçeye göre Kling seçildi). Her klipten sadece temiz ilk 1,4–3,6 sn kullanıldı.
+- Paket sahneleri (4, 5): Kling boş sarı poşetle üretti, gerçek etiket kare kare takip edilerek giydirildi (`etiket_video.py`; 4. sahne kenar takibi, 5. sahne ECC öteleme takibi).
+- Müzik: HeyGen Lyria 3 Pro ile üretilmiş özgün enstrümantal (2 HeyGen kredisi). Ses efektleri: Epidemic Sound (Higgsfield üzerinden lisanslı indirme): fermuar, ezilme, paket yırtma, dökülme, çıtırtı.
+- Kurgu: `kurgu.py`. Ürün girene kadar müzik susuyor, 5. sn'de paketle birlikte giriyor; ısırıktan sonra 0,7 sn sessizlik + tek çıtırtı, ardından slogan.
+
+## Instagram açıklaması (öneri)
+Sabah çantaya koyduğun muz, teneffüste bu hâlde mi? 🍌😕
+Madame Lyras Dondurularak Kurutulmuş Muz çantada ezilmez, istediğin an çıtır çıtır.
+%100 doğal · katkısız · 16 g
+
+Bozulmasını bekleme, taze taze ye!
+
+#madamelyras #kurutulmuşmuz #freezedried #sağlıklıatıştırmalık #okulatıştırmalığı #doğal #katkısız
