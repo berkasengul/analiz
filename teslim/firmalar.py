@@ -85,7 +85,7 @@ Granolalarınızı incelerken ürünlerin ve hikâyenizin mevcut hazır şablond
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada orman sahnesinde, kütük kaideler üzerinde dönen 3D granola poşetleri
+- Anasayfada çiftlik mutfağı sahnesinde, meşe kaideler üzerinde dönen 3D granola poşetleri
 - Granola, Bites ve Cookie serilerinden 11 ürün; her ürüne ait renkli bir sahne
 - Fiyatlar, besin değerleri ve içindekiler sizin sitenizdeki bilgilerle birebir
 - Paketi sürükleyip çevirme (ön/arka yüz), sepet, mobil uyumlu tasarım ve Hikayemiz sayfası
@@ -97,7 +97,7 @@ Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isteri
 Saygılarımla,
 ''' + IMZA,
         dm=('@momsnaturalfoods', "Merhaba Mom's ekibi 👋 Granolalarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n"
-            'Kütük kaidelerde dönen poşetler, her ürüne özel sahne ve sepet var; fiyatlar ve içerikler sizin sitenizdeki gibi. '
+            'Meşe kaidelerde dönen poşetler, her ürüne özel sahne ve sepet var; fiyatlar ve içerikler sizin sitenizdeki gibi. '
             'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
         wa=None,
     ),
@@ -130,7 +130,7 @@ Mixmey'in rengârenk ambalajları ve “meyvenin bar hali” fikri bence interne
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D meyve barlar; kaydırdıkça meyve değişiyor
+- Anasayfada elma bahçesinde, pastel kaidelerin üzerinde dönen 3D meyve barlar; kaydırdıkça meyve değişiyor
 - 11 meyve bar ve 3 Jelimey; her ürüne kendi renginde bir sahne, paketi sürükleyip çevirme
 - Fiyatlar, içindekiler ve besin değerleri sitenizdeki bilgilerle birebir
 - Sepet, mobil uyumlu tasarım, Hakkımızda ve İletişim sayfaları
@@ -142,7 +142,7 @@ Bu e-postayı pazarlama veya e-ticaret tarafındaki ilgili kişiye iletebilirsen
 Saygılarımla,
 ''' + IMZA,
         dm=('@mixmeymeyvebar', 'Merhaba Mixmey ekibi 👋 Ambalajlarınıza bayıldım ve Mixmey için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
-            'Kütük kaidelerde dönen meyve barlar, her ürüne kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. '
+            'Elma bahçesinde pastel kaidelerde dönen meyve barlar, her ürüne kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. '
             'Bakıp ne düşündüğünüzü söylerseniz sevinirim. Bu konuyla pazarlama tarafında kim ilgileniyor, öğrenebilir miyim?'),
         wa=None,
     ),
@@ -173,7 +173,7 @@ Gurme Serisi reçellerinizi incelerken o rengârenk kavanozların ve “60 derec
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D reçel kavanozları
+- Anasayfada turunç ağaçlı bir terasta, mermer kaidelerin üzerinde dönen 3D reçel kavanozları
 - Gurme Serisi’nden 18 reçel; her kavanoza kendi renginde bir sahne, kavanozu sürükleyip çevirme
 - Fiyatlar, içindekiler ve besin değerleri sitenizdeki bilgilerle birebir
 - Sepet, mobil uyumlu tasarım, Hakkımızda ve İletişim sayfaları
@@ -185,7 +185,7 @@ Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isteri
 Saygılarımla,
 ''' + IMZA,
         dm=('@antalya_recelcisi', 'Merhaba Antalya Reçelcisi ekibi 👋 Gurme Serisi kavanozlarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
-            'Kütük kaidelerde dönen kavanozlar, her reçele kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. '
+            'Mermer kaidelerde dönen kavanozlar, her reçele kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. '
             'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
         wa=('0538 223 07 07', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Antalya Reçelcisi için 3D kavanoz vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
             'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
@@ -219,7 +219,7 @@ Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret sitel
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D bal kavanozları ve zeytinyağı şişeleri
+- Anasayfada denize bakan bir zeytinlikte, taş kaidelerin üzerinde dönen 3D bal kavanozları ve zeytinyağı şişeleri
 - Ballar, zeytinyağları, çeşnili yağlar ve şekersiz reçellerden 18 ürün; her ürüne kendi renginde bir sahne, şişeyi sürükleyip çevirme
 - “Taş mengeneden soğuk sıkıma” bölümü ve 1948’den bugüne hikâyeniz
 - Fiyatlar mağazanızdakiyle aynı; sepet, mobil uyumlu tasarım, Hikayemiz ve İletişim sayfaları
@@ -231,7 +231,7 @@ Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isteri
 Saygılarımla,
 ''' + IMZA,
         dm=('@datca_koy_urunleri', 'Merhaba Datça Köy Ürünleri ekibi 👋 Balınız ve zeytinyağlarınız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
-            'Kütük kaidelerde dönen kavanoz ve şişeler, 1948’den bugüne hikâyeniz ve sepet var; fiyatlar ballibadem.com’daki gibi. '
+            'Zeytinlikte taş kaidelerde dönen kavanoz ve şişeler, 1948’den bugüne hikâyeniz ve sepet var; fiyatlar ballibadem.com’daki gibi. '
             'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
         wa=('0542 712 30 30', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Datça Köy Ürünleri için 3D vitrinli örnek bir mağaza sitesi hazırladım: [DEMO LİNKİ]\n\n'
             'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
@@ -265,7 +265,7 @@ Renkli kaplarınız ve “15 gramlık kapta 150 gram taze çilek” fikri çok g
 👉 [DEMO LİNKİ]
 
 Sitede neler var:
-- Anasayfada kütük kaidelerin üzerinde dönen 3D Dokuru kapları
+- Anasayfada nane yeşili bir stüdyoda, beyaz kaidelerin üzerinde dönen 3D Dokuru kapları
 - 15 meyve cipsi; her meyveye kendi renginde bir sahne, kabı sürükleyip çevirme
 - Freeze dry anlatımı ve 50 yıllık meyvecilik hikâyeniz
 - Fiyatlar ve stok durumu dokuru.tr’deki gibi; sepet, mobil uyumlu tasarım, Hikayemiz ve İletişim sayfaları
@@ -277,9 +277,55 @@ Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isteri
 Saygılarımla,
 ''' + IMZA,
         dm=('@dokuru', 'Merhaba Dokuru ekibi 👋 Kaplarınıza bayıldım ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
-            'Kütük kaidelerde dönen kaplar, her meyveye kendi renginde sahne, freeze dry anlatımı ve sepet var; fiyatlar dokuru.tr’deki gibi. '
+            'Beyaz kaidelerde dönen kaplar, her meyveye kendi renginde sahne, freeze dry anlatımı ve sepet var; fiyatlar dokuru.tr’deki gibi. '
             'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
         wa=('0252 606 02 26', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Dokuru için 3D kap vitrinli örnek bir mağaza sitesi hazırladım: [DEMO LİNKİ]\n\n'
+            'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
+    ),
+    dict(
+        key='haphug', ad='HapHug / İnerji Mühendislik Ltd. Şti.', yer='Pamukkale, Denizli',
+        urun='Freeze dried (dondurularak kurutulmuş) meyveler, 20–30 g poşet; ayrıca toz karışımlar ve toptan paketler',
+        site='haphug.com.tr (ikas mağaza)',
+        durum='Ürün fotoğrafları çok iyi (renkli poşetler, uçuşan meyveler) ama mağaza sıradan bir ikas teması; '
+              'besin tabloları ürün görsellerinin arasına gömülü, “20 g paket = 200 g taze çilek” fikri hiçbir yerde öne çıkmıyor.',
+        demo='haphug-site.zip',
+        iletisim=[
+            ('WhatsApp', '0258 263 09 20', 'İletişim sayfasında “HapHug Whatsapp İletişim Numarası” olarak yazıyor'),
+            ('E-posta', 'info@haphug.com', 'İletişim sayfası ve Mesafeli Satış Sözleşmesi (dikkat: .com.tr değil .com)'),
+            ('E-posta (KVKK)', 'haphug@haphug.com.tr', 'KVKK ve Gizlilik Politikası sayfası'),
+            ('Telefon (cep)', '0532 173 71 14', 'Mesafeli Satış Sözleşmesindeki satıcı telefonu'),
+            ('Instagram', '@haphugcom', 'https://www.instagram.com/haphugcom/'),
+            ('TikTok / YouTube', '@haphug · @haphug', 'Sitenin alt kısmındaki bağlantılar'),
+            ('Facebook', 'haphugcom', 'https://www.facebook.com/haphugcom'),
+            ('LinkedIn', 'HapHug', 'https://www.linkedin.com/company/82627177/'),
+            ('Adres', 'Kınıklı Mah. 6079 Sk. No:1 D:2, 20160 Pamukkale / Denizli', 'İnerji Mühendislik Ltd. Şti. (satıcı unvanı)'),
+        ],
+        to='info@haphug.com', cc='haphug@haphug.com.tr',
+        konu='HapHug için hazırladığım 3D mağaza tasarımı: 1 dakikalık önizleme',
+        eposta='''Merhaba HapHug ekibi,
+
+Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret siteleri tasarlıyorum.
+
+Poşet fotoğraflarınız ve “20 gramlık pakette 200 gram taze çilek” fikri çok güçlü; ama mağazada bunlar sıradan bir ürün ızgarasında kalıyor, besin tabloları da görsellerin arasında kayboluyor. Bunu göstermek için size özel örnek bir site hazırladım:
+
+👉 [DEMO LİNKİ]
+
+Sitede neler var:
+- Anasayfada kaidelerin üzerinde dönen 3D HapHug poşetleri; kaydırdıkça meyve değişiyor
+- 16 tekli paket; her meyveye kendi renginde bir sahne, poşeti sürükleyip çevirme
+- Besin değerleri okunur bir tabloda, “kaç gram taze meyveden” bilgisi her üründe
+- Fiyatlar ve stok durumu haphug.com.tr’deki gibi; sepet, mobil uyumlu tasarım, Hikayemiz ve İletişim sayfaları
+
+Mevcut ikas altyapınız (ödeme, kargo, üyelik) olduğu gibi kalabilir; tasarım mağazanıza uygulanabilir.
+
+Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isterim.
+
+Saygılarımla,
+''' + IMZA,
+        dm=('@haphugcom', 'Merhaba HapHug ekibi 👋 Poşetlerinize bayıldım ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Kaidelerde dönen poşetler, her meyveye kendi renginde sahne, besin tabloları ve sepet var; fiyatlar haphug.com.tr’deki gibi. '
+            'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
+        wa=('0258 263 09 20', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. HapHug için 3D poşet vitrinli örnek bir mağaza sitesi hazırladım: [DEMO LİNKİ]\n\n'
             'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
     ),
 ]

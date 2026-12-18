@@ -1,0 +1,1100 @@
+{
+"items": [
+{
+"id": "cilek",
+"handle": "cilek",
+"t": "HapHug Freeze Dried Çilek 20 g",
+"short": "Çilek",
+"sub": "20 g · strawberry",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Çilek",
+"fk": "cilek",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Çilek. 20 gramlık paketin yapımında 200 g taze çilek kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "cilek",
+"col_hex": "#dd5a60",
+"tile": "#d8434a",
+"dk": "#52191c",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"358 kcal",
+"100 g"
+],
+[
+"200 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 358,
+"kj": 1498,
+"yag": 0.9,
+"doymus": "<0,2",
+"karb": 87,
+"seker": 58,
+"lif": 13.1,
+"protein": 4.9
+},
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-cilek-20g",
+"ar": 0.542,
+"n": 1,
+"ni": -1,
+"bgc": "#331214",
+"bgl": "#f7a5a8"
+},
+{
+"id": "yaban-mersini",
+"handle": "yaban-mersini",
+"t": "HapHug Freeze Dried Yaban Mersini 20 g",
+"short": "Yaban Mersini",
+"sub": "20 g · blueberry",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Yaban Mersini",
+"fk": "yaban-mersini",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 152,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Yaban Mersini. 20 gramlık paketin yapımında 155 g taze yaban mersini kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "yaban-mersini",
+"col_hex": "#555b67",
+"tile": "#3e4552",
+"dk": "#181a1f",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"359 kcal",
+"100 g"
+],
+[
+"155 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 359,
+"kj": 1502,
+"yag": 1.4,
+"doymus": "<0,1",
+"karb": 75,
+"seker": 51,
+"lif": 18,
+"protein": 3.7
+},
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-yaban-mersini-20g",
+"ar": 0.5399,
+"n": 1,
+"ni": -1,
+"bgc": "#252a33",
+"bgl": "#d5e0f7"
+},
+{
+"id": "mango",
+"handle": "mango",
+"t": "HapHug Freeze Dried Mango 20 g",
+"short": "Mango",
+"sub": "20 g · mango",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Mango",
+"fk": "mango",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Mango. 20 gramlık paketin yapımında 140 g taze mango kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "mango",
+"col_hex": "#ecbf4b",
+"tile": "#e9b632",
+"dk": "#594513",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"140 g",
+"taze ürünle"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-mango-20g",
+"ar": 0.5163,
+"n": 1,
+"ni": -1,
+"bgc": "#33280e",
+"bgl": "#f7dd99"
+},
+{
+"id": "ananas",
+"handle": "ananas",
+"t": "HapHug Freeze Dried Ananas 25 g",
+"short": "Ananas",
+"sub": "25 g · pineapple",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Ananas",
+"fk": "ananas",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 160,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Ananas. 25 gramlık paketin yapımında 170 g taze ananas kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "ananas",
+"col_hex": "#cfc152",
+"tile": "#c9b83a",
+"dk": "#4c4616",
+"facts": [
+[
+"25 g",
+"net ağırlık"
+],
+[
+"346 kcal",
+"100 g"
+],
+[
+"170 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 346,
+"kj": 1448,
+"yag": 0.62,
+"doymus": "<0,1",
+"karb": 78.2,
+"seker": 59.1,
+"lif": 7.9,
+"protein": 2.8
+},
+"net": "25 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-ananas-25g",
+"ar": 0.5401,
+"n": 1,
+"ni": -1,
+"bgc": "#332f12",
+"bgl": "#f7eea3"
+},
+{
+"id": "frambuaz",
+"handle": "frambuaz",
+"t": "HapHug Freeze Dried Frambuaz 20 g",
+"short": "Frambuaz",
+"sub": "20 g · raspberry",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Frambuaz",
+"fk": "frambuaz",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 152,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Frambuaz. 20 gramlık paketin yapımında 140 g taze frambuaz kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "frambuaz",
+"col_hex": "#b04060",
+"tile": "#a5264a",
+"dk": "#3f0e1c",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"340 kcal",
+"100 g"
+],
+[
+"140 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 340,
+"kj": 1421,
+"yag": 4.4,
+"doymus": 0.2,
+"karb": 57,
+"seker": 34,
+"lif": 34.3,
+"protein": 7.6
+},
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-frambuaz-20g",
+"ar": 0.5387,
+"n": 1,
+"ni": -1,
+"bgc": "#331019",
+"bgl": "#f79fb7"
+},
+{
+"id": "bogurtlen",
+"handle": "bogurtlen",
+"t": "HapHug Freeze Dried Böğürtlen 20 g",
+"short": "Böğürtlen",
+"sub": "20 g · blackberry",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Böğürtlen",
+"fk": "bogurtlen",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 152,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Böğürtlen. 20 gramlık paketin yapımında 140 g taze böğürtlen kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "bogurtlen",
+"col_hex": "#8a3d50",
+"tile": "#7a2238",
+"dk": "#2e0d15",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"368 kcal",
+"100 g"
+],
+[
+"140 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 368,
+"kj": 1540,
+"yag": 3.1,
+"doymus": "<0,1",
+"karb": 79,
+"seker": 37,
+"lif": 22.4,
+"protein": 6.2
+},
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-bogurtlen-20g",
+"ar": 0.5387,
+"n": 1,
+"ni": -1,
+"bgc": "#33141b",
+"bgl": "#f7a9bb"
+},
+{
+"id": "butun-cilek",
+"handle": "butun-cilek",
+"t": "HapHug Freeze Dried Bütün Çilek 20 g",
+"short": "Bütün Çilek",
+"sub": "20 g · whole strawberry",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Bütün Çilek",
+"fk": "butun-cilek",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Bütün Çilek. 20 gramlık paketin yapımında 200 g taze çilek kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "butun-cilek",
+"col_hex": "#e4696e",
+"tile": "#e0555a",
+"dk": "#552022",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"200 g",
+"taze ürünle"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-butun-cilek-dondurularak-kurutulmus-20g",
+"ar": 0.5382,
+"n": 1,
+"ni": -1,
+"bgc": "#331516",
+"bgl": "#f7adaf"
+},
+{
+"id": "ejder",
+"handle": "ejder",
+"t": "HapHug Freeze Dried Ejder Meyvesi 20 g",
+"short": "Ejder Meyvesi",
+"sub": "20 g · dragon fruit",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Ejder Meyvesi",
+"fk": "ejder",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Ejder Meyvesi. 20 gramlık paketin yapımında 100 g taze ejder meyvesi kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "ejder",
+"col_hex": "#a64495",
+"tile": "#9a2a86",
+"dk": "#3b1033",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"100 g",
+"taze ürünle"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-ejder-meyvesi-dondurularak-kurutulmus-20g",
+"ar": 0.537,
+"n": 1,
+"ni": -1,
+"bgc": "#33122c",
+"bgl": "#f7a5e7"
+},
+{
+"id": "portakal",
+"handle": "portakal",
+"t": "HapHug Freeze Dried Portakal 20 g",
+"short": "Portakal",
+"sub": "20 g · orange",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Portakal",
+"fk": "portakal",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 120,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Portakal. 20 gramlık paketin yapımında 135 g taze portakal kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "portakal",
+"col_hex": "#ee9844",
+"tile": "#ec8a2a",
+"dk": "#5a3410",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"380 kcal",
+"100 g"
+],
+[
+"135 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 380,
+"kj": 1590,
+"yag": 1.3,
+"doymus": "<0,1",
+"karb": 83,
+"seker": 58,
+"lif": 22,
+"protein": 5.6
+},
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-portakal-20g",
+"ar": 0.5414,
+"n": 1,
+"ni": -1,
+"bgc": "#331f0c",
+"bgl": "#f7c594"
+},
+{
+"id": "elma",
+"handle": "elma",
+"t": "HapHug Freeze Dried Elma 20 g",
+"short": "Elma",
+"sub": "20 g · apple",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Elma",
+"fk": "elma",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 120,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Elma. 20 gramlık paketin yapımında 140 g taze elma kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "elma",
+"col_hex": "#c1605a",
+"tile": "#b84a44",
+"dk": "#461c1a",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"380 kcal",
+"100 g"
+],
+[
+"140 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 380,
+"kj": 1590,
+"yag": "<0,5",
+"doymus": "<0,1",
+"karb": 89,
+"seker": 69,
+"lif": 11.1,
+"protein": 1.4,
+"tuz": 0.02
+},
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-elma-20g",
+"ar": 0.5399,
+"n": 1,
+"ni": -1,
+"bgc": "#331715",
+"bgl": "#f7b2ad"
+},
+{
+"id": "muz",
+"handle": "muz",
+"t": "HapHug Freeze Dried Muz 30 g",
+"short": "Muz",
+"sub": "30 g · banana",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Muz",
+"fk": "muz",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Muz. 30 gramlık paketin yapımında 130 g taze muz kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "muz",
+"col_hex": "#dec195",
+"tile": "#d9b886",
+"dk": "#524633",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"367 kcal",
+"100 g"
+],
+[
+"130 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 367,
+"kj": 1536,
+"yag": 1.2,
+"doymus": "<0,6",
+"karb": 83,
+"seker": 59,
+"lif": 8.1,
+"protein": 3.5
+},
+"net": "30 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-muz-30g",
+"ar": 0.5387,
+"n": 1,
+"ni": -1,
+"bgc": "#332c21",
+"bgl": "#f7e5c9"
+},
+{
+"id": "incir",
+"handle": "incir",
+"t": "HapHug Freeze Dried İncir 30 g",
+"short": "İncir",
+"sub": "30 g · fig",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "İncir",
+"fk": "incir",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug İncir. 30 gramlık paketin yapımında 150 g taze incir kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "incir",
+"col_hex": "#986083",
+"tile": "#8a4a72",
+"dk": "#341c2b",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"364 kcal",
+"100 g"
+],
+[
+"150 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 364,
+"kj": 1523,
+"yag": 4.4,
+"doymus": "<0,8",
+"karb": 65,
+"seker": 56,
+"lif": 21.2,
+"protein": 6.2
+},
+"net": "30 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-incir-30g",
+"ar": 0.5384,
+"n": 1,
+"ni": -1,
+"bgc": "#331e2b",
+"bgl": "#f7c4e3"
+},
+{
+"id": "kayisi",
+"handle": "kayisi",
+"t": "HapHug Freeze Dried Kayısı 30 g",
+"short": "Kayısı",
+"sub": "30 g · apricot",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Kayısı",
+"fk": "kayisi",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 152,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Kayısı. 30 gramlık paketin yapımında 150 g taze kayısı kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "kayisi",
+"col_hex": "#e6a652",
+"tile": "#e39a3a",
+"dk": "#563b16",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"351 kcal",
+"100 g"
+],
+[
+"150 g",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 351,
+"kj": 1469,
+"yag": "<0,5",
+"doymus": "<0,1",
+"karb": 84,
+"seker": 45,
+"lif": 13.6,
+"protein": 3.2
+},
+"net": "30 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-kayisi-30g",
+"ar": 0.5377,
+"n": 1,
+"ni": -1,
+"bgc": "#33230f",
+"bgl": "#f7d19e"
+},
+{
+"id": "seftali",
+"handle": "seftali",
+"t": "HapHug Freeze Dried Şeftali 20 g",
+"short": "Şeftali",
+"sub": "20 g · peach",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Şeftali",
+"fk": "seftali",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Şeftali. 20 gramlık paketin yapımında 140 g taze şeftali kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "seftali",
+"col_hex": "#ee987e",
+"tile": "#ec8a6c",
+"dk": "#5a3429",
+"facts": [
+[
+"20 g",
+"net ağırlık"
+],
+[
+"140 g",
+"taze ürünle"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "20 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-seftali-20g",
+"ar": 0.5369,
+"n": 1,
+"ni": -1,
+"bgc": "#331f19",
+"bgl": "#f7c5b6"
+},
+{
+"id": "trabzon-hurmasi",
+"handle": "trabzon-hurmasi",
+"t": "HapHug Freeze Dried Trabzon Hurması 30 g",
+"short": "Trabzon Hurması",
+"sub": "30 g · persimmon",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Meyve",
+"fruit": "Trabzon Hurması",
+"fk": "trabzon-hurmasi",
+"col": [
+"meyveler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Trabzon Hurması. 30 gramlık paketin yapımında 150 g taze Trabzon hurması kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 meyve, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "trabzon-hurmasi",
+"col_hex": "#ed9c45",
+"tile": "#eb8f2c",
+"dk": "#593611",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"150 g",
+"taze ürünle"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": null,
+"net": "30 g",
+"use": [
+"Paketten doğrudan, atıştırmalık olarak.",
+"Yoğurdun, granolanın ve kahvaltılık gevreğin üzerine.",
+"Smoothie, dondurma ve tatlılara çıtır bir dokunuş.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-trabzon-hurmasi-30g",
+"ar": 0.5374,
+"n": 1,
+"ni": -1,
+"bgc": "#33200c",
+"bgl": "#f7c896"
+},
+{
+"id": "bezelye-misir",
+"handle": "bezelye-misir",
+"t": "HapHug Freeze Dried Bezelye & Mısır 30 g",
+"short": "Bezelye & Mısır",
+"sub": "30 g · corn & pea",
+"b": "HapHug",
+"k": "pouch",
+"kl": "Sebze",
+"fruit": "Bezelye & Mısır",
+"fk": "bezelye-misir",
+"col": [
+"sebzeler"
+],
+"qty": 1,
+"p": 144,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dondurularak kurutulmuş (freeze dry), çıtır HapHug Bezelye & Mısır. 30 gramlık paketin yapımında 60 g bezelye ve 85 g mısır taze bezelye ve mısır kullanılır.",
+"Paketin üzerinde üç söz yazar: vegan, %100 sebze, şeker ilavesiz. Katkı maddesi içermez."
+],
+"tx": "bezelye-misir",
+"col_hex": "#98b855",
+"tile": "#8aae3e",
+"dk": "#344218",
+"facts": [
+[
+"30 g",
+"net ağırlık"
+],
+[
+"359 kcal",
+"100 g"
+],
+[
+"60 g bezelye ve 85 g mısır",
+"taze ürünle"
+]
+],
+"nut": {
+"kcal": 359,
+"kj": 1500,
+"yag": 3.1,
+"doymus": 0.7,
+"karb": 67.5,
+"seker": 23.7,
+"lif": 18,
+"protein": 20.5
+},
+"net": "30 g",
+"use": [
+"Paketten doğrudan, çıtır atıştırmalık olarak.",
+"Salata ve çorbaların üzerine.",
+"Pilav, makarna ve sebze yemeklerine.",
+"Okul, iş ve yolculuk çantasına."
+],
+"src": "https://haphug.com.tr/freeze-dried-bezelye-misir-30g",
+"ar": 0.5396,
+"n": 1,
+"ni": -1,
+"bgc": "#293315",
+"bgl": "#dff7ad"
+}
+],
+"collections": {
+"meyveler": {
+"title": "Meyveler",
+"handles": [
+"cilek",
+"yaban-mersini",
+"mango",
+"ananas",
+"frambuaz",
+"bogurtlen",
+"butun-cilek",
+"ejder",
+"portakal",
+"elma",
+"muz",
+"incir",
+"kayisi",
+"seftali",
+"trabzon-hurmasi"
+]
+},
+"sebzeler": {
+"title": "Sebzeler",
+"handles": [
+"bezelye-misir"
+]
+}
+},
+"order": [
+"cilek",
+"yaban-mersini",
+"mango",
+"ananas",
+"frambuaz",
+"bogurtlen",
+"butun-cilek",
+"ejder",
+"portakal",
+"elma",
+"muz",
+"incir",
+"kayisi",
+"seftali",
+"trabzon-hurmasi",
+"bezelye-misir"
+]
+}
