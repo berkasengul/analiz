@@ -1814,6 +1814,10 @@ body.is-fp[data-theme="dark"] .hdr .hdr__cart .hdr__count { background: #143d18;
   .hero--jar .hero__go span { height: 3.2cqw; padding: 0 1.4cqw; }
   .hero--jar .hero__arr { width: 3.8cqw; height: 3.8cqw; }
   .hero--jar .hero__bar { top: 97% !important; }
+  .hero--jar .hero__go { font-size: 12px; height: 44px; min-height: 0; padding: 0 6px 0 14px; gap: 8px; }
+  .hero--jar .hero__go span { height: 34px; padding: 0 12px; }
+  .hero--jar .hero__bar { gap: 6px; }
+  .hero--jar .hero__go i { display: none; }
 }
 
 /* yakından: her kavanozun kendi rengi */

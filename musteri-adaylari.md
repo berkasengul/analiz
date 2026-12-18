@@ -23,7 +23,7 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 | Freshbak Crispy (Bakioğlu Holding) | Freeze dry meyve | Eski tarz şablon | +90 232 864 22 00 · Instagram @freshbakcrispy |
 | Frovia | Freeze dry dondurma | Hazır şablon | info@frovia.com.tr · Instagram @frovia.tr |
 | Natuva (Trabzon) | Kokulu üzüm ürünleri, hediye kutuları | Şablon, telif yılı 2023 | Instagram @natuvakokuluzum |
-| Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir mağaza sitesinde | info@inovagida.com · e-ticaret@antepsan.com.tr |
+| Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir Ticimax mağazasında (antepsanshop.com). Demo yapıldı (`antebella-shop`). | info@inovagida.com · e-ticaret@antepsan.com.tr |
 
 ## C: Sitesi iyi olanlar (şimdilik geç)
 

@@ -90,7 +90,8 @@ cp -r sablon yeni-firma-shop && cd yeni-firma-shop
   `tuz_birim='mg'`. Ürün sayfasındaki özet cümle `PDP['nut_line']` ile değiştirilebilir (varsayılan
   freeze dry meyve cümlesidir).
 - Ürün fotoğrafı düz zeminde çekilmişse paket `rembg` ile ayrılabilir (örnek: `../findikcim-shop/tools/prep.py`).
+- Fotoğrafa basılmış rozetleri (kapağa taşan yıldız vb.) temizleme ve etiket deliklerini doldurma örneği: `../antebella-shop/tools/prep.py`.
 - Hazır sahnenin önündeki süsleri değiştirmek için örnek: `../findikcim-shop/tools/scene.py`
   (meyveler silinir, yerine müşterinin fotoğrafından kesilen fındıklar konur).
 
-Şablonla kurulan siteler: `../evereat-shop` (Ever Eat), `../findikcim-shop` (Fındıkcım).
+Şablonla kurulan siteler: `../evereat-shop` (Ever Eat), `../findikcim-shop` (Fındıkcım), `../antebella-shop` (Antebella).
