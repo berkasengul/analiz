@@ -8,9 +8,7 @@ Yeni firma eklemek için FIRMALAR listesine bir sözlük ekleyip betiği yeniden
 aynı klasöre elle konur. Köşeli parantezli yerler ([DEMO LİNKİ], [Adınız], [Telefonunuz]) göndermeden önce doldurulur.
 """
 import os
-from email import charset as _cs
 from email.header import Header
-from email.mime.text import MIMEText
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -148,6 +146,50 @@ Saygılarımla,
             'Bakıp ne düşündüğünüzü söylerseniz sevinirim. Bu konuyla pazarlama tarafında kim ilgileniyor, öğrenebilir miyim?'),
         wa=None,
     ),
+    dict(
+        key='antrec', ad='Antalya Reçelcisi / ANSU Gıda', yer='Kepez, Antalya', urun='Reçeller (Gurme Serisi 290 g), ezmeler, tahin, pekmez',
+        site='antalyarecelcisi.com (Ideasoft hazır şablon)',
+        durum='antalyarecelcisi.com satış yapıyor ama Ideasoft’un hazır şablonu: kampanya bannerları, kalabalık menü ve infografik '
+              'ürün görselleri. 30’dan fazla renkli reçel kavanozu ve “60 °C’yi aşmayan ısıda pişirme” gibi güçlü bir hikâye sitede '
+              'öne çıkmıyor.',
+        demo='antrec-site.zip',
+        iletisim=[
+            ('E-posta', 'eticaret@ansugida.com', 'Sitenin İletişim sayfasında yazıyor'),
+            ('Instagram', '@antalya_recelcisi', 'https://www.instagram.com/antalya_recelcisi/'),
+            ('Facebook', 'AntalyaRecelleri', 'https://tr-tr.facebook.com/AntalyaRecelleri'),
+            ('YouTube', 'Antalya Reçelcisi kanalı', 'https://www.youtube.com/channel/UCHYiMrQuj1ElAApryzjqsyw'),
+            ('Telefon', '0242 340 10 30', 'Sabit hat'),
+            ('WhatsApp', '0538 223 07 07', 'Sitedeki 2. telefon (cep). Sitede WhatsApp sohbet düğmesi var; numaranın bu olduğu doğrulanmadı'),
+            ('Adres', 'Altınova Sinan Mah. Serik Cad. No:145/1, Kepez / Antalya', 'ANSU Gıda Pazarlama ve Tic. Ltd. Şti.'),
+        ],
+        to='eticaret@ansugida.com', cc='',
+        konu='Antalya Reçelcisi için hazırladığım 3D site tasarımı: 1 dakikalık önizleme',
+        eposta='''Merhaba Antalya Reçelcisi ekibi,
+
+Ben [Adınız]; gıda markaları için 3 boyutlu ürün vitrinli e-ticaret siteleri tasarlıyorum.
+
+Gurme Serisi reçellerinizi incelerken o rengârenk kavanozların ve “60 dereceyi aşmayan ısıda pişirme” hikâyenizin, mevcut hazır şablonda hak ettiği kadar öne çıkmadığını düşündüm. Bunu göstermek için size özel örnek bir site hazırladım:
+
+👉 [DEMO LİNKİ]
+
+Sitede neler var:
+- Anasayfada kütük kaidelerin üzerinde dönen 3D reçel kavanozları
+- Gurme Serisi’nden 18 reçel; her kavanoza kendi renginde bir sahne, kavanozu sürükleyip çevirme
+- Fiyatlar, içindekiler ve besin değerleri sitenizdeki bilgilerle birebir
+- Sepet, mobil uyumlu tasarım, Hakkımızda ve İletişim sayfaları
+
+Mevcut Ideasoft altyapınız (ödeme, kargo, üyelik) olduğu gibi kalabilir; tasarım mağazanıza uygulanabilir ya da markanın vitrini olarak çalışabilir.
+
+Uygun olursanız 15 dakikalık kısa bir görüşmede detayları anlatmak isterim.
+
+Saygılarımla,
+''' + IMZA,
+        dm=('@antalya_recelcisi', 'Merhaba Antalya Reçelcisi ekibi 👋 Gurme Serisi kavanozlarınızı çok beğendim ve markanız için 3D ürün vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Kütük kaidelerde dönen kavanozlar, her reçele kendi renginde sahne ve sepet var; fiyatlar ve içerikler sitenizdeki gibi. '
+            'Bakıp ne düşündüğünüzü söylerseniz sevinirim. İlgilenirseniz bu konuyla kimin ilgilendiğini öğrenebilir miyim?'),
+        wa=('0538 223 07 07', 'Merhaba, ben [Adınız]. Gıda markaları için web sitesi tasarlıyorum. Antalya Reçelcisi için 3D kavanoz vitrinli örnek bir site hazırladım: [DEMO LİNKİ]\n\n'
+            'Linki e-ticaret ya da pazarlama tarafındaki yetkiliye iletebilir misiniz? Teşekkür ederim 🙏'),
+    ),
 ]
 
 
@@ -176,15 +218,10 @@ def md(f):
 
 
 def eml(f):
-    cs = _cs.Charset('utf-8')
-    cs.body_encoding = None   # gövde 8bit: dosya metin düzenleyicide de okunur
-    m = MIMEText(f['eposta'], 'plain', cs)
-    m['To'] = f['to']
-    if f['cc']:
-        m['Cc'] = f['cc']
-    m['Subject'] = Header(f['konu'], 'utf-8')
-    m['X-Unsent'] = '1'
-    return m.as_string()
+    h = [f'To: {f["to"]}'] + ([f'Cc: {f["cc"]}'] if f['cc'] else []) + [
+        f'Subject: {Header(f["konu"], "utf-8").encode()}', 'X-Unsent: 1', 'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset="utf-8"', 'Content-Transfer-Encoding: 8bit']
+    return '\n'.join(h) + '\n\n' + f['eposta'] + '\n'
 
 
 def main():

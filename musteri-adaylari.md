@@ -26,6 +26,7 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 | Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir Ticimax mağazasında (antepsanshop.com). Demo yapıldı (`antebella-shop`). | info@antepsan.com.tr · e-ticaret@antepsan.com.tr · Instagram @antebella.tr · WhatsApp +90 533 155 92 91 · mesajlar: `teslim/antebella` |
 | Mom's Natural Foods / Minimal Gıda (Gebze) | Granola, granola bites, cookie (kraft poşet) | momsnaturalfoods.com.tr: ikas hazır şablonu, telif yılı 2023. Demo yapıldı (`moms-shop`). | mom@momsnaturalfoods.com.tr · 0212 281 28 00 · Instagram @momsnaturalfoods · mesajlar: `teslim/moms` |
 | Mixmey / İlbak Holding (İstanbul, fabrika Konya Ereğli) | Meyve barlar, Jelimey | mixmey.com: kendi yazılımı, satış var; tasarım sıradan, ürünler düz görsellerle. Demo yapıldı (`mixmey-shop`). | info@mixmey.com · +90 212 800 52 52 · Instagram @mixmeymeyvebar · mesajlar: `teslim/mixmey` |
+| Antalya Reçelcisi / ANSU Gıda (Kepez, Antalya) | Reçeller (Gurme Serisi 290 g), ezmeler, tahin, pekmez | antalyarecelcisi.com: Ideasoft hazır şablonu. Demo yapıldı (`antrec-shop`). | eticaret@ansugida.com · 0242 340 10 30 · 0538 223 07 07 · Instagram @antalya_recelcisi · mesajlar: `teslim/antrec` |
 
 ## C: Sitesi iyi olanlar (şimdilik geç)
 

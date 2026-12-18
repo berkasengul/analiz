@@ -17,3 +17,4 @@ Demolar gizli: arama motorlarına kapalı, linki yalnızca mesaj attığın kiş
 | [Antebella / Antepsan Kuruyemiş](antebella/MESAJLAR.md) | Antep fıstığı ezmesi, kremalar, sos | info@antepsan.com.tr | @antebella.tr | +90 533 155 92 91 | 0342 238 20 20 · 444 87 27 | ☐ | ☐ | ☐ |
 | [Mom's Natural Foods / Minimal Gıda](moms/MESAJLAR.md) | Granola, granola bites, cookie | mom@momsnaturalfoods.com.tr | @momsnaturalfoods | — | 0212 281 28 00 | ☐ | ☐ | ☐ |
 | [Mixmey (İlbak Holding)](mixmey/MESAJLAR.md) | Meyve barlar, Jelimey ayıcıkları | info@mixmey.com | @mixmeymeyvebar | — | +90 212 800 52 52 | ☐ | ☐ | ☐ |
+| [Antalya Reçelcisi / ANSU Gıda](antrec/MESAJLAR.md) | Reçeller (Gurme Serisi 290 g), ezmeler, tahin, pekmez | eticaret@ansugida.com | @antalya_recelcisi | 0538 223 07 07 | 0242 340 10 30 | ☐ | ☐ | ☐ |
