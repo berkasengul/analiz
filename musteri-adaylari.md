@@ -16,16 +16,20 @@ Her sitenin ana sayfasını tarayıcıda açıp kontrol ettim. "Fırsat" sütunu
 
 | Firma | Ne satıyor | Sitenin durumu | İletişim |
 |---|---|---|---|
-| Doğa Pestil (Gümüşhane) | Pestil, köme | Hazır e-ticaret şablonu, kalabalık slider | Instagram @dogapestilcom |
-| Yöre Pestil / TAŞMAR Gıda (Gümüşhane) | Pestil, köme, kuruyemiş | Hazır şablon, iletişim bilgisi görünmüyor | yorepestil.com |
+| Doğa Pestil (Gümüşhane) | Pestil, köme | Hazır e-ticaret şablonu, kalabalık slider. Ürünler ambalajsız fotoğraflanmış; 3D paket vitrini için uygun görsel yok, şimdilik geçildi. | Instagram @dogapestilcom |
+| Yöre Pestil / TAŞMAR Gıda (Gümüşhane) | Pestil, köme, kuruyemiş | Hazır şablon, iletişim bilgisi görünmüyor. Ürünler ambalajsız fotoğraflanmış, şimdilik geçildi. | yorepestil.com |
 | Drynex | Freeze dry meyve poşetleri | Hazır şablon, telif yılı 2023 | drynex.com.tr |
 | Evereat | Freeze dry meyve cipsi | Hazır şablon | Instagram @evereat_tr |
 | Freshbak Crispy (Bakioğlu Holding) | Freeze dry meyve | Eski tarz şablon | +90 232 864 22 00 · Instagram @freshbakcrispy |
 | Frovia | Freeze dry dondurma | Hazır şablon | info@frovia.com.tr · Instagram @frovia.tr |
 | Natuva (Trabzon) | Kokulu üzüm ürünleri, hediye kutuları | Şablon, telif yılı 2023 | Instagram @natuvakokuluzum |
 | Antebella / Antepsan (Gaziantep) | Antep fıstığı ezmesi | antebella.com.tr 2021'den kalma, satış yok; satış ayrı bir Ticimax mağazasında (antepsanshop.com). Demo yapıldı (`antebella-shop`). | info@antepsan.com.tr · e-ticaret@antepsan.com.tr · Instagram @antebella.tr · WhatsApp +90 533 155 92 91 · mesajlar: `iletisim-mesajlari.md` |
+| Mom's Natural Foods / Minimal Gıda (Gebze) | Granola, granola bites, cookie (kraft poşet) | momsnaturalfoods.com.tr: ikas hazır şablonu, telif yılı 2023. Demo yapıldı (`moms-shop`). | mom@momsnaturalfoods.com.tr · 0212 281 28 00 · Instagram @momsnaturalfoods · mesajlar: `iletisim-mesajlari.md` |
 
 ## C: Sitesi iyi olanlar (şimdilik geç)
+
+- **Fellas:** fellas.com.tr askıda, ama marka fellasfoods.com.tr'de Shopify mağazasıyla satış yapıyor.
+- **Fropie:** ikas mağazası, aktif blog; sitesi yeterli.
 
 - **Dokuru:** dokuru.tr'de iyi bir mağaza ve ayrıca kurumsal bir site var.
 - **Gourmet Çelebi, Richnut, Pinduk:** Siteleri dolu ve aktif.
