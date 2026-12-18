@@ -95,4 +95,4 @@ cp -r sablon yeni-firma-shop && cd yeni-firma-shop
 - Hazır sahnenin önündeki süsleri değiştirmek için örnek: `../findikcim-shop/tools/scene.py`
   (meyveler silinir, yerine müşterinin fotoğrafından kesilen fındıklar konur).
 
-Şablonla kurulan siteler: `../evereat-shop` (Ever Eat), `../findikcim-shop` (Fındıkcım), `../antebella-shop` (Antebella), `../moms-shop` (Mom's Natural Foods), `../mixmey-shop` (Mixmey), `../antrec-shop` (Antalya Reçelcisi).
+Şablonla kurulan siteler: `../evereat-shop` (Ever Eat), `../findikcim-shop` (Fındıkcım), `../antebella-shop` (Antebella), `../moms-shop` (Mom's Natural Foods), `../mixmey-shop` (Mixmey), `../antrec-shop` (Antalya Reçelcisi), `../datca-shop` (Datça Köy Ürünleri).
