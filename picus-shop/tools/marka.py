@@ -200,6 +200,6 @@ ABOUT = dict(
 CONTACT_LEAD = 'Sipariş ve toplu alım için hafta içi 08:00–18:00 arası bizi arayabilir, WhatsApp’tan yazabilir ya da e-posta gönderebilirsiniz.'
 
 EXTRA_CSS = '''
-.hero__title .ln span, .hero__title em { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 2px 22px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4); }
+.hero__title .ln span { color: #123516 !important; -webkit-text-fill-color: #123516 !important; text-shadow: none; } .hero__title em { color: #c8452f !important; -webkit-text-fill-color: #c8452f !important; text-shadow: none; }
 .hdr__logo { background: #fff; border-radius: 999px; padding: 6px 16px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .45); }
 '''
