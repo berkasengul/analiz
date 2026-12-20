@@ -38,7 +38,7 @@ LOGO_CROP_H = None
 STAGE_EXT = 'edge'
 HERO_PHOTO = 'hero-photo.png'
 LOGO_W, LOGO_H = 118, 42
-LOGO_FULL_W, LOGO_FULL_H = 196, 70
+LOGO_FULL_W, LOGO_FULL_H = 150, 54
 IMG_PATTERN = 'img/{id}--{k}'
 PRODUCT_URL = 'https://picusfood.com/'
 
@@ -85,15 +85,15 @@ kavanoz('yer-fistigi', 'yer-fistigi-ezmesi', 'Yer Fıstığı Ezmesi', 'ezme', '
         'Sadece yüksek kaliteli yer fıstıklarının kendi yağıyla kavrulup öğütülmesiyle yapılır. İlave şeker, trans yağ, palm yağı, aroma verici ve emülgatör içermez; vegan ve glutensizdir.',
         [('0', 'ilave şeker'), ('0', 'palm yağı')])
 kavanoz('badem', 'badem-ezmesi', 'Badem Ezmesi', 'ezme', '#e8574a', '195 g', 495, '1.750',
-        'Seçilmiş yüksek kaliteli bademlerin öğütülmesiyle yapılır.', [('Badem', 'öğütülmüş')])
+        'Seçilmiş yüksek kaliteli bademlerin öğütülmesiyle yapılır.', [('Öğütülmüş', 'badem')])
 kavanoz('findik', 'findik-ezmesi', 'Fındık Ezmesi', 'ezme', '#3fc1b0', '195 g', 520, '1.750',
-        'Fındıkların öğütülmesiyle yapılan fındık ezmesi.', [('Fındık', 'öğütülmüş')])
+        'Fındıkların öğütülmesiyle yapılan fındık ezmesi.', [('Öğütülmüş', 'fındık')])
 kavanoz('kaju', 'kaju-ezmesi', 'Kaju Ezmesi', 'ezme', '#2fb4e0', '195 g', 495, '1.750',
-        'Kajuların öğütülmesiyle yapılan kaju ezmesi.', [('Kaju', 'öğütülmüş')])
+        'Kajuların öğütülmesiyle yapılan kaju ezmesi.', [('Öğütülmüş', 'kaju')])
 kavanoz('tahin', 'tahin', 'Tahin', 'tahin', '#8ed14f', '285 g', 320, '696',
-        'Kavrulmuş susamın öğütülmesiyle yapılan klasik tahin.', [('Susam', 'öğütülmüş')])
+        'Kavrulmuş susamın öğütülmesiyle yapılan klasik tahin.', [('Öğütülmüş', 'susam')])
 kavanoz('siyah-tahin', 'siyah-tahin', 'Siyah Tahin', 'tahin', '#f07a3c', '210 g', 430, '1.350',
-        'Siyah susamdan yapılan, koyu renkli ve yoğun aromalı tahin.', [('Siyah', 'susam')])
+        'Siyah susamdan yapılan, koyu renkli ve yoğun aromalı tahin.', [('Siyah', 'susamdan')])
 
 COLLECTIONS = {
     'ezme': ('Kuruyemiş ezmeleri', 'Ezmeler', 'Yer fıstığı, badem, fındık ve kaju ezmesi; cam kavanozda.'),

@@ -850,7 +850,7 @@ def showcase(it, items, base, shop=False):
   {f'<h1 class="sr-only">Mağaza — {E(SITE_NAME)} ürünleri</h1>' if shop else ''}
   <div class="pst__bg" aria-hidden="true"><span class="pst__bgl is-on" style="background-image:url({img('bg')})"></span><span class="pst__bgl"></span></div>
   <div class="pst__view">
-    <div class="v3d v3d--single pst__gl" id="p3d" data-id="{pid if has3d(it) else ''}" role="img" aria-label="Poşetin 3D görünümü: sürükleyerek çevirin">{stage3d}</div>
+    <div class="v3d v3d--single pst__gl" id="p3d" data-id="{pid if has3d(it) else ''}" role="img" aria-label="{E(M.PACK).capitalize()} 3D görünümü: sürükleyerek çevirin">{stage3d}</div>
     <img class="pst__photo" data-photo src="{img(0) if not has3d(it) else ''}" alt="{E(it['t'])}"{'' if not has3d(it) else ' hidden'}>
   </div>
   <div class="pst__top">
@@ -923,7 +923,7 @@ def product(it, items, base='../'):
 <section class="sec sec--tight pinfo" data-ch="bilgi" data-detail="info">
   <div class="wrap pmore">
     <div>
-      <p class="eyebrow">Ürün bilgisi</p><h2 class="h2">Açıklama ve <em>besin değerleri</em></h2>
+      <p class="eyebrow">Ürün bilgisi</p><h2 class="h2">{'Açıklama ve <em>besin değerleri</em>' if it.get('nut') else 'Ürün <em>açıklaması</em>'}</h2>
       <div class="pgal">{gallery}</div>
       <ul class="assure">
         {assure}
