@@ -1,0 +1,327 @@
+{
+"items": [
+{
+"id": "cam-850",
+"handle": "cam-850",
+"t": "Süzme Çam Balı 850 g",
+"short": "Süzme Çam Balı",
+"sub": "850 g · cam kavanoz",
+"b": "Köyceğiz Balı",
+"k": "jar",
+"kl": "Çam balı",
+"fruit": "Süzme Çam Balı",
+"fk": "cam-850",
+"col": [
+"cam"
+],
+"qty": 1,
+"p": 850,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"Çok satan"
+],
+"v": 0,
+"d": [
+"Çam balı bir salgı balıdır: arılar onu çiçek nektarından değil, Köyceğiz’in kızılçam ormanlarında basra böceğinin (Marchalina hellenica) çam ağaçlarında bıraktığı tatlı salgıdan üretir. Koyu renkli ve yoğun aromalıdır.",
+"Muğla Çam Balı menşe adıyla tescillidir. Hasat 15 Ağustos ile 30 Kasım arasında yapılır.",
+"Köyceğiz Balı 1981’den beri Köyceğiz’de, kendi kovanlarından bal üretir. Kırılmaz paketlemeyle gönderilir."
+],
+"tx": "cam-850",
+"col_hex": "#be6a44",
+"tile": "#b5562a",
+"dk": "#452110",
+"facts": [
+[
+"850 g",
+"cam kavanoz"
+],
+[
+"436,46",
+"mg/kg prolin"
+],
+[
+"640,9",
+"mg GAE/kg fenolik"
+]
+],
+"nut": null,
+"net": "850 g",
+"use": [
+"Kahvaltıda ekmeğe sürün ya da yoğurda katın.",
+"Oda sıcaklığında, ışık almayan bir yerde saklayın.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.koycegizbali.com/",
+"ar": 0.6719,
+"n": 1,
+"ni": -1,
+"bgc": "#331a0f",
+"bgl": "#f7b99c"
+},
+{
+"id": "cam-450",
+"handle": "cam-450",
+"t": "Süzme Çam Balı 450 g",
+"short": "Süzme Çam Balı",
+"sub": "450 g · cam kavanoz",
+"b": "Köyceğiz Balı",
+"k": "jar",
+"kl": "Çam balı",
+"fruit": "Süzme Çam Balı",
+"fk": "cam-450",
+"col": [
+"cam"
+],
+"qty": 1,
+"p": 520,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Çam balı bir salgı balıdır: arılar onu çiçek nektarından değil, Köyceğiz’in kızılçam ormanlarında basra böceğinin (Marchalina hellenica) çam ağaçlarında bıraktığı tatlı salgıdan üretir. Koyu renkli ve yoğun aromalıdır.",
+"Muğla Çam Balı menşe adıyla tescillidir. Hasat 15 Ağustos ile 30 Kasım arasında yapılır.",
+"Köyceğiz Balı 1981’den beri Köyceğiz’de, kendi kovanlarından bal üretir. Kırılmaz paketlemeyle gönderilir."
+],
+"tx": "cam-450",
+"col_hex": "#cf7c45",
+"tile": "#c86a2c",
+"dk": "#4c2811",
+"facts": [
+[
+"450 g",
+"cam kavanoz"
+],
+[
+"436,46",
+"mg/kg prolin"
+],
+[
+"640,9",
+"mg GAE/kg fenolik"
+]
+],
+"nut": null,
+"net": "450 g",
+"use": [
+"Kahvaltıda ekmeğe sürün ya da yoğurda katın.",
+"Oda sıcaklığında, ışık almayan bir yerde saklayın.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.koycegizbali.com/",
+"ar": 0.5752,
+"n": 1,
+"ni": -1,
+"bgc": "#331c0e",
+"bgl": "#f7bf9a"
+},
+{
+"id": "cam-250",
+"handle": "cam-250",
+"t": "Süzme Çam Balı 250 g",
+"short": "Süzme Çam Balı",
+"sub": "250 g · cam kavanoz",
+"b": "Köyceğiz Balı",
+"k": "jar",
+"kl": "Çam balı",
+"fruit": "Süzme Çam Balı",
+"fk": "cam-250",
+"col": [
+"cam"
+],
+"qty": 1,
+"p": 330,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Çam balı bir salgı balıdır: arılar onu çiçek nektarından değil, Köyceğiz’in kızılçam ormanlarında basra böceğinin (Marchalina hellenica) çam ağaçlarında bıraktığı tatlı salgıdan üretir. Koyu renkli ve yoğun aromalıdır.",
+"Muğla Çam Balı menşe adıyla tescillidir. Hasat 15 Ağustos ile 30 Kasım arasında yapılır.",
+"Köyceğiz Balı 1981’den beri Köyceğiz’de, kendi kovanlarından bal üretir. Kırılmaz paketlemeyle gönderilir."
+],
+"tx": "cam-250",
+"col_hex": "#d68547",
+"tile": "#d0742e",
+"dk": "#4f2c11",
+"facts": [
+[
+"250 g",
+"cam kavanoz"
+],
+[
+"436,46",
+"mg/kg prolin"
+],
+[
+"640,9",
+"mg GAE/kg fenolik"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Kahvaltıda ekmeğe sürün ya da yoğurda katın.",
+"Oda sıcaklığında, ışık almayan bir yerde saklayın.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.koycegizbali.com/",
+"ar": 0.8154,
+"n": 1,
+"ni": -1,
+"bgc": "#331e0e",
+"bgl": "#f7c29a"
+},
+{
+"id": "cam-45",
+"handle": "cam-45",
+"t": "Çam Balı Deneme Boyu 45 g",
+"short": "Çam Balı Deneme Boyu",
+"sub": "45 g · cam kavanoz",
+"b": "Köyceğiz Balı",
+"k": "jar",
+"kl": "Çam balı",
+"fruit": "Çam Balı Deneme Boyu",
+"fk": "cam-45",
+"col": [
+"cam"
+],
+"qty": 1,
+"p": 260,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Çam balı bir salgı balıdır: arılar onu çiçek nektarından değil, Köyceğiz’in kızılçam ormanlarında basra böceğinin (Marchalina hellenica) çam ağaçlarında bıraktığı tatlı salgıdan üretir. Koyu renkli ve yoğun aromalıdır.",
+"Muğla Çam Balı menşe adıyla tescillidir. Hasat 15 Ağustos ile 30 Kasım arasında yapılır.",
+"Köyceğiz Balı 1981’den beri Köyceğiz’de, kendi kovanlarından bal üretir. Kırılmaz paketlemeyle gönderilir."
+],
+"tx": "cam-45",
+"col_hex": "#98523d",
+"tile": "#8a3a22",
+"dk": "#34160d",
+"facts": [
+[
+"45 g",
+"cam kavanoz"
+],
+[
+"436,46",
+"mg/kg prolin"
+],
+[
+"640,9",
+"mg GAE/kg fenolik"
+]
+],
+"nut": null,
+"net": "45 g",
+"use": [
+"Kahvaltıda ekmeğe sürün ya da yoğurda katın.",
+"Oda sıcaklığında, ışık almayan bir yerde saklayın.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.koycegizbali.com/",
+"ar": 0.792,
+"n": 1,
+"ni": -1,
+"bgc": "#331912",
+"bgl": "#f7b7a3"
+},
+{
+"id": "cicek-850",
+"handle": "cicek-850",
+"t": "Süzme Çiçek Balı 850 g",
+"short": "Süzme Çiçek Balı",
+"sub": "850 g · cam kavanoz",
+"b": "Köyceğiz Balı",
+"k": "jar",
+"kl": "Çiçek balı",
+"fruit": "Süzme Çiçek Balı",
+"fk": "cicek-850",
+"col": [
+"cicek"
+],
+"qty": 1,
+"p": 850,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"Çok satan"
+],
+"v": 0,
+"d": [
+"Süzme çiçek balı, arıların mevsim çiçeklerinin nektarından ürettiği baldır.",
+"Doğal ve katkısızdır; kendi kovanlarımızdan, arıcıdan doğrudan gelir.",
+"Köyceğiz Balı 1981’den beri Köyceğiz’de, kendi kovanlarından bal üretir. Kırılmaz paketlemeyle gönderilir."
+],
+"tx": "cicek-850",
+"col_hex": "#8a4752",
+"tile": "#7a2e3a",
+"dk": "#2e1116",
+"facts": [
+[
+"850 g",
+"cam kavanoz"
+],
+[
+"622,06",
+"mg/kg prolin"
+],
+[
+"12,59",
+"diastaz sayısı"
+]
+],
+"nut": null,
+"net": "850 g",
+"use": [
+"Kahvaltıda ekmeğe sürün ya da yoğurda katın.",
+"Oda sıcaklığında, ışık almayan bir yerde saklayın.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.koycegizbali.com/",
+"ar": 0.541,
+"n": 1,
+"ni": -1,
+"bgc": "#33171c",
+"bgl": "#f7b2bd"
+}
+],
+"collections": {
+"cam": {
+"title": "Çam balı",
+"handles": [
+"cam-850",
+"cam-450",
+"cam-250",
+"cam-45"
+]
+},
+"cicek": {
+"title": "Çiçek balı",
+"handles": [
+"cicek-850"
+]
+}
+},
+"order": [
+"cam-850",
+"cam-450",
+"cam-250",
+"cam-45",
+"cicek-850"
+]
+}
