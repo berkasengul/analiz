@@ -79,8 +79,8 @@ def kavanoz(id_, slug, name, col, tile, net, p, d0, d1, use, facts, tg=()):
         d=[d0, d1, SHARED], use=use))
 
 
-C0 = ('Çam balı bir salgı balıdır: arılar onu çiçek nektarından değil, Köyceğiz’in kızılçam ormanlarında basra böceğinin '
-      '(Marchalina hellenica) çam ağaçlarında bıraktığı tatlı salgıdan üretir. Koyu renkli ve yoğun aromalıdır.')
+C0 = ('Çam balı, Köyceğiz’in kızılçam ormanlarından gelen bir salgı balıdır. Arılar onu çiçek nektarından değil, basra böceğinin '
+      '(Marchalina hellenica) çam ağaçlarında bıraktığı tatlı salgıdan üretir; koyu renkli ve yoğun aromalıdır.')
 C1 = 'Muğla Çam Balı menşe adıyla tescillidir. Hasat 15 Ağustos ile 30 Kasım arasında yapılır.'
 CF = [('436,46', 'mg/kg prolin'), ('640,9', 'mg GAE/kg fenolik')]
 F0 = 'Süzme çiçek balı, arıların mevsim çiçeklerinin nektarından ürettiği baldır.'
