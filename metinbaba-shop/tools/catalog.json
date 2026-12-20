@@ -1,0 +1,325 @@
+{
+"items": [
+{
+"id": "tahin-600",
+"handle": "tahin-600",
+"t": "Tahin 600 g",
+"short": "Tahin",
+"sub": "600 g · cam kavanoz",
+"b": "Metin Baba 1948",
+"k": "jar",
+"kl": "Tahin",
+"fruit": "Tahin",
+"fk": "tahin-600",
+"col": [
+"tahin"
+],
+"qty": 1,
+"p": 220,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"Çok satan"
+],
+"v": 0,
+"d": [
+"Metin Baba 1948 Tahin, %100 susamdan üretilmiştir ve tamamen doğaldır. Katkı maddesi içermez.",
+"Oda sıcaklığında muhafaza edildiğinde bozulmaz; yağın üste çıkması dışında bir değişikliğe uğramaz.",
+"Metin Baba 1948 ürünleri Mersin’de üretilir ve cam kavanozda gelir."
+],
+"tx": "tahin-600",
+"col_hex": "#debb7c",
+"tile": "#d9b26a",
+"dk": "#524428",
+"facts": [
+[
+"600 g",
+"cam kavanoz"
+],
+[
+"%100",
+"susam"
+],
+[
+"0",
+"katkı maddesi"
+]
+],
+"nut": null,
+"net": "600 g",
+"use": [
+"Tahini pekmezle karıştırın: ideali %60 tahin, %40 pekmez.",
+"Oda sıcaklığında saklayın.",
+"Yağ üste çıkarsa kavanozu çalkalayın."
+],
+"src": "https://www.metinbaba.com.tr/",
+"ar": 0.8135,
+"n": 1,
+"ni": -1,
+"bgc": "#332a1a",
+"bgl": "#f7e1ba"
+},
+{
+"id": "tahin-300",
+"handle": "tahin-300",
+"t": "Tahin 300 g",
+"short": "Tahin",
+"sub": "300 g · cam kavanoz",
+"b": "Metin Baba 1948",
+"k": "jar",
+"kl": "Tahin",
+"fruit": "Tahin",
+"fk": "tahin-300",
+"col": [
+"tahin"
+],
+"qty": 1,
+"p": 115,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Metin Baba 1948 Tahin, %100 susamdan üretilmiştir ve tamamen doğaldır. Katkı maddesi içermez.",
+"Oda sıcaklığında muhafaza edildiğinde bozulmaz; yağın üste çıkması dışında bir değişikliğe uğramaz.",
+"Metin Baba 1948 ürünleri Mersin’de üretilir ve cam kavanozda gelir."
+],
+"tx": "tahin-300",
+"col_hex": "#e6c98c",
+"tile": "#e3c27c",
+"dk": "#564a2f",
+"facts": [
+[
+"300 g",
+"cam kavanoz"
+],
+[
+"%100",
+"susam"
+],
+[
+"0",
+"katkı maddesi"
+]
+],
+"nut": null,
+"net": "300 g",
+"use": [
+"Tahini pekmezle karıştırın: ideali %60 tahin, %40 pekmez.",
+"Oda sıcaklığında saklayın.",
+"Yağ üste çıkarsa kavanozu çalkalayın."
+],
+"src": "https://www.metinbaba.com.tr/",
+"ar": 0.6475,
+"n": 1,
+"ni": -1,
+"bgc": "#332c1d",
+"bgl": "#f7e5c0"
+},
+{
+"id": "pekmez-700",
+"handle": "pekmez-700",
+"t": "Üzüm Pekmezi 700 g",
+"short": "Üzüm Pekmezi",
+"sub": "700 g · cam kavanoz",
+"b": "Metin Baba 1948",
+"k": "jar",
+"kl": "Pekmez",
+"fruit": "Üzüm Pekmezi",
+"fk": "pekmez-700",
+"col": [
+"pekmez"
+],
+"qty": 1,
+"p": 160,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kıvamı yoğun, rengi koyu Metin Baba 1948 Üzüm Pekmezi, Akdeniz Bölgesi üzümlerinden üretilir. Kapalı ve vakumlu özel pişirme tekniğiyle, 70 derecenin üzerine çıkarılmayan ısıda pişirilir.",
+"Kapağı açıldıktan sonra buzdolabında saklanmalıdır.",
+"Metin Baba 1948 ürünleri Mersin’de üretilir ve cam kavanozda gelir."
+],
+"tx": "pekmez-700",
+"col_hex": "#8a4760",
+"tile": "#7a2e4a",
+"dk": "#2e111c",
+"facts": [
+[
+"700 g",
+"cam kavanoz"
+],
+[
+"%100",
+"doğal"
+],
+[
+"70°C",
+"altında pişirme"
+]
+],
+"nut": null,
+"net": "700 g",
+"use": [
+"Beyaz şeker yerine içecek ve yiyeceklere katın.",
+"Tahinle karıştırıp kahvaltıda yiyin.",
+"Kapağı açıldıktan sonra buzdolabında saklayın."
+],
+"src": "https://www.metinbaba.com.tr/",
+"ar": 0.8154,
+"n": 1,
+"ni": -1,
+"bgc": "#331721",
+"bgl": "#f7b2ca"
+},
+{
+"id": "pekmez-400",
+"handle": "pekmez-400",
+"t": "Üzüm Pekmezi 400 g",
+"short": "Üzüm Pekmezi",
+"sub": "400 g · cam kavanoz",
+"b": "Metin Baba 1948",
+"k": "jar",
+"kl": "Pekmez",
+"fruit": "Üzüm Pekmezi",
+"fk": "pekmez-400",
+"col": [
+"pekmez"
+],
+"qty": 1,
+"p": 99,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kıvamı yoğun, rengi koyu Metin Baba 1948 Üzüm Pekmezi, Akdeniz Bölgesi üzümlerinden üretilir. Kapalı ve vakumlu özel pişirme tekniğiyle, 70 derecenin üzerine çıkarılmayan ısıda pişirilir.",
+"Kapağı açıldıktan sonra buzdolabında saklanmalıdır.",
+"Metin Baba 1948 ürünleri Mersin’de üretilir ve cam kavanozda gelir."
+],
+"tx": "pekmez-400",
+"col_hex": "#9c526e",
+"tile": "#8e3a5a",
+"dk": "#361622",
+"facts": [
+[
+"400 g",
+"cam kavanoz"
+],
+[
+"%100",
+"doğal"
+],
+[
+"70°C",
+"altında pişirme"
+]
+],
+"nut": null,
+"net": "400 g",
+"use": [
+"Beyaz şeker yerine içecek ve yiyeceklere katın.",
+"Tahinle karıştırıp kahvaltıda yiyin.",
+"Kapağı açıldıktan sonra buzdolabında saklayın."
+],
+"src": "https://www.metinbaba.com.tr/",
+"ar": 0.6182,
+"n": 1,
+"ni": -1,
+"bgc": "#331822",
+"bgl": "#f7b4cc"
+},
+{
+"id": "bal-750",
+"handle": "bal-750",
+"t": "Süzme Çiçek Balı 750 g",
+"short": "Süzme Çiçek Balı",
+"sub": "750 g · cam kavanoz",
+"b": "Metin Baba 1948",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Süzme Çiçek Balı",
+"fk": "bal-750",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 440,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Akdeniz ve Doğu Anadolu’nun kır çiçeklerinden elde edilen süzme çiçek balı.",
+"Oda sıcaklığında saklayın.",
+"Metin Baba 1948 ürünleri Mersin’de üretilir ve cam kavanozda gelir."
+],
+"tx": "bal-750",
+"col_hex": "#eaad44",
+"tile": "#e7a22b",
+"dk": "#583e10",
+"facts": [
+[
+"750 g",
+"cam kavanoz"
+],
+[
+"Süzme",
+"çiçek balı"
+]
+],
+"nut": null,
+"net": "750 g",
+"use": [
+"Kahvaltıda ekmeğe sürün.",
+"Oda sıcaklığında saklayın."
+],
+"src": "https://www.metinbaba.com.tr/",
+"ar": 0.8398,
+"n": 1,
+"ni": -1,
+"bgc": "#33240b",
+"bgl": "#f7d294"
+}
+],
+"collections": {
+"tahin": {
+"title": "Tahinler",
+"handles": [
+"tahin-600",
+"tahin-300"
+]
+},
+"pekmez": {
+"title": "Pekmezler",
+"handles": [
+"pekmez-700",
+"pekmez-400"
+]
+},
+"bal": {
+"title": "Ballar",
+"handles": [
+"bal-750"
+]
+}
+},
+"order": [
+"tahin-600",
+"tahin-300",
+"pekmez-700",
+"pekmez-400",
+"bal-750"
+]
+}
