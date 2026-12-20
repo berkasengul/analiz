@@ -261,7 +261,7 @@ def ftr_inner(base, big=True):
     </div>
     {f'<p class="ftr__big" aria-hidden="true">{E(M.WORD)}</p>' if big else ''}
     <div class="ftr__bottom">
-      <p>© {YEAR} {E(SITE_NAME)} · {CONTACT['maker']}</p>
+      <p>© {YEAR} {E(SITE_NAME)}{'' if CONTACT['maker']==SITE_NAME else ' · '+CONTACT['maker']}</p>
       <p class="ftr__secure">{icon('shield', 16)} {E(M.SOURCE_NOTE)}</p>
     </div>'''
 
@@ -528,7 +528,7 @@ def home(items, by, base=''):
 <canvas class="stage3d" data-stage aria-hidden="true"></canvas>
 <main class="fpf" id="main" data-fp-fg>
 
-<section class="ch ch--hero" data-ch="anasayfa" data-theme="dark" aria-label="Meyveni seç">
+<section class="ch ch--hero" data-ch="anasayfa" data-theme="dark" aria-label="Ürünler">
   <div class="hero hero--ped hero--jar hero--fb" data-hero>
     <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}" data-rim="{M.PODIUM_RIM}">
       <img class="hero__bg" src="{base}img/site/hero-stage-x.webp" alt="" width="2952" height="1741" fetchpriority="high">
@@ -850,7 +850,7 @@ def showcase(it, items, base, shop=False):
   {f'<h1 class="sr-only">Mağaza — {E(SITE_NAME)} ürünleri</h1>' if shop else ''}
   <div class="pst__bg" aria-hidden="true"><span class="pst__bgl is-on" style="background-image:url({img('bg')})"></span><span class="pst__bgl"></span></div>
   <div class="pst__view">
-    <div class="v3d v3d--single pst__gl" id="p3d" data-id="{pid if has3d(it) else ''}" role="img" aria-label="Poşetin 3D görünümü: sürükleyerek çevirin">{stage3d}</div>
+    <div class="v3d v3d--single pst__gl" id="p3d" data-id="{pid if has3d(it) else ''}" role="img" aria-label="Ürünün 3D görünümü: sürükleyerek çevirin">{stage3d}</div>
     <img class="pst__photo" data-photo src="{img(0) if not has3d(it) else ''}" alt="{E(it['t'])}"{'' if not has3d(it) else ' hidden'}>
   </div>
   <div class="pst__top">
