@@ -528,7 +528,7 @@ def home(items, by, base=''):
 <canvas class="stage3d" data-stage aria-hidden="true"></canvas>
 <main class="fpf" id="main" data-fp-fg>
 
-<section class="ch ch--hero" data-ch="anasayfa" data-theme="dark" aria-label="Meyveni seç">
+<section class="ch ch--hero" data-ch="anasayfa" data-theme="dark" aria-label="{E(M.CHAPTERS[0][1])}">
   <div class="hero hero--ped hero--jar hero--fb" data-hero>
     <div class="hero__stage" data-podium data-w="{PODIUM_W}" data-h="{PODIUM_H}" data-horizon="{PODIUM_HZ}" data-center="{PODIUM_C}" data-rim="{M.PODIUM_RIM}">
       <img class="hero__bg" src="{base}img/site/hero-stage-x.webp" alt="" width="2952" height="1741" fetchpriority="high">

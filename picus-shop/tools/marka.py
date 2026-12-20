@@ -37,7 +37,7 @@ LOGO = 'logo.png'
 LOGO_CROP_H = None
 STAGE_EXT = 'edge'
 HERO_PHOTO = 'hero-photo.png'
-LOGO_W, LOGO_H = 140, 50
+LOGO_W, LOGO_H = 118, 42
 LOGO_FULL_W, LOGO_FULL_H = 196, 70
 IMG_PATTERN = 'img/{id}--{k}'
 PRODUCT_URL = 'https://picusfood.com/'
@@ -128,7 +128,7 @@ HERO_BG = '#b08a5e'
 HOME_TITLE = 'Picus | Katkısız kuruyemiş ezmeleri ve tahin'
 HOME_DESC = 'Picus: yer fıstığı, badem, fındık ve kaju ezmesi, tahin ve siyah tahin. Katkısız, doğal beslenmenin en sade hali.'
 HERO = dict(
-    l1='Katkısız, doğal', l2='beslenmenin en sade hali.',
+    l1='Katkısız,', l2='en sade hali.',
     sr='Picus: katkısız kuruyemiş ezmeleri ve tahin.',
     hint='Yer fıstığı · badem · fındık · kaju · tahin',
     tip_c='Fareyle çevir · tıkla, incele', tip='Fareyle çevir · tıkla, seç', tip_t='Kaydır, ezmeni değiştir',
