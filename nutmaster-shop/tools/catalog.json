@@ -1,0 +1,740 @@
+{
+"items": [
+{
+"id": "k700",
+"handle": "k700",
+"t": "Kakaolu Fındık Ezmesi 700 g",
+"short": "Kakaolu",
+"sub": "700 g · %15 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Kakaolu",
+"fk": "k700",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 119.95,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Nutmaster kakaolu fındık ezmesi; %15 fındık ve %5 kakao tozuyla hazırlanır. 700 gramlık aile boyu kavanoz.",
+"İçindekiler: şeker, bitkisel yağlar (pamuk, ayçiçek, palm), fındık (%15), peynir altı suyu tozu (süt ürünü), yağsız süt tozu, kakao tozu (%5), emülgatör (ayçiçek lesitini), aroma vericiler (çikolata, fındık, vanilin).",
+"Alerjen uyarısı: fındık ve süt ürünü içerir. Eser miktarda yer fıstığı, gluten ve soya ürünü içerebilir. Serin ve kuru yerde muhafaza ediniz."
+],
+"tx": "k700",
+"col_hex": "#8a4a2c",
+"tile": "#6a3a26",
+"dk": "#2b140b",
+"facts": [
+[
+"700 g",
+"aile boyu"
+],
+[
+"%15",
+"fındık"
+],
+[
+"%5",
+"kakao tozu"
+]
+],
+"nut": {
+"kcal": 565,
+"kj": 2365,
+"yag": 34,
+"doymus": 6.6,
+"karb": 58,
+"seker": 55,
+"lif": 1.7,
+"protein": 6.0,
+"tuz": 0.3
+},
+"net": "700 g",
+"ar": 0.7305,
+"n": 2,
+"ni": -1,
+"bgc": "#331b10",
+"bgl": "#f7bba0"
+},
+{
+"id": "sutlu",
+"handle": "sutlu",
+"t": "Sütlü Fındık Kreması 400 g",
+"short": "Sütlü",
+"sub": "400 g · %25 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Sütlü",
+"fk": "sutlu",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 132.5,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Nutmaster sütlü fındık kreması; %25 fındık içerir. Etiketindeki adıyla “Hazelnut cream with milk”.",
+"Kahvaltıda ekmeğe, krebe ya da waffle’a sürülür. 400 gramlık kavanoz."
+],
+"tx": "sutlu",
+"col_hex": "#c08a5e",
+"tile": "#a8744d",
+"dk": "#4a2b16",
+"facts": [
+[
+"%25",
+"fındık"
+],
+[
+"400 g",
+"kavanoz"
+],
+[
+"7,9 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 569,
+"kj": 2380,
+"yag": 34.1,
+"doymus": 6.3,
+"karb": 56.2,
+"seker": 52.6,
+"lif": 3.4,
+"protein": 7.9,
+"tuz": 0.4
+},
+"net": "400 g",
+"ar": 0.8037,
+"n": 1,
+"ni": -1,
+"bgc": "#332216",
+"bgl": "#f7ceae"
+},
+{
+"id": "f100",
+"handle": "f100",
+"t": "%100 Yerfıstığı Ezmesi 360 g",
+"short": "%100 Fıstık",
+"sub": "360 g · %100 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "%100 Fıstık",
+"fk": "f100",
+"col": [
+"yerfistigi"
+],
+"qty": 1,
+"p": 99.0,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Nutmaster %100 yerfıstığı ezmesi. 100 gramında 25,4 g protein bulunur.",
+"Sporcuların ve sade lezzet arayanların kavanozu; kahvaltıda, smoothie’de ve tariflerde kullanılır. 360 gramlık kavanoz."
+],
+"tx": "f100",
+"col_hex": "#c58a48",
+"tile": "#2a2421",
+"dk": "#2a1a0c",
+"facts": [
+[
+"%100",
+"yerfıstığı"
+],
+[
+"25,4 g",
+"protein / 100 g"
+],
+[
+"4,6 g",
+"şeker / 100 g"
+]
+],
+"nut": {
+"kcal": 620,
+"kj": 2591,
+"yag": 49.9,
+"doymus": 7.2,
+"karb": 12.9,
+"seker": 4.6,
+"protein": 25.4,
+"tuz": 0.0
+},
+"net": "360 g",
+"ar": 0.7363,
+"n": 1,
+"ni": -1,
+"bgc": "#332211",
+"bgl": "#f7cea2"
+},
+{
+"id": "sekersiz",
+"handle": "sekersiz",
+"t": "Şeker İlavesiz Yerfıstığı Ezmesi 340 g",
+"short": "Şeker İlavesiz",
+"sub": "340 g · %93 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "Şeker İlavesiz",
+"fk": "sekersiz",
+"col": [
+"yerfistigi"
+],
+"qty": 1,
+"p": 131.5,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Nutmaster şeker ilavesiz yerfıstığı ezmesi; %93 yerfıstığı içerir. 100 gramında 3,7 g şeker, 23,8 g protein bulunur.",
+"Etiketindeki adıyla “No sugar added peanut butter”. 340 gramlık kavanoz."
+],
+"tx": "sekersiz",
+"col_hex": "#3b9a4b",
+"tile": "#2c8a3d",
+"dk": "#11391a",
+"facts": [
+[
+"%93",
+"yerfıstığı"
+],
+[
+"3,7 g",
+"şeker / 100 g"
+],
+[
+"23,8 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 631,
+"kj": 2631,
+"yag": 48.7,
+"doymus": 7.9,
+"karb": 20.8,
+"seker": 3.7,
+"protein": 23.8,
+"tuz": 0.4
+},
+"net": "340 g",
+"ar": 0.7354,
+"n": 2,
+"ni": -1,
+"bgc": "#113316",
+"bgl": "#a2f7ae"
+},
+{
+"id": "uzum",
+"handle": "uzum",
+"t": "Kuru Üzümlü Yerfıstığı Ezmesi 360 g",
+"short": "Kuru Üzümlü",
+"sub": "360 g · %76 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "Kuru Üzümlü",
+"fk": "uzum",
+"col": [
+"yerfistigi"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Nutmaster kuru üzümlü yerfıstığı ezmesi; %76 yerfıstığı ve kuru üzüm. Etiketinde “şeker ilavesiz” ibaresi yer alır.",
+"100 gramında 7,4 g lif ve 20,4 g protein bulunur. 360 gramlık kavanoz."
+],
+"tx": "uzum",
+"col_hex": "#3a5fc4",
+"tile": "#2b4eae",
+"dk": "#12224f",
+"facts": [
+[
+"%76",
+"yerfıstığı"
+],
+[
+"7,4 g",
+"lif / 100 g"
+],
+[
+"20,4 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 577,
+"kj": 2415,
+"yag": 40.6,
+"doymus": 6.8,
+"karb": 28.8,
+"seker": 16.0,
+"lif": 7.4,
+"protein": 20.4,
+"tuz": 0.4
+},
+"net": "360 g",
+"ar": 0.7529,
+"n": 1,
+"ni": -1,
+"bgc": "#0e1733",
+"bgl": "#9ab2f7"
+},
+{
+"id": "sticks",
+"handle": "sticks",
+"t": "Kakaolu Fındık Kreması & Grissini 52 g",
+"short": "Sticks",
+"sub": "52 g · kreması ve grissinisi bir arada",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Atıştırmalık",
+"fruit": "Sticks",
+"fk": "sticks",
+"col": [
+"atistirmalik"
+],
+"qty": 1,
+"p": 28.95,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Nutmaster Sticks: kakaolu fındık kreması ve grissini çubukları tek kapta. Çubuğu kremaya batırın, afiyetle yiyin.",
+"Okul çantasına, ofise ve yola; 52 gramlık pratik atıştırmalık."
+],
+"tx": "sticks",
+"col_hex": "#d42a3f",
+"tile": "#c8102e",
+"dk": "#4f0612",
+"facts": [
+[
+"52 g",
+"tek kap"
+],
+[
+"2’si 1",
+"krema + grissini"
+],
+[
+"7,1 g",
+"protein / 100 g"
+]
+],
+"nut": {
+"kcal": 511,
+"kj": 2138,
+"yag": 27,
+"doymus": 6.1,
+"karb": 59,
+"seker": 40,
+"lif": 1.7,
+"protein": 7.1,
+"tuz": 0.4
+},
+"net": "52 g",
+"ar": 1.0146,
+"n": 1,
+"ni": -1,
+"bgc": "#330b0f",
+"bgl": "#f7929e"
+},
+{
+"id": "k400",
+"handle": "k400",
+"t": "Şeker İlavesiz Kakaolu Fındık Ezmesi 400 g",
+"short": "Şeker İlavesiz Kakaolu",
+"sub": "400 g · %13 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Şeker İlavesiz Kakaolu",
+"fk": "k400",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Nutmaster şeker ilavesiz kakaolu fındık ezmesi; %13 fındık içerir. Etiketindeki adıyla “No sugar added hazelnut spread with cocoa”.",
+"400 gramlık kavanoz."
+],
+"tx": "k400",
+"col_hex": "#2f66cc",
+"tile": "#2556b6",
+"dk": "#0e2350",
+"facts": [
+[
+"%13",
+"fındık"
+],
+[
+"400 g",
+"kavanoz"
+],
+[
+"0",
+"ilave şeker"
+]
+],
+"nut": null,
+"net": "400 g",
+"ar": 0.7617,
+"n": 1,
+"ni": -1,
+"bgc": "#0b1833",
+"bgl": "#93b4f7"
+},
+{
+"id": "mini",
+"handle": "mini",
+"t": "Kakaolu Fındık Ezmesi 35 g",
+"short": "Mini",
+"sub": "35 g · %15 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Mini",
+"fk": "mini",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Nutmaster kakaolu fındık ezmesinin 35 gramlık mini kavanozu; %15 fındık içerir.",
+"Kahvaltı tabağına, otel ve kafe servislerine, beslenme çantasına uygun boy."
+],
+"tx": "mini",
+"col_hex": "#9b8dd0",
+"tile": "#8577bd",
+"dk": "#2f2850",
+"facts": [
+[
+"35 g",
+"mini kavanoz"
+],
+[
+"%15",
+"fındık"
+],
+[
+"1",
+"kahvaltılık"
+]
+],
+"nut": null,
+"net": "35 g",
+"ar": 0.7988,
+"n": 1,
+"ni": -1,
+"bgc": "#252033",
+"bgl": "#d4c9f7"
+},
+{
+"id": "krokan",
+"handle": "krokan",
+"t": "Krokantlı Fındık Kreması",
+"short": "Krokantlı",
+"sub": "%25 fındık · krokant parçacıklı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "Krokantlı",
+"fk": "krokan",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Nutmaster krokantlı fındık kreması; %25 fındık içerir. Etiketindeki adıyla “Crunchy hazelnut cream”.",
+"Kremanın yumuşaklığı ile krokant parçacıkların çıtırlığı aynı kavanozda."
+],
+"tx": "krokan",
+"col_hex": "#a8714b",
+"tile": "#8a5a3a",
+"dk": "#3a2213",
+"facts": [
+[
+"%25",
+"fındık"
+],
+[
+"krokant",
+"parçacıklı"
+],
+[
+"Nutmaster",
+"Fatsa"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7617,
+"n": 1,
+"ni": -1,
+"bgc": "#332115",
+"bgl": "#f7caac"
+},
+{
+"id": "f70",
+"handle": "f70",
+"t": "Fındık Ezmesi %70 Fındık",
+"short": "%70 Fındık",
+"sub": "Cam kavanoz · %70 fındık",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Fındık",
+"fruit": "%70 Fındık",
+"fk": "f70",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Dolu dolu %70 fındık: Nutmaster fındık ezmesi, cam kavanozda. Etiketinde “gluten içermez” ibaresi yer alır.",
+"Etiketindeki adıyla “Hazelnut paste”. Kahvaltıda, tatlı ve pasta tariflerinde kullanılır."
+],
+"tx": "f70",
+"col_hex": "#4f8a3c",
+"tile": "#3b6d2e",
+"dk": "#17301a",
+"facts": [
+[
+"%70",
+"fındık"
+],
+[
+"cam",
+"kavanoz"
+],
+[
+"glutensiz",
+"etiket ibaresi"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7666,
+"n": 1,
+"ni": -1,
+"bgc": "#1d3316",
+"bgl": "#c0f7ae"
+},
+{
+"id": "f81",
+"handle": "f81",
+"t": "Yerfıstığı Ezmesi %81 Yerfıstığı",
+"short": "Yerfıstığı",
+"sub": "%81 yerfıstığı",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Yerfıstığı",
+"fruit": "Yerfıstığı",
+"fk": "f81",
+"col": [
+"yerfistigi"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Nutmaster yerfıstığı ezmesi; %81 yerfıstığı içerir. Etiketindeki adıyla “Peanut butter”.",
+"Ekmeğe sürülür, meyveyle ve yulafla buluşur."
+],
+"tx": "f81",
+"col_hex": "#e8bd2a",
+"tile": "#d9a91a",
+"dk": "#5f4a07",
+"facts": [
+[
+"%81",
+"yerfıstığı"
+],
+[
+"kremamsı",
+"kıvam"
+],
+[
+"Nutmaster",
+"Fatsa"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7607,
+"n": 1,
+"ni": -1,
+"bgc": "#332807",
+"bgl": "#f7dd87"
+},
+{
+"id": "tahin",
+"handle": "tahin",
+"t": "Susam Tahinli Krema",
+"short": "Tahinli",
+"sub": "%45 tahin",
+"b": "Nutmaster",
+"k": "jar",
+"kl": "Atıştırmalık",
+"fruit": "Tahinli",
+"fk": "tahin",
+"col": [
+"atistirmalik"
+],
+"qty": 1,
+"p": 0,
+"c": 0,
+"av": false,
+"ask": true,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Nutmaster susam tahinli krema; %45 tahin içerir.",
+"Tahinin susam lezzetini sürülebilir bir kremada buluşturur; kahvaltıda ekmeğe ve tatlılara."
+],
+"tx": "tahin",
+"col_hex": "#d8b23a",
+"tile": "#c49b22",
+"dk": "#5a470c",
+"facts": [
+[
+"%45",
+"tahin"
+],
+[
+"susam",
+"lezzeti"
+],
+[
+"Nutmaster",
+"Fatsa"
+]
+],
+"nut": null,
+"net": "",
+"ar": 0.7285,
+"n": 1,
+"ni": -1,
+"bgc": "#33280a",
+"bgl": "#f7db91"
+}
+],
+"collections": {
+"findik": {
+"title": "Fındık ezmeleri ve kremaları",
+"handles": [
+"k700",
+"sutlu",
+"k400",
+"mini",
+"krokan",
+"f70"
+]
+},
+"yerfistigi": {
+"title": "Yerfıstığı ezmeleri",
+"handles": [
+"f100",
+"sekersiz",
+"uzum",
+"f81"
+]
+},
+"atistirmalik": {
+"title": "Tahin ve atıştırmalık",
+"handles": [
+"sticks",
+"tahin"
+]
+}
+},
+"order": [
+"k700",
+"sutlu",
+"f100",
+"sekersiz",
+"uzum",
+"sticks",
+"k400",
+"mini",
+"krokan",
+"f70",
+"f81",
+"tahin"
+]
+}

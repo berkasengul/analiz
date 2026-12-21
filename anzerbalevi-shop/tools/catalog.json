@@ -1,0 +1,326 @@
+{
+"items": [
+{
+"id": "anzer970",
+"handle": "anzer970",
+"t": "Anzer Balı 970 g",
+"short": "Anzer Balı",
+"sub": "970 g · cam kavanoz",
+"b": "Anzer Balevi",
+"k": "jar",
+"kl": "Anzer balı",
+"fruit": "Anzer Balı",
+"fk": "anzer970",
+"col": [
+"anzer"
+],
+"qty": 1,
+"p": 7000,
+"c": 7250,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"Menşe adı tescilli"
+],
+"v": 0,
+"d": [
+"Anzer balı, İkizdere’nin Ballıköy ve Çiçekli köylerinde, Anzer vadisinde 1.750 ile 3.150 metre yükseklikte açan çiçeklerden üretilen süzme çiçek balıdır.",
+"Anzer Balı menşe adıyla tescillidir (tescil no 676, 16.02.2021). Rize Arıcılar Birliği tesislerinde kavanozlanır; kavanoz anzerkontrol.com.tr üzerinden doğrulanabilir. Kristalleşebilir.",
+"Anzer Balevi, S.S. Anzer Balı Kooperatifi’nin resmi Anzer balı satış sitesidir."
+],
+"tx": "anzer970",
+"col_hex": "#dea644",
+"tile": "#d99a2b",
+"dk": "#523b10",
+"facts": [
+[
+"970 g",
+"cam kavanoz"
+],
+[
+"No 676",
+"menşe adı tescili"
+],
+[
+"3.150 m",
+"yüksekliğe kadar"
+]
+],
+"nut": null,
+"net": "970 g",
+"use": [
+"Kahvaltıda kaşıkla ya da ekmekle yiyin.",
+"Oda sıcaklığında saklayın; kristalleşmesi doğaldır.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.anzerbalevi.com/",
+"ar": 0.6328,
+"n": 1,
+"ni": -1,
+"bgc": "#33250c",
+"bgl": "#f7d495"
+},
+{
+"id": "anzer250",
+"handle": "anzer250",
+"t": "Anzer Balı 250 g",
+"short": "Anzer Balı",
+"sub": "250 g · cam kavanoz",
+"b": "Anzer Balevi",
+"k": "jar",
+"kl": "Anzer balı",
+"fruit": "Anzer Balı",
+"fk": "anzer250",
+"col": [
+"anzer"
+],
+"qty": 1,
+"p": 1750,
+"c": 2000,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Anzer balı, İkizdere’nin Ballıköy ve Çiçekli köylerinde, Anzer vadisinde 1.750 ile 3.150 metre yükseklikte açan çiçeklerden üretilen süzme çiçek balıdır.",
+"Anzer Balı menşe adıyla tescillidir (tescil no 676, 16.02.2021). Rize Arıcılar Birliği tesislerinde kavanozlanır; kavanoz anzerkontrol.com.tr üzerinden doğrulanabilir. Kristalleşebilir.",
+"Anzer Balevi, S.S. Anzer Balı Kooperatifi’nin resmi Anzer balı satış sitesidir."
+],
+"tx": "anzer250",
+"col_hex": "#e4b252",
+"tile": "#e0a83a",
+"dk": "#554016",
+"facts": [
+[
+"250 g",
+"cam kavanoz"
+],
+[
+"No 676",
+"menşe adı tescili"
+],
+[
+"3.150 m",
+"yüksekliğe kadar"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Kahvaltıda kaşıkla ya da ekmekle yiyin.",
+"Oda sıcaklığında saklayın; kristalleşmesi doğaldır.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.anzerbalevi.com/",
+"ar": 0.8008,
+"n": 1,
+"ni": -1,
+"bgc": "#33260f",
+"bgl": "#f7d89d"
+},
+{
+"id": "kestane970",
+"handle": "kestane970",
+"t": "Kestane Balı 970 g",
+"short": "Kestane Balı",
+"sub": "970 g · cam kavanoz",
+"b": "Anzer Balevi",
+"k": "jar",
+"kl": "Kestane balı",
+"fruit": "Kestane Balı",
+"fk": "kestane970",
+"col": [
+"kestane"
+],
+"qty": 1,
+"p": 2500,
+"c": 2750,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Bee Macahel kestane balı Artvin Macahel’den gelir. Koyu renkli, hafif buruk tatlıdır.",
+"Geç kristalleşir.",
+"Anzer Balevi, S.S. Anzer Balı Kooperatifi’nin resmi Anzer balı satış sitesidir."
+],
+"tx": "kestane970",
+"col_hex": "#6e4430",
+"tile": "#5a2a14",
+"dk": "#221008",
+"facts": [
+[
+"970 g",
+"cam kavanoz"
+],
+[
+"Macahel",
+"Artvin"
+],
+[
+"Geç",
+"kristalleşir"
+]
+],
+"nut": null,
+"net": "970 g",
+"use": [
+"Kahvaltıda kaşıkla ya da ekmekle yiyin.",
+"Oda sıcaklığında saklayın; kristalleşmesi doğaldır.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.anzerbalevi.com/",
+"ar": 0.5713,
+"n": 1,
+"ni": -1,
+"bgc": "#331d12",
+"bgl": "#f7c0a5"
+},
+{
+"id": "kestane500",
+"handle": "kestane500",
+"t": "Kestane Balı 500 g",
+"short": "Kestane Balı",
+"sub": "500 g · cam kavanoz",
+"b": "Anzer Balevi",
+"k": "jar",
+"kl": "Kestane balı",
+"fruit": "Kestane Balı",
+"fk": "kestane500",
+"col": [
+"kestane"
+],
+"qty": 1,
+"p": 1250,
+"c": 1500,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Bee Macahel kestane balı Artvin Macahel’den gelir. Koyu renkli, hafif buruk tatlıdır.",
+"Geç kristalleşir.",
+"Anzer Balevi, S.S. Anzer Balı Kooperatifi’nin resmi Anzer balı satış sitesidir."
+],
+"tx": "kestane500",
+"col_hex": "#7f4c34",
+"tile": "#6e3418",
+"dk": "#2a1409",
+"facts": [
+[
+"500 g",
+"cam kavanoz"
+],
+[
+"Macahel",
+"Artvin"
+],
+[
+"Geç",
+"kristalleşir"
+]
+],
+"nut": null,
+"net": "500 g",
+"use": [
+"Kahvaltıda kaşıkla ya da ekmekle yiyin.",
+"Oda sıcaklığında saklayın; kristalleşmesi doğaldır.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.anzerbalevi.com/",
+"ar": 0.5527,
+"n": 1,
+"ni": -1,
+"bgc": "#331c11",
+"bgl": "#f7bda2"
+},
+{
+"id": "kackar970",
+"handle": "kackar970",
+"t": "Kaçkar Çiçek Balı 970 g",
+"short": "Kaçkar Çiçek Balı",
+"sub": "970 g · cam kavanoz",
+"b": "Anzer Balevi",
+"k": "jar",
+"kl": "Çiçek balı",
+"fruit": "Kaçkar Çiçek Balı",
+"fk": "kackar970",
+"col": [
+"kackar"
+],
+"qty": 1,
+"p": 1200,
+"c": 1700,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Bee Kaçkar süzme çiçek balı.",
+"Oda sıcaklığında saklayın.",
+"Anzer Balevi, S.S. Anzer Balı Kooperatifi’nin resmi Anzer balı satış sitesidir."
+],
+"tx": "kackar970",
+"col_hex": "#e5ac52",
+"tile": "#e2a13a",
+"dk": "#563d16",
+"facts": [
+[
+"970 g",
+"cam kavanoz"
+],
+[
+"Süzme",
+"çiçek balı"
+]
+],
+"nut": null,
+"net": "970 g",
+"use": [
+"Kahvaltıda kaşıkla ya da ekmekle yiyin.",
+"Oda sıcaklığında saklayın; kristalleşmesi doğaldır.",
+"Bir yaşından küçük bebeklere verilmez."
+],
+"src": "https://www.anzerbalevi.com/",
+"ar": 0.6094,
+"n": 1,
+"ni": -1,
+"bgc": "#33240f",
+"bgl": "#f7d39d"
+}
+],
+"collections": {
+"anzer": {
+"title": "Anzer balı",
+"handles": [
+"anzer970",
+"anzer250"
+]
+},
+"kestane": {
+"title": "Kestane balı",
+"handles": [
+"kestane970",
+"kestane500"
+]
+},
+"kackar": {
+"title": "Çiçek balı",
+"handles": [
+"kackar970"
+]
+}
+},
+"order": [
+"anzer970",
+"anzer250",
+"kestane970",
+"kestane500",
+"kackar970"
+]
+}

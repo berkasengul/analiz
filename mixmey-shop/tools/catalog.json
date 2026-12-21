@@ -1,0 +1,1025 @@
+{
+"items": [
+{
+"id": "bar-cilek",
+"handle": "bar-cilek",
+"t": "Çilek + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Çilek + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Çilek + Elma",
+"fk": "bar-cilek",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), çilek (%5), kıvam artırıcı (pektin), limon püresi, doğal aroma verici (çilek).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-cilek",
+"col_hex": "#f070a0",
+"tile": "#ee5d93",
+"dk": "#5a2338",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"66 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 328,
+"kj": 1392,
+"yag": 0,
+"doymus": 0,
+"karb": 81,
+"seker": 56,
+"lif": 2.1,
+"protein": 1.3,
+"tuz": 0.04
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-cilek",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#331520",
+"bgl": "#f7adc9"
+},
+{
+"id": "bar-yaban-mersini",
+"handle": "bar-yaban-mersini",
+"t": "Yaban Mersini + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Yaban Mersini + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Yaban Mersini + Elma",
+"fk": "bar-yaban-mersini",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), yaban mersini (%5), limon püresi, kıvam artırıcı (pektin), doğal aroma verici (yaban mersini).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-yaban-mersini",
+"col_hex": "#eb656f",
+"tile": "#e8505b",
+"dk": "#581e23",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"66 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 332,
+"kj": 1394,
+"yag": 0,
+"doymus": 0,
+"karb": 81,
+"seker": 65,
+"lif": 3.3,
+"protein": 1.5,
+"tuz": 0.05
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-yaban-mersini",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#331316",
+"bgl": "#f7a8ae"
+},
+{
+"id": "bar-ahududu",
+"handle": "bar-ahududu",
+"t": "Ahududu + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Ahududu + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Ahududu + Elma",
+"fk": "bar-ahududu",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), ahududu (%5), limon püresi, kıvam artırıcı (pektin), doğal aroma verici (ahududu).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-ahududu",
+"col_hex": "#f4b28d",
+"tile": "#f2a77e",
+"dk": "#5c3f30",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"66 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 328,
+"kj": 1396,
+"yag": 1.4,
+"doymus": 1.2,
+"karb": 80,
+"seker": 66,
+"lif": 4.5,
+"protein": 0.9,
+"tuz": 0.09
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-ahududu",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#33241b",
+"bgl": "#f7d1bc"
+},
+{
+"id": "bar-bogurtlen",
+"handle": "bar-bogurtlen",
+"t": "Böğürtlen + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Böğürtlen + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Böğürtlen + Elma",
+"fk": "bar-bogurtlen",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), böğürtlen (%5), kıvam artırıcı (pektin), limon püresi, doğal aroma verici (böğürtlen).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-bogurtlen",
+"col_hex": "#8cc95a",
+"tile": "#7cc243",
+"dk": "#2f4a19",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"71 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 353,
+"kj": 1500,
+"yag": 0,
+"doymus": 0,
+"karb": 88,
+"seker": 47,
+"lif": 3.8,
+"protein": 1.4,
+"tuz": 0.03
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-bogurtlen",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#223314",
+"bgl": "#cdf7a9"
+},
+{
+"id": "bar-erik",
+"handle": "bar-erik",
+"t": "Erik + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Erik + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Erik + Elma",
+"fk": "bar-erik",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%94), erik (%5), limon püresi, kıvam artırıcı (pektin).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır. Alerjen uyarısı: iz miktarda fındık, antep fıstığı, yer fıstığı, badem, ceviz ve kaju içerebilir."
+],
+"tx": "bar-erik",
+"col_hex": "#ecdb49",
+"tile": "#e9d630",
+"dk": "#595112",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"64 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 321,
+"kj": 1366,
+"yag": 0,
+"doymus": 0,
+"karb": 79,
+"seker": 38,
+"lif": 2,
+"protein": 1.2,
+"tuz": 0.03
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-erik",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#332e0c",
+"bgl": "#f7ec96"
+},
+{
+"id": "bar-visne",
+"handle": "bar-visne",
+"t": "Vişne + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Vişne + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Vişne + Elma",
+"fk": "bar-visne",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%94), vişne (%5), limon püresi, kıvam arttırıcı (pektin).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır. Alerjen uyarısı: iz miktarda fındık, antep fıstığı, yer fıstığı, badem, ceviz ve kaju içerebilir."
+],
+"tx": "bar-visne",
+"col_hex": "#8ed6f1",
+"tile": "#7fd0ef",
+"dk": "#304f5b",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"70 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 352,
+"kj": 1495,
+"yag": 0,
+"doymus": 0,
+"karb": 87,
+"seker": 36,
+"lif": 2.8,
+"protein": 1,
+"tuz": 0.05
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-visne",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#1c2c33",
+"bgl": "#bee7f7"
+},
+{
+"id": "bar-seftali",
+"handle": "bar-seftali",
+"t": "Şeftali + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Şeftali + Elma",
+"sub": "24 × 20 g · klasik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Klasik",
+"fruit": "Şeftali + Elma",
+"fk": "bar-seftali",
+"col": [
+"klasik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%94), şeftali (%5), limon püresi, kıvam arttırıcı (pektin).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır. Alerjen uyarısı: iz miktarda fındık, antep fıstığı, yer fıstığı, badem, ceviz ve kaju içerebilir."
+],
+"tx": "bar-seftali",
+"col_hex": "#b094db",
+"tile": "#a585d6",
+"dk": "#3f3351",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"70 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 350,
+"kj": 1487,
+"yag": 0,
+"doymus": 0,
+"karb": 87,
+"seker": 52,
+"lif": 4,
+"protein": 0.9,
+"tuz": 0.04
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/elma-seftali",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#292133",
+"bgl": "#decaf7"
+},
+{
+"id": "bar-ananas",
+"handle": "bar-ananas",
+"t": "Ananas + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Ananas + Elma",
+"sub": "24 × 20 g · tropik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Tropik",
+"fruit": "Ananas + Elma",
+"fk": "bar-ananas",
+"col": [
+"tropik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), ananas (%5), kıvam artırıcı (pektin), limon püresi, doğal aroma verici (ananas).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-ananas",
+"col_hex": "#48c8b2",
+"tile": "#2fc0a8",
+"dk": "#124940",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"67 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 336,
+"kj": 1411,
+"yag": 0,
+"doymus": 0,
+"karb": 82,
+"seker": 58,
+"lif": 3.2,
+"protein": 1.2,
+"tuz": 0.02
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/ananas-elma",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#0f332c",
+"bgl": "#9ef7e7"
+},
+{
+"id": "bar-incir",
+"handle": "bar-incir",
+"t": "İncir + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "İncir + Elma",
+"sub": "24 × 20 g · tropik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Tropik",
+"fruit": "İncir + Elma",
+"fk": "bar-incir",
+"col": [
+"tropik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%88,5), incir (%9), kıvam artırıcı (pektin), limon püresi, doğal aroma verici (incir).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-incir",
+"col_hex": "#f49152",
+"tile": "#f2823a",
+"dk": "#5c3116",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"68 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 341,
+"kj": 1427,
+"yag": 0.6,
+"doymus": 0.3,
+"karb": 82,
+"seker": 63,
+"lif": 1.2,
+"protein": 1.6,
+"tuz": 0.11
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/incir-elma",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#331c0e",
+"bgl": "#f7be9a"
+},
+{
+"id": "bar-muz",
+"handle": "bar-muz",
+"t": "Muz + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Muz + Elma",
+"sub": "24 × 20 g · tropik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Tropik",
+"fruit": "Muz + Elma",
+"fk": "bar-muz",
+"col": [
+"tropik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), muz (%5), kıvam artırıcı (pektin), limon püresi, doğal aroma verici (muz).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-muz",
+"col_hex": "#f175b2",
+"tile": "#ef62a8",
+"dk": "#5b2540",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"69 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 347,
+"kj": 1451,
+"yag": 0.7,
+"doymus": 0.3,
+"karb": 84,
+"seker": 60,
+"lif": 4.6,
+"protein": 0.9,
+"tuz": 0.12
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/muz-elma",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#331624",
+"bgl": "#f7afd1"
+},
+{
+"id": "bar-mango",
+"handle": "bar-mango",
+"t": "Mango + Elma Meyve Bar 20 g (24’lü paket)",
+"short": "Mango + Elma",
+"sub": "24 × 20 g · tropik meyve bar",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Tropik",
+"fruit": "Mango + Elma",
+"fk": "bar-mango",
+"col": [
+"tropik"
+],
+"qty": 1,
+"p": 957.6,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"İçindekiler: Elma (%92,5), mango (%5), kıvam artırıcı (pektin), limon püresi, doğal aroma verici (mango).",
+"Şekeri meyvelerden gelir; tatlandırıcı, renklendirici, koruyucu ve gluten içermez. Vegandır."
+],
+"tx": "bar-mango",
+"col_hex": "#5fc1ed",
+"tile": "#49b8ea",
+"dk": "#1c4659",
+"facts": [
+[
+"24 × 20 g",
+"24’lü paket"
+],
+[
+"69 kcal",
+"1 bar (20 g)"
+],
+[
+"0",
+"şeker ilavesi"
+]
+],
+"nut": {
+"kcal": 348,
+"kj": 1454,
+"yag": 0.6,
+"doymus": 0.3,
+"karb": 84,
+"seker": 71,
+"lif": 4.2,
+"protein": 0.9,
+"tuz": 0.12
+},
+"net": "24 × 20 g",
+"use": [
+"Sporda, evde, iş yerinde, okulda: çantada tek bar.",
+"Beslenme çantasına, şekerli atıştırmalık yerine.",
+"Spordan önce ya da sonra.",
+"Yolculukta, uzun toplantılarda."
+],
+"src": "https://mixmey.com/mango-elma",
+"ar": 0.3333,
+"n": 1,
+"ni": -1,
+"bgc": "#112933",
+"bgl": "#a2ddf7"
+},
+{
+"id": "jelimey-klasik",
+"handle": "jelimey-klasik",
+"t": "Klasik Jelimey 35 g",
+"short": "Klasik Jelimey",
+"sub": "35 g · jelatinsiz ayıcık",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Jelimey",
+"fruit": "Klasik Jelimey",
+"fk": "jelimey-klasik",
+"col": [
+"jelimey"
+],
+"qty": 1,
+"p": 60.0,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Jelatinsiz, glutensiz, tatlandırıcısız ve vegan ayıcıklar: böğürtlen, çilek, yeşil elma ve portakal.",
+"İçindekiler: Elma suyu konsantresi (%94,2), kıvam artırıcı (pektin), asitlik düzenleyici (sitrik asit), renklendiriciler (paprika, klorofil), doğal aroma vericiler (böğürtlen, çilek, yeşil elma, portakal), çeşidine göre bitki konsantreleri (siyah havuç, kırmızı pancar).",
+"Alerjen uyarısı: iz miktarda badem, yer fıstığı, fındık, antep fıstığı, ceviz ve kaju içerebilir."
+],
+"tx": "jelimey-klasik",
+"col_hex": "#44b2e4",
+"tile": "#2aa8e0",
+"dk": "#104055",
+"facts": [
+[
+"35 g",
+"tek paket"
+],
+[
+"116 kcal",
+"1 paket"
+],
+[
+"Jelatinsiz",
+"vegan"
+]
+],
+"nut": {
+"kcal": 333,
+"kj": 1413,
+"yag": 0,
+"doymus": 0,
+"karb": 83,
+"seker": 73,
+"lif": "<0,5",
+"protein": 0,
+"tuz": 0.7
+},
+"net": "35 g",
+"use": [
+"Film gecesinde, paylaşmalık.",
+"Beslenme çantasına: jelatinsiz, vegan ayıcıklar.",
+"Yolda, çantada."
+],
+"src": "https://mixmey.com/klasik-jelimey",
+"ar": 0.7867,
+"n": 1,
+"ni": -1,
+"bgc": "#0e2733",
+"bgl": "#9ad9f7"
+},
+{
+"id": "jelimey-eksi",
+"handle": "jelimey-eksi",
+"t": "Ekşi Jelimey 35 g",
+"short": "Ekşi Jelimey",
+"sub": "35 g · jelatinsiz ayıcık",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Jelimey",
+"fruit": "Ekşi Jelimey",
+"fk": "jelimey-eksi",
+"col": [
+"jelimey"
+],
+"qty": 1,
+"p": 60.0,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Ekşi kaplamalı, jelatinsiz, glutensiz ve vegan ayıcıklar: böğürtlen, çilek, yeşil elma ve portakal.",
+"İçindekiler: Elma suyu konsantresi (%90), kıvam artırıcı (pektin), çeşidine göre meyve püresi / konsantresi (%2) (çilek konsantresi, böğürtlen püresi, elma konsantresi, portakal konsantresi), tatlandırıcı (eritritol), asitlik düzenleyici (sitrik asit), çeşidine göre bitki konsantreleri (siyah havuç suyu konsantresi, kırmızı pancar suyu konsantresi), doğal aroma vericiler (çilek, böğürtlen, yeşil elma, portakal), doğal renklendiriciler (klorofil, paprika).",
+"Tatlandırıcı içerir."
+],
+"tx": "jelimey-eksi",
+"col_hex": "#b2d547",
+"tile": "#a7cf2e",
+"dk": "#3f4f11",
+"facts": [
+[
+"35 g",
+"tek paket"
+],
+[
+"123 kcal",
+"1 paket"
+],
+[
+"Jelatinsiz",
+"vegan"
+]
+],
+"nut": {
+"kcal": 350,
+"kj": 1470,
+"yag": 0,
+"doymus": 0,
+"karb": 86,
+"seker": 73,
+"lif": 2,
+"protein": 0,
+"tuz": 0.33
+},
+"net": "35 g",
+"use": [
+"Film gecesinde, paylaşmalık.",
+"Beslenme çantasına: jelatinsiz, vegan ayıcıklar.",
+"Yolda, çantada."
+],
+"src": "https://mixmey.com/eksi-jelimey",
+"ar": 0.7867,
+"n": 1,
+"ni": -1,
+"bgc": "#29330d",
+"bgl": "#e0f799"
+},
+{
+"id": "jelimey-tropik",
+"handle": "jelimey-tropik",
+"t": "Tropik Jelimey 35 g",
+"short": "Tropik Jelimey",
+"sub": "35 g · jelatinsiz ayıcık",
+"b": "Mixmey",
+"k": "pouch",
+"kl": "Jelimey",
+"fruit": "Tropik Jelimey",
+"fk": "jelimey-tropik",
+"col": [
+"jelimey"
+],
+"qty": 1,
+"p": 60.0,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Jelatinsiz, glutensiz, tatlandırıcısız ve vegan ayıcıklar: mango, muz, ananas ve satsuma.",
+"İçindekiler: Elma suyu konsantresi (%94,2), kıvam artırıcı (pektin), asitlik düzenleyici (sitrik asit), renklendiriciler (paprika, kurkumin, klorofil), doğal aroma vericiler (mango, muz, ananas, satsuma).",
+"Alerjen uyarısı: iz miktarda badem, yer fıstığı, fındık, antep fıstığı, ceviz ve kaju içerebilir."
+],
+"tx": "jelimey-tropik",
+"col_hex": "#f4c936",
+"tile": "#f2c21b",
+"dk": "#5c4a0a",
+"facts": [
+[
+"35 g",
+"tek paket"
+],
+[
+"118 kcal",
+"1 paket"
+],
+[
+"Jelatinsiz",
+"vegan"
+]
+],
+"nut": {
+"kcal": 336,
+"kj": 1490,
+"yag": 0,
+"doymus": 0,
+"karb": 84,
+"seker": 65,
+"lif": "<0,5",
+"protein": 0,
+"tuz": 0.55
+},
+"net": "35 g",
+"use": [
+"Film gecesinde, paylaşmalık.",
+"Beslenme çantasına: jelatinsiz, vegan ayıcıklar.",
+"Yolda, çantada."
+],
+"src": "https://mixmey.com/tropik-jelimey",
+"ar": 0.7873,
+"n": 1,
+"ni": -1,
+"bgc": "#332806",
+"bgl": "#f7dd87"
+}
+],
+"collections": {
+"klasik": {
+"title": "Klasik meyve barlar",
+"handles": [
+"bar-cilek",
+"bar-yaban-mersini",
+"bar-ahududu",
+"bar-bogurtlen",
+"bar-erik",
+"bar-visne",
+"bar-seftali"
+]
+},
+"tropik": {
+"title": "Tropik meyve barlar",
+"handles": [
+"bar-ananas",
+"bar-incir",
+"bar-muz",
+"bar-mango"
+]
+},
+"jelimey": {
+"title": "Jelimey",
+"handles": [
+"jelimey-klasik",
+"jelimey-eksi",
+"jelimey-tropik"
+]
+}
+},
+"order": [
+"bar-cilek",
+"bar-yaban-mersini",
+"bar-ahududu",
+"bar-bogurtlen",
+"bar-erik",
+"bar-visne",
+"bar-seftali",
+"bar-ananas",
+"bar-incir",
+"bar-muz",
+"bar-mango",
+"jelimey-klasik",
+"jelimey-eksi",
+"jelimey-tropik"
+]
+}

@@ -1,0 +1,1108 @@
+{
+"items": [
+{
+"id": "cam-bali",
+"handle": "cam-bali",
+"t": "Süzme Çam Balı 400 g",
+"short": "Süzme Çam Balı",
+"sub": "400 g · bal",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Süzme Çam Balı",
+"fk": "cam-bali",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 310,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Datça çam ağaçlarında oluşan salgıların bal arıları tarafından sabırla işlenmesiyle ortaya çıkan, dayanıklı bir bal türü.",
+"Datça Yarımadası’nın bitki örtüsünden, Datça Köy Ürünleri’nin 1983’ten beri sürdürdüğü bal üretiminden."
+],
+"tx": "cam-bali",
+"col_hex": "#ab6737",
+"tile": "#a0521c",
+"dk": "#3d1f0b",
+"facts": [
+[
+"400 g",
+"bal"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "400 g",
+"use": [
+"Kahvaltıda tereyağı ve ekmekle.",
+"Yoğurdun, kahvaltılık gevreğin üzerine.",
+"Bitki çayına bir kaşık."
+],
+"src": "https://www.ballibadem.com/cam-bali-400-gr",
+"ar": 0.3818,
+"n": 1,
+"ni": -1,
+"bgc": "#331d0d",
+"bgl": "#f7bf98"
+},
+{
+"id": "kekik-bali",
+"handle": "kekik-bali",
+"t": "Kekik Balı 400 g",
+"short": "Kekik Balı",
+"sub": "400 g · bal",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Kekik Balı",
+"fk": "kekik-bali",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 405,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Süzme kekik balı.",
+"Datça Yarımadası’nın bitki örtüsünden, Datça Köy Ürünleri’nin 1983’ten beri sürdürdüğü bal üretiminden."
+],
+"tx": "kekik-bali",
+"col_hex": "#de9837",
+"tile": "#d98a1c",
+"dk": "#52340b",
+"facts": [
+[
+"400 g",
+"bal"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "400 g",
+"use": [
+"Kahvaltıda tereyağı ve ekmekle.",
+"Yoğurdun, kahvaltılık gevreğin üzerine.",
+"Bitki çayına bir kaşık."
+],
+"src": "https://www.ballibadem.com/kekik-bali-400-g",
+"ar": 0.3887,
+"n": 1,
+"ni": -1,
+"bgc": "#332109",
+"bgl": "#f7ca8d"
+},
+{
+"id": "kekik-diken-bali",
+"handle": "kekik-diken-bali",
+"t": "Kekik & Diken Balı 400 g",
+"short": "Kekik & Diken Balı",
+"sub": "400 g · bal",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Kekik & Diken Balı",
+"fk": "kekik-diken-bali",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 365,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Süzme kekik ve diken balı.",
+"Datça Yarımadası’nın bitki örtüsünden, Datça Köy Ürünleri’nin 1983’ten beri sürdürdüğü bal üretiminden."
+],
+"tx": "kekik-diken-bali",
+"col_hex": "#986ea6",
+"tile": "#8a5a9a",
+"dk": "#34223b",
+"facts": [
+[
+"400 g",
+"bal"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "400 g",
+"use": [
+"Kahvaltıda tereyağı ve ekmekle.",
+"Yoğurdun, kahvaltılık gevreğin üzerine.",
+"Bitki çayına bir kaşık."
+],
+"src": "https://www.ballibadem.com/kekik-diken-bali-400-g",
+"ar": 0.3789,
+"n": 1,
+"ni": -1,
+"bgc": "#2e2033",
+"bgl": "#edc7f7"
+},
+{
+"id": "cicek-bali",
+"handle": "cicek-bali",
+"t": "Çiçek Balı 400 g",
+"short": "Çiçek Balı",
+"sub": "400 g · bal",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Çiçek Balı",
+"fk": "cicek-bali",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 310,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Süzme çiçek balı.",
+"Datça Yarımadası’nın bitki örtüsünden, Datça Köy Ürünleri’nin 1983’ten beri sürdürdüğü bal üretiminden."
+],
+"tx": "cicek-bali",
+"col_hex": "#e4ab3b",
+"tile": "#e0a020",
+"dk": "#553d0c",
+"facts": [
+[
+"400 g",
+"bal"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "400 g",
+"use": [
+"Kahvaltıda tereyağı ve ekmekle.",
+"Yoğurdun, kahvaltılık gevreğin üzerine.",
+"Bitki çayına bir kaşık."
+],
+"src": "https://www.ballibadem.com/cicek-bali-400-g",
+"ar": 0.3926,
+"n": 1,
+"ni": -1,
+"bgc": "#332509",
+"bgl": "#f7d48f"
+},
+{
+"id": "narenciye-bali",
+"handle": "narenciye-bali",
+"t": "Narenciye Balı 400 g",
+"short": "Narenciye Balı",
+"sub": "400 g · bal",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Narenciye Balı",
+"fk": "narenciye-bali",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 310,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Narenciye bahçelerinden süzme bal.",
+"Datça Yarımadası’nın bitki örtüsünden, Datça Köy Ürünleri’nin 1983’ten beri sürdürdüğü bal üretiminden."
+],
+"tx": "narenciye-bali",
+"col_hex": "#eb8637",
+"tile": "#e8761c",
+"dk": "#582d0b",
+"facts": [
+[
+"400 g",
+"bal"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "400 g",
+"use": [
+"Kahvaltıda tereyağı ve ekmekle.",
+"Yoğurdun, kahvaltılık gevreğin üzerine.",
+"Bitki çayına bir kaşık."
+],
+"src": "https://www.ballibadem.com/narenciye-bali-400-g",
+"ar": 0.416,
+"n": 1,
+"ni": -1,
+"bgc": "#331b08",
+"bgl": "#f7bb8c"
+},
+{
+"id": "sirli-bal",
+"handle": "sirli-bal",
+"t": "Sırlı Bal 600 g",
+"short": "Sırlı Bal",
+"sub": "600 g · bal",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Bal",
+"fruit": "Sırlı Bal",
+"fk": "sirli-bal",
+"col": [
+"bal"
+],
+"qty": 1,
+"p": 455,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Doğal petekli sırlı bal, cam kavanozda.",
+"Datça Yarımadası’nın bitki örtüsünden, Datça Köy Ürünleri’nin 1983’ten beri sürdürdüğü bal üretiminden."
+],
+"tx": "sirli-bal",
+"col_hex": "#cf9839",
+"tile": "#c98a1e",
+"dk": "#4c340b",
+"facts": [
+[
+"600 g",
+"bal"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "600 g",
+"use": [
+"Kahvaltıda tereyağı ve ekmekle.",
+"Yoğurdun, kahvaltılık gevreğin üzerine.",
+"Bitki çayına bir kaşık."
+],
+"src": "https://www.ballibadem.com/sirli-bal-600-g",
+"ar": 0.4121,
+"n": 1,
+"ni": -1,
+"bgc": "#33240a",
+"bgl": "#f7d191"
+},
+{
+"id": "cilek-receli",
+"handle": "cilek-receli",
+"t": "Şekersiz Çilek Reçeli 290 g",
+"short": "Şekersiz Çilek Reçeli",
+"sub": "290 g · reçel",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Reçel",
+"fruit": "Şekersiz Çilek Reçeli",
+"fk": "cilek-receli",
+"col": [
+"recel"
+],
+"qty": 1,
+"p": 290,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Şeker ilavesiz çilek reçeli, cam kavanozda."
+],
+"tx": "cilek-receli",
+"col_hex": "#cf4452",
+"tile": "#c82a3a",
+"dk": "#4c1016",
+"facts": [
+[
+"290 g",
+"reçel"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "290 g",
+"use": [
+"Kahvaltıda ekmeğe, kaymağa, peynirin yanına.",
+"Yoğurdun, krepin üzerine."
+],
+"src": "https://www.ballibadem.com/sekersiz-cilek-receli-290-g",
+"ar": 0.7549,
+"n": 1,
+"ni": -1,
+"bgc": "#330d11",
+"bgl": "#f799a2"
+},
+{
+"id": "karadut-receli",
+"handle": "karadut-receli",
+"t": "Şekersiz Karadut Reçeli 290 g",
+"short": "Şekersiz Karadut Reçeli",
+"sub": "290 g · reçel",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Reçel",
+"fruit": "Şekersiz Karadut Reçeli",
+"fk": "karadut-receli",
+"col": [
+"recel"
+],
+"qty": 1,
+"p": 290,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Şeker ilavesiz karadut reçeli, cam kavanozda."
+],
+"tx": "karadut-receli",
+"col_hex": "#603552",
+"tile": "#4a1a3a",
+"dk": "#1c0a16",
+"facts": [
+[
+"290 g",
+"reçel"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "290 g",
+"use": [
+"Kahvaltıda ekmeğe, kaymağa, peynirin yanına.",
+"Yoğurdun, krepin üzerine."
+],
+"src": "https://www.ballibadem.com/sekersiz-karadut-receli-290-g",
+"ar": 0.7344,
+"n": 1,
+"ni": -1,
+"bgc": "#33192a",
+"bgl": "#f7b6e1"
+},
+{
+"id": "visne-receli",
+"handle": "visne-receli",
+"t": "Şekersiz Vişne Reçeli 290 g",
+"short": "Şekersiz Vişne Reçeli",
+"sub": "290 g · reçel",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Reçel",
+"fruit": "Şekersiz Vişne Reçeli",
+"fk": "visne-receli",
+"col": [
+"recel"
+],
+"qty": 1,
+"p": 340,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Şeker ilavesiz vişne reçeli, cam kavanozda."
+],
+"tx": "visne-receli",
+"col_hex": "#9c3544",
+"tile": "#8e1a2a",
+"dk": "#360a10",
+"facts": [
+[
+"290 g",
+"reçel"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "290 g",
+"use": [
+"Kahvaltıda ekmeğe, kaymağa, peynirin yanına.",
+"Yoğurdun, krepin üzerine."
+],
+"src": "https://www.ballibadem.com/sekersiz-visne-receli-290-g",
+"ar": 0.7549,
+"n": 1,
+"ni": -1,
+"bgc": "#330e13",
+"bgl": "#f799a7"
+},
+{
+"id": "keciboynuzu-ozu",
+"handle": "keciboynuzu-ozu",
+"t": "Keçiboynuzu Özü 320 g",
+"short": "Keçiboynuzu Özü",
+"sub": "320 g · öz",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Reçel",
+"fruit": "Keçiboynuzu Özü",
+"fk": "keciboynuzu-ozu",
+"col": [
+"recel"
+],
+"qty": 1,
+"p": 145,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Keçiboynuzundan, doğal bir tatlandırıcı. Kahvaltıda ekmek üzerine sürülebilir, yoğurt ya da sütle karıştırılabilir."
+],
+"tx": "keciboynuzu-ozu",
+"col_hex": "#603e34",
+"tile": "#4a2418",
+"dk": "#1c0e09",
+"facts": [
+[
+"320 g",
+"öz"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "320 g",
+"use": [
+"Kahvaltıda tahinle karıştırarak.",
+"Yoğurt ve tatlılarla."
+],
+"src": "https://www.ballibadem.com/keciboynuzu-ozu-320-g",
+"ar": 0.21,
+"n": 1,
+"ni": -1,
+"bgc": "#331e18",
+"bgl": "#f7c4b4"
+},
+{
+"id": "soguk-sikim",
+"handle": "soguk-sikim",
+"t": "Soğuk Sıkım Zeytinyağı 750 ml",
+"short": "Soğuk Sıkım Zeytinyağı",
+"sub": "750 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Zeytinyağı",
+"fruit": "Soğuk Sıkım Zeytinyağı",
+"fk": "soguk-sikim",
+"col": [
+"zeytinyagi"
+],
+"qty": 1,
+"p": 390,
+"c": 495,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Yeni hasat edilen ve günlük sıkılan zeytinler, 26 dereceyi geçmeden soğuk sıkım yöntemiyle işlenir; aroması ve tadı dengelidir.",
+"Datça yöresinde yetişen zeytinlerden, Datça Köy Ürünleri’nin zeytinyağı tesislerinde."
+],
+"tx": "soguk-sikim",
+"col_hex": "#546039",
+"tile": "#3d4a1e",
+"dk": "#171c0b",
+"facts": [
+[
+"750 ml",
+"cam şişe"
+],
+[
+"26 °C",
+"altında sıkım"
+],
+[
+"Datça",
+"zeytini"
+]
+],
+"nut": null,
+"net": "750 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/datca-soguk-sikim-750-ml-cam-sise",
+"ar": 0.2461,
+"n": 1,
+"ni": -1,
+"bgc": "#2c331b",
+"bgl": "#e5f7bb"
+},
+{
+"id": "memecik",
+"handle": "memecik",
+"t": "Memecik Zeytinyağı 750 ml",
+"short": "Memecik Zeytinyağı",
+"sub": "750 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Zeytinyağı",
+"fruit": "Memecik Zeytinyağı",
+"fk": "memecik",
+"col": [
+"zeytinyagi"
+],
+"qty": 1,
+"p": 662,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Datça yöresine ait memecik cinsi zeytinlerden, soğuk sıkım tekniğiyle; saf ve natürel.",
+"Yüksek meyvemsi aromalı, yoğun zeytinyağı kokulu ve diğer yağlara göre daha yakıcıdır."
+],
+"tx": "memecik",
+"col_hex": "#697d39",
+"tile": "#556b1e",
+"dk": "#20290b",
+"facts": [
+[
+"750 ml",
+"cam şişe"
+],
+[
+"Memecik",
+"zeytini"
+],
+[
+"Soğuk",
+"sıkım"
+]
+],
+"nut": null,
+"net": "750 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/datca-memecik-zeytinyagi-750-ml",
+"ar": 0.2529,
+"n": 1,
+"ni": -1,
+"bgc": "#2a3314",
+"bgl": "#e0f7a8"
+},
+{
+"id": "limonlu",
+"handle": "limonlu",
+"t": "Limonlu Zeytinyağı 250 ml",
+"short": "Limonlu Zeytinyağı",
+"sub": "250 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Çeşnili",
+"fruit": "Limonlu Zeytinyağı",
+"fk": "limonlu",
+"col": [
+"cesnili"
+],
+"qty": 1,
+"p": 295,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Limon çeşnili zeytinyağı.",
+"Yarımada’da doğal koşullarda yetişen zeytinlerden, Datça’daki zeytinyağı tesislerinde soğuk sıkım; 250 ml cam şişe."
+],
+"tx": "limonlu",
+"col_hex": "#cfc939",
+"tile": "#c9c21e",
+"dk": "#4c4a0b",
+"facts": [
+[
+"250 ml",
+"zeytinyağı"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "250 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/limonlu-zeytinyagi-250-ml",
+"ar": 0.1895,
+"n": 1,
+"ni": -1,
+"bgc": "#33310b",
+"bgl": "#f7f392"
+},
+{
+"id": "kekikli",
+"handle": "kekikli",
+"t": "Kekikli Zeytinyağı 250 ml",
+"short": "Kekikli Zeytinyağı",
+"sub": "250 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Çeşnili",
+"fruit": "Kekikli Zeytinyağı",
+"fk": "kekikli",
+"col": [
+"cesnili"
+],
+"qty": 1,
+"p": 295,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kekik çeşnili zeytinyağı.",
+"Yarımada’da doğal koşullarda yetişen zeytinlerden, Datça’daki zeytinyağı tesislerinde soğuk sıkım; 250 ml cam şişe."
+],
+"tx": "kekikli",
+"col_hex": "#7c8a52",
+"tile": "#6a7a3a",
+"dk": "#282e16",
+"facts": [
+[
+"250 ml",
+"zeytinyağı"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "250 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/kekikli-zeytinyagi-250-ml",
+"ar": 0.1865,
+"n": 1,
+"ni": -1,
+"bgc": "#2d331c",
+"bgl": "#e9f7bd"
+},
+{
+"id": "portakalli",
+"handle": "portakalli",
+"t": "Portakallı Zeytinyağı 250 ml",
+"short": "Portakallı Zeytinyağı",
+"sub": "250 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Çeşnili",
+"fruit": "Portakallı Zeytinyağı",
+"fk": "portakalli",
+"col": [
+"cesnili"
+],
+"qty": 1,
+"p": 246,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Portakal çeşnili zeytinyağı.",
+"Yarımada’da doğal koşullarda yetişen zeytinlerden, Datça’daki zeytinyağı tesislerinde soğuk sıkım; 250 ml cam şişe."
+],
+"tx": "portakalli",
+"col_hex": "#eb9537",
+"tile": "#e8861c",
+"dk": "#58330b",
+"facts": [
+[
+"250 ml",
+"zeytinyağı"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "250 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/portakalli-zeytinyagi-250-ml",
+"ar": 0.1875,
+"n": 1,
+"ni": -1,
+"bgc": "#331f09",
+"bgl": "#f7c48d"
+},
+{
+"id": "aci-biberli",
+"handle": "aci-biberli",
+"t": "Acı Biberli Zeytinyağı 250 ml",
+"short": "Acı Biberli Zeytinyağı",
+"sub": "250 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Çeşnili",
+"fruit": "Acı Biberli Zeytinyağı",
+"fk": "aci-biberli",
+"col": [
+"cesnili"
+],
+"qty": 1,
+"p": 276,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Acı biber çeşnili zeytinyağı.",
+"Yarımada’da doğal koşullarda yetişen zeytinlerden, Datça’daki zeytinyağı tesislerinde soğuk sıkım; 250 ml cam şişe."
+],
+"tx": "aci-biberli",
+"col_hex": "#c84944",
+"tile": "#c0302a",
+"dk": "#491210",
+"facts": [
+[
+"250 ml",
+"zeytinyağı"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "250 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/aci-biberli-zeytinyagi-250-ml",
+"ar": 0.1914,
+"n": 1,
+"ni": -1,
+"bgc": "#33100e",
+"bgl": "#f79f9a"
+},
+{
+"id": "tatli-biberli",
+"handle": "tatli-biberli",
+"t": "Tatlı Biberli Zeytinyağı 250 ml",
+"short": "Tatlı Biberli Zeytinyağı",
+"sub": "250 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Çeşnili",
+"fruit": "Tatlı Biberli Zeytinyağı",
+"fk": "tatli-biberli",
+"col": [
+"cesnili"
+],
+"qty": 1,
+"p": 295,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Tatlı biber çeşnili zeytinyağı.",
+"Yarımada’da doğal koşullarda yetişen zeytinlerden, Datça’daki zeytinyağı tesislerinde soğuk sıkım; 250 ml cam şişe."
+],
+"tx": "tatli-biberli",
+"col_hex": "#dd6c44",
+"tile": "#d8582a",
+"dk": "#522110",
+"facts": [
+[
+"250 ml",
+"zeytinyağı"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "250 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/datca-tatli-biberli-zeytinyagi-250-ml",
+"ar": 0.1895,
+"n": 1,
+"ni": -1,
+"bgc": "#33170d",
+"bgl": "#f7b096"
+},
+{
+"id": "sarimsakli",
+"handle": "sarimsakli",
+"t": "Sarımsaklı Zeytinyağı 250 ml",
+"short": "Sarımsaklı Zeytinyağı",
+"sub": "250 ml · zeytinyağı",
+"b": "Datça Köy Ürünleri",
+"k": "jar",
+"kl": "Çeşnili",
+"fruit": "Sarımsaklı Zeytinyağı",
+"fk": "sarimsakli",
+"col": [
+"cesnili"
+],
+"qty": 1,
+"p": 246,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Sarımsak çeşnili zeytinyağı.",
+"Yarımada’da doğal koşullarda yetişen zeytinlerden, Datça’daki zeytinyağı tesislerinde soğuk sıkım; 250 ml cam şişe."
+],
+"tx": "sarimsakli",
+"col_hex": "#c1ad8a",
+"tile": "#b8a27a",
+"dk": "#463e2e",
+"facts": [
+[
+"250 ml",
+"zeytinyağı"
+],
+[
+"Datça",
+"Yarımada"
+],
+[
+"1948",
+"den beri"
+]
+],
+"nut": null,
+"net": "250 ml",
+"use": [
+"Salatada, mezede son dokunuş.",
+"Ekmek bandırmak için bir tabak.",
+"Izgara sebze, balık ve makarna üzerine."
+],
+"src": "https://www.ballibadem.com/datca-sarimsakli-zeytinyagi-250-ml",
+"ar": 0.1895,
+"n": 1,
+"ni": -1,
+"bgc": "#332d23",
+"bgl": "#f7e8ce"
+}
+],
+"collections": {
+"bal": {
+"title": "Ballar",
+"handles": [
+"cam-bali",
+"kekik-bali",
+"kekik-diken-bali",
+"cicek-bali",
+"narenciye-bali",
+"sirli-bal"
+]
+},
+"recel": {
+"title": "Reçel ve öz",
+"handles": [
+"cilek-receli",
+"karadut-receli",
+"visne-receli",
+"keciboynuzu-ozu"
+]
+},
+"zeytinyagi": {
+"title": "Zeytinyağı",
+"handles": [
+"soguk-sikim",
+"memecik"
+]
+},
+"cesnili": {
+"title": "Çeşnili zeytinyağları",
+"handles": [
+"limonlu",
+"kekikli",
+"portakalli",
+"aci-biberli",
+"tatli-biberli",
+"sarimsakli"
+]
+}
+},
+"order": [
+"cam-bali",
+"kekik-bali",
+"kekik-diken-bali",
+"cicek-bali",
+"narenciye-bali",
+"sirli-bal",
+"cilek-receli",
+"karadut-receli",
+"visne-receli",
+"keciboynuzu-ozu",
+"soguk-sikim",
+"memecik",
+"limonlu",
+"kekikli",
+"portakalli",
+"aci-biberli",
+"tatli-biberli",
+"sarimsakli"
+]
+}

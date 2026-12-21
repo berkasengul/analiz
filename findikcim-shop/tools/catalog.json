@@ -1,0 +1,1199 @@
+{
+"items": [
+{
+"id": "kakaolu",
+"handle": "kakaolu",
+"t": "Kakaolu Fındık Ezmesi 300 g",
+"short": "Kakaolu ezme",
+"sub": "300 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Kakaolu ezme",
+"fk": "kakaolu",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 250,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Giresun fındığının aroması kakaonun lezzetiyle buluşuyor. %30 fındık ve %4 kakao tozu içerir; Giresun fındıklarıyla hazırlanır.",
+"Taze ekmeğin üzerine sürebilir, waffle ile servis edebilir ya da kurabiyelerde dolgu olarak kullanabilirsiniz.",
+"İçindekiler: fındık (%30), şeker, bitkisel yağlar (ayçiçek, palm, pamuk), süt tozu, peyniraltı suyu tozu, kakao tozu (%4), kakao kütlesi, emülgatör (lesitin), doğala özdeş vanilya."
+],
+"tx": "kakaolu",
+"col_hex": "#8a6045",
+"tile": "#7a4a2c",
+"dk": "#2e1c11",
+"facts": [
+[
+"%30",
+"fındık"
+],
+[
+"%4",
+"kakao tozu"
+],
+[
+"300 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 583.5,
+"yag": 39.2,
+"karb": 50.2,
+"protein": 8.2,
+"tuz": 26.2,
+"tuz_birim": "mg"
+},
+"net": "300 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/findikcim-kakaolu-findik-ezmesi-300-g-pmu23",
+"ar": 0.9961,
+"n": 5,
+"ni": -1,
+"bgc": "#332217",
+"bgl": "#f7ccb1",
+"life": 1
+},
+{
+"id": "sutlu",
+"handle": "sutlu",
+"t": "Sütlü Fındık Ezmesi 300 g",
+"short": "Sütlü ezme",
+"sub": "300 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Sütlü ezme",
+"fk": "sutlu",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 250,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Çifte kavrulmuş Giresun fındığının aroması sütün yumuşak lezzetiyle buluşuyor. %35 fındık ve %4 süt tozu içerir.",
+"Kreplerin arasına ekleyebilir ya da pasta kremalarına karıştırabilirsiniz.",
+"İçindekiler: fındık (%35), şeker, bitkisel yağlar (ayçiçek, palm, pamuk), peyniraltı suyu tozu, süt tozu (%4), tuz, emülgatör (lesitin), doğala özdeş vanilya."
+],
+"tx": "sutlu",
+"col_hex": "#cfa675",
+"tile": "#c89a62",
+"dk": "#4c3b25",
+"facts": [
+[
+"%35",
+"fındık"
+],
+[
+"Çifte",
+"kavrulmuş fındık"
+],
+[
+"300 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 620,
+"yag": 38,
+"karb": 50.2,
+"protein": 7,
+"tuz": 26.2,
+"tuz_birim": "mg"
+},
+"net": "300 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/findikcim-sutlu-findik-ezmesi-300-g-pmu21",
+"ar": 0.9521,
+"n": 5,
+"ni": -1,
+"bgc": "#33281b",
+"bgl": "#f7dcbb",
+"life": 1
+},
+{
+"id": "sekerli",
+"handle": "sekerli",
+"t": "Şekerli Fındık Ezmesi 300 g",
+"short": "Şekerli ezme",
+"sub": "300 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Şekerli ezme",
+"fk": "sekerli",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 350,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Özenle seçilen Giresun fındıklarından, %75 fındık içeriğiyle. Çifte kavrulmuş fındığın belirgin aroması tatlı bir dokunuşla.",
+"Taze ekmeğin üzerine sürebilir, pankeklerin arasına ekleyebilir ya da keklerde dolgu olarak kullanabilirsiniz. Etikete göre palm yağı içermez."
+],
+"tx": "sekerli",
+"col_hex": "#c18f55",
+"tile": "#b9803e",
+"dk": "#463118",
+"facts": [
+[
+"%75",
+"fındık"
+],
+[
+"Palm yağı",
+"içermez"
+],
+[
+"300 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 655,
+"yag": 45,
+"karb": 8,
+"protein": 11.3,
+"doymus": 4,
+"tuz": 0.6,
+"tuz_birim": "mg"
+},
+"net": "300 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/findikcim-sekerli-findik-ezmesi-300-g-pmu24",
+"ar": 0.9727,
+"n": 4,
+"ni": -1,
+"bgc": "#332414",
+"bgl": "#f7d3aa",
+"life": 1
+},
+{
+"id": "sekersiz",
+"handle": "sekersiz",
+"t": "Şekersiz %100 Fındık Ezmesi 270 g",
+"short": "%100 fındık ezmesi",
+"sub": "270 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "%100 fındık ezmesi",
+"fk": "sekersiz",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 350,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Tek bileşen: yalnızca çifte kavrulmuş Giresun tombul fındığı. Şeker, palm yağı ve koruyucu içermez.",
+"Kızarmış ekmeğin üzerine sürün, yoğurt ya da yulaf kasesine ekleyin; tatlı tariflerinde kullanın.",
+"İçindekiler: %100 çifte kavrulmuş Giresun tombul fındığı. Alerjen: fındık içerir."
+],
+"tx": "sekersiz",
+"col_hex": "#b28553",
+"tile": "#a8743c",
+"dk": "#402c17",
+"facts": [
+[
+"%100",
+"fındık"
+],
+[
+"0",
+"şeker ilavesi"
+],
+[
+"270 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 639,
+"yag": 65.17,
+"karb": 11.69,
+"protein": 16.2,
+"doymus": 5.35,
+"tuz": 0.005,
+"tuz_birim": "g"
+},
+"net": "270 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/findikcim-sekersiz-100-findik-ezmesi-270-g-pmu136",
+"ar": 1.1025,
+"n": 5,
+"ni": -1,
+"bgc": "#332515",
+"bgl": "#f7d4ac",
+"life": 1
+},
+{
+"id": "dutlu",
+"handle": "dutlu",
+"t": "Dutlu Fındık Ezmesi 270 g",
+"short": "Dutlu ezme",
+"sub": "270 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Dutlu ezme",
+"fk": "dutlu",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 375,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"%70 fındık, %30 dut. Çifte kavrulmuş Giresun fındığı dutla yoğrulur; katkısız, trans yağ içermez.",
+"Kahvaltıda ekmeğe sürülür; pasta ve tatlılarda kullanılır."
+],
+"tx": "dutlu",
+"col_hex": "#986e47",
+"tile": "#8a5a2e",
+"dk": "#342211",
+"facts": [
+[
+"%70",
+"fındık"
+],
+[
+"%30",
+"dut"
+],
+[
+"Katkısız",
+"trans yağ yok"
+]
+],
+"nut": null,
+"net": "270 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/findik-ezmesi-dutlu-katkisiz-270-gr-pmu138",
+"ar": 1.0684,
+"n": 4,
+"ni": -1,
+"bgc": "#332315",
+"bgl": "#f7d0ab",
+"life": 1
+},
+{
+"id": "keciboynuzu",
+"handle": "keciboynuzu",
+"t": "Keçiboynuzu Özlü Fındık Ezmesi 270 g",
+"short": "Keçiboynuzlu ezme",
+"sub": "270 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Keçiboynuzlu ezme",
+"fk": "keciboynuzu",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 375,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Çifte kavrulmuş Giresun tombul fındığı keçiboynuzu özüyle buluşuyor: %70 fındık, %30 keçiboynuzu özü.",
+"Kahvaltıda ekmeğe sürebilir, yulaf lapasına karıştırabilir ya da ev yapımı keklerde kullanabilirsiniz."
+],
+"tx": "keciboynuzu",
+"col_hex": "#6e4c3e",
+"tile": "#5a3424",
+"dk": "#22140e",
+"facts": [
+[
+"%70",
+"fındık"
+],
+[
+"%30",
+"keçiboynuzu özü"
+],
+[
+"270 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 477.1,
+"yag": 41,
+"karb": 25.4,
+"protein": 10.7,
+"kj": 1994,
+"doymus": 3.4,
+"lif": 4.3,
+"tuz": 0,
+"tuz_birim": "g"
+},
+"net": "270 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/findikcim-keciboynuzu-ozlu-findik-ezmesi-270-g-pmu141",
+"ar": 1.0742,
+"n": 4,
+"ni": -1,
+"bgc": "#33211a",
+"bgl": "#f7cbb8",
+"life": 1
+},
+{
+"id": "citirnat",
+"handle": "citirnat",
+"t": "Çıtırnat Hindistan Cevizli Sütlü Fındık Ezmesi 300 g",
+"short": "Çıtırnat",
+"sub": "300 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Çıtırnat",
+"fk": "citirnat",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 375,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Sütlü fındık ezmesi Hindistan ceviziyle: %35 Giresun tombul fındığı, saf kakao yağıyla hazırlanır.",
+"Palm yağı ve koruyucu içermez. Siparişinize özel, aynı gün üretilir."
+],
+"tx": "citirnat",
+"col_hex": "#d3bc9a",
+"tile": "#cdb38c",
+"dk": "#4e4435",
+"facts": [
+[
+"%35",
+"fındık"
+],
+[
+"Palm yağı",
+"içermez"
+],
+[
+"Aynı gün",
+"üretilir"
+]
+],
+"nut": null,
+"net": "300 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/citirnat-hindistan-cevizli-sutlu-findik-ezmesi-300-g-pmu148",
+"ar": 1.1357,
+"n": 4,
+"ni": -1,
+"bgc": "#332c23",
+"bgl": "#f7e7d0",
+"life": 1
+},
+{
+"id": "kitirella",
+"handle": "kitirella",
+"t": "Kıtırella Fındık Parçacıklı Çikolatalı Ezme 300 g",
+"short": "Kıtırella",
+"sub": "300 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "Kıtırella",
+"fk": "kitirella",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 375,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Çikolatalı fındık ezmesi bol kıyılmış fındıkla: %27 fındık içeriğine ilave %30 kıyılmış fındık. Saf kakao yağıyla hazırlanır.",
+"Palm yağı ve koruyucu içermez. Siparişinize özel, aynı gün üretilir."
+],
+"tx": "kitirella",
+"col_hex": "#64483d",
+"tile": "#4f2f22",
+"dk": "#1e120d",
+"facts": [
+[
+"%27 + %30",
+"fındık + kıyılmış fındık"
+],
+[
+"Palm yağı",
+"içermez"
+],
+[
+"300 g",
+"net miktar"
+]
+],
+"nut": {
+"kcal": 585,
+"yag": 40.54,
+"karb": 47.35,
+"protein": 9.16,
+"kj": 2439.4,
+"doymus": 9.3,
+"lif": 3,
+"tuz": 0.29,
+"tuz_birim": "g"
+},
+"net": "300 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/kitirella-findik-parcacikli-cikolatali-findik-ezmesi-300-g-pmu147",
+"ar": 1.1074,
+"n": 5,
+"ni": -1,
+"bgc": "#33231c",
+"bgl": "#f7cfbe",
+"life": 1
+},
+{
+"id": "nuthouse",
+"handle": "nuthouse",
+"t": "NutHouse Fındık Parçacıklı Sütlü Ezme 300 g",
+"short": "NutHouse",
+"sub": "300 g · kavanoz",
+"b": "Fındıkcım",
+"k": "jar",
+"kl": "Fındık ezmesi",
+"fruit": "NutHouse",
+"fk": "nuthouse",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 375,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"yeni"
+],
+"v": 0,
+"d": [
+"Sütlü fındık ezmesi kıyılmış bütün fındık parçalarıyla: %35 fındık, ilave %6,5 kıyılmış bütün fındık.",
+"Palm yağı ve koruyucu içermez. Siparişinize özel, aynı gün üretilir."
+],
+"tx": "nuthouse",
+"col_hex": "#de8752",
+"tile": "#d9773a",
+"dk": "#522d16",
+"facts": [
+[
+"%35",
+"fındık"
+],
+[
+"+%6,5",
+"kıyılmış fındık"
+],
+[
+"Palm yağı",
+"içermez"
+]
+],
+"nut": {
+"kcal": 585,
+"yag": 38,
+"karb": 51,
+"protein": 9.16,
+"kj": 2439.4,
+"doymus": 9.3,
+"lif": 3,
+"tuz": 0.5,
+"tuz_birim": "g"
+},
+"net": "300 g",
+"use": [
+"Kahvaltıda ekmeğin, krepin ya da waffle’ın üzerine sürülür.",
+"Kek, kurabiye ve pasta tariflerinde dolgu ya da krema olarak kullanılır."
+],
+"src": "https://www.findikcim.com.tr/nuthouse-findik-parcacikli-sutlu-findik-ezmesi-300-g-pmu154",
+"ar": 1.0791,
+"n": 4,
+"ni": -1,
+"bgc": "#331d10",
+"bgl": "#f7c09e",
+"life": 1
+},
+{
+"id": "cifte-kavrulmus",
+"handle": "cifte-kavrulmus",
+"t": "Çifte Kavrulmuş İç Fındık 250 g",
+"short": "Çifte kavrulmuş",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Çifte kavrulmuş",
+"fk": "cifte-kavrulmus",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 290,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [
+"cok-satan"
+],
+"v": 0,
+"d": [
+"Giresun fındığının en aromatik ve çıtır hali: ekstra kavrulma işlemiyle yoğun bir lezzet.",
+"250 gramlık pratik paketiyle ofiste, çantada ya da çay ve kahve saatlerinde yanınızda."
+],
+"tx": "cifte-kavrulmus",
+"col_hex": "#be9861",
+"tile": "#b58a4c",
+"dk": "#45341d",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Çifte",
+"kavrulmuş"
+],
+[
+"Giresun",
+"fındığı"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Çay ve kahve yanında atıştırmalık olarak.",
+"Ofiste, yolda, çantada: 250 g’lık kilitli kraft poşette."
+],
+"src": "https://www.findikcim.com.tr/cifte-kavrulmus-ic-findik-250-gr-pmu54",
+"ar": 0.5824,
+"n": 2,
+"ni": -1,
+"bgc": "#332718",
+"bgl": "#f7dab2",
+"life": 1
+},
+{
+"id": "naturel-cig",
+"handle": "naturel-cig",
+"t": "Naturel Çiğ Fındık 250 g",
+"short": "Naturel çiğ fındık",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Naturel çiğ fındık",
+"fk": "naturel-cig",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 230,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Hiçbir ısıl işlem görmeden, en saf haliyle paketlenen naturel çiğ fındık.",
+"Ara öğünlerde ve günün temposunda yanınızda taşıyabileceğiniz 250 g’lık pratik ambalaj."
+],
+"tx": "naturel-cig",
+"col_hex": "#986e4e",
+"tile": "#8a5a36",
+"dk": "#342215",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"İşlemsiz",
+"çiğ fındık"
+],
+[
+"Kraft",
+"kilitli poşet"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Çay ve kahve yanında atıştırmalık olarak.",
+"Ofiste, yolda, çantada: 250 g’lık kilitli kraft poşette."
+],
+"src": "https://www.findikcim.com.tr/naturel-cig-findik-islemsiz-250-gr-pmu93",
+"ar": 0.6042,
+"n": 2,
+"ni": -1,
+"bgc": "#332318",
+"bgl": "#f7d0b3",
+"life": 1
+},
+{
+"id": "pikola",
+"handle": "pikola",
+"t": "Pikola Fındık 250 g",
+"short": "Pikola fındık",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Pikola fındık",
+"fk": "pikola",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 350,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Fındığın en küçük, en yağlı ve aroması en yoğun hali: pikola fındık.",
+"Tatlı ve çikolata yapımında, kahve yanı sunumlarda; yüksek yağ oranıyla tariflerde yoğun aroma bırakır."
+],
+"tx": "pikola",
+"col_hex": "#cea66c",
+"tile": "#c79a58",
+"dk": "#4c3b21",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Pikola",
+"küçük taneli"
+],
+[
+"Yoğun",
+"aroma"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Kek, kurabiye ve pasta hamurlarında.",
+"Sütlü tatlıların, dondurmanın ve pastaların üzerinde."
+],
+"src": "https://www.findikcim.com.tr/pikola-findik-250-gr-pmu64",
+"ar": 0.5878,
+"n": 2,
+"ni": -1,
+"bgc": "#332818",
+"bgl": "#f7dbb5",
+"life": 1
+},
+{
+"id": "zarli-tuzlu",
+"handle": "zarli-tuzlu",
+"t": "Zarlı Tuzlu Fındık 250 g",
+"short": "Zarlı tuzlu fındık",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Zarlı tuzlu fındık",
+"fk": "zarli-tuzlu",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 300,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kendi ince zarıyla birlikte kavrulup tuzla lezzetlendirilen fındık.",
+"Akşam sohbetlerinin, içecek sunumlarının ve misafir ikramlarının atıştırmalığı."
+],
+"tx": "zarli-tuzlu",
+"col_hex": "#8a6044",
+"tile": "#7a4a2a",
+"dk": "#2e1c10",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Zarlı",
+"kavrulmuş"
+],
+[
+"Tuzlu",
+"atıştırmalık"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Çay ve kahve yanında atıştırmalık olarak.",
+"Ofiste, yolda, çantada: 250 g’lık kilitli kraft poşette."
+],
+"src": "https://www.findikcim.com.tr/zarli-tuzlu-findik-250-gr-pmu62",
+"ar": 0.5783,
+"n": 3,
+"ni": -1,
+"bgc": "#332217",
+"bgl": "#f7cdb1",
+"life": 1
+},
+{
+"id": "kabuklu-tuzlu",
+"handle": "kabuklu-tuzlu",
+"t": "Kabuklu Çıtlatılmış Tuzlu Fındık 250 g",
+"short": "Kabuklu tuzlu fındık",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Kabuklu tuzlu fındık",
+"fk": "kabuklu-tuzlu",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 220,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Hafifçe çıtlatılmış kabuğu sayesinde elle kolayca açılan, tuzlu kavrulmuş fındık.",
+"Fındığın tazeliği kabuğun içinde kalır; film geceleri ve dost sohbetleri için."
+],
+"tx": "kabuklu-tuzlu",
+"col_hex": "#7d604b",
+"tile": "#6b4a32",
+"dk": "#291c13",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Çıtlatılmış",
+"kabuklu"
+],
+[
+"Tuzlu",
+"kavrulmuş"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Çay ve kahve yanında atıştırmalık olarak.",
+"Ofiste, yolda, çantada: 250 g’lık kilitli kraft poşette."
+],
+"src": "https://www.findikcim.com.tr/kabuklu-citlatilmis-tuzlu-findik-250-gr-pmu60",
+"ar": 0.578,
+"n": 3,
+"ni": -1,
+"bgc": "#33261c",
+"bgl": "#f7d6be",
+"life": 1
+},
+{
+"id": "findik-unu",
+"handle": "findik-unu",
+"t": "Fındık Unu (Glutensiz) 250 g",
+"short": "Fındık unu",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Fındık unu",
+"fk": "findik-unu",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 250,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"İç fındığın öğütülmesiyle elde edilen ince yapılı fındık unu; glutensiz tarifler, kek, kurabiye ve pastacılık için.",
+"Alerjen uyarısı: doğal olarak glutensizdir; ancak üretim tesisinde gluten içeren ürünler de işlendiği için eser miktarda çapraz bulaşma riski vardır."
+],
+"tx": "findik-unu",
+"col_hex": "#d7b78c",
+"tile": "#d1ad7c",
+"dk": "#4f422f",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Glutensiz",
+"fındık unu"
+],
+[
+"İnce",
+"öğütülmüş"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Kek, kurabiye ve pasta hamurlarında.",
+"Sütlü tatlıların, dondurmanın ve pastaların üzerinde."
+],
+"src": "https://www.findikcim.com.tr/findik-unu-glutensiz-250-gr-pmu8",
+"ar": 0.5689,
+"n": 3,
+"ni": -1,
+"bgc": "#332a1f",
+"bgl": "#f7e1c5",
+"life": 1
+},
+{
+"id": "kiyilmis",
+"handle": "kiyilmis",
+"t": "Kıyılmış Fındık 250 g",
+"short": "Kıyılmış fındık",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Fındık",
+"fruit": "Kıyılmış fındık",
+"fk": "kiyilmis",
+"col": [
+"findik"
+],
+"qty": 1,
+"p": 250,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Pasta, kek, kurabiye ve sütlü tatlı tariflerinde kullanılan kıyılmış fındık.",
+"Hamura ve iç harca karıştırılır ya da tatlıların üzerine serpilir."
+],
+"tx": "kiyilmis",
+"col_hex": "#cba675",
+"tile": "#c49a62",
+"dk": "#4a3b25",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Kıyılmış",
+"fındık"
+],
+[
+"Pasta",
+"ve tatlılar için"
+]
+],
+"nut": null,
+"net": "250 g",
+"use": [
+"Kek, kurabiye ve pasta hamurlarında.",
+"Sütlü tatlıların, dondurmanın ve pastaların üzerinde."
+],
+"src": "https://www.findikcim.com.tr/kiyilmis-findik-250-g-pastacilik-ve-tatlilar-ici-pmu5",
+"ar": 0.5939,
+"n": 3,
+"ni": -1,
+"bgc": "#33281b",
+"bgl": "#f7ddbc",
+"life": 1
+},
+{
+"id": "krokan-250",
+"handle": "krokan-250",
+"t": "Fındık Krokan Bar 250 g",
+"short": "Krokan bar",
+"sub": "250 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Krokan",
+"fruit": "Krokan bar",
+"fk": "krokan-250",
+"col": [
+"krokan"
+],
+"qty": 1,
+"p": 325,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Giresun fındığının aroması krokanın tatlı ve çıtır dokusuyla buluşuyor.",
+"Çay saatinde ya da kahvenin yanında; küçük parçalar halinde dondurmanın üzerine de serpilebilir."
+],
+"tx": "krokan-250",
+"col_hex": "#c88a45",
+"tile": "#c07a2c",
+"dk": "#492e11",
+"facts": [
+[
+"250 g",
+"net miktar"
+],
+[
+"Çıtır",
+"krokan"
+],
+[
+"Giresun",
+"fındığı"
+]
+],
+"nut": {
+"kcal": 537.8,
+"yag": 39.1,
+"karb": 47,
+"protein": 9.72,
+"kj": 2248,
+"doymus": 3.21,
+"lif": 4.14,
+"tuz": 0.66,
+"tuz_birim": "mg"
+},
+"net": "250 g",
+"use": [
+"Çay ve kahve yanında.",
+"Dondurma ve tatlıların üzerinde, parçalanarak."
+],
+"src": "https://www.findikcim.com.tr/findikcim-findik-krokan-bar-250-g-pmu161",
+"ar": 0.5993,
+"n": 4,
+"ni": -1,
+"bgc": "#332210",
+"bgl": "#f7cc9e",
+"life": 1
+},
+{
+"id": "krokan-90",
+"handle": "krokan-90",
+"t": "Fındık Krokan Bar 90 g",
+"short": "Krokan bar 90 g",
+"sub": "90 g · kraft poşet",
+"b": "Fındıkcım",
+"k": "pouch",
+"kl": "Krokan",
+"fruit": "Krokan bar 90 g",
+"fk": "krokan-90",
+"col": [
+"krokan"
+],
+"qty": 1,
+"p": 150,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Geleneksel fındık krokanın çıtırlığı, Giresun tombul fındığıyla.",
+"90 g’lık boyutuyla gün içindeki tatlı molalara eşlik eder."
+],
+"tx": "krokan-90",
+"col_hex": "#b27a44",
+"tile": "#a8682a",
+"dk": "#402810",
+"facts": [
+[
+"90 g",
+"net miktar"
+],
+[
+"Çıtır",
+"krokan"
+],
+[
+"Giresun",
+"fındığı"
+]
+],
+"nut": {
+"kcal": 537.8,
+"yag": 39.1,
+"karb": 47,
+"protein": 9.72,
+"kj": 2248,
+"doymus": 3.21,
+"lif": 4.14,
+"tuz": 0.66,
+"tuz_birim": "mg"
+},
+"net": "90 g",
+"use": [
+"Türk kahvesinin yanında, küçük parçalar halinde."
+],
+"src": "https://www.findikcim.com.tr/findikcim-findik-krokan-bar-90-g-pmu160",
+"ar": 0.6118,
+"n": 3,
+"ni": -1,
+"bgc": "#332212",
+"bgl": "#f7cca4",
+"life": 1
+}
+],
+"collections": {
+"ezme": {
+"title": "Fındık ezmeleri",
+"handles": [
+"kakaolu",
+"sutlu",
+"sekerli",
+"sekersiz",
+"dutlu",
+"keciboynuzu",
+"citirnat",
+"kitirella",
+"nuthouse"
+]
+},
+"findik": {
+"title": "Fındık",
+"handles": [
+"cifte-kavrulmus",
+"naturel-cig",
+"pikola",
+"zarli-tuzlu",
+"kabuklu-tuzlu",
+"findik-unu",
+"kiyilmis"
+]
+},
+"krokan": {
+"title": "Krokan",
+"handles": [
+"krokan-250",
+"krokan-90"
+]
+}
+},
+"order": [
+"kakaolu",
+"sutlu",
+"sekerli",
+"sekersiz",
+"dutlu",
+"keciboynuzu",
+"citirnat",
+"kitirella",
+"nuthouse",
+"cifte-kavrulmus",
+"naturel-cig",
+"pikola",
+"zarli-tuzlu",
+"kabuklu-tuzlu",
+"findik-unu",
+"kiyilmis",
+"krokan-250",
+"krokan-90"
+]
+}

@@ -1,0 +1,364 @@
+{
+"items": [
+{
+"id": "yer-fistigi",
+"handle": "yer-fistigi",
+"t": "Yer Fıstığı Ezmesi 300 g",
+"short": "Yer Fıstığı Ezmesi",
+"sub": "300 g · cam kavanoz",
+"b": "Picus",
+"k": "jar",
+"kl": "Ezmeler",
+"fruit": "Yer Fıstığı Ezmesi",
+"fk": "yer-fistigi",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 320,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Sadece yüksek kaliteli yer fıstıklarının kendi yağıyla kavrulup öğütülmesiyle yapılır. İlave şeker, trans yağ, palm yağı, aroma verici ve emülgatör içermez; vegan ve glutensizdir.",
+"Kilogram fiyatı: 696 TL.",
+"Picus ezmeleri Afyonkarahisar’da üretilir; cam kavanozda gelir. Kavanozun üstünde yağ ayrışması doğaldır: kullanmadan önce iyice karıştırın."
+],
+"tx": "yer-fistigi",
+"col_hex": "#f4bf4b",
+"tile": "#f2b632",
+"dk": "#5c4513",
+"facts": [
+[
+"300 g",
+"cam kavanoz"
+],
+[
+"0",
+"ilave şeker"
+],
+[
+"0",
+"palm yağı"
+]
+],
+"nut": null,
+"net": "300 g",
+"use": [
+"Sadece karıştır ve kaşıkla!",
+"Salata sosuna kat!",
+"Ekmek, kraker ya da muzla ye!"
+],
+"src": "https://picusfood.com/",
+"ar": 0.6748,
+"n": 1,
+"ni": -1,
+"bgc": "#33270d",
+"bgl": "#f7d997"
+},
+{
+"id": "badem",
+"handle": "badem",
+"t": "Badem Ezmesi 195 g",
+"short": "Badem Ezmesi",
+"sub": "195 g · cam kavanoz",
+"b": "Picus",
+"k": "jar",
+"kl": "Ezmeler",
+"fruit": "Badem Ezmesi",
+"fk": "badem",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 495,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Seçilmiş yüksek kaliteli bademlerin öğütülmesiyle yapılır.",
+"Kilogram fiyatı: 1.750 TL.",
+"Picus ezmeleri Afyonkarahisar’da üretilir; cam kavanozda gelir. Kavanozun üstünde yağ ayrışması doğaldır: kullanmadan önce iyice karıştırın."
+],
+"tx": "badem",
+"col_hex": "#eb6b60",
+"tile": "#e8574a",
+"dk": "#58211c",
+"facts": [
+[
+"195 g",
+"cam kavanoz"
+],
+[
+"Öğütülmüş",
+"badem"
+]
+],
+"nut": null,
+"net": "195 g",
+"use": [
+"Sadece karıştır ve kaşıkla!",
+"Salata sosuna kat!",
+"Ekmek, kraker ya da muzla ye!"
+],
+"src": "https://picusfood.com/",
+"ar": 0.709,
+"n": 1,
+"ni": -1,
+"bgc": "#331512",
+"bgl": "#f7aca5"
+},
+{
+"id": "findik",
+"handle": "findik",
+"t": "Fındık Ezmesi 195 g",
+"short": "Fındık Ezmesi",
+"sub": "195 g · cam kavanoz",
+"b": "Picus",
+"k": "jar",
+"kl": "Ezmeler",
+"fruit": "Fındık Ezmesi",
+"fk": "findik",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 520,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Fındıkların öğütülmesiyle yapılan fındık ezmesi.",
+"Kilogram fiyatı: 1.750 TL.",
+"Picus ezmeleri Afyonkarahisar’da üretilir; cam kavanozda gelir. Kavanozun üstünde yağ ayrışması doğaldır: kullanmadan önce iyice karıştırın."
+],
+"tx": "findik",
+"col_hex": "#56c8b9",
+"tile": "#3fc1b0",
+"dk": "#184943",
+"facts": [
+[
+"195 g",
+"cam kavanoz"
+],
+[
+"Öğütülmüş",
+"fındık"
+]
+],
+"nut": null,
+"net": "195 g",
+"use": [
+"Sadece karıştır ve kaşıkla!",
+"Salata sosuna kat!",
+"Ekmek, kraker ya da muzla ye!"
+],
+"src": "https://picusfood.com/",
+"ar": 0.7109,
+"n": 1,
+"ni": -1,
+"bgc": "#14332e",
+"bgl": "#a8f7ec"
+},
+{
+"id": "kaju",
+"handle": "kaju",
+"t": "Kaju Ezmesi 195 g",
+"short": "Kaju Ezmesi",
+"sub": "195 g · cam kavanoz",
+"b": "Picus",
+"k": "jar",
+"kl": "Ezmeler",
+"fruit": "Kaju Ezmesi",
+"fk": "kaju",
+"col": [
+"ezme"
+],
+"qty": 1,
+"p": 495,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kajuların öğütülmesiyle yapılan kaju ezmesi.",
+"Kilogram fiyatı: 1.750 TL.",
+"Picus ezmeleri Afyonkarahisar’da üretilir; cam kavanozda gelir. Kavanozun üstünde yağ ayrışması doğaldır: kullanmadan önce iyice karıştırın."
+],
+"tx": "kaju",
+"col_hex": "#48bde4",
+"tile": "#2fb4e0",
+"dk": "#124455",
+"facts": [
+[
+"195 g",
+"cam kavanoz"
+],
+[
+"Öğütülmüş",
+"kaju"
+]
+],
+"nut": null,
+"net": "195 g",
+"use": [
+"Sadece karıştır ve kaşıkla!",
+"Salata sosuna kat!",
+"Ekmek, kraker ya da muzla ye!"
+],
+"src": "https://picusfood.com/",
+"ar": 0.708,
+"n": 1,
+"ni": -1,
+"bgc": "#0e2933",
+"bgl": "#99e0f7"
+},
+{
+"id": "tahin",
+"handle": "tahin",
+"t": "Tahin 285 g",
+"short": "Tahin",
+"sub": "285 g · cam kavanoz",
+"b": "Picus",
+"k": "jar",
+"kl": "Tahin",
+"fruit": "Tahin",
+"fk": "tahin",
+"col": [
+"tahin"
+],
+"qty": 1,
+"p": 320,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Kavrulmuş susamın öğütülmesiyle yapılan klasik tahin.",
+"Kilogram fiyatı: 696 TL.",
+"Picus ezmeleri Afyonkarahisar’da üretilir; cam kavanozda gelir. Kavanozun üstünde yağ ayrışması doğaldır: kullanmadan önce iyice karıştırın."
+],
+"tx": "tahin",
+"col_hex": "#9cd764",
+"tile": "#8ed14f",
+"dk": "#364f1e",
+"facts": [
+[
+"285 g",
+"cam kavanoz"
+],
+[
+"Öğütülmüş",
+"susam"
+]
+],
+"nut": null,
+"net": "285 g",
+"use": [
+"Sadece karıştır ve kaşıkla!",
+"Salata sosuna kat!",
+"Ekmek, kraker ya da muzla ye!"
+],
+"src": "https://picusfood.com/",
+"ar": 0.6758,
+"n": 1,
+"ni": -1,
+"bgc": "#243315",
+"bgl": "#d1f7ad"
+},
+{
+"id": "siyah-tahin",
+"handle": "siyah-tahin",
+"t": "Siyah Tahin 210 g",
+"short": "Siyah Tahin",
+"sub": "210 g · cam kavanoz",
+"b": "Picus",
+"k": "jar",
+"kl": "Tahin",
+"fruit": "Siyah Tahin",
+"fk": "siyah-tahin",
+"col": [
+"tahin"
+],
+"qty": 1,
+"p": 430,
+"c": 0,
+"av": true,
+"ask": false,
+"created": "2025-01-01",
+"tg": [],
+"v": 0,
+"d": [
+"Siyah susamdan yapılan, koyu renkli ve yoğun aromalı tahin.",
+"Kilogram fiyatı: 1.350 TL.",
+"Picus ezmeleri Afyonkarahisar’da üretilir; cam kavanozda gelir. Kavanozun üstünde yağ ayrışması doğaldır: kullanmadan önce iyice karıştırın."
+],
+"tx": "siyah-tahin",
+"col_hex": "#f28a53",
+"tile": "#f07a3c",
+"dk": "#5b2e17",
+"facts": [
+[
+"210 g",
+"cam kavanoz"
+],
+[
+"Siyah",
+"susamdan"
+]
+],
+"nut": null,
+"net": "210 g",
+"use": [
+"Sadece karıştır ve kaşıkla!",
+"Salata sosuna kat!",
+"Ekmek, kraker ya da muzla ye!"
+],
+"src": "https://picusfood.com/",
+"ar": 1.1523,
+"n": 1,
+"ni": -1,
+"bgc": "#331b0f",
+"bgl": "#f7bb9c"
+}
+],
+"collections": {
+"ezme": {
+"title": "Kuruyemiş ezmeleri",
+"handles": [
+"yer-fistigi",
+"badem",
+"findik",
+"kaju"
+]
+},
+"tahin": {
+"title": "Tahinler",
+"handles": [
+"tahin",
+"siyah-tahin"
+]
+}
+},
+"order": [
+"yer-fistigi",
+"badem",
+"findik",
+"kaju",
+"tahin",
+"siyah-tahin"
+]
+}
