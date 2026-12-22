@@ -21,9 +21,9 @@ reklam_orani  = 0.00   # Satışın yüzde kaçını reklama harcıyorsunuz (ör
 # Sıralı yazın. Son satırda ust_limit = 0 → "üstü / desi bazlı" ücret.
 iade_ucreti = 45.00    # İade gelen ürün için ödenen dönüş kargosu (KDV hariç)
 barem = [
-  { ust_limit = 150, ucret = 32.00 },
-  { ust_limit = 300, ucret = 58.00 },
-  { ust_limit = 0,   ucret = 75.00 },
+  # Trendyol Express (TEX), 22.12.2026'dan itibaren. 0-2 desi ≈ 81,95 TL + KDV (Eyl/Eki 2026 listesi).
+  # Pijamalarımız 350 TL barem üstünde → desi bazlı ücret. Kesin rakam ilk TEX kargo faturasından doğrulanacak.
+  { ust_limit = 0,   ucret = 82.00 },
 ]
 
 [maliyet]
